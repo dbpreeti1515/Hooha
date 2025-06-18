@@ -1,0 +1,158 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../../routes/app_pages.dart';
+
+class OnboardingScreen extends StatefulWidget {
+  @override
+  _OnboardingScreenState createState() => _OnboardingScreenState();
+}
+
+class _OnboardingScreenState extends State<OnboardingScreen> {
+  final PageController _pageController = PageController();
+  int _currentPage = 0;
+
+  final List<Map<String, String>> onboardingData = [
+    {
+      'image': 'assets/images/ob.png',
+      'title': 'Discover Your Cosmic Match',
+      'description': 'Dive into a universe of astrology and connection. Your perfect match is written in the stars.'
+    },
+    {
+      'image': 'assets/images/ob2.png',
+      'title': 'Personalized Horoscope',
+      'description': 'Receive daily astrological insights tailored just for you.'
+    },
+    {
+      'image': 'assets/images/ob3.png',
+      'title': 'Find Meaningful Connections',
+      'description': 'Let the stars guide you to deeper and more meaningful relationships.'
+    },
+  ];
+
+  void _nextPage() {
+    if (_currentPage < onboardingData.length - 1) {
+      _pageController.nextPage(duration: Duration(milliseconds: 300), curve: Curves.easeInOut);
+    } else {
+      _goToHome();
+    }
+  }
+
+  void _goToHome() {
+    // Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => HomeScreen()));
+    context.push(AppRoutes.SIGNIN_SCREEN);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.black,
+      body: Stack(
+        children: [
+          PageView.builder(
+            controller: _pageController,
+            itemCount: onboardingData.length,
+            onPageChanged: (index) {
+              setState(() {
+                _currentPage = index;
+              });
+            },
+            itemBuilder: (context, index) {
+              return Column(
+                children: [
+                  // Background Image Container with restricted height and Skip button
+                  Stack(
+                    children: [
+                      // Image container with height restriction
+                      Container(
+                        height: MediaQuery.of(context).size.height * 0.7, // Set the height of the image to 70% of screen height
+                        decoration: BoxDecoration(
+                          image: DecorationImage(
+                            image: AssetImage(onboardingData[index]['image']!),
+                            fit: BoxFit.fitHeight,  // Use cover to make sure the image fills the container
+                          ),
+                        ),
+                      ),
+                      // Skip Button Positioned on top of the image
+                      Positioned(
+                        top: 16, // Adjust the top position for the button
+                        right: 16, // Adjust the right position for the button
+                        child: TextButton(
+                          onPressed: _goToHome,
+                          child: Text(
+                            'Skip',
+                            style: TextStyle(color: Colors.white, fontSize: 16),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  // Content area for text and button below the image
+                  Expanded(
+                    child: Container(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [Colors.black.withOpacity(0.2), Colors.black.withOpacity(0.9)],
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                        ),
+                      ),
+                      padding: EdgeInsets.symmetric(horizontal: 24, vertical: 40),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // Spacer(),
+                          Text(
+                            onboardingData[index]['title']!,
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          SizedBox(height: 12),
+                          Text(
+                            onboardingData[index]['description']!,
+                            style: TextStyle(color: Colors.white70, fontSize: 14),
+                          ),
+                          SizedBox(height: 24),
+                          Align(
+                            alignment: Alignment.bottomRight,
+                            child: ElevatedButton(
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: Colors.white,
+                                foregroundColor: Colors.black,
+                                padding: EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(30),
+                                ),
+                              ),
+                              onPressed: _nextPage,
+                              child: Text(
+                                _currentPage == onboardingData.length - 1 ? "Get Started" : "Next",
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              );
+            },
+          )
+          ,
+        ],
+      ),
+    );
+  }
+}
+
+// Dummy HomeScreen for redirect
+class HomeScreen extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(body: Center(child: Text("Welcome to Home!")));
+  }
+}

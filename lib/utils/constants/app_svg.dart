@@ -1,0 +1,28 @@
+class AppSvg {
+  //backGroungImages
+
+  //splash - onboarding
+  static const String logo_bg_orange = "assets/logo/logo_bg_orange.svg";
+  static const String logo_bg_white = "assets/logo/logo_bg_white.svg";
+
+  //onboardingscreen
+  static const String onboarding1 = "assets/onbordingScreen/onboarding1.svg";
+  static const String onboarding2 = "assets/onbordingScreen/onboarding2.svg";
+  static const String onboarding3 = "assets/onbordingScreen/onboarding3.svg";
+
+  //auth
+  static const String ic_eye_opened = "assets/svgs/ic_eye_opened.svg";
+  static const String ic_eye_closed = "assets/svgs/ic_eye_closed.svg";
+  static const String ic_create_pass_lock = "assets/svgs/ic_create_pass.svg.svg";
+  static const String ic_correct = "assets/svgs/ic_correct.svg";
+
+  //registartions
+  static const String ic_profile_star = "assets/svgs/ic_profile_star.svg";
+  static const String ic_coffee = "assets/svgs/ic_coffee.svg";
+
+  //icons
+  static const String email = "assets/icons/email.svg";
+  static const String password = "assets/icons/password.svg";
+  static const String notifications = "assets/icons/notifications.svg";
+
+}
