@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 
+import '../../../../routes/app_pages.dart';
 import '../../../../utils/constants/app_sizer.dart';
 import '../../../../utils/constants/app_svg.dart';
 import '../../../../utils/customTexts/my_text.dart';
+import '../../controller/bio_ed_job_controller.dart';
 import '../widget/custom_floating_action_button.dart';
 import '../widget/custom_unbounded_textfield.dart';
 import '../widget/custom_wrap_clips.dart';
@@ -22,6 +25,8 @@ class BioEdJobScreen extends StatefulWidget {
 class _BioEdJobScreenState extends State<BioEdJobScreen> {
   TextEditingController bioController = TextEditingController();
   TextEditingController jobController = TextEditingController();
+// GetX Controller
+  final EducationLevelController controller = Get.put(EducationLevelController());
 
   String selectedEducationLevel = "College/High School";
 
@@ -42,7 +47,7 @@ class _BioEdJobScreenState extends State<BioEdJobScreen> {
       backgroundColor: Color(0xFF0B022C),
       body: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: width * 0.05, vertical: height * 0.06),
+          padding: EdgeInsets.symmetric(horizontal: width * 0.05, vertical: height * 0.09),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -52,7 +57,7 @@ class _BioEdJobScreenState extends State<BioEdJobScreen> {
                 children: [
                   MyMarkoOneText(
                     text: "Spill the Tea",
-                    fontSize: AppSizer.fontSize20,
+                    fontSize: AppSizer.fontSize22,
                     color: AppColors.white,
                   ),
                   SizedBox(width: AppSizer.horizontal10),
@@ -73,66 +78,115 @@ class _BioEdJobScreenState extends State<BioEdJobScreen> {
 
               // Personal Details Heading
               MySFText(
-                text: "Personal Details",
-                fontSize: AppSizer.fontSize18,
+                text: "Bio",
+                fontSize: AppSizer.fontSize20,
                 color: AppColors.pink,
                 fontWeight: FontWeight.w600,
               ),
-              SizedBox(height: 10),
+              SizedBox(height: AppSizer.vertical2),
               CustomUnboundedTextField(
                 controller: bioController,
                 hintText: "Write a few sentences about you ...",
-                maxLines: 3,
+                maxLines: 1,
                 maxLengthText: "Max : 50 characters",
               ),
 
               // Education Level Section
-              SizedBox(height: 20),
+              SizedBox(height: AppSizer.vertical10),
               MySFText(
                 text: "Education level :",
-                fontSize: 18,
+                fontSize: AppSizer.fontSize20,
                 color: AppColors.pink,
                 fontWeight: FontWeight.w600,
               ),
               SizedBox(height: 10),
               CustomWrapClip(
                 items: educationLevels,
-                onItemSelected: (selected) {
-                  setState(() {
-                    selectedEducationLevel = selected;
-                  });
-                },
+                controller: controller,
               ),
 
               // Job Field
-              SizedBox(height: 20),
+              SizedBox(height: AppSizer.vertical10),
               MySFText(
                 text: "Job",
-                fontSize: 18,
+                fontSize:AppSizer.fontSize20,
                 color: AppColors.pink,
                 fontWeight: FontWeight.w600,
               ),
-              SizedBox(height: 10),
+              SizedBox(height: AppSizer.vertical2),
               CustomUnboundedTextField(
                 controller: jobController,
                 hintText: "Share a bit about what you do! This can help others get to know you better.",
-                maxLines: 4,
+                maxLines: 2,
                 maxLengthText: "Max : 250 characters",
-              ),
-
-              // Next Button
-              SizedBox(height: 20),
-              CustomFloatingActionButton(
-                onPressed: () {
-                  // Handle your next action here
-                },
-                padding: EdgeInsets.symmetric(vertical: 20, horizontal: 30), // Optional padding
-                size: 40, context: context, // Optional icon size
               ),
             ],
           ),
         ),
       ),
+      floatingActionButton: CustomFloatingActionButton(
+        onPressed: () {
+          context.push(AppRoutes.PERSONAL_DETAIL_SCREEN);
+        }, context: context,
+      ),
     );
   }
 }
+
+
+class EducationLevelSelection extends StatelessWidget {
+  final EducationLevelController controller = Get.put(EducationLevelController());
+
+  @override
+  Widget build(BuildContext context) {
+    List<String> educationLevels = [
+      "College/High School",
+      "Bachelors",
+      "Masters",
+      "Ph.D.",
+      "Others"
+    ];
+
+    return Wrap(
+      spacing: AppSizer.horizontal10, // Horizontal space between items
+      runSpacing: AppSizer.vertical10, // Vertical space between items
+      children: educationLevels.map((item) {
+        return Obx(() {
+          bool isSelected = controller.selectedEducationLevel.value == item;
+          return GestureDetector(
+            onTap: () => controller.setSelectedLevel(item),
+            child: Container(
+              padding: EdgeInsets.symmetric(
+                  horizontal: AppSizer.width * 0.04,
+                  vertical: AppSizer.height * 0.01),
+              decoration: BoxDecoration(
+                color: isSelected ? AppColors.primary : Colors.transparent,
+                borderRadius: BorderRadius.circular(15),
+                border: Border.all(
+                  color: isSelected ? AppColors.primary : Colors.white,
+                ),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  MySFText(
+                    text: item,
+                    color: isSelected ? AppColors.white : AppColors.white,
+                    fontSize: AppSizer.fontSize14, // Dynamically adjusting font size using AppSizer
+                  ),
+                  SizedBox(width: 5), // Space between text and the plus icon
+                  Icon(
+                    Icons.add, // The plus icon
+                    color: isSelected ? AppColors.white : AppColors.white,
+                    size: AppSizer.fontSize14, // Adjusting icon size based on font size
+                  ),
+                ],
+              ),
+            ),
+          );
+        });
+      }).toList(),
+    );
+  }
+}
+

@@ -1,0 +1,262 @@
+
+import 'package:flutter/material.dart';
+
+import 'package:go_router/go_router.dart';
+import 'package:hooha/modules/auth/view/screen/confirm_email_screen.dart';
+import 'package:hooha/modules/auth/view/screen/create_password_screen.dart';
+import 'package:hooha/modules/auth/view/screen/password_changed_screen.dart';
+import 'package:hooha/modules/auth/view/screen/reset_password_screen.dart';
+import 'package:hooha/modules/auth/view/screen/signin_screen.dart';
+import 'package:hooha/modules/auth/view/screen/signup_screen.dart';
+import 'package:hooha/modules/onboarding/view/screen/onboarding.dart';
+import 'package:hooha/modules/registrations/view/screen/bio_ed_job_screen.dart';
+import 'package:hooha/modules/registrations/view/screen/personal_details_screen.dart';
+import 'package:hooha/modules/registrations/view/screen/upload_photos_screen.dart';
+
+import '../modules/auth/view/screen/forget_password_screen.dart';
+import '../modules/onboarding/view/screen/splash_screen.dart';
+import '../modules/registrations/view/screen/dob_screen.dart';
+import '../modules/registrations/view/screen/looking_for_partner.dart';
+
+part 'app_routes.dart';
+
+class AppGoRouter {
+  static GoRouter router = GoRouter(
+    // navigatorKey: navigatorKey,
+    routes: [
+
+      // _createRoute('/', SplashScreen()),
+      _createRoute('/', LookingForPartner()),
+
+      _createRoute(AppRoutes.ONBOARDING_SCREEN, OnboardingScreen()),
+      _createRoute(AppRoutes.SIGNIN_SCREEN, SignInScreen()),
+      _createRoute(AppRoutes.SIGNUP_SCREEN, SignUpScreen()),
+      _createRoute(AppRoutes.CREATE_PASSWORD_SCREEN,CreatePasswordScreen()),
+      _createRoute(AppRoutes.FORGET_PASSWORD_SCREEN,ForgetPasswordScreen()),
+      _createRoute(AppRoutes.RESET_PASSWORD_SCREEN,ResetPasswordScreen()),
+      _createRoute(AppRoutes.CONFIRM_EMAIL_SCREEN,ConfirmEmailScreen()),
+      _createRoute(AppRoutes.PASSWORD_CHANGED_SCREEN,PasswordChangedScreen()),
+      _createRoute(AppRoutes.DOB_SCREEN,DateOfBirthScreen()),
+      _createRoute(AppRoutes.PERSONAL_DETAIL_SCREEN,PersonalDetailsScreen()),
+      _createRoute(AppRoutes.BIO_ED_JOB_SCREEN,BioEdJobScreen()),
+      _createRoute(AppRoutes.LOOKING_FOR_PARTNER,LookingForPartner()),
+      _createRoute(AppRoutes.UPLOAD_PHOTOS_SCREEN,UploadPhotosScreen()),
+      // _createRoute(AppRoutes., SignInScreen()),
+
+
+      //  GoRoute(
+      //   path: AppRoutes.MAINTENANCE_DETAIL_SCREEN,
+      //   builder: (context, state) {
+      //     final extra =
+      //         state.extra as Map<String, dynamic>?; // Cast and check for null
+      //
+      //     final maintenanceId = extra?['isApproved'] as String? ?? 'Unknown Maintenance';
+      //     final notes = extra?['notes'] as String? ?? 'Unknown Notes';
+      //     final date = extra?['date'] as String? ?? 'Unknown Date';
+      //     final location = extra?['location'] as String? ?? 'Unknown Location';
+      //     final technician = extra?['technician'] as String? ?? 'Unknown Technician';
+      //     final status = extra?['status'] as String? ?? 'Pending Request';
+      //
+      //     return MaintenanceDetailScreen(maintenanceId: maintenanceId, notes: notes, date: date, location: location, technician: technician, status : status);
+      //   },
+      // ),
+
+
+    ],
+  );
+  static GoRoute _createRoute(String path, Widget child) {
+    return GoRoute(
+      path: path,
+      pageBuilder: (context, state) =>
+          _buildTransitionPage(context, state, child),
+    );
+  }
+
+  static Page _buildTransitionPage(
+      BuildContext context, GoRouterState state, Widget child) {
+    return CustomTransitionPage(
+      key: state.pageKey,
+      child: child,
+      transitionsBuilder: (context, animation, secondaryAnimation, child) {
+        return FadeTransition(
+          opacity: animation,
+          child: child,
+        );
+      },
+    );
+  }
+}
+
+    // GoRoute(
+      //   path: AppRoutes.introductionScreen,
+      //   pageBuilder: (context, state) {
+      //     final id = state.extra as String;
+      //     return _buildTransitionPage(
+      //       context,
+      //       state,
+      //       IntroductionScreen(id: id),
+      //     );
+      //   },
+      // ),
+
+ // GoRoute(
+      //   path: AppRoutes.NON_APPROVE_FOOD_SCREEN,
+      //   pageBuilder: (context, state) {
+      //     final extra = state.extra as Map<String, dynamic>? ?? {};
+      //     final id = extra['id'] as String? ?? 'Unknown ID'; // Retrieve the id
+      //     return _buildTransitionPage(
+      //       context,
+      //       state,
+      //       NonApproveFoodScreen(id: id), // Pass the id to DiscoverMoreScreen
+      //     );
+      //   },
+      // ),
+      // _createRoute(AppRoutes.NON_APPROVE_FOOD_SCREEN, const NonApproveFoodScreen()),
+
+
+// class AppGoRouter {
+//   static GoRouter router = GoRouter(
+//     routes: [
+//       GoRoute(
+//         // name: "splash",
+//         path: '/',
+//         builder: (context, state) => SplashScreenView(),
+//       ),
+//       GoRoute(
+//         path: AppRoutes.ONBORDING_SCREEN,
+//         builder: (context, state) => OnboardingScreenView(),
+//       ),
+//       GoRoute(
+//         path: AppRoutes.LOGIN_SCREEN,
+//         builder: (context, state) => LoginScreenView(),
+//       ),
+//       GoRoute(
+//         path: AppRoutes.BOTTOM_NAVIGATION_BAR,
+//         builder: (context, state) => BottomNavigationBarView(),
+//       ),
+//       GoRoute(
+//         path: AppRoutes.FORGOT_PASSWORD_SCREEN,
+//         builder: (context, state) => ForgotPasswordScreenView(),
+//       ),
+//
+//       // -- Fitness
+//
+//       GoRoute(
+//         // name: "splash",
+//         path: AppRoutes.NUTRITION_PROGRAM_SCREEN,
+//         builder: (context, state) => NutritionProgramScreen(),
+//       ),
+//
+//       GoRoute(
+//         // name: "splash",
+//         path: AppRoutes.APPROVE_FOOD_SCREEN,
+//         builder: (context, state) => ApproveFoodScreen(),
+//       ),
+//       GoRoute(
+//         // name: "splash",
+//         path: AppRoutes.NON_APPROVE_FOOD_SCREEN,
+//         builder: (context, state) => NonApproveFoodScreen(),
+//       ),
+//       GoRoute(
+//         path: AppRoutes.FOOD_DETAIL_SCREEN,
+//         builder: (context, state) {
+//           final extra =
+//               state.extra as Map<String, dynamic>?; // Cast and check for null
+//
+//           final isApproved = extra?['isApproved'] as bool? ?? true;
+//           final id = extra?['id'] as String? ?? 'Unknown ID';
+//
+//           return FoodDetailScreen(
+//             isApproved: isApproved,
+//             id: id,
+//           );
+//         },
+//       ),
+//       GoRoute(
+//         path: AppRoutes.DIET_MEAL_PLAN_RECIPES_SCREEN,
+//         builder: (context, state) => DietMealPlanAndRecipesScreen(),
+//
+//       ),
+//       GoRoute(
+//         path: AppRoutes.WEAK_DIET_MEAL_PLAN_SCREEN,
+//         builder: (context, state) => WeakDietMealPlanScreen(),
+//       ),
+//       GoRoute(
+//         path: AppRoutes.DAY_DIET_MEAL_PLAN_SCREEN,
+//         builder: (context, state) => DayDietMealPlanScreen(),
+//       ),
+//       GoRoute(
+//         path: AppRoutes.FOOD_LIST_PLAN_SCREEN,
+//         builder: (context, state) => FoodListPlanScreen(),
+//       ),
+//       GoRoute(
+//         path: AppRoutes.FOOD_RECIPES_DETAIL_SCREEN,
+//         builder: (context, state) => FoodRecipesDetailScreen(),
+//       ),
+//
+//       GoRoute(
+//         path: AppRoutes.CHANGE_PASSWORD_SCREEN,
+//         builder: (context, state) => ChangePasswordScreen(),
+//       ),
+//       GoRoute(
+//         path: AppRoutes.NOTIFICATION_SETTING_SCREEN,
+//         builder: (context, state) => NotificationSettingScreen(),
+//       ),
+//       GoRoute(
+//         path: AppRoutes.HELP_AND_SUPPORT_SCREEN,
+//         builder: (context, state) => HelpAndSupportScreen(),
+//       ),
+//       GoRoute(
+//         path: AppRoutes.FAQ_SCREEN,
+//         builder: (context, state) => FaqScreen(),
+//       ),
+//       GoRoute(
+//         path: AppRoutes.PRIVACY_POLICY_SCREEN,
+//         builder: (context, state) => PrivacyPolicyScreen(),
+//       ),
+//       GoRoute(
+//         path: AppRoutes.TERMS_AND_CONDITION_SCREEN,
+//         builder: (context, state) => TermsAndConditionScreen(),
+//       ),
+//       GoRoute(
+//         path: AppRoutes.DISCOVER_MORE_SCREEN,
+//         builder: (context, state) => DiscoverMoreScreen(),
+//       ),
+//       // -- FITNESS Screens
+//
+//       GoRoute(
+//         path: AppRoutes.fitnessCategoriesScreen,
+//         builder: (context, state) => const FitnessCategoriesScreen(),
+//       ),
+//       GoRoute(
+//         path: AppRoutes.fitnessCategoryScreen,
+//         builder: (context, state) => const FitnessCategoryScreen(),
+//       ),
+//       GoRoute(
+//         path: AppRoutes.introductionScreen,
+//         builder: (context, state) => const IntroductionScreen(),
+//       ),
+//       GoRoute(
+//         path: AppRoutes.fitnessSessionsScreen,
+//         builder: (context, state) => const FitnessSessionsScreen(),
+//       ),
+//       GoRoute(
+//         path: AppRoutes.fitnessSessionScreen,
+//         builder: (context, state) => const FitnessSessionScreen(),
+//       ),
+//       // -- Progress
+//       GoRoute(
+//         path: AppRoutes.progressCategoriesScreen,
+//         builder: (context, state) => const ProgressCategoriesScreen(),
+//       ),
+//       GoRoute(
+//         path: AppRoutes.myNutritionDiaryScreen,
+//         builder: (context, state) => const MyNutritionDiaryScreen(),
+//       ),
+//       GoRoute(
+//         path: AppRoutes.waterMonitorScreen,
+//         builder: (context, state) => const WaterMonitorScreen(),
+//       ),
+//     ],
+//   );
+// }

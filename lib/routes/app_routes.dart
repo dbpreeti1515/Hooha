@@ -16,6 +16,8 @@ abstract class AppRoutes {
   static const DOB_SCREEN = '/dob_screen';
   static const PERSONAL_DETAIL_SCREEN = '/personal_details_screen';
   static const BIO_ED_JOB_SCREEN = '/personal_details_screen';
+  static const LOOKING_FOR_PARTNER = '/looking_for_partner';
+  static const UPLOAD_PHOTOS_SCREEN = '/upload_photos_screen';
 
 }
 

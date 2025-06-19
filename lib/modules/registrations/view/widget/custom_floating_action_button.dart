@@ -12,7 +12,7 @@ Widget CustomFloatingActionButton({
 
   // Default padding and size values if not provided
   final defaultPadding = EdgeInsets.symmetric(vertical: height * 0.061, horizontal: width * 0.05);
-  final defaultSize = width * 0.08;
+  final defaultSize = width * 0.09;
 
   return Padding(
     padding: padding ?? defaultPadding, // Use provided padding or default
