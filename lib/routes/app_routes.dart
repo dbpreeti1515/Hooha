@@ -17,5 +17,20 @@ abstract class AppRoutes {
   static const PERSONAL_DETAIL_SCREEN = '/personal_details_screen';
   static const BIO_ED_JOB_SCREEN = '/personal_details_screen';
 
+
+
+
+
+
+
+
+
+
+
+
+  // TUSHAR
+  static const DASHBOARD_VIEW = '/dashboard_view';
+
+
 }
 

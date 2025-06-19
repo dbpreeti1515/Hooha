@@ -198,7 +198,7 @@ class _SignInScreenState extends State<SignInScreen> {
       ..initialize().then((_) {
         setState(() {});
         _controller.play();
-        _controller.setLooping(true);  // Loop the video
+        _controller.setLooping(true);
       });
   }
 
@@ -321,9 +321,10 @@ class _SignInScreenState extends State<SignInScreen> {
                           isLoading: signInController.isLoading.value,
                           text: AppText.signIn,
                           onPressed: () {
-                            if (signInController.formKey.currentState!.validate()) {
-                              // Handle login logic here
-                            }
+                            // if (signInController.formKey.currentState!.validate()) {
+                            //   // Handle login logic here
+                            // }
+                            context.go(AppRoutes.DASHBOARD_VIEW);
                           },
                         ),
                       ),
