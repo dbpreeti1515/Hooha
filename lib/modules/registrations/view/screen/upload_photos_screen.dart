@@ -1,0 +1,262 @@
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:hooha/utils/customTexts/my_sf_text.dart';
+
+import '../../../../utils/common/custom_elevated_button.dart';
+import '../../../../utils/constants/app_colors.dart';
+import '../../controller/upload_photos_controller.dart';
+
+class UploadPhotosScreen extends StatelessWidget {
+  // const UploadPhotos({super.key});
+
+  final UploadPhotosController controller = Get.put(UploadPhotosController());
+
+  @override
+  Widget build(BuildContext context) {
+    var width = MediaQuery.sizeOf(context).width;
+    var height = MediaQuery.sizeOf(context).height;
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      body: Center(
+        child: SizedBox(
+          width: width * 0.9,
+          child: Column(
+            children: [
+              SizedBox(height: height * 0.1),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  SizedBox(
+                    width: width * 0.6,
+                    child: MySFText(text: 'Show Your Best Side !'),
+                  ),
+                ],
+              ),
+              SizedBox(height: height * 0.01),
+              MySFText(
+                text:
+                'We recommend uploading at least 5 photos. Your photos help others get to know you better!',
+                color: AppColors.subheading,
+                fontSize: width * 0.04,
+                textAlign: TextAlign.start,
+              ),
+              SizedBox(height: height * 0.05),
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Obx(
+                        () => controller.imageList.first.value == null
+                        ? InkWell(
+                      onTap: () => controller.pickMultipleImages(),
+                      child: ChoosePhotoTile(height, width),
+                    )
+                        : Column(
+                      children: [
+                        SizedBox(
+                          height: height * 0.6,
+                          // width: double.infinity,
+                          child: GridView.builder(
+                            padding: EdgeInsets.zero,
+                            physics: NeverScrollableScrollPhysics(),
+                            itemCount: 9,
+                            gridDelegate:
+                            SliverGridDelegateWithFixedCrossAxisCount(
+                              childAspectRatio: width * 0.0017,
+                              crossAxisSpacing: width * 0.05,
+                              mainAxisSpacing: width * 0.05,
+                              crossAxisCount: 3,
+                            ),
+                            itemBuilder: (context, index) {
+                              return InkWell(
+                                  onTap: () {
+                                    controller.pickMultipleImages();
+                                  },
+                                  child: Obx(
+                                        () => controller.imageList[index].value !=
+                                        null
+                                        ? CustomePhotoContainerWithImage(
+                                        height, width, index)
+                                        : CustomePhotoContainer(height, width),
+                                  )
+                                // CustomePhotoContainer(height, width)
+                              );
+                            },
+                          ),
+                        ),
+                        // SizedBox(height: height * 0.04),
+                        CustomElevatedButton(
+                          text: 'Next',
+                          onPressed: () {
+                            // context.pushNamed(RouteConstants.diningRooms);
+                          },
+                        ),
+                        SizedBox(height: height * 0.1),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget CustomePhotoContainer(double height, double width) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.grey.shade300,
+        borderRadius: BorderRadius.circular(width * 0.04),
+      ),
+      child: Center(
+        child: Icon(
+          Icons.add,
+          size: width * 0.07,
+          color: Colors.grey.shade700,
+        ),
+      ),
+    );
+  }
+
+  Widget CustomePhotoContainerWithImage(double height, double width, index) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.grey.shade300,
+        borderRadius: BorderRadius.circular(width * 0.04),
+      ),
+      child: Stack(
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(width * 0.04),
+            child: Image.file(
+              File(controller.imageList[index].value!.path),
+              // width: width * 0.25,
+              fit: BoxFit.fill,
+              height: height * 0.2,
+              width: width * 0.3,
+            ),
+          ),
+          Align(
+            alignment: Alignment.topRight,
+            child: InkWell(
+              onTap: () {
+                controller.removeImage(index);
+              },
+              child: Container(
+                  width: width * 0.06,
+                  height: width * 0.06,
+                  decoration: BoxDecoration(
+                    color: AppColors.primary, // Background color
+                    shape: BoxShape.circle, // Shape of the container
+                  ),
+                  child: Center(
+                    child: Icon(
+                      Icons.close,
+                      color: Colors.black,
+                      size: width * 0.045,
+                    ),
+                  )),
+            ),
+          )
+        ],
+      ),
+    );
+  }
+
+  Widget ChoosePhotoTile(double height, double width) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(width * 0.02),
+        border: Border.all(color: AppColors.border),
+      ),
+      padding: EdgeInsets.symmetric(
+          vertical: height * 0.014, horizontal: width * 0.04),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          MySFText(
+            text: 'Choose a photo',
+            fontSize: width * 0.042,
+            fontWeight: FontWeight.w500,
+            color: AppColors.white,
+          ),
+          Icon(
+            Icons.add,
+            size: width * 0.05,
+            color: AppColors.white,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class UploadGuidelines extends StatelessWidget {
+  const UploadGuidelines({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(16.0),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Text(
+                "Upload Guidelines :",
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              GestureDetector(
+                onTap: () {
+                  Navigator.pop(context);
+                },
+                child: const Icon(
+                  Icons.close,
+                  color: Colors.red,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: const [
+              Icon(Icons.circle, color: Colors.white, size: 8),
+              SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  "Community Standards Apply : Keep it respectful and safe.",
+                  style: TextStyle(color: Colors.white, fontSize: 14),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: const [
+              Icon(Icons.circle, color: Colors.white, size: 8),
+              SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  "Photo Limits : Minimum 1 photo, up to 9 photos allowed.",
+                  style: TextStyle(color: Colors.white, fontSize: 14),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}

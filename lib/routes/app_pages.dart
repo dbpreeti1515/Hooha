@@ -11,10 +11,12 @@ import 'package:hooha/modules/dashboard/views/dashboard_view.dart';
 import 'package:hooha/modules/onboarding/view/screen/onboarding.dart';
 import 'package:hooha/modules/registrations/view/screen/bio_ed_job_screen.dart';
 import 'package:hooha/modules/registrations/view/screen/personal_details_screen.dart';
+import 'package:hooha/modules/registrations/view/screen/upload_photos_screen.dart';
 
 import '../modules/auth/view/screen/forget_password_screen.dart';
 import '../modules/onboarding/view/screen/splash_screen.dart';
 import '../modules/registrations/view/screen/dob_screen.dart';
+import '../modules/registrations/view/screen/looking_for_partner.dart';
 
 part 'app_routes.dart';
 
@@ -23,11 +25,11 @@ class AppGoRouter {
     // navigatorKey: navigatorKey,
     routes: [
       // _createRoute('/', SplashScreen()),
-      _createRoute('/', DashboardView()),
 
       _createRoute(AppRoutes.ONBOARDING_SCREEN, OnboardingScreen()),
       _createRoute(AppRoutes.SIGNIN_SCREEN, SignInScreen()),
       _createRoute(AppRoutes.SIGNUP_SCREEN, SignUpScreen()),
+
       _createRoute(AppRoutes.CREATE_PASSWORD_SCREEN, CreatePasswordScreen()),
       _createRoute(AppRoutes.FORGET_PASSWORD_SCREEN, ForgetPasswordScreen()),
       _createRoute(AppRoutes.RESET_PASSWORD_SCREEN, ResetPasswordScreen()),
@@ -36,6 +38,18 @@ class AppGoRouter {
       _createRoute(AppRoutes.DOB_SCREEN, DateOfBirthScreen()),
       _createRoute(AppRoutes.PERSONAL_DETAIL_SCREEN, PersonalDetailsScreen()),
       _createRoute(AppRoutes.BIO_ED_JOB_SCREEN, BioEdJobScreen()),
+
+      _createRoute(AppRoutes.CREATE_PASSWORD_SCREEN,CreatePasswordScreen()),
+      _createRoute(AppRoutes.FORGET_PASSWORD_SCREEN,ForgetPasswordScreen()),
+      _createRoute(AppRoutes.RESET_PASSWORD_SCREEN,ResetPasswordScreen()),
+      _createRoute(AppRoutes.CONFIRM_EMAIL_SCREEN,ConfirmEmailScreen()),
+      _createRoute(AppRoutes.PASSWORD_CHANGED_SCREEN,PasswordChangedScreen()),
+      _createRoute(AppRoutes.DOB_SCREEN,DateOfBirthScreen()),
+      _createRoute(AppRoutes.PERSONAL_DETAIL_SCREEN,PersonalDetailsScreen()),
+      _createRoute(AppRoutes.BIO_ED_JOB_SCREEN,BioEdJobScreen()),
+      _createRoute(AppRoutes.LOOKING_FOR_PARTNER,LookingForPartner()),
+      _createRoute(AppRoutes.UPLOAD_PHOTOS_SCREEN,UploadPhotosScreen()),
+
       // _createRoute(AppRoutes., SignInScreen()),
 
       //  GoRoute(
