@@ -19,5 +19,20 @@ abstract class AppRoutes {
   static const LOOKING_FOR_PARTNER = '/looking_for_partner';
   static const UPLOAD_PHOTOS_SCREEN = '/upload_photos_screen';
 
+
+
+
+
+
+
+
+
+
+
+
+  // TUSHAR
+  static const DASHBOARD_VIEW = '/dashboard_view';
+
+
 }
 
