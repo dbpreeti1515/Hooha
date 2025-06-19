@@ -12,9 +12,24 @@ class AppImages{
   static const String key = 'assets/images/key.png';
   static const String email_box = 'assets/images/email_box.png';
 
+  //registration
+  static const String ic_creatives = "assets/images/ic_creatives.png";
+  static const String ic_learning_intelluctual = "assets/images/ic_learning.png";
+  static const String ic_social_culture = "assets/images/ic_social.png";
+  static const String ic_adventures = "assets/images/ic_adventures.png";
+  static const String ic_video_games = "assets/images/ic_adventures.png";
+  static const String ic_call = "assets/images/ic_call.png";
+  static const String ic_camera_card = "assets/images/ic_camera_card.png";
+  static const String ic_horoscope = "assets/images/ic_horoscope.png";
+  static const String ic_love_gradient = "assets/images/ic_love_gradient.png";
+  static const String ic_msg  = "assets/images/ic_msg.png";
+  static const String ic_target = "assets/images/ic_target.png";
+  static const String gradient_card_button = "assets/images/gradient_card_button.png";
+  static const String subscription_card_bg = "assets/images/subscription_card_bg.png";
+
   /// Svgs
   // icons
-  static const String mailIcon = 'assets/svg/icons/mail_icon.svg';
+  static const String mailIcon = 'assets/images/mail_icon.svg';
   static const String lockIcon = 'assets/svg/icons/lock_icon.svg';
   static const String personIcon = 'assets/svg/icons/person.svg';
   static const String phoneIcon = 'assets/svg/icons/phone.svg';
@@ -44,6 +59,7 @@ class AppImages{
   static const String platinumPlanIcon = 'assets/svgs/ic_platinum_plan.svg';
   static const String goldPlanIcon = 'assets/svgs/ic_gold_plan.svg';
   static const String plusPlanIcon = 'assets/svgs/ic_plus_plan.svg';
+
 
 
 }

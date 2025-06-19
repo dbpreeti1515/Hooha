@@ -20,6 +20,9 @@ class AppSvg {
   static const String ic_profile_star = "assets/svgs/ic_profile_star.svg";
   static const String ic_coffee = "assets/svgs/ic_coffee.svg";
   static const String ic_circular_stars = "assets/svgs/ic_circular_stars.svg";
+  static const String ic_camera = "assets/svgs/ic_camera.svg";
+  static const String ic_video_games = "assets/svgs/ic_video_games.svg";
+
 
   //icons
   static const String email = "assets/icons/email.svg";

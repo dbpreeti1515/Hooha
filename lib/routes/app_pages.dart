@@ -10,7 +10,9 @@ import 'package:hooha/modules/auth/view/screen/signup_screen.dart';
 import 'package:hooha/modules/dashboard/views/dashboard_view.dart';
 import 'package:hooha/modules/onboarding/view/screen/onboarding.dart';
 import 'package:hooha/modules/registrations/view/screen/bio_ed_job_screen.dart';
+import 'package:hooha/modules/registrations/view/screen/hobbies_screen.dart';
 import 'package:hooha/modules/registrations/view/screen/personal_details_screen.dart';
+import 'package:hooha/modules/registrations/view/screen/subscription_screen.dart';
 import 'package:hooha/modules/registrations/view/screen/upload_photos_screen.dart';
 
 import '../modules/auth/view/screen/forget_password_screen.dart';
@@ -24,7 +26,7 @@ class AppGoRouter {
   static GoRouter router = GoRouter(
     // navigatorKey: navigatorKey,
     routes: [
-      // _createRoute('/', SplashScreen()),
+      _createRoute('/', SubscriptionScreen()),
 
       _createRoute(AppRoutes.ONBOARDING_SCREEN, OnboardingScreen()),
       _createRoute(AppRoutes.SIGNIN_SCREEN, SignInScreen()),
@@ -49,6 +51,8 @@ class AppGoRouter {
       _createRoute(AppRoutes.BIO_ED_JOB_SCREEN,BioEdJobScreen()),
       _createRoute(AppRoutes.LOOKING_FOR_PARTNER,LookingForPartner()),
       _createRoute(AppRoutes.UPLOAD_PHOTOS_SCREEN,UploadPhotosScreen()),
+      _createRoute(AppRoutes.HOBBIES_SCREEN,HobbiesScreen()),
+      _createRoute(AppRoutes.SUBSCRIPTION_SCREEN,SubscriptionScreen()),
 
       // _createRoute(AppRoutes., SignInScreen()),
 
