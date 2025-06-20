@@ -35,6 +35,7 @@ class SubscriptionScreen extends StatelessWidget {
                   ),
                 ],
               ),
+
               SizedBox(height: AppSizer.vertical5),
               MySFText(
                 text: "Pick your top hobbies – we'll match the vibe!",
@@ -44,48 +45,7 @@ class SubscriptionScreen extends StatelessWidget {
               SizedBox(height: AppSizer.vertical20),
 
               // Card with background image
-              Stack(
-                children: [
-                  Container(
-                    width: width,
-                    height: height * 0.3,
-                    decoration: BoxDecoration(
-                      image: DecorationImage(
-                        image: AssetImage(AppImages.subscription_card_bg),
-                        fit: BoxFit.cover,
-                      ),
-                      borderRadius: BorderRadius.circular(15),
-                    ),
-                  ),
-                  Positioned(
-                    left: 10,
-                    top: 10,
-                    child: Image.asset(
-                      AppImages.ic_horoscope, // You can use the corresponding image
-                      width: 40,
-                      height: 40,
-                    ),
-                  ),
-                  Positioned(
-                    right: 10,
-                    top: 10,
-                    child: Image.asset(
-                      AppImages.ic_horoscope, // You can use the corresponding image
-                      width: 40,
-                      height: 40,
-                    ),
-                  ),
-                  Positioned(
-                    left: 10,
-                    bottom: 10,
-                    child: MySFText(
-                      text: planType.value,
-                      fontSize: AppSizer.fontSize18,
-                      color: AppColors.white,
-                    ),
-                  ),
-                ],
-              ),
+
               SizedBox(height: AppSizer.vertical10),
 
               // Slider to choose the price
@@ -174,6 +134,53 @@ class SubscriptionScreen extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+
+  Widget SubscribeCard(){
+    final width = AppSizer.width;
+    final height = AppSizer.height;
+    return Stack(
+      children: [
+        Container(
+          width: width,
+          height: height * 0.3,
+          decoration: BoxDecoration(
+            image: DecorationImage(
+              image: AssetImage(AppImages.subscription_card_bg), // Background Image
+              fit: BoxFit.cover,
+            ),
+            borderRadius: BorderRadius.circular(15),
+          ),
+        ),
+        Positioned(
+          left: 10,
+          top: 10,
+          child: Image.asset(
+            AppImages.ic_horoscope, // Image Icon
+            width: 40,
+            height: 40,
+          ),
+        ),
+        Positioned(
+          right: 10,
+          top: 10,
+          child: Image.asset(
+            AppImages.ic_horoscope, // Image Icon
+            width: 40,
+            height: 40,
+          ),
+        ),
+        Positioned(
+          left: 10,
+          bottom: 10,
+          child: MySFText(
+            text: planType.value,
+            fontSize: AppSizer.fontSize18,
+            color: AppColors.white,
+          ),
+        ),
+      ],
     );
   }
 }
