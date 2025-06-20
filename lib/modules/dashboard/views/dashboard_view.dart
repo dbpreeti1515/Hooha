@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:hooha/modules/dashboard/widgets/dasboard_app_bar.dart';
-import '../../../utils/constants/app_images.dart';
 import '../controllers/bottomNavigationBarController.dart';
 
 class DashboardView extends StatelessWidget {
@@ -17,42 +16,6 @@ class DashboardView extends StatelessWidget {
     return SafeArea(
       child: Scaffold(
         appBar: DashboardAppBar(height: height, width: width ),
-
-        // AppBar(
-        //   backgroundColor: const Color(0xFF0E0828),
-        //   toolbarHeight: height * 0.1,
-        //   title: Image.asset(
-        //     "assets/images/hoohatext.png",
-        //     height: height * 0.05,
-        //     width: width * 0.3,
-        //   ),
-        //   actions: [
-        //     Obx(
-        //       () => controller.selectedIndex.value == 0
-        //           ? Row(
-        //               children: [
-        //                 SvgPicture.asset(AppImages.basicPlanIcon),
-        //                 InkWell(
-        //                   onTap: () {},
-        //                   child: SvgPicture.asset(AppImages.notificationIcon),
-        //                 ),
-        //                 SizedBox(width: width * 0.05),
-        //                 InkWell(
-        //                   onTap: () {},
-        //                   child: SvgPicture.asset(AppImages.membershipIcon),
-        //                 ),
-        //                 SizedBox(width: width * 0.05),
-        //                 InkWell(
-        //                   onTap: () {},
-        //                   child: SvgPicture.asset(AppImages.filterIcon),
-        //                 ),
-        //                 SizedBox(width: width * 0.05),
-        //               ],
-        //             )
-        //           : SizedBox(),
-        //     ),
-        //   ],
-        // ),
         body: PageView(
           physics: const NeverScrollableScrollPhysics(),
           controller: controller.pageController,

@@ -61,10 +61,9 @@ class MyApp extends StatelessWidget {
           routeInformationParser: AppGoRouter.router.routeInformationParser,
           routerDelegate: AppGoRouter.router.routerDelegate,
           routeInformationProvider: AppGoRouter.router.routeInformationProvider,
-          title: 'Transvora', // Set the app title
+          title: 'Hooha', // Set the app title
           theme: ThemeData(
-              scaffoldBackgroundColor: Colors.white,
-              // primaryColor: AppColor.primaryColor1,
+              scaffoldBackgroundColor: Color(0xFF0B022C),
               colorScheme: const ColorScheme.light(
                 primary: AppColors.primary,
                 onPrimary: Colors.white,

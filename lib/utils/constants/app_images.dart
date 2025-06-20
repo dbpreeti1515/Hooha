@@ -59,6 +59,31 @@ class AppImages{
   static const String platinumPlanIcon = 'assets/svgs/ic_platinum_plan.svg';
   static const String goldPlanIcon = 'assets/svgs/ic_gold_plan.svg';
   static const String plusPlanIcon = 'assets/svgs/ic_plus_plan.svg';
+  static const String likeIcon = 'assets/svgs/ic_like.svg';
+  static const String dislikeIcon = 'assets/svgs/ic_dislike.svg';
+  static const String zodiacLogo = 'assets/svgs/ic_zodiac_logo.svg';
+
+  static const String dummyUserOne = 'assets/images/dummy_user_one.png';
+  static const String dummyUserTwo = 'assets/images/dummy_user_two.png';
+  static const String dummyUserThree = 'assets/images/dummy_user_three.png';
+
+  // Horoscope
+  static const String ariesIcon = 'assets/svgs/ic_aries.svg';
+  static const String taurusIcon = 'assets/svgs/ic_taurus.svg';
+  static const String geminiIcon = 'assets/svgs/ic_gemini.svg';
+  static const String cancerIcon = 'assets/svgs/ic_cancer.svg';
+  static const String leoIcon = 'assets/svgs/ic_leo.svg';
+  static const String virgoIcon = 'assets/svgs/ic_virgo.svg';
+  static const String libraIcon = 'assets/svgs/ic_libra.svg';
+  static const String scorpioIcon = 'assets/svgs/ic_scorpio.svg';
+  static const String sagittariusIcon = 'assets/svgs/ic_sagittarius.svg';
+  static const String capricornIcon = 'assets/svgs/ic_capricorn.svg';
+  static const String aquariusIcon = 'assets/svgs/ic_aquarius.svg';
+  static const String piscesIcon = 'assets/svgs/ic_pisces.svg';
+
+  // -------
+
+  static const String logoGemini = 'assets/svgs/ic_logo_gemini.svg';
 
 
 

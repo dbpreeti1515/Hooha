@@ -1,15 +1,84 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:swipe_cards/swipe_cards.dart';
+import '../../../utils/constants/app_images.dart';
+import '../controller/home_controller.dart';
+import '../widgets/my_icon_button.dart';
+import '../widgets/user_card.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
   @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  final HomeController homeController = Get.put(HomeController());
+
+  @override
   Widget build(BuildContext context) {
+    var height = MediaQuery.sizeOf(context).height;
+    var width = MediaQuery.sizeOf(context).width;
+
     return Scaffold(
-      backgroundColor: const Color(0xFF0E0828),
       body: Center(
-        child: Text(
-          'Welcome to the Home Screen',
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: <Widget>[
+            SizedBox(height: height * 0.02),
+            SizedBox(
+              height: height * 0.7,
+              child:
+              // Obx(() {
+              //     return
+              Stack(
+                  alignment: Alignment.topCenter,
+                  children: [
+                    SwipeCards(
+                      matchEngine: homeController.matchEngine,
+                      itemBuilder: (context, index) {
+                        final user = homeController.users[index];
+                        return UserCard(
+                        height: height,
+                        width: width,
+                          user: user,);
+                      },
+                      onStackFinished: () {
+                        print('End of deck');
+                      },
+                      itemChanged: (SwipeItem item, int index) {
+                        print("Card changed $index");
+                      },
+                      upSwipeAllowed: false,
+                      fillSpace: false,
+                    ),
+                    Positioned(
+                      top: height * 0.58,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          MyIconButton(
+                            width: width,
+                            iconImg: AppImages.dislikeIcon,
+                            onTap: () {
+                            },
+                          ),
+                          SizedBox(width: width * 0.065),
+                          MyIconButton(
+                            width: width,
+                            iconImg: AppImages.likeIcon,
+                            onTap: () {
+                            },
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              // }),
+            ),
+          ],
         ),
       ),
     );

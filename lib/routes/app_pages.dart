@@ -26,7 +26,12 @@ class AppGoRouter {
   static GoRouter router = GoRouter(
     // navigatorKey: navigatorKey,
     routes: [
-      _createRoute('/', SubscriptionScreen()),
+
+      // _createRoute('/', SplashScreen()),
+      _createRoute('/', DashboardView()),
+
+//       _createRoute('/', SubscriptionScreen()),
+
 
       _createRoute(AppRoutes.ONBOARDING_SCREEN, OnboardingScreen()),
       _createRoute(AppRoutes.SIGNIN_SCREEN, SignInScreen()),
