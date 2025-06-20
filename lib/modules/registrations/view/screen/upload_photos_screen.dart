@@ -1,12 +1,16 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 
 import '../../../../utils/common/custom_elevated_button.dart';
 import '../../../../utils/constants/app_colors.dart';
+import '../../../../utils/constants/app_sizer.dart';
+import '../../../../utils/constants/app_svg.dart';
+import '../../../../utils/customTexts/my_text.dart';
 import '../../controller/upload_photos_controller.dart';
 
 class UploadPhotosScreen extends StatelessWidget {
@@ -25,25 +29,33 @@ class UploadPhotosScreen extends StatelessWidget {
           width: width * 0.9,
           child: Column(
             children: [
-              SizedBox(height: height * 0.1),
+              SizedBox(height: height * 0.071),
+              // Title and Icon
               Row(
-                mainAxisAlignment: MainAxisAlignment.start,
                 children: [
-                  SizedBox(
-                    width: width * 0.6,
-                    child: MySFText(text: 'Show Your Best Side !'),
+                  MyMarkoOneText(
+                    text: "Say Cheese!",
+                    fontSize: AppSizer.fontSize22,
+                    color: AppColors.white,
+                  ),
+                  SizedBox(width: AppSizer.horizontal10),
+                  SvgPicture.asset(
+                    AppSvg.ic_camera,
+                    width: AppSizer.width * 0.03,
+                    height: AppSizer.height * 0.03,
                   ),
                 ],
               ),
-              SizedBox(height: height * 0.01),
-              MySFText(
-                text:
-                'We recommend uploading at least 5 photos. Your photos help others get to know you better!',
-                color: AppColors.subheading,
-                fontSize: width * 0.04,
-                textAlign: TextAlign.start,
+              SizedBox(height: AppSizer.vertical5),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: MySFText(
+                  text: "Add a photo so people know it’s really you — it only takes a sec!",
+                  fontSize: AppSizer.fontSize14,
+                  color: AppColors.white,
+                ),
               ),
-              SizedBox(height: height * 0.05),
+              SizedBox(height: AppSizer.vertical20),
               Expanded(
                 child: SingleChildScrollView(
                   child: Obx(
@@ -87,7 +99,7 @@ class UploadPhotosScreen extends StatelessWidget {
                         ),
                         // SizedBox(height: height * 0.04),
                         CustomElevatedButton(
-                          text: 'Next',
+                          text: 'Upload Photos',
                           onPressed: () {
                             // context.pushNamed(RouteConstants.diningRooms);
                           },
@@ -121,7 +133,53 @@ class UploadPhotosScreen extends StatelessWidget {
     );
   }
 
-  Widget CustomePhotoContainerWithImage(double height, double width, index) {
+  // Widget CustomePhotoContainerWithImage(double height, double width, index) {
+  //   return Container(
+  //     decoration: BoxDecoration(
+  //       color: Colors.grey.shade300,
+  //       borderRadius: BorderRadius.circular(width * 0.04),
+  //     ),
+  //     child: Stack(
+  //       children: [
+  //         ClipRRect(
+  //           borderRadius: BorderRadius.circular(width * 0.04),
+  //           child: Image.file(
+  //             File(controller.imageList[index].value!.path),
+  //             // width: width * 0.25,
+  //             fit: BoxFit.fill,
+  //             height: height * 0.2,
+  //             width: width * 0.3,
+  //           ),
+  //         ),
+  //         Align(
+  //           alignment: Alignment.topRight,
+  //           child: InkWell(
+  //             onTap: () {
+  //               controller.removeImage(index);
+  //             },
+  //             child: Container(
+  //                 width: width * 0.06,
+  //                 height: width * 0.06,
+  //                 decoration: BoxDecoration(
+  //                   color: AppColors.primary, // Background color
+  //                   shape: BoxShape.circle, // Shape of the container
+  //                 ),
+  //                 child: Center(
+  //                   child: Icon(
+  //                     Icons.close,
+  //                     color: Colors.white,
+  //                     size: width * 0.045,
+  //                   ),
+  //                 )),
+  //           ),
+  //         )
+  //       ],
+  //     ),
+  //   );
+  // }
+
+
+  Widget CustomePhotoContainerWithImage(double height, double width, int index) {
     return Container(
       decoration: BoxDecoration(
         color: Colors.grey.shade300,
@@ -133,38 +191,40 @@ class UploadPhotosScreen extends StatelessWidget {
             borderRadius: BorderRadius.circular(width * 0.04),
             child: Image.file(
               File(controller.imageList[index].value!.path),
-              // width: width * 0.25,
               fit: BoxFit.fill,
               height: height * 0.2,
               width: width * 0.3,
             ),
           ),
-          Align(
-            alignment: Alignment.topRight,
+          Positioned(
+            top: 0,
+            right: 0,
             child: InkWell(
               onTap: () {
                 controller.removeImage(index);
               },
               child: Container(
-                  width: width * 0.06,
-                  height: width * 0.06,
-                  decoration: BoxDecoration(
-                    color: AppColors.primary, // Background color
-                    shape: BoxShape.circle, // Shape of the container
+                width: width * 0.06,
+                height: width * 0.06,
+                decoration: BoxDecoration(
+                  color: AppColors.primary, // Background color
+                  shape: BoxShape.circle, // Shape of the container
+                ),
+                child: Center(
+                  child: Icon(
+                    Icons.close,
+                    color: Colors.white,
+                    size: width * 0.045,
                   ),
-                  child: Center(
-                    child: Icon(
-                      Icons.close,
-                      color: Colors.black,
-                      size: width * 0.045,
-                    ),
-                  )),
+                ),
+              ),
             ),
-          )
+          ),
         ],
       ),
     );
   }
+
 
   Widget ChoosePhotoTile(double height, double width) {
     return Container(
