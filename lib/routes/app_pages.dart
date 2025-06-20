@@ -25,6 +25,7 @@ class AppGoRouter {
     // navigatorKey: navigatorKey,
     routes: [
       // _createRoute('/', SplashScreen()),
+      _createRoute('/', DashboardView()),
 
       _createRoute(AppRoutes.ONBOARDING_SCREEN, OnboardingScreen()),
       _createRoute(AppRoutes.SIGNIN_SCREEN, SignInScreen()),
