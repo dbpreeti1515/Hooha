@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:hooha/routes/app_pages.dart';
 import 'package:swipe_cards/swipe_cards.dart';
 import '../../../utils/constants/app_images.dart';
 import '../controller/home_controller.dart';
@@ -30,52 +32,56 @@ class _HomeScreenState extends State<HomeScreen> {
             SizedBox(
               height: height * 0.7,
               child:
-              // Obx(() {
-              //     return
-              Stack(
-                  alignment: Alignment.topCenter,
-                  children: [
-                    SwipeCards(
-                      matchEngine: homeController.matchEngine,
-                      itemBuilder: (context, index) {
-                        final user = homeController.users[index];
-                        return UserCard(
-                        height: height,
-                        width: width,
-                          user: user,);
-                      },
-                      onStackFinished: () {
-                        print('End of deck');
-                      },
-                      itemChanged: (SwipeItem item, int index) {
-                        print("Card changed $index");
-                      },
-                      upSwipeAllowed: false,
-                      fillSpace: false,
+                  // Obx(() {
+                  //     return
+                  Stack(
+                alignment: Alignment.topCenter,
+                children: [
+                  SwipeCards(
+                    matchEngine: homeController.matchEngine,
+                    itemBuilder: (context, index) {
+                      final user = homeController.users[index];
+                      return GestureDetector(
+                        onTap: () {
+                          context.push(AppRoutes.USER_DETAIL_SCREEN);
+                        },
+                        child: UserCard(
+                          height: height,
+                          width: width,
+                          user: user,
+                        ),
+                      );
+                    },
+                    onStackFinished: () {
+                      print('End of deck');
+                    },
+                    itemChanged: (SwipeItem item, int index) {
+                      print("Card changed $index");
+                    },
+                    upSwipeAllowed: false,
+                    fillSpace: false,
+                  ),
+                  Positioned(
+                    top: height * 0.58,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        MyIconButton(
+                          width: width,
+                          iconImg: AppImages.dislikeIcon,
+                          onTap: () {},
+                        ),
+                        SizedBox(width: width * 0.065),
+                        MyIconButton(
+                          width: width,
+                          iconImg: AppImages.likeIcon,
+                          onTap: () {},
+                        ),
+                      ],
                     ),
-                    Positioned(
-                      top: height * 0.58,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          MyIconButton(
-                            width: width,
-                            iconImg: AppImages.dislikeIcon,
-                            onTap: () {
-                            },
-                          ),
-                          SizedBox(width: width * 0.065),
-                          MyIconButton(
-                            width: width,
-                            iconImg: AppImages.likeIcon,
-                            onTap: () {
-                            },
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
+                  ),
+                ],
+              ),
               // }),
             ),
           ],

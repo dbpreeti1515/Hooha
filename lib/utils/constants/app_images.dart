@@ -21,7 +21,7 @@ class AppImages{
   static const String ic_call = "assets/images/ic_call.png";
   static const String ic_camera_card = "assets/images/ic_camera_card.png";
   static const String ic_horoscope = "assets/images/ic_horoscope.png";
-  static const String ic_love_gradient = "assets/images/ic_love_gradient.png";
+  static const String ic_love_gradient = "assets/images/ic_love_grandient.png";
   static const String ic_msg  = "assets/images/ic_msg.png";
   static const String ic_target = "assets/images/ic_target.png";
   static const String gradient_card_button = "assets/images/gradient_card_button.png";
@@ -66,6 +66,7 @@ class AppImages{
   static const String dummyUserOne = 'assets/images/dummy_user_one.png';
   static const String dummyUserTwo = 'assets/images/dummy_user_two.png';
   static const String dummyUserThree = 'assets/images/dummy_user_three.png';
+  static const String dummyProfile = 'assets/images/dummy_user_profile.png';
 
   // Horoscope
   static const String ariesIcon = 'assets/svgs/ic_aries.svg';
@@ -83,8 +84,27 @@ class AppImages{
 
   // -------
 
-  static const String logoGemini = 'assets/svgs/ic_logo_gemini.svg';
+  static const String mysteryStar = 'assets/svgs/ic_mystery_star.svg';
+  static const String logoGeminiPNG = 'assets/images/gemini_logo.png';
+
+  static const String balloonIcon = 'assets/svgs/ic_balloon.svg';
+  static const String femaleIcon = 'assets/svgs/ic_female.svg';
+  static const String maleIcon = 'assets/svgs/ic_male_icon.svg';
+  static const String japanIcon = 'assets/svgs/ic_japan.svg';
+  static const String signAries = 'assets/svgs/ic_sign_aries.svg';
+
+  static const String bg_subscription_screen = 'assets/images/bg_subscription_screen.png';
+  static const String chooseThePlanButton = 'assets/images/choose_the_plan_button.png';
 
 
+
+
+  // Chat -- Tushar
+  static const String dummyUI = 'assets/images/dummy_image.png';
+  static const String callIconChat = 'assets/svg/ic_call.svg';
+  static const String videoCallIcon = 'assets/svg/ic_video_call.svg';
+  static const String emojiIcon = 'assets/svg/ic_emoji.svg';
+  static const String sendMessageIcon = 'assets/svg/ic_send_icon.svg';
+  static const String giftChat = 'assets/svg/ic_gift_chat.svg';
 
 }

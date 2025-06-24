@@ -18,6 +18,8 @@ class AppSizer {
   static final context = AppRes.appContext;
 
   static double horizontal22 = width * 0.06;
+  static double horizontal30 = width * 0.06;
+  static double horizontal44 = width * 0.12;
   static double horizontal20 = width * 0.05;
   static double horizontal15 = width * 0.04;
   static double horizontal10 = width * 0.025;

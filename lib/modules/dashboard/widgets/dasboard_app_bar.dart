@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:hooha/routes/app_pages.dart';
 import '../../../utils/constants/app_images.dart';
+import '../../home/widgets/filter_bottom_sheet.dart';
 import '../controllers/bottomNavigationBarController.dart';
 
 class DashboardAppBar extends StatelessWidget implements PreferredSizeWidget {
@@ -22,7 +25,7 @@ class DashboardAppBar extends StatelessWidget implements PreferredSizeWidget {
       final index = controller.selectedIndex.value;
 
       /// Hide AppBar completely for Chat Screen (index == 3)
-      if (index == 3) return const PreferredSize(child: SizedBox(), preferredSize: Size.zero);
+      if (index == 3) return const PreferredSize(preferredSize: Size.zero, child: SizedBox());
 
       return AppBar(
         backgroundColor: const Color(0xFF0B022C),
@@ -33,9 +36,9 @@ class DashboardAppBar extends StatelessWidget implements PreferredSizeWidget {
           children: [
             Image.asset(
               "assets/images/hoohatext.png",
-              height: height * 0.04,
+              height: height * 0.03,
             ),
-            const SizedBox(width: 4),
+            SizedBox(width: width * 0.02),
             if (index != 4)
               SvgPicture.asset(AppImages.basicPlanIcon),
           ],
@@ -48,7 +51,9 @@ class DashboardAppBar extends StatelessWidget implements PreferredSizeWidget {
               /// Notification Icon (Visible in all except Chat)
               if (index != 3)
                 InkWell(
-                  onTap: () {},
+                  onTap: () {
+                    context.push(AppRoutes.NOTIFICATION_SCREEN);
+                  },
                   child: SvgPicture.asset(
                     AppImages.notificationIcon,
                   ),
@@ -59,7 +64,14 @@ class DashboardAppBar extends StatelessWidget implements PreferredSizeWidget {
               /// Filter Icon (Only Home screen)
               if (index == 0)
                 InkWell(
-                  onTap: () {},
+                  onTap: () {
+                    showModalBottomSheet(
+                      context: context,
+                      isScrollControlled: true,
+                      backgroundColor: Colors.transparent,
+                      builder: (_) => FilterBottomSheet(),
+                    );
+                  },
                   child: SvgPicture.asset(
                     AppImages.filterIcon,
                   ),
