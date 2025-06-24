@@ -7,7 +7,9 @@ import 'package:hooha/modules/auth/view/screen/password_changed_screen.dart';
 import 'package:hooha/modules/auth/view/screen/reset_password_screen.dart';
 import 'package:hooha/modules/auth/view/screen/signin_screen.dart';
 import 'package:hooha/modules/auth/view/screen/signup_screen.dart';
+import 'package:hooha/modules/chat/view/chat_detail_screen.dart';
 import 'package:hooha/modules/dashboard/views/dashboard_view.dart';
+import 'package:hooha/modules/home/view/user_detail_screen.dart';
 import 'package:hooha/modules/onboarding/view/screen/onboarding.dart';
 import 'package:hooha/modules/registrations/view/screen/bio_ed_job_screen.dart';
 import 'package:hooha/modules/registrations/view/screen/hobbies_screen.dart';
@@ -16,7 +18,13 @@ import 'package:hooha/modules/registrations/view/screen/subscription_screen.dart
 import 'package:hooha/modules/registrations/view/screen/upload_photos_screen.dart';
 
 import '../modules/auth/view/screen/forget_password_screen.dart';
+import '../modules/chat/view/chat_screen.dart';
+import '../modules/home/view/home_screen.dart';
+import '../modules/horoscope/view/horoscope_screen.dart';
+import '../modules/liked_by/view/liked_by_screen.dart';
+import '../modules/notification/view/notification_screen.dart';
 import '../modules/onboarding/view/screen/splash_screen.dart';
+import '../modules/profile/view/profile_screen.dart';
 import '../modules/registrations/view/screen/dob_screen.dart';
 import '../modules/registrations/view/screen/looking_for_partner.dart';
 
@@ -26,12 +34,10 @@ class AppGoRouter {
   static GoRouter router = GoRouter(
     // navigatorKey: navigatorKey,
     routes: [
-
       // _createRoute('/', SplashScreen()),
       _createRoute('/', DashboardView()),
 
-//       _createRoute('/', SubscriptionScreen()),
-
+      // _createRoute('/', SubscriptionScreen()),
 
       _createRoute(AppRoutes.ONBOARDING_SCREEN, OnboardingScreen()),
       _createRoute(AppRoutes.SIGNIN_SCREEN, SignInScreen()),
@@ -46,18 +52,18 @@ class AppGoRouter {
       _createRoute(AppRoutes.PERSONAL_DETAIL_SCREEN, PersonalDetailsScreen()),
       _createRoute(AppRoutes.BIO_ED_JOB_SCREEN, BioEdJobScreen()),
 
-      _createRoute(AppRoutes.CREATE_PASSWORD_SCREEN,CreatePasswordScreen()),
-      _createRoute(AppRoutes.FORGET_PASSWORD_SCREEN,ForgetPasswordScreen()),
-      _createRoute(AppRoutes.RESET_PASSWORD_SCREEN,ResetPasswordScreen()),
-      _createRoute(AppRoutes.CONFIRM_EMAIL_SCREEN,ConfirmEmailScreen()),
-      _createRoute(AppRoutes.PASSWORD_CHANGED_SCREEN,PasswordChangedScreen()),
-      _createRoute(AppRoutes.DOB_SCREEN,DateOfBirthScreen()),
-      _createRoute(AppRoutes.PERSONAL_DETAIL_SCREEN,PersonalDetailsScreen()),
-      _createRoute(AppRoutes.BIO_ED_JOB_SCREEN,BioEdJobScreen()),
-      _createRoute(AppRoutes.LOOKING_FOR_PARTNER,LookingForPartner()),
-      _createRoute(AppRoutes.UPLOAD_PHOTOS_SCREEN,UploadPhotosScreen()),
-      _createRoute(AppRoutes.HOBBIES_SCREEN,HobbiesScreen()),
-      _createRoute(AppRoutes.SUBSCRIPTION_SCREEN,SubscriptionScreen()),
+      _createRoute(AppRoutes.CREATE_PASSWORD_SCREEN, CreatePasswordScreen()),
+      _createRoute(AppRoutes.FORGET_PASSWORD_SCREEN, ForgetPasswordScreen()),
+      _createRoute(AppRoutes.RESET_PASSWORD_SCREEN, ResetPasswordScreen()),
+      _createRoute(AppRoutes.CONFIRM_EMAIL_SCREEN, ConfirmEmailScreen()),
+      _createRoute(AppRoutes.PASSWORD_CHANGED_SCREEN, PasswordChangedScreen()),
+      _createRoute(AppRoutes.DOB_SCREEN, DateOfBirthScreen()),
+      _createRoute(AppRoutes.PERSONAL_DETAIL_SCREEN, PersonalDetailsScreen()),
+      _createRoute(AppRoutes.BIO_ED_JOB_SCREEN, BioEdJobScreen()),
+      _createRoute(AppRoutes.LOOKING_FOR_PARTNER, LookingForPartner()),
+      _createRoute(AppRoutes.UPLOAD_PHOTOS_SCREEN, UploadPhotosScreen()),
+      _createRoute(AppRoutes.HOBBIES_SCREEN, HobbiesScreen()),
+      _createRoute(AppRoutes.SUBSCRIPTION_SCREEN, SubscriptionScreen()),
 
       // _createRoute(AppRoutes., SignInScreen()),
 
@@ -80,6 +86,21 @@ class AppGoRouter {
 
       /// # Tushar
       _createRoute(AppRoutes.DASHBOARD_VIEW, DashboardView()),
+      // ShellRoute(
+      //   builder: (context, state, child) {
+      //     return DashboardView(child: child); // includes AppBar, BottomNav
+      //   },
+      //   routes: [
+      //     _createRoute(AppRoutes.HOME_SCREEN, HomeScreen()),
+      //     _createRoute(AppRoutes.LIKED_BY_SCREEN, LikedByScreen()),
+      //     _createRoute(AppRoutes.HOROSCOPE_SCREEN, HoroscopeScreen()),
+      //     _createRoute(AppRoutes.CHAT_SCREEN, ChatScreen()),
+      //     _createRoute(AppRoutes.PROFILE_SCREEN, ProfileScreen()),
+      //   ],
+      // ),
+      _createRoute(AppRoutes.CHAT_DETAIL_SCREEN, ChatDetailScreen()),
+      _createRoute(AppRoutes.USER_DETAIL_SCREEN, UserDetailScreen()),
+      _createRoute(AppRoutes.NOTIFICATION_SCREEN, NotificationScreen()),
     ],
   );
   static GoRoute _createRoute(String path, Widget child) {

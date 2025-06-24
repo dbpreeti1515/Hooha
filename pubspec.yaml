@@ -29,6 +29,7 @@ dependencies:
   pinput: ^5.0.1
 
   loader_overlay: ^4.0.3
+  carousel_slider: ^5.1.1
 
   # Swipe card
   swipe_cards: ^2.0.0+1

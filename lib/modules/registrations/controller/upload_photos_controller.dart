@@ -13,9 +13,9 @@ class UploadPhotosController extends GetxController {
   void onInit() async {
     super.onInit();
     // Show the bottom sheet when the screen loads
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      showBottomSheet();
-    });
+    // WidgetsBinding.instance.addPostFrameCallback((_) {
+    //   showBottomSheet();
+    // });
 
     for (int i = 0; i <= 8; i++) {
       imageList.add(Rx<XFile?>(null));

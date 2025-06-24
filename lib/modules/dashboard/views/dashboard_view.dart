@@ -5,7 +5,11 @@ import 'package:hooha/modules/dashboard/widgets/dasboard_app_bar.dart';
 import '../controllers/bottomNavigationBarController.dart';
 
 class DashboardView extends StatelessWidget {
-  const DashboardView({super.key});
+  // final Widget? child;
+  const DashboardView({
+    super.key,
+    // this.child
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +20,8 @@ class DashboardView extends StatelessWidget {
     return SafeArea(
       child: Scaffold(
         appBar: DashboardAppBar(height: height, width: width ),
-        body: PageView(
+        // body: child,
+        body :PageView(
           physics: const NeverScrollableScrollPhysics(),
           controller: controller.pageController,
           onPageChanged: controller.onPageChanged,
@@ -35,6 +40,10 @@ class DashboardView extends StatelessWidget {
               BottomNavBarItem(index: 3), // Chats
               BottomNavBarItem(index: 4), // Profile
             ],
+            // children: List.generate(
+            //   controller.bottomBarItems.length,
+            //       (index) => BottomNavBarItem(index: index),
+            // ),
           ),
         ),
       ),
