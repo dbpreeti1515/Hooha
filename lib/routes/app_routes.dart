@@ -25,12 +25,17 @@ abstract class AppRoutes {
   static const UPDATE_BIO_SCREEN = '/update_bio_screen';
   static const UPDATE__GENDER_SCREEN = '/update_gender_screen';
   static const UPDATE_EDUCATION_SCREEN = '/update_education_screen';
+  static const UPDATE_PROFILE_DETAILS_SCREEN = '/update_personal_details_screen';
   static const NOTIIFICATION_SCREEN = '/notification_screen';
   static const SETTINGS_SCREEN = '/settings_screen';
   static const PERSONAL_DETAILS_SCREEN = '/personal_details_screen';
   static const JOB_SCREEN = '/job_screen';
   static const DATE_OF_BIRTH_SCREEN = '/date_of_birth_screen';
   static const PRIVACY_POLICY_SCREEN = '/policy_policy_screen';
+  static const UPDATE_JOB_SCREEN = '/update_job_screen';
+  static const UPDATE_DOB_SCREEN = '/update_dob_screen';
+  static const NOTIFICATION_SETTTING_SCREEN = '/notification_setting_screen';
+  static const SETTING_SCREEN = '/setting_screen';
 
 
 
