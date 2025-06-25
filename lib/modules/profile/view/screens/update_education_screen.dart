@@ -1,0 +1,90 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:get/get.dart';
+import 'package:hooha/utils/common/custom_app_bar.dart';
+import 'package:hooha/utils/common/custom_elevated_button.dart';
+import 'package:hooha/utils/constants/app_colors.dart';
+import 'package:hooha/utils/constants/app_images.dart';
+import 'package:hooha/utils/constants/app_sizer.dart';
+import 'package:hooha/utils/customTexts/my_sf_text.dart'; // Assuming MySFText is defined
+import '../../../../utils/constants/app_svg.dart';
+import '../../../../utils/customTexts/my_text.dart';
+import '../../controller/update_hobbies_controller.dart';
+import '../../../registrations/view/widget/custom_wrap_clips.dart';
+import '../../../registrations/controller/bio_ed_job_controller.dart';
+import '../../../registrations/view/widget/custom_dropdown_widget.dart';
+
+class UpdateEducationScreen extends StatelessWidget {
+  final UpdateHobbiesController controller = Get.put(UpdateHobbiesController());
+
+  @override
+  Widget build(BuildContext context) {
+    var height = MediaQuery.of(context).size.height;
+    var width = MediaQuery.of(context).size.width;
+
+    final EducationLevelController controller = Get.put(EducationLevelController());
+
+    String selectedEducationLevel = "College/High School";
+
+    List<String> educationLevels = [
+      "College/High School",
+      "Bachelors",
+      "Masters",
+      "Ph.D.",
+      "Others"
+    ];
+
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      appBar: CustomAppBar(title: "", context: context, isBackIcon: true),
+      body: Padding(
+        padding: EdgeInsets.symmetric(
+          horizontal: width * 0.05,),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                MySFText(
+                  text: "Education Level",
+                  fontSize: AppSizer.fontSize22,
+                  color: AppColors.white,
+                  fontWeight: FontWeight.bold,
+                ),
+              ],
+            ),
+            SizedBox(height: AppSizer.vertical5),
+            MySFText(
+              text: "Select all that describe you so we can match your profile with like-minded people and show you relevant connections.",
+              fontSize: AppSizer.fontSize14,
+              color: AppColors.white,
+            ),
+            SizedBox(height: AppSizer.vertical10),
+            SizedBox(height: AppSizer.vertical5),
+            MySFText(
+              text: "Education Level",
+              fontSize: AppSizer.fontSize20,
+              color: AppColors.pink,
+              fontWeight: FontWeight.w500,
+            ),
+            SizedBox(height: AppSizer.vertical2),
+            CustomWrapClip(
+              items: educationLevels,
+              controller: controller,
+            ),
+
+
+            Spacer(),
+            CustomElevatedButton(text: "Save", onPressed: (){}),
+
+            SizedBox(height: height * 0.09)
+          ],
+        ),
+      ),
+
+    );
+  }
+}
+
+

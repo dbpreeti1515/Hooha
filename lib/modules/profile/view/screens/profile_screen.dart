@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:hooha/utils/constants/app_sizer.dart';
 
-import '../../../utils/common/custom_elevated_button.dart';
-import '../../../utils/constants/app_images.dart';
-import '../../../utils/customTexts/my_sf_text.dart';
+import '../../../../utils/common/custom_elevated_button.dart';
+import '../../../../utils/constants/app_images.dart';
+import '../../../../utils/customTexts/my_sf_text.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -88,41 +89,52 @@ class ProfileScreen extends StatelessWidget {
           SizedBox(height: height * 0.02),
 
           /// Bio
-          MySFText(
-            text:
-                'Adventure-Seeker, Foodie, & Gym-Goer. Love nature hikes, DIY projects & good conversations. Let’s chat!',
-            textAlign: TextAlign.center,
-            fontSize: width * 0.033,
-            fontWeight: FontWeight.w400,
-            color: Colors.white,
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: AppSizer.horizontal20),
+            child: MySFText(
+              text: 'Adventure-Seeker, Foodie, & Gym-Goer. Love nature hikes, DIY projects & good conversations. Let’s chat!',
+              textAlign: TextAlign.center,
+              fontSize: AppSizer.fontSize14,
+              fontWeight: FontWeight.w400,
+              color: Colors.white,
+            ),
           ),
 
           SizedBox(height: height * 0.03),
 
+          Center(
+            child: SizedBox(
+              width: width*0.4,
+              height: height*0.05,
+              child: ElevatedButton(
+                onPressed: () {},
 
-          ElevatedButton(
-            onPressed: () {},
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.grey,
-              side: BorderSide(color: Colors.white),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(24),
-              ),
-            ),
-            child: Row(
-              children: [
-                Icon(Icons.edit, color: Colors.white, size: width * 0.05),
-                SizedBox(width: width * 0.02),
-                MySFText(
-                  text: 'Logout',
-                  color: Colors.white,
-                  fontSize: width * 0.04,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Color(0xFF858196),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(24),
+                  ),
                 ),
-              ],
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Image.asset(
+                      AppImages.ic_edit_w_bar
+                    ),
+                    SizedBox(width: width * 0.02),
+                    MySFText(
+                      text: 'Edit Profile',
+                      color: Colors.white,
+                      fontSize: width * 0.04,
+                    ),
+                  ],
+                ),
+              ),
             ),
           ),
         ],
       ),
     );
   }
+
 }

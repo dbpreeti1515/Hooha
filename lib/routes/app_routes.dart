@@ -20,6 +20,17 @@ abstract class AppRoutes {
   static const UPLOAD_PHOTOS_SCREEN = '/upload_photos_screen';
   static const HOBBIES_SCREEN = '/hobbies_screen';
   static const SUBSCRIPTION_SCREEN = '/subscription_screen';
+  static const PROFILE_DETAILS_SCREEN = '/profile_details_screen';
+  static const UPDATE_HOBBIES_SCREEN = '/update_hobbies_screen';
+  static const UPDATE_BIO_SCREEN = '/update_bio_screen';
+  static const UPDATE__GENDER_SCREEN = '/update_gender_screen';
+  static const UPDATE_EDUCATION_SCREEN = '/update_education_screen';
+  static const NOTIIFICATION_SCREEN = '/notification_screen';
+  static const SETTINGS_SCREEN = '/settings_screen';
+  static const PERSONAL_DETAILS_SCREEN = '/personal_details_screen';
+  static const JOB_SCREEN = '/job_screen';
+  static const DATE_OF_BIRTH_SCREEN = '/date_of_birth_screen';
+  static const PRIVACY_POLICY_SCREEN = '/policy_policy_screen';
 
 
 

@@ -55,3 +55,57 @@ Widget CustomDropdownRadioButton({
     ),
   );
 }
+
+
+Widget CustomRadioButtonFullWidth({
+  required RxBool value,
+  required String label,
+  required Function() onTap,
+}) {
+  var width = AppSizer.width;
+  var height = AppSizer.height;
+  return Obx(
+        () => GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: width * 0.9,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10), // Rounded corners
+          border: Border.all(
+            color: Colors.grey, // Border color for the box
+          ),
+        ),
+        padding: EdgeInsets.symmetric(horizontal: 17, vertical: 12), // Padding inside the button
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // Circle indicating radio button status
+            Container(
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: value.value ? AppColors.pink : Colors.grey, // Border color when selected
+                  width: 2,
+                ),
+              ),
+              child: Padding(
+                  padding: const EdgeInsets.all(1.0),
+                  child: Icon(
+                    Icons.circle, // Filled circle when selected
+                    color: value.value ? AppColors.pink : Colors.grey,
+                    size: 15,
+                  )
+              ),
+            ),
+            SizedBox(width: 10), // Space between the radio button and the label
+            MySFText(
+              color: AppColors.white, // Text color remains white
+              fontSize: AppSizer.fontSize14,
+              text: label,
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}

@@ -27,6 +27,7 @@ class AppSizer {
   static double horizontal1 = width * 0.01;
 
   // Vertical spacing With height
+  static double vertical40 = height * 0.09;
   static double vertical30 = height * 0.075;
   static double vertical25 = height * 0.06;
   static double vertical20 = height * 0.05;

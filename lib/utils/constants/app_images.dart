@@ -26,6 +26,18 @@ class AppImages{
   static const String ic_target = "assets/images/ic_target.png";
   static const String gradient_card_button = "assets/images/gradient_card_button.png";
   static const String subscription_card_bg = "assets/images/subscription_card_bg.png";
+  static const String ic_edit_w_bar = "assets/images/ic_edit_w_bar.png";
+  static const String ic_board_games = "assets/images/update_hobbies/ic_board_games.png";
+  static const String ic_camping = "assets/images/update_hobbies/ic_camping.png";
+  static const String ic_cards = "assets/images/update_hobbies/ic_cards.png";
+  static const String ic_dancing = "assets/images/update_hobbies/ic_dancing.png";
+  static const String ic_movies = "assets/images/update_hobbies/ic_movies.png";
+  static const String ic_riding = "assets/images/update_hobbies/ic_riding.png";
+  static const String ic_shoppings = "assets/images/update_hobbies/ic_shoppings.png";
+  static const String ic_skin_care = "assets/images/update_hobbies/ic_skin_care.png";
+  static const String ic_traveling = "assets/images/update_hobbies/ic_traveling.png";
+  static const String ic_yoga = "assets/images/update_hobbies/ic_yoga.png";
+  static const String ic_drawing = "assets/images/update_hobbies/ic_drawing.png";
 
   /// Svgs
   // icons

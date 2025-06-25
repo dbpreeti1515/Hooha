@@ -11,7 +11,7 @@ import '../../../../utils/constants/app_colors.dart';
 import '../../../../utils/constants/app_sizer.dart';
 import '../../../../utils/constants/app_svg.dart';
 import '../../../../utils/customTexts/my_text.dart';
-import '../../controller/upload_photos_controller.dart';
+import '../../../registrations/controller/upload_photos_controller.dart';
 
 class UploadPhotosScreen extends StatelessWidget {
   // const UploadPhotos({super.key});

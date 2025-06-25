@@ -12,3 +12,5 @@ class HobbiesController extends GetxController {
     }
   }
 }
+
+

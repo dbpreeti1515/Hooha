@@ -13,18 +13,17 @@ import 'package:hooha/modules/home/view/user_detail_screen.dart';
 import 'package:hooha/modules/onboarding/view/screen/onboarding.dart';
 import 'package:hooha/modules/registrations/view/screen/bio_ed_job_screen.dart';
 import 'package:hooha/modules/registrations/view/screen/hobbies_screen.dart';
-import 'package:hooha/modules/registrations/view/screen/personal_details_screen.dart';
+import 'package:hooha/modules/registrations/view/screen/profile_details_screen.dart';
 import 'package:hooha/modules/registrations/view/screen/subscription_screen.dart';
-import 'package:hooha/modules/registrations/view/screen/upload_photos_screen.dart';
+import 'package:hooha/modules/profile/view/screens/update_gender_screen.dart';
+import 'package:hooha/modules/profile/view/screens/upload_photos_screen.dart';
 
 import '../modules/auth/view/screen/forget_password_screen.dart';
-import '../modules/chat/view/chat_screen.dart';
-import '../modules/home/view/home_screen.dart';
-import '../modules/horoscope/view/horoscope_screen.dart';
-import '../modules/liked_by/view/liked_by_screen.dart';
 import '../modules/notification/view/notification_screen.dart';
-import '../modules/onboarding/view/screen/splash_screen.dart';
-import '../modules/profile/view/profile_screen.dart';
+import '../modules/profile/view/screens/profile_settings_screen.dart';
+import '../modules/profile/view/screens/update_bio_screen.dart';
+import '../modules/profile/view/screens/update_education_screen.dart';
+import '../modules/profile/view/screens/update_hobbies_screen.dart';
 import '../modules/registrations/view/screen/dob_screen.dart';
 import '../modules/registrations/view/screen/looking_for_partner.dart';
 
@@ -35,7 +34,7 @@ class AppGoRouter {
     // navigatorKey: navigatorKey,
     routes: [
       // _createRoute('/', SplashScreen()),
-      _createRoute('/', DashboardView()),
+      _createRoute('/', UpdateEducationScreen()),
 
       // _createRoute('/', SubscriptionScreen()),
 
@@ -64,6 +63,13 @@ class AppGoRouter {
       _createRoute(AppRoutes.UPLOAD_PHOTOS_SCREEN, UploadPhotosScreen()),
       _createRoute(AppRoutes.HOBBIES_SCREEN, HobbiesScreen()),
       _createRoute(AppRoutes.SUBSCRIPTION_SCREEN, SubscriptionScreen()),
+      _createRoute(AppRoutes.PROFILE_DETAILS_SCREEN, ProfileDetailsScreen()),
+      _createRoute(AppRoutes.UPDATE_HOBBIES_SCREEN, HobbiesUpdateScreen()),
+      _createRoute(AppRoutes.UPDATE_BIO_SCREEN, UpdateBioScreen()),
+      _createRoute(AppRoutes.UPDATE__GENDER_SCREEN, UpdateGenderScreen()),
+      _createRoute(AppRoutes.UPDATE_EDUCATION_SCREEN, UpdateEducationScreen()),
+      _createRoute(AppRoutes.PROFILE_DETAILS_SCREEN, PersonalDetailsScreen()),
+
 
       // _createRoute(AppRoutes., SignInScreen()),
 

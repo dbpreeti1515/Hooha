@@ -6,7 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../../models/user_model.dart';
 import '../../../repository/auth_repository.dart';
-import '../view/screen/upload_photos_screen.dart';
+import '../../profile/view/screens/upload_photos_screen.dart';
 
 class UploadPhotosController extends GetxController {
   @override
