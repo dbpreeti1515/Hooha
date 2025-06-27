@@ -115,7 +115,7 @@ class _UpdateDobScreenState extends State<UpdateDobScreen> {
               ),
 
               SizedBox(height: height*0.5),
-              CustomElevatedButton(text: "Submit", onPressed: (){}),
+              CustomElevatedButton(text: "Submit", onPressed: (){Navigator.pop(context);}),
             ],
           ),
         ),

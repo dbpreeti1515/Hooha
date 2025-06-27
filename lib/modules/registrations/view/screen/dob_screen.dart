@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 import 'package:hooha/utils/common/custom_dropdown.dart'; // Custom dropdown widget
 import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/customTexts/my_text.dart';
+import '../../../../routes/app_pages.dart';
 import '../../../../utils/common/custom_elevated_button.dart'; // Import AppSizer
 
 class DateOfBirthScreen extends StatefulWidget {
@@ -122,9 +124,11 @@ class _DateOfBirthScreenState extends State<DateOfBirthScreen> {
         ),
       ),
       floatingActionButton: Padding(
-        padding:  EdgeInsets.symmetric(vertical: height*0.061, horizontal: width*0.05),
+        padding: EdgeInsets.symmetric(vertical: height*0.061, horizontal: width*0.05),
         child: FloatingActionButton(
-          onPressed: () {},
+          onPressed: () {
+            context.push(AppRoutes.PERSONAL_DETAIL_SCREEN);
+          },
           backgroundColor: AppColors.primary,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
           child: Icon(

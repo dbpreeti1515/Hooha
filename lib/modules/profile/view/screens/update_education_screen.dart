@@ -76,7 +76,7 @@ class UpdateEducationScreen extends StatelessWidget {
 
 
             Spacer(),
-            CustomElevatedButton(text: "Save", onPressed: (){}),
+            CustomElevatedButton(text: "Save", onPressed: (){Navigator.pop(context);}),
 
             SizedBox(height: height * 0.09)
           ],

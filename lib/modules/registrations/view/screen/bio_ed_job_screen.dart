@@ -124,10 +124,13 @@ class _BioEdJobScreenState extends State<BioEdJobScreen> {
           ),
         ),
       ),
-      floatingActionButton: CustomFloatingActionButton(
-        onPressed: () {
-          context.push(AppRoutes.PERSONAL_DETAIL_SCREEN);
-        }, context: context,
+      floatingActionButton: Padding(
+        padding:  EdgeInsets.symmetric(vertical: height*0.061, horizontal: width*0.05),
+        child: CustomFloatingActionButton(
+          onPressed: () {
+            context.push(AppRoutes.LOOKING_FOR_PARTNER);
+          }, context: context,
+        ),
       ),
     );
   }

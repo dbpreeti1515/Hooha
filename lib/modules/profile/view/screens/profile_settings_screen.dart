@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/utils/common/custom_app_bar.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 
@@ -111,49 +112,56 @@ class ProfileDetailsScreen extends StatelessWidget {
                           title: "Personal Details",
                           subtitle: "Jason Carter",
                           context: context,
-                          navigateToScreen: '/nextScreen',
+                          navigateToScreen: AppRoutes.PERSONAL_DETAIL_SCREEN,
+                          onTap: () => context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
                         ),
 
                         CustomTextFieldWithNavigation(
                           title: "Bio",
                           subtitle: "Adventure-Seeker, Foodie, & Gym-Goer. Love...",
                           context: context,
-                          navigateToScreen: '/nextScreen',
+                          navigateToScreen: AppRoutes.UPDATE_BIO_SCREEN,
+                          onTap: () => (){context.push(AppRoutes.UPDATE_BIO_SCREEN);}
                         ),
 
                         CustomTextFieldWithNavigation(
                           title: "Job",
                           subtitle: "Marketing Specialist at a tech startup. I wor...",
                           context: context,
-                          navigateToScreen: '/nextScreen',
+                          navigateToScreen: AppRoutes.UPDATE_JOB_SCREEN,
+                          onTap: () => context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
                         ),
 
                         CustomTextFieldWithNavigation(
                           title: "Hobbies",
                           subtitle: "Card Games, Drawing, Yoga",
                           context: context,
-                          navigateToScreen: '/nextScreen',
+                          navigateToScreen: AppRoutes.UPDATE_HOBBIES_SCREEN,
+                          onTap: () => context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
                         ),
 
                         CustomTextFieldWithNavigation(
                           title: "Gender",
                           subtitle: "Male",
                           context: context,
-                          navigateToScreen: '/nextScreen',
+                          navigateToScreen: AppRoutes.UPDATE__GENDER_SCREEN,
+                          onTap: () => context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
                         ),
 
                         CustomTextFieldWithNavigation(
                           title: "Education Level",
                           subtitle: "College/university",
                           context: context,
-                          navigateToScreen: '/nextScreen',
+                          navigateToScreen: AppRoutes.UPDATE_EDUCATION_SCREEN,
+                          onTap: () => context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
                         ),
 
                         CustomTextFieldWithNavigation(
                           title: "Date of Birth",
                           subtitle: "06/02/1990",
                           context: context,
-                          navigateToScreen: '/nextScreen',
+                          navigateToScreen: AppRoutes.UPDATE_DOB_SCREEN,
+                          onTap: () => context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
                         ),
 
 

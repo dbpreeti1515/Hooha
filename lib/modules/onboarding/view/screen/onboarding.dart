@@ -69,13 +69,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         decoration: BoxDecoration(
                           image: DecorationImage(
                             image: AssetImage(onboardingData[index]['image']!),
-                            fit: BoxFit.fitHeight,  // Use cover to make sure the image fills the container
+                            fit: BoxFit.cover,  // Use cover to make sure the image fills the container
                           ),
                         ),
                       ),
                       // Skip Button Positioned on top of the image
                       Positioned(
-                        top: 16, // Adjust the top position for the button
+                        top: 40, // Adjust the top position for the button
                         right: 16, // Adjust the right position for the button
                         child: TextButton(
                           onPressed: _goToHome,

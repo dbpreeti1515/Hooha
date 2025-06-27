@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooha/modules/auth/controller/signup_controller.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 import 'package:video_player/video_player.dart';
 import '../../../../routes/app_pages.dart';
@@ -47,7 +48,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
     // Get height and width from AppSizer
     var height = AppSizer.height;
     var width = AppSizer.width;
-    final SignInController signInController = Get.put(SignInController());
+    final SignUpController signInController = Get.put(SignUpController());
 
     return SafeArea(
       child: Scaffold(
@@ -107,9 +108,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               onTap: () {
                                 signInController.showPasswordField.value = true;
                               },
-                              validator: (value) {
-                                return Validator.isEmailValid(value: value);
-                              },
+                              // validator: (value) {
+                              //   // return Validator.isEmailValid(value: value);
+                              // },
                             ),
                             SizedBox(height: AppSizer.vertical15),
 
@@ -121,13 +122,13 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               onTap: () {
                                 signInController.showPasswordField.value = true;
                               },
-                              validator: (value) {
-                                return Validator.isPasswordValid(value: value);
-                              },
+                              // validator: (value) {
+                              //   return Validator.isPasswordValid(value: value);
+                              // },
                             ),
                             SizedBox(height: AppSizer.vertical15),
                             MyTextFiled(
-                              controller: signInController.passwordController,
+                              controller: signInController.confirmPasswordController,
                               hintText: AppText.confirmPassword,
                               isPassword: true,
                               title: "Confirm Password",
@@ -146,11 +147,13 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       Obx(
                             () => CustomElevatedButton(
                           isLoading: signInController.isLoading.value,
-                          text: AppText.signIn,
+                          text: "Sign up",
                           onPressed: () {
-                            if (signInController.formKey.currentState!.validate()) {
-                              // Handle login logic here
-                            }
+                            // if (signInController.formKey.currentState!.validate()) {
+                            //   // Handle login logic here
+                            // }
+                            print("Sign up pressed");
+                            context.push(AppRoutes.DATE_OF_BIRTH_SCREEN);
                           },
                         ),
                       ),

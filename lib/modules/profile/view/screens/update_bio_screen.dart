@@ -62,7 +62,9 @@ class UpdateBioScreen extends StatelessWidget {
             ),
 
             Spacer(),
-            CustomElevatedButton(text: "Submit", onPressed: (){}),
+            CustomElevatedButton(text: "Submit", onPressed: (){
+              Navigator.pop(context);
+            }),
 
             SizedBox(height: height * 0.09)
           ],

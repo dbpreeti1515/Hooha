@@ -94,7 +94,7 @@ class UpdateGenderScreen extends StatelessWidget {
 
 
             Spacer(),
-            CustomElevatedButton(text: "Save", onPressed: (){context.push(AppRoutes.UPDATE_EDUCATION_SCREEN);}),
+            CustomElevatedButton(text: "Save", onPressed: (){Navigator.pop(context);}),
 
             SizedBox(height: height * 0.09)
           ],

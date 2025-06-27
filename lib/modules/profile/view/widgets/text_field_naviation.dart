@@ -1,18 +1,25 @@
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
+
+import '../../../../routes/app_pages.dart';
 
 Widget CustomTextFieldWithNavigation({
   required String title,
   required String subtitle,
   required BuildContext context,
   required String navigateToScreen,
+   //ontap
+  required VoidCallback onTap
 }) {
-  return InkWell(
+  return GestureDetector(
     onTap: () {
-      // Navigate to the desired screen when tapped
-      Navigator.pushNamed(context, navigateToScreen);
+      context.push(navigateToScreen);
+      // onTap;
+      print("Print-------------------------");
+      //
     },
     child: Container(
       padding: EdgeInsets.symmetric(vertical: 12.0, horizontal: 16.0),

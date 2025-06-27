@@ -84,11 +84,11 @@ class _CustomeDropDownWidgetState extends State<CustomeDropDownWidget> {
             width: width,
             height: 50,
             decoration: BoxDecoration(
-              color: widget.hint == selectedOption ? Colors.transparent : Colors.white,
+              color: widget.hint == selectedOption ? AppColors.background : Colors.white,
 
               boxShadow: [
                 BoxShadow(
-                  color: Colors.grey.withOpacity(0.2),
+                  color: Colors.grey.withOpacity(0.5),
                   spreadRadius: 0,
                   blurRadius: 1,
                   offset: const Offset(0, 3), // changes position of shadow

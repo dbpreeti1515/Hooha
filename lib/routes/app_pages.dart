@@ -21,6 +21,7 @@ import 'package:hooha/modules/registrations/view/screen/profile_details_screen.d
 import 'package:hooha/modules/registrations/view/screen/subscription_screen.dart';
 import 'package:hooha/modules/profile/view/screens/update_gender_screen.dart';
 import 'package:hooha/modules/profile/view/screens/upload_photos_screen.dart';
+import 'package:hooha/modules/testing_screen.dart';
 
 import '../modules/auth/view/screen/forget_password_screen.dart';
 import '../modules/notification/view/notification_screen.dart';
@@ -39,8 +40,9 @@ class AppGoRouter {
   static GoRouter router = GoRouter(
     // navigatorKey: navigatorKey,
     routes: [
-      _createRoute('/', SplashScreen()),
-      // _createRoute('/', OnboardingScreen()),
+      // _createRoute('/', TestingScreen()),
+      // _createRoute('/', DashboardView()),
+      _createRoute('/', SubscriptionScreen()),
 
       // _createRoute('/', SubscriptionScreen()),
 
@@ -64,7 +66,7 @@ class AppGoRouter {
       _createRoute(AppRoutes.PASSWORD_CHANGED_SCREEN, PasswordChangedScreen()),
       _createRoute(AppRoutes.DOB_SCREEN, DateOfBirthScreen()),
       _createRoute(AppRoutes.PERSONAL_DETAIL_SCREEN, PersonalDetailsScreen()),
-      _createRoute(AppRoutes.BIO_ED_JOB_SCREEN, BioEdJobScreen()),
+      // _createRoute(AppRoutes.BIO_ED_JOB_SCREEN, BioEdJobScreen()),
       _createRoute(AppRoutes.LOOKING_FOR_PARTNER, LookingForPartner()),
       _createRoute(AppRoutes.UPLOAD_PHOTOS_SCREEN, UploadPhotosScreen()),
       _createRoute(AppRoutes.HOBBIES_SCREEN, HobbiesScreen()),
@@ -77,8 +79,10 @@ class AppGoRouter {
       _createRoute(AppRoutes.UPDATE_PROFILE_DETAILS_SCREEN, UpdatePersonalDetailsScreen()),
       _createRoute(AppRoutes.PROFILE_DETAILS_SCREEN, PersonalDetailsScreen()),
       _createRoute(AppRoutes.UPDATE_JOB_SCREEN, UpdateJobScreen()),
+      _createRoute(AppRoutes.UPDATE_DOB_SCREEN, UpdateDobScreen()),
       _createRoute(AppRoutes.NOTIFICATION_SETTTING_SCREEN, NotificationSettingScreen()),
       _createRoute(AppRoutes.SETTING_SCREEN, SettingsScreen()),
+      _createRoute(AppRoutes.TESTING_SCREEN, TestingScreen()),
 
 
       // _createRoute(AppRoutes., SignInScreen()),

@@ -83,7 +83,9 @@ class DashboardAppBar extends StatelessWidget implements PreferredSizeWidget {
               /// Membership Icon (Only Profile screen)
               if (index == 4)
                 InkWell(
-                  onTap: () {},
+                  onTap: () {
+                    context.push(AppRoutes.SUBSCRIPTION_SCREEN);
+                  },
                   child: SvgPicture.asset(
                     AppImages.membershipIcon,
                     // height: height * 0.03,
@@ -96,7 +98,9 @@ class DashboardAppBar extends StatelessWidget implements PreferredSizeWidget {
               /// Settings Icon (Only Profile screen)
               if (index == 4)
                 InkWell(
-                  onTap: () {},
+                  onTap: () {
+                    context.push(AppRoutes.SETTING_SCREEN);
+                  },
                   child: SvgPicture.asset(
                     AppImages.settingIcon,
                     height: height * 0.03,

@@ -147,9 +147,11 @@
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
+import '../../../../routes/app_pages.dart';
 import '../../../../utils/common/custom_app_bar.dart';
 import '../../../../utils/constants/app_images.dart';
 
@@ -171,8 +173,7 @@ class SettingsScreen extends StatelessWidget {
               icon: AppImages.notification_status,
               title: "Notification",
               onTap: () {
-                // Navigate to Notification screen
-                // Get.to(() => NotificationScreen());
+                context.push(AppRoutes.NOTIFICATION_SETTTING_SCREEN);
               },
             ),
             SizedBox(height: AppSizer.vertical10),
@@ -181,8 +182,7 @@ class SettingsScreen extends StatelessWidget {
               icon: AppImages.ic_privacy_policy,
               title: "Privacy Policy",
               onTap: () {
-                // Navigate to Privacy Policy screen
-                // Get.to(() => PrivacyPolicyScreen());
+                context.push(AppRoutes.PRIVACY_POLICY_SCREEN);
               },
             ),
             SizedBox(height: AppSizer.vertical10),
@@ -191,8 +191,7 @@ class SettingsScreen extends StatelessWidget {
               icon: AppImages.logout,
               title: "Logout",
               onTap: () {
-                // Handle logout action
-                // Get.offAll(() => LoginScreen());
+                context.pushNamed(AppRoutes.SIGNIN_SCREEN);
               },
               backgroundColor: Color(0xff370B29),
               borderColor: Color(0xfffE92D1F),

@@ -15,7 +15,7 @@ abstract class AppRoutes {
   static const PASSWORD_CHANGED_SCREEN = '/password_changed_screen';
   static const DOB_SCREEN = '/dob_screen';
   static const PERSONAL_DETAIL_SCREEN = '/personal_details_screen';
-  static const BIO_ED_JOB_SCREEN = '/personal_details_screen';
+  static const BIO_ED_JOB_SCREEN = '/bio_ed_job_screen';
   static const LOOKING_FOR_PARTNER = '/looking_for_partner';
   static const UPLOAD_PHOTOS_SCREEN = '/upload_photos_screen';
   static const HOBBIES_SCREEN = '/hobbies_screen';
@@ -27,15 +27,16 @@ abstract class AppRoutes {
   static const UPDATE_EDUCATION_SCREEN = '/update_education_screen';
   static const UPDATE_PROFILE_DETAILS_SCREEN = '/update_personal_details_screen';
   static const NOTIIFICATION_SCREEN = '/notification_screen';
-  static const SETTINGS_SCREEN = '/settings_screen';
+  // static const SETTINGS_SCREEN = '/settings_screen';
   static const PERSONAL_DETAILS_SCREEN = '/personal_details_screen';
   static const JOB_SCREEN = '/job_screen';
-  static const DATE_OF_BIRTH_SCREEN = '/date_of_birth_screen';
+  static const DATE_OF_BIRTH_SCREEN = '/dob_screen';
   static const PRIVACY_POLICY_SCREEN = '/policy_policy_screen';
   static const UPDATE_JOB_SCREEN = '/update_job_screen';
   static const UPDATE_DOB_SCREEN = '/update_dob_screen';
   static const NOTIFICATION_SETTTING_SCREEN = '/notification_setting_screen';
   static const SETTING_SCREEN = '/setting_screen';
+  static const TESTING_SCREEN = '/testing_screen';
 
 
 

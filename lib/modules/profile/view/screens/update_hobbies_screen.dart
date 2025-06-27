@@ -98,7 +98,7 @@ class HobbiesUpdateScreen extends StatelessWidget {
               ),
 
               Spacer(),
-              CustomElevatedButton(text: "Save", onPressed: (){context.push(AppRoutes.UPDATE_BIO_SCREEN); }),
+              CustomElevatedButton(text: "Save", onPressed: (){Navigator.pop(context); }),
               SizedBox(height: AppSizer.vertical40)
             ],
           ),

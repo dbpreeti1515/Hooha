@@ -127,7 +127,9 @@ class _UpdatePersonalDetailsScreenState extends State<UpdatePersonalDetailsScree
               SizedBox(height: height*0.1),
           
 
-              CustomElevatedButton(text: "Submit", onPressed: (){}),
+              CustomElevatedButton(text: "Submit", onPressed: (){
+                Navigator.pop(context);
+              }),
 
             ],
           ),
