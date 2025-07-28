@@ -214,6 +214,7 @@ class _SignInScreenState extends State<SignInScreen> {
     var height = AppSizer.height;
     var width = AppSizer.width;
     final SignInController signInController = Get.put(SignInController());
+    final formKey = GlobalKey<FormState>();
 
     return SafeArea(
       child: Scaffold(
@@ -263,7 +264,7 @@ class _SignInScreenState extends State<SignInScreen> {
                       ),
                       SizedBox(height: AppSizer.vertical10),
                       Form(
-                        key: signInController.formKey,
+                        key: formKey,
                         child: Column(
                           children: [
                             MyTextFiled(
@@ -321,10 +322,10 @@ class _SignInScreenState extends State<SignInScreen> {
                           isLoading: signInController.isLoading.value,
                           text: AppText.signIn,
                           onPressed: () {
-                            // if (signInController.formKey.currentState!.validate()) {
-                            //   // Handle login logic here
-                            // }
-                            context.go(AppRoutes.DASHBOARD_VIEW);
+                            if (formKey.currentState!.validate()) {
+                              // signInController.login();
+                            }
+
                           },
                         ),
                       ),

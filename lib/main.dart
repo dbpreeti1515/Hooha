@@ -1,11 +1,10 @@
+
 import 'package:flutter/material.dart';
 import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
 import 'data/datasources/local/storage_utility.dart';
-import 'modules/auth/view/screen/signin_screen.dart';
 import 'package:loader_overlay/loader_overlay.dart';
-
 // void main() {
 //   runApp(const MyApp());
 // }
@@ -24,10 +23,7 @@ import 'package:loader_overlay/loader_overlay.dart';
 //     );
 //   }
 // }
-
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-
 
 Future<void> main() async {
   await AppLocalStorage.init("user_pref");
@@ -36,7 +32,9 @@ Future<void> main() async {
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
   ]);
+
   runApp(const MyApp());
+
 }
 
 class MyApp extends StatelessWidget {

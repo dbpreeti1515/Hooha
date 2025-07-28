@@ -1,15 +1,30 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:loader_overlay/loader_overlay.dart';
+
+import '../../../data/datasources/local/user_prefrence.dart';
+import '../../../routes/app_pages.dart';
+import '../../../utils/handler/error_handler.dart';
+import '../model/user_model.dart';
+import '../repo/auth_repo.dart';
 
 class SignInController extends GetxController {
   RxBool showPasswordField = false.obs;
   var isLoading = false.obs;
 
-  final formKey = GlobalKey<FormState>();
+
   TextEditingController passwordController = TextEditingController();
   TextEditingController emailController = TextEditingController();
 
+  // User & prefs
+  final prefs = UserPreferences();
+  final authRepo = AuthRepo();
+  final _user = User.empty().obs;
+  User get user => _user.value;
 
   /// Clear all the controllers
   void clearControllers() {
@@ -17,21 +32,45 @@ class SignInController extends GetxController {
     emailController.clear();
   }
 
-  // login with email & password
-  // Future<void> loginWithEmailPassword(String email, String password) async {
-  //   try {
-  //     isLoading.value = true;
-  //     final user = await FirebaseAuthService().loginWithEmailPassword(email: email, password: password);
-  //
-  //     if(user != null) {
-  //       isLoading.value = false;
-  //     }
-  //   }
-  //
-  //   catch (e) {
-  //     isLoading.value = false;
-  //   }
-  // }
+  Future<void> signup(BuildContext context) async {
+    // Show loader
+    context.loaderOverlay.show();
+
+    final token = "token@123";
+
+    try {
+      context.loaderOverlay.show();
+      final body = {
+        "email": emailController.text,
+        "password": passwordController.text,
+        "deviceToken": token.toString(),
+        "referralCode": "28E8CA",
+      };
+
+      final response = await authRepo.signup(body);
+
+      if(response != null && response['status']==true){
+        // setUser(newUser: User.fromJson(response['data'])); //  Set User Data
+        await prefs.setToken(response['data']['token']); // Save Token
+        await prefs.setUserId(response['data']['id']); //  Store User ID
+        await prefs.setIsLoggedIn(true);
+        if (context.mounted) {
+          context.go(AppRoutes.DASHBOARD_VIEW);
+        }
+      }
+      emailController.clear();
+      passwordController.clear();
+
+    } catch (error, stackTrace) {
+      if (context.mounted) {
+        log(".....error: ${error.toString()}");
+        Fluttertoast.showToast(msg: error.toString());
+      }
+      ErrorHandler().onErrorHandler(error, stackTrace);
+    } finally {
+      if (context.mounted) context.loaderOverlay.hide();
+    }
+  }
 
 }
 
