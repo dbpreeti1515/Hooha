@@ -149,7 +149,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           isLoading: signupController.isLoading.value,
                           text: "Sign up",
                           onPressed: () {
-                            if (signupController.formKey.currentState!.validate()) {
+                            if (formKey.currentState!.validate()) {
                               signupController.signup(context);
                             }
                             print("Sign up pressed");

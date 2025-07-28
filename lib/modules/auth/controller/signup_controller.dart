@@ -53,7 +53,7 @@ class SignUpController extends GetxController {
     // Show loader
     context.loaderOverlay.show();
 
-    // final token = await FirebaseMessaging.instance.getToken();
+    final token ="token@123";
 
     try {
       context.loaderOverlay.show();
@@ -61,7 +61,7 @@ class SignUpController extends GetxController {
         "email": emailController.text,
         "password": passwordController.text,
         "confirmPassword": confirmPasswordController.text,
-        "deviceToken": "123456",
+        "deviceToken": token.toString(),
         "referralCode": "28E8CA",
       };
 
@@ -73,15 +73,14 @@ class SignUpController extends GetxController {
         await prefs.setUserId(response['data']['id']); //  Store User ID
         await prefs.setIsLoggedIn(true);
         if (context.mounted) {
+          emailController.clear();
+          passwordController.clear();
+          confirmPasswordController.clear();
           context.go(AppRoutes.DOB_SCREEN);
+
         }
       }
-      else if(response != null && response['status']==false){
-          Fluttertoast.showToast(msg: response["message"] ?? "Something went wrong");
-      }
-      emailController.clear();
-      passwordController.clear();
-      confirmPasswordController.clear();
+
     } catch (error, stackTrace) {
       if (context.mounted) {
         log(".....error: ${error.toString()}");
