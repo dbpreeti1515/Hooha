@@ -50,26 +50,41 @@ class AuthRepo {
     }
   }
 
-  // Change Password
-  Future<void> changePassword(MapSS data) async {
+  // otp verification
+  Future<MapSD> otpVerification(MapSS data) async {
     try {
-       await services.sendHttpRequest(
-        url: AppUrls.changePassword,
+     return  await services.sendHttpRequest(
+        url: AppUrls.verifyOtp,
         method: HttpMethod.post,
         body: data,
+       includeHeaders: false,
       );
     } catch (e) {
       rethrow;
     }
   }
 
+  // // Change Password
+  // Future<void> changePassword(MapSS data) async {
+  //   try {
+  //      await services.sendHttpRequest(
+  //       url: AppUrls.changePassword,
+  //       method: HttpMethod.post,
+  //       body: data,
+  //     );
+  //   } catch (e) {
+  //     rethrow;
+  //   }
+  // }
+
   // Reset Password
-  Future<void> resetPassword(MapSS data) async {
+  Future<MapSD> resetPassword(MapSS data) async {
     try {
-       await services.sendHttpRequest(
+      return await services.sendHttpRequest(
         url: AppUrls.resetPassword,
         method: HttpMethod.post,
         body: data,
+        includeHeaders: false,
       );
     } catch (e) {
       rethrow;

@@ -132,8 +132,7 @@ class _ConfirmEmailScreenState extends State<ConfirmEmailScreen> {
               child: CustomElevatedButton(
                 text: "Continue",
                 onPressed: () {
-
-                  // context.push(AppRoutes.RESET_PASSWORD_SCREEN);
+                  controller.otpVerification(context);
                 },
               ),
             ),

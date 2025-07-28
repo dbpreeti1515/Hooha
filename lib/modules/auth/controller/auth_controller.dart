@@ -13,6 +13,10 @@ class AuthController extends GetxController {
   TextEditingController confirmPasswordController = TextEditingController();
   final TextEditingController otpController = TextEditingController();
 
+  // RESET PASSWORD
+  TextEditingController newPasswordController = TextEditingController();
+  TextEditingController newConfirmPasswordController = TextEditingController();
+
   var isLoading = false.obs;
   final authRepo = AuthRepo();
 
@@ -30,8 +34,37 @@ class AuthController extends GetxController {
       if (response != null && response['status'] == true) {
         // Navigate to reset password screen
         if (context.mounted) {
-          emailController.clear();
           context.push(AppRoutes.CONFIRM_EMAIL_SCREEN);
+          Fluttertoast.showToast(msg: response['message']);
+        }
+      }
+
+    } catch (error) {
+      if (context.mounted) {
+        Fluttertoast.showToast(msg: error.toString());
+      }
+    } finally {
+      if (context.mounted) context.loaderOverlay.hide();
+    }
+  }
+
+
+  Future<void> otpVerification(BuildContext context) async {
+    // Show loader
+    context.loaderOverlay.show();
+    try {
+      final body = {
+        "email": emailController.text,
+        "otp": otpController.text,
+      };
+
+      final response = await authRepo.otpVerification(body);
+
+      print("-----------forget password response: $response");
+      if (response != null && response['status'] == true) {
+        // Navigate to reset password screen
+        if (context.mounted) {
+            context.pushReplacement(AppRoutes.RESET_PASSWORD_SCREEN);
           Fluttertoast.showToast(msg: response['message']);
         }
       }
@@ -44,7 +77,39 @@ class AuthController extends GetxController {
     }
   }
 
-  // Future<void> resetPassword(BuildContext context,) async {
+
+  Future<void> resetPassword(BuildContext context) async {
+    // Show loader
+    context.loaderOverlay.show();
+    try {
+      final body = {
+        "email": emailController.text,
+        "password": newPasswordController.text,
+        "confirmPassword": newConfirmPasswordController.text,
+      };
+
+      final response = await authRepo.resetPassword(body);
+
+      print("-----------forget password response: $response");
+      if (response != null && response['status'] == true) {
+        // Navigate to reset password screen
+        if (context.mounted) {
+          context.push(AppRoutes.PASSWORD_CHANGED_SCREEN);
+          // Fluttertoast.showToast(msg: response['message']);
+        }
+      }
+
+    } catch (error) {
+      if (context.mounted) {
+        Fluttertoast.showToast(msg: error.toString());
+      }
+    } finally {
+      if (context.mounted) context.loaderOverlay.hide();
+    }
+  }
+
+
+// Future<void> resetPassword(BuildContext context,) async {
   //   // Show loader
   //   context.loaderOverlay.show();
   //   final resetToken = "token@123";
