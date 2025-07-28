@@ -164,7 +164,7 @@ class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
               SizedBox(height: AppSizer.vertical5),
                CustomeDropDownWidget(
                                       list: nationality.map((month) => CustomDropdownModel(text: month)).toList(),
-                                      hint: "Month",
+                                      hint: "Select Nationality",
                                       onSelected: (value, icon) {
                                         setState(() {
                                           selectedMonth = value;

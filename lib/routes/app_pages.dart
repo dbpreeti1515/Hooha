@@ -42,7 +42,7 @@ class AppGoRouter {
     routes: [
       // _createRoute('/', TestingScreen()),
       // _createRoute('/', DashboardView()),
-      _createRoute('/', SubscriptionScreen()),
+      _createRoute('/', SplashScreen()),
 
       // _createRoute('/', SubscriptionScreen()),
 

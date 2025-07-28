@@ -301,15 +301,11 @@ class SubscriptionScreen extends StatelessWidget {
                 ),
 
                 // subtitle
-                // MySFText(
-                //   text:      plan['sub']!,
-                //   color:     AppColors.white.withOpacity(0.7),
-                //   fontSize:  AppSizer.fontSize12,
-                // ),
+
                 // Spacer(),
 
                 SizedBox(height: height * 0.01),
-                Padding(
+            Padding(
                   padding: const EdgeInsets.symmetric( vertical: 2.0),
                   child:  Container(
 
@@ -317,7 +313,7 @@ class SubscriptionScreen extends StatelessWidget {
                       borderRadius: BorderRadius.circular(10),
                       color: Color(0xff292143),
                     ),
-                    child: Row(
+                    child:  Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         _buildSubscriptionButton(
@@ -341,9 +337,10 @@ class SubscriptionScreen extends StatelessWidget {
                           height: height,
                         ),
                       ],
-                    ),
+                    )
                   ),
                 ),
+
               ],
             ),
           );
@@ -351,7 +348,6 @@ class SubscriptionScreen extends StatelessWidget {
       ),
     );
   }
-
 
   // Function to build each button
   Widget _buildSubscriptionButton({required double width, required double height,required String title, required int index}) {

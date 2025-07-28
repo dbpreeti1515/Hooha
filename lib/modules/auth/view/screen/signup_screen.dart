@@ -48,8 +48,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
     // Get height and width from AppSizer
     var height = AppSizer.height;
     var width = AppSizer.width;
-    final SignUpController signInController = Get.put(SignUpController());
-
+    final SignUpController signupController = Get.put(SignUpController());
+    final formKey = GlobalKey<FormState>();
     return SafeArea(
       child: Scaffold(
         backgroundColor: Colors.black,
@@ -98,45 +98,45 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       ),
                       SizedBox(height: AppSizer.vertical10),
                       Form(
-                        key: signInController.formKey,
+                        key: formKey,
                         child: Column(
                           children: [
                             MyTextFiled(
-                              controller: signInController.emailController,
+                              controller: signupController.emailController,
                               hintText: AppText.emailOrContact,
                               title: 'Email address',
                               onTap: () {
-                                signInController.showPasswordField.value = true;
+                                signupController.showPasswordField.value = true;
                               },
-                              // validator: (value) {
-                              //   // return Validator.isEmailValid(value: value);
-                              // },
+                              validator: (value) {
+                                return Validator.isEmailValid(value: value);
+                              },
                             ),
                             SizedBox(height: AppSizer.vertical15),
 
                             MyTextFiled(
-                              controller: signInController.passwordController,
+                              controller: signupController.passwordController,
                               hintText: AppText.password,
                               isPassword: true,
                               title: "Password",
                               onTap: () {
-                                signInController.showPasswordField.value = true;
+                                signupController.showPasswordField.value = true;
                               },
-                              // validator: (value) {
-                              //   return Validator.isPasswordValid(value: value);
-                              // },
+                              validator: (value) {
+                                return Validator.isPasswordValid(value: value);
+                              },
                             ),
                             SizedBox(height: AppSizer.vertical15),
                             MyTextFiled(
-                              controller: signInController.confirmPasswordController,
+                              controller: signupController.confirmPasswordController,
                               hintText: AppText.confirmPassword,
                               isPassword: true,
                               title: "Confirm Password",
                               onTap: () {
-                                signInController.showPasswordField.value = true;
+                                signupController.showPasswordField.value = true;
                               },
                               validator: (value) {
-                                return Validator.isPasswordValid(value: value);
+                                return Validator.isConfirmPasswordValid(value: value, password: signupController.passwordController.text);
                               },
                             ),
                           ],
@@ -146,14 +146,14 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       // Sign In button
                       Obx(
                             () => CustomElevatedButton(
-                          isLoading: signInController.isLoading.value,
+                          isLoading: signupController.isLoading.value,
                           text: "Sign up",
                           onPressed: () {
-                            // if (signInController.formKey.currentState!.validate()) {
-                            //   // Handle login logic here
-                            // }
+                            if (signupController.formKey.currentState!.validate()) {
+                              signupController.signup(context);
+                            }
                             print("Sign up pressed");
-                            context.push(AppRoutes.DATE_OF_BIRTH_SCREEN);
+                            // context.push(AppRoutes.DATE_OF_BIRTH_SCREEN);
                           },
                         ),
                       ),

@@ -102,7 +102,9 @@ class UploadPhotosScreen extends StatelessWidget {
                         CustomElevatedButton(
                           text: 'Upload Photos',
                           onPressed: () {
-                            Navigator.pop(context);                          },
+                            // Navigator.pop(context);
+                            context.push(AppRoutes.HOBBIES_SCREEN);
+                            },
                         ),
                         SizedBox(height: height * 0.1),
                       ],
