@@ -259,6 +259,7 @@ class NetworkApiServices {
     UserPreferences userPreferences = UserPreferences();
     final code = response.statusCode;
     dynamic responseJson = code != 500 ? jsonDecode(response.body) : null;
+    print("-----------responseJson $responseJson  $code");
     switch (response.statusCode) {
       case 200:
         return responseJson;
@@ -277,8 +278,8 @@ class NetworkApiServices {
           userPreferences.removeDeviceToken();
           // userPreferences.removeIsLoggedIn();
           // userPreferences.removeUserData();
-          context.go(AppRoutes.SIGNIN_SCREEN);
-          responseJson['message'];
+          // context.push(AppRoutes.SIGNIN_SCREEN);
+          Fluttertoast.showToast(msg: responseJson['message']);
         }
         return responseJson;
       case 403:

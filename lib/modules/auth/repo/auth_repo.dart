@@ -37,6 +37,20 @@ class AuthRepo {
   }
 
   // Change Password
+  Future<MapSD> forgetPassword(MapSS data) async {
+    try {
+     return  await services.sendHttpRequest(
+        url: AppUrls.forgotPassword,
+        method: HttpMethod.post,
+        body: data,
+       includeHeaders: false,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  // Change Password
   Future<void> changePassword(MapSS data) async {
     try {
        await services.sendHttpRequest(
