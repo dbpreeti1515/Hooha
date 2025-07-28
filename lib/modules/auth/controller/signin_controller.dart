@@ -32,7 +32,7 @@ class SignInController extends GetxController {
     emailController.clear();
   }
 
-  Future<void> signup(BuildContext context) async {
+  Future<void> login(BuildContext context) async {
     // Show loader
     context.loaderOverlay.show();
 
@@ -44,23 +44,22 @@ class SignInController extends GetxController {
         "email": emailController.text,
         "password": passwordController.text,
         "deviceToken": token.toString(),
-        "referralCode": "28E8CA",
       };
 
-      final response = await authRepo.signup(body);
-
-      if(response != null && response['status']==true){
+      final response = await authRepo.login(body);
+      // print("***********    $response");
+      if(response['status']==true){
+        print("***********     response ${response}");
         // setUser(newUser: User.fromJson(response['data'])); //  Set User Data
         await prefs.setToken(response['data']['token']); // Save Token
         await prefs.setUserId(response['data']['id']); //  Store User ID
         await prefs.setIsLoggedIn(true);
         if (context.mounted) {
-          context.go(AppRoutes.DASHBOARD_VIEW);
+          context.pushReplacement(AppRoutes.DASHBOARD_VIEW);
+          emailController.clear();
+          passwordController.clear();
         }
       }
-      emailController.clear();
-      passwordController.clear();
-
     } catch (error, stackTrace) {
       if (context.mounted) {
         log(".....error: ${error.toString()}");

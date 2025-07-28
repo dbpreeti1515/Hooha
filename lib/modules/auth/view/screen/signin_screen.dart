@@ -323,7 +323,7 @@ class _SignInScreenState extends State<SignInScreen> {
                           text: AppText.signIn,
                           onPressed: () {
                             if (formKey.currentState!.validate()) {
-                              // signInController.login();
+                              signInController.login(context);
                             }
 
                           },

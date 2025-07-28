@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooha/modules/auth/controller/auth_controller.dart';
 import 'package:pinput/pinput.dart'; // Import pinput package
 import '../../../../routes/app_pages.dart';
 import '../../../../utils/constants/app_images.dart';
@@ -19,7 +20,7 @@ class ConfirmEmailScreen extends StatefulWidget {
 }
 
 class _ConfirmEmailScreenState extends State<ConfirmEmailScreen> {
-  final TextEditingController _otpController = TextEditingController();
+  final controller = Get.put(AuthController());
 
   @override
   Widget build(BuildContext context) {
@@ -71,8 +72,8 @@ class _ConfirmEmailScreenState extends State<ConfirmEmailScreen> {
                           // OTP Input fields (using Pinput package)
                           Center(
                             child: Pinput(
-                              controller: _otpController,
-                              length: 6,
+                              controller: controller.otpController,
+                              length: 4,
                               showCursor: true,
                               defaultPinTheme: PinTheme(
                                 width: 50,
@@ -131,7 +132,8 @@ class _ConfirmEmailScreenState extends State<ConfirmEmailScreen> {
               child: CustomElevatedButton(
                 text: "Continue",
                 onPressed: () {
-                  context.push(AppRoutes.RESET_PASSWORD_SCREEN);
+
+                  // context.push(AppRoutes.RESET_PASSWORD_SCREEN);
                 },
               ),
             ),

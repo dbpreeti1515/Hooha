@@ -7,9 +7,9 @@ class AppUrls {
   // static Uri auth = setUrls("/api/authenticate");
   static Uri login = setUrls("/api/auth/login");
   static Uri signup = setUrls("/api/auth/signup");
+  static Uri forgotPassword = setUrls("/api/auth/forgot-password");
 
-  //
-  static Uri forgotPassword = setUrls("/api/forgot-password");
+  
   static Uri verifyOtp = setUrls("/api/driver/request-otp");
   static Uri resetPassword = setUrls("/api/reset-password");
   static Uri logout = setUrls("/api/driver/profile/logout");
