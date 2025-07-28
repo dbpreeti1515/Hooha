@@ -18,7 +18,7 @@ class YourMatchesList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: height * 0.1,
+      height: height * 0.12,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: controller.users.length,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooha/utils/common/custom_dropdown.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_svg.dart';
@@ -10,6 +11,7 @@ import 'package:hooha/utils/common/custom_elevated_button.dart';
 import 'package:hooha/utils/common/my_text_field.dart';
 import 'package:hooha/utils/customTexts/my_text.dart';
 
+import '../../../../routes/app_pages.dart';
 import '../../../../utils/constants/app_images.dart';
 import '../widget/custom_dropdown_widget.dart';
 import '../widget/custom_floating_action_button.dart'; // Custom text field
@@ -162,7 +164,7 @@ class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
               SizedBox(height: AppSizer.vertical5),
                CustomeDropDownWidget(
                                       list: nationality.map((month) => CustomDropdownModel(text: month)).toList(),
-                                      hint: "Month",
+                                      hint: "Select Nationality",
                                       onSelected: (value, icon) {
                                         setState(() {
                                           selectedMonth = value;
@@ -177,10 +179,11 @@ class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
         ),
       ),
       floatingActionButton: CustomFloatingActionButton(
+        padding:  EdgeInsets.symmetric(vertical: height*0.061, horizontal: width*0.05),
         onPressed: () {
-          // Your onPressed action here
-        },
-        padding: EdgeInsets.symmetric(vertical: 20, horizontal: 30), // Optional padding
+          context.push(AppRoutes.BIO_ED_JOB_SCREEN);
+          print("--------------NEXT");
+          },
         size: 40, context: context, // Optional icon size
       )
 

@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 
+import '../../../../routes/app_pages.dart';
 import '../../../../utils/common/custom_elevated_button.dart';
 import '../../../../utils/constants/app_colors.dart';
 import '../../../../utils/constants/app_sizer.dart';
@@ -67,7 +68,7 @@ class UploadPhotosScreen extends StatelessWidget {
                         : Column(
                       children: [
                         SizedBox(
-                          height: height * 0.6,
+                          height: height * 0.65,
                           // width: double.infinity,
                           child: GridView.builder(
                             padding: EdgeInsets.zero,
@@ -97,12 +98,13 @@ class UploadPhotosScreen extends StatelessWidget {
                             },
                           ),
                         ),
-                        // SizedBox(height: height * 0.04),
+                        SizedBox(height: height * 0.04),
                         CustomElevatedButton(
                           text: 'Upload Photos',
                           onPressed: () {
-                            // context.pushNamed(RouteConstants.diningRooms);
-                          },
+                            // Navigator.pop(context);
+                            context.push(AppRoutes.HOBBIES_SCREEN);
+                            },
                         ),
                         SizedBox(height: height * 0.1),
                       ],

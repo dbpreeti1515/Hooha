@@ -63,7 +63,7 @@ class HoroscopeScreen extends StatelessWidget {
                           color: Color(0xFFDDDDDD),
                           fontSize: width * 0.038,
                           fontWeight: FontWeight.w400,
-                          maxLines: 15,
+                          maxLines: 1000,
                         ),
                       ),
                     ],

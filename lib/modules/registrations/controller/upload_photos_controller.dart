@@ -1,11 +1,9 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_auth/firebase_auth.dart';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../../models/user_model.dart';
-import '../../../repository/auth_repository.dart';
 import '../../profile/view/screens/upload_photos_screen.dart';
 
 class UploadPhotosController extends GetxController {

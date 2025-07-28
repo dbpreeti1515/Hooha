@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_images.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart'; // Assuming MySFText is defined
+import '../../../../routes/app_pages.dart';
 import '../../../../utils/constants/app_svg.dart';
 import '../../../../utils/customTexts/my_text.dart';
 import '../../controller/bio_ed_job_controller.dart';
@@ -155,9 +157,9 @@ class HobbiesScreen extends StatelessWidget {
       ),
         floatingActionButton: CustomFloatingActionButton(
           onPressed: () {
-            // Your onPressed action here
+            context.push(AppRoutes.SUBSCRIPTION_SCREEN);
           },
-          padding: EdgeInsets.symmetric(vertical: 20, horizontal: 30), // Optional padding
+          padding:  EdgeInsets.symmetric(vertical: height*0.061, horizontal: width*0.05),
           size: 40, context: context, // Optional icon size
         )
     );
@@ -185,7 +187,6 @@ Widget HobbiesTitle({
     ],
   );
 }
-
 // Widget CustomWrapClip({
 //   required List<String> items,
 //   required HobbiesController controller,

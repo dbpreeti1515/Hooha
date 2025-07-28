@@ -1,0 +1,89 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:hooha/utils/constants/app_colors.dart';
+import 'package:hooha/utils/constants/app_sizer.dart';
+import 'package:hooha/utils/customTexts/my_sf_text.dart';
+import '../../../../utils/common/custom_app_bar.dart';
+import '../../controller/notification_setting_controller.dart';
+
+class NotificationSettingScreen extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    // Instantiate (or find) the controller
+    final NotificationController controller = Get.put(NotificationController());
+
+    return Scaffold(
+      backgroundColor: Color(0xFF0B022C),
+      appBar: CustomAppBar(title: "Notification", context: context, isBackIcon: true),
+      body: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: AppSizer.width * 0.05,
+            vertical: AppSizer.height * 0.01,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // All Notifications toggle
+              Obx(() => Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  MySFText(
+                    text: "All Notification",
+                    color: AppColors.white,
+                    fontSize: AppSizer.fontSize16,
+                    fontWeight: FontWeight.w600,
+                  ),
+                  Switch(
+                    value: controller.allNotifications.value,
+                    activeColor: AppColors.primary,
+                    inactiveThumbColor: Colors.white,  // White initial thumb color
+                    inactiveTrackColor: AppColors.white.withOpacity(0.8), // Light track color when off
+                    onChanged: controller.toggleAllNotifications,
+                  ),
+                ],
+              )),
+
+              // Chat & Call Notifications toggle
+              Obx(() => Column(
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          MySFText(
+                            text: "Chat & Call Notifications",
+                            color: AppColors.white,
+                            fontSize: AppSizer.fontSize16,
+                            fontWeight: FontWeight.w600,
+                          ),
+                          MySFText(
+                            text: "Receive notifications when a new message arrives.",
+                            color: AppColors.white.withOpacity(0.7),
+                            fontSize: AppSizer.fontSize12,
+                          ),
+                        ],
+                      ),
+                      Switch(
+                        value: controller.chatCallNotifications.value,
+                        activeColor: AppColors.primary,
+                        inactiveThumbColor: Colors.white,  // White initial thumb color
+                        inactiveTrackColor: AppColors.white.withOpacity(0.8), // Light track color when off
+                        onChanged: controller.toggleChatCallNotifications,
+                      ),
+                    ],
+                  ),
+
+
+                ],
+              )),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

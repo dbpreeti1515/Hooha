@@ -67,6 +67,19 @@ class Validator {
     }
   }
 
+  static String? isConfirmPasswordValid({required String? value, required String password}) {
+    if(value != null && value != password)
+      return "Passwords do not match";
+    else
+    if (value == null || value.trim().toString().isEmpty) {
+      return "Please enter password";
+    } else if (value.trim().length < 8) {
+      return "Please enter at least 8 characters";
+    } else {
+      return null;
+    }
+  }
+
   static String? isValid({required String? value, required String title}) {
     if (value == null || value.trim().toString().isEmpty) {
       return "Please enter $title";

@@ -27,14 +27,14 @@ PreferredSize CustomAppBar({
                 padding: EdgeInsets.only(left: AppRes.width*0.05),
                 child: IconButton(
                     onPressed: () => Navigator.pop(context),
-                    icon: Icon(Icons.arrow_back_ios, color: Colors.white, size: AppRes.width*0.04,)),
+                    icon: Icon(Icons.arrow_back_ios, color: Colors.white, size: AppRes.width*0.049,)),
               )
               : leadingIcon ?? SizedBox(),
           title: MySFText(
             text: title,
             color: Colors.white,
             fontWeight: FontWeight.bold,
-            fontSize: AppSizer.fontSize16,
+            fontSize: AppSizer.fontSize18,
           ),
           actions: actions,
           backgroundColor: backgroundColor,

@@ -39,6 +39,11 @@ class AppImages{
   static const String ic_yoga = "assets/images/update_hobbies/ic_yoga.png";
   static const String ic_drawing = "assets/images/update_hobbies/ic_drawing.png";
 
+  ///settings
+  static const String ic_privacy_policy = "assets/images/settings/ic_privacy_policy.png";
+  static const String logout = "assets/images/settings/logout.png";
+  static const String notification_status = "assets/images/settings/notification_status.png";
+
   /// Svgs
   // icons
   static const String mailIcon = 'assets/images/mail_icon.svg';

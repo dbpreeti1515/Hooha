@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
+import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
 
 import '../../../../utils/common/custom_elevated_button.dart';
@@ -107,8 +109,9 @@ class ProfileScreen extends StatelessWidget {
               width: width*0.4,
               height: height*0.05,
               child: ElevatedButton(
-                onPressed: () {},
-
+                onPressed: () {
+                  context.push(AppRoutes.PROFILE_DETAILS_SCREEN);
+                },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Color(0xFF858196),
                   shape: RoundedRectangleBorder(

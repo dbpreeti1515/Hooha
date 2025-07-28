@@ -102,7 +102,9 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
       //     builder: (context) => OnboardingScreen(),
       //   ), // Replace with your next screen
       // );
+
       context.push(AppRoutes.ONBOARDING_SCREEN);
+
     });
   }
 
@@ -142,7 +144,7 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
           // Logo animation on top of the video
           Positioned(
             top: h * 0.3, // Adjust the top position as needed
-            left: w * 0.3, // Adjust the left position as needed
+            left: w * 0.33, // Adjust the left position as needed
             child: AnimatedBuilder(
               animation: _logoController,
               builder: (context, child) {
