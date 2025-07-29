@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "415615775759",
+    "project_id": "hooha-db4d5",
+    "storage_bucket": "hooha-db4d5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:415615775759:android:a44672b45efca57b445f7a",
+        "android_client_info": {
+          "package_name": "com.hooha.hooha"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "415615775759-e2elfd8jrlfii7gt0bgrse57t95p8eg0.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.hooha.hooha",
+            "certificate_hash": "d083158800d7107d577888bd060461d36f59e853"
+          }
+        },
+        {
+          "client_id": "415615775759-j5k4v1murbnghflnfa2r379roj1u4209.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDbYGGJYV-04_WE4nDAoY1Y9o-aEgFJJnU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "415615775759-j5k4v1murbnghflnfa2r379roj1u4209.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
