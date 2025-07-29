@@ -29,10 +29,11 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
 
   @override
   Widget build(BuildContext context) {
+    print("-----------------------build ddd");
     // Get height and width from AppSizer
     var height = AppSizer.height;
     var width = AppSizer.width;
-   final formKey = GlobalKey<FormState>();
+    final formKey = GlobalKey<FormState>();
 
     return Scaffold(
       backgroundColor: Color(0xFF0B022C), // Set background color
@@ -75,36 +76,31 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
 
                       SizedBox(height: AppSizer.vertical20),
 
-                      // Password field
+                      // Password field with Obx to listen to password visibility change
                       MyTextFiled(
-                        controller: controller.newPasswordController,
-                        hintText: "Your password",
-                        title: "Password",
-                        isPassword: true,
-                        onTap: () {
-                          setState(() {
-                            obscurePassword.value = !obscurePassword.value;
-                          });
-                        },
-                        validator: (value) {
-                          return Validator.validatePassword(value);
-                        }
+                          controller: controller.newPasswordController,
+                          hintText: "Your password",
+                          title: "Password",
+                          isPassword: true,
+                          onTap: () {
+                            obscurePassword.value = !obscurePassword.value; // This won't trigger a full rebuild
+                          },
+                          validator: (value) {
+                            return Validator.validatePassword(value);
+                          }
                       ),
 
                       SizedBox(height: AppSizer.vertical15),
 
-                      // Confirm Password field
+                      // Confirm Password field with Obx to listen to confirm password visibility change
                       MyTextFiled(
-                        controller: controller.newConfirmPasswordController,
-                        hintText: "Confirm password",
-                        title: "Confirm password",
-                        isPassword: true,
-                        onTap: () {
-                          setState(() {
-                            obscureConfirmPassword.value =
-                            !obscureConfirmPassword.value;
-                          });
-                        },
+                          controller: controller.newConfirmPasswordController,
+                          hintText: "Confirm password",
+                          title: "Confirm password",
+                          isPassword: true,
+                          onTap: () {
+                            obscureConfirmPassword.value = !obscureConfirmPassword.value; // This won't trigger a full rebuild
+                          },
                           validator: (value) {
                             if(value != controller.newPasswordController.text) {
                               return "Password does not match";
@@ -129,7 +125,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
               child: CustomElevatedButton(
                 text: "Reset My Password",
                 onPressed: () {
-                 controller.resetPassword(context);
+                  controller.resetPassword(context);
                 },
               ),
             ),

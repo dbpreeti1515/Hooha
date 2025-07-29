@@ -1,9 +1,8 @@
 class AppUrls {
   static const String _baseUrl = "https://hooha-dating-app-x93ea.ondigitalocean.app";
-
   static Uri setUrls(String uri) {return Uri.parse("$_baseUrl$uri");}
 
-  // -- Auth
+  // -- Auth --
   // static Uri auth = setUrls("/api/authenticate");
   static Uri login = setUrls("/api/auth/login");
   static Uri signup = setUrls("/api/auth/signup");
