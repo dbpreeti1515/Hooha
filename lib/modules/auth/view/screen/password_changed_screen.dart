@@ -68,7 +68,7 @@ class _PasswordChangedScreenState extends State<PasswordChangedScreen> {
                 text: "Back to log in",
                 onPressed: () {
                   // Handle navigation to login screen
-                  context.push(AppRoutes.SIGNIN_SCREEN);
+                  context.pushReplacement(AppRoutes.SIGNIN_SCREEN);
                 },
               ),
             ),

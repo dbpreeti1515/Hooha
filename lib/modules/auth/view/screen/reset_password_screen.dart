@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
+import 'package:hooha/validator/validator.dart';
 import '../../../../routes/app_pages.dart';
 import '../../../../utils/common/custom_elevated_button.dart';
 import '../../../../utils/common/my_text_field.dart';
@@ -10,7 +11,8 @@ import '../../../../utils/constants/app_colors.dart';
 import '../../../../utils/constants/app_images.dart';
 import '../../../../utils/constants/app_sizer.dart'; // Import AppSizer
 import '../../../../utils/constants/app_svg.dart';
-import '../../../../utils/customTexts/my_text.dart'; // Import AppSvg for lock icon
+import '../../../../utils/customTexts/my_text.dart';
+import '../../controller/auth_controller.dart'; // Import AppSvg for lock icon
 
 class ResetPasswordScreen extends StatefulWidget {
   const ResetPasswordScreen({super.key});
@@ -20,31 +22,18 @@ class ResetPasswordScreen extends StatefulWidget {
 }
 
 class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
-  late TextEditingController passwordController;
-  late TextEditingController confirmPasswordController;
 
+  final controller = Get.put(AuthController()); // Get AuthController instance
   RxBool obscurePassword = true.obs;
   RxBool obscureConfirmPassword = true.obs;
 
   @override
-  void initState() {
-    super.initState();
-    passwordController = TextEditingController();
-    confirmPasswordController = TextEditingController();
-  }
-
-  @override
-  void dispose() {
-    passwordController.dispose();
-    confirmPasswordController.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
+    print("-----------------------build ddd");
     // Get height and width from AppSizer
     var height = AppSizer.height;
     var width = AppSizer.width;
+    final formKey = GlobalKey<FormState>();
 
     return Scaffold(
       backgroundColor: Color(0xFF0B022C), // Set background color
@@ -55,68 +44,74 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
             child: Center(
               child: SizedBox(
                 width: width * 0.9,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SizedBox(height: AppSizer.vertical30),
+                child: Form(
+                  key: formKey,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(height: AppSizer.vertical30),
 
-                    // Create Password title with lock icon
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        MyMarkoOneText(
-                          text: "Reset password ",
-                          fontSize: AppSizer.fontSize20,
-                          color: AppColors.white,
-                        ),
-                        Image.asset(AppImages.key_lock, width: width * 0.08),
-                      ],
-                    ),
+                      // Create Password title with lock icon
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          MyMarkoOneText(
+                            text: "Reset password ",
+                            fontSize: AppSizer.fontSize20,
+                            color: AppColors.white,
+                          ),
+                          Image.asset(AppImages.key_lock, width: width * 0.08),
+                        ],
+                      ),
 
-                    SizedBox(height: AppSizer.vertical10),
+                      SizedBox(height: AppSizer.vertical10),
 
-                    // Time to set password
-                    MySFText(
-                      text:
-                      "Forgot your password? No worries — it happens! Let’s get you a new one.",
-                      fontSize: AppSizer.fontSize14,
-                      color: AppColors.white,
-                    ),
+                      // Time to set password
+                      MySFText(
+                        text:
+                        "Forgot your password? No worries — it happens! Let’s get you a new one.",
+                        fontSize: AppSizer.fontSize14,
+                        color: AppColors.white,
+                      ),
 
-                    SizedBox(height: AppSizer.vertical20),
+                      SizedBox(height: AppSizer.vertical20),
 
-                    // Password field
-                    MyTextFiled(
-                      controller: passwordController,
-                      hintText: "Your password",
-                      title: "Password",
-                      isPassword: true,
-                      onTap: () {
-                        setState(() {
-                          obscurePassword.value = !obscurePassword.value;
-                        });
-                      },
-                    ),
+                      // Password field with Obx to listen to password visibility change
+                      MyTextFiled(
+                          controller: controller.newPasswordController,
+                          hintText: "Your password",
+                          title: "Password",
+                          isPassword: true,
+                          onTap: () {
+                            obscurePassword.value = !obscurePassword.value; // This won't trigger a full rebuild
+                          },
+                          validator: (value) {
+                            return Validator.validatePassword(value);
+                          }
+                      ),
 
-                    SizedBox(height: AppSizer.vertical15),
+                      SizedBox(height: AppSizer.vertical15),
 
-                    // Confirm Password field
-                    MyTextFiled(
-                      controller: confirmPasswordController,
-                      hintText: "Confirm password",
-                      title: "Confirm password",
-                      isPassword: true,
-                      onTap: () {
-                        setState(() {
-                          obscureConfirmPassword.value =
-                          !obscureConfirmPassword.value;
-                        });
-                      },
-                    ),
+                      // Confirm Password field with Obx to listen to confirm password visibility change
+                      MyTextFiled(
+                          controller: controller.newConfirmPasswordController,
+                          hintText: "Confirm password",
+                          title: "Confirm password",
+                          isPassword: true,
+                          onTap: () {
+                            obscureConfirmPassword.value = !obscureConfirmPassword.value; // This won't trigger a full rebuild
+                          },
+                          validator: (value) {
+                            if(value != controller.newPasswordController.text) {
+                              return "Password does not match";
+                            }
+                          }
+                      ),
 
-                    SizedBox(height: AppSizer.vertical30),
+                      SizedBox(height: AppSizer.vertical30),
 
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -130,7 +125,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
               child: CustomElevatedButton(
                 text: "Reset My Password",
                 onPressed: () {
-                  context.push(AppRoutes.PASSWORD_CHANGED_SCREEN);
+                  controller.resetPassword(context);
                 },
               ),
             ),
