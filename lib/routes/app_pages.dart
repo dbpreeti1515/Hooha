@@ -24,6 +24,7 @@ import 'package:hooha/modules/profile/view/screens/upload_photos_screen.dart';
 import 'package:hooha/modules/testing_screen.dart';
 
 import '../modules/auth/view/screen/forget_password_screen.dart';
+import '../modules/home/model/dummy_user.dart';
 import '../modules/notification/view/notification_screen.dart';
 import '../modules/onboarding/view/screen/splash_screen.dart';
 import '../modules/profile/view/screens/notification_setting_screen.dart';
@@ -119,7 +120,18 @@ class AppGoRouter {
       //   ],
       // ),
       _createRoute(AppRoutes.CHAT_DETAIL_SCREEN, ChatDetailScreen()),
-      _createRoute(AppRoutes.USER_DETAIL_SCREEN, UserDetailScreen()),
+      GoRoute(
+        path: AppRoutes.USER_DETAIL_SCREEN,
+        builder: (context, state) {
+          // Retrieve the user data from the `extra` parameter
+          final user = state.extra as Map<String, dynamic>;
+
+          // Convert the Map to MatchedUser
+          final matchedUser = MatchedUser.fromJson(user);
+
+          return UserDetailScreen(user: matchedUser);  // Pass the user data
+        },
+      ),
       _createRoute(AppRoutes.NOTIFICATION_SCREEN, NotificationScreen()),
     ],
   );

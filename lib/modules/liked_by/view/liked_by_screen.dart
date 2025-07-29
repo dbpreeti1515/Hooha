@@ -62,12 +62,12 @@ class LikedByScreen extends StatelessWidget {
                             onTap: () {
                               context.push(AppRoutes.USER_DETAIL_SCREEN);
                             },
-                            child: UserCard(
-                              height: height,
-                              width: width,
-                              user: user,
-                              isLike: true,
-                            ),
+                            // child: UserCard(
+                            //   height: height,
+                            //   width: width,
+                            //   user: user,
+                            //   isLike: true,
+                            // ),
                           );
                         },
                       ),

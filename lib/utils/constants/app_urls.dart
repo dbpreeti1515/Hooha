@@ -16,6 +16,8 @@ class AppUrls {
   static Uri changePassword = setUrls("/api/driver/profile/change-password");
   static Uri refreshToken = setUrls("/api/refresh-token");
 
+ /// Home Screen == kk //
+  static Uri getmatchedProfile = setUrls("/api/match/matching-profiles");
 
 
 
