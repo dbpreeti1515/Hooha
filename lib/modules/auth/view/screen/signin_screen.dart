@@ -364,7 +364,7 @@ class _SignInScreenState extends State<SignInScreen> {
                         children: [
                           GestureDetector(
                             onTap: () {
-                              // Handle Google sign-in
+                              signInController.googleSignIn();
                             },
                             child: SvgPicture.asset(
                               'assets/svgs/ic_google.svg', // Google icon path

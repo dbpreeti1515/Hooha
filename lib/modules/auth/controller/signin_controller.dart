@@ -70,7 +70,6 @@ class SignInController extends GetxController {
       if (context.mounted) context.loaderOverlay.hide();
     }
   }
-
 }
 
 class ForgotPasswordController extends GetxController {
