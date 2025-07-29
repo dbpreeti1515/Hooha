@@ -1,10 +1,12 @@
 
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
 import 'data/datasources/local/storage_utility.dart';
 import 'package:loader_overlay/loader_overlay.dart';
+
 // void main() {
 //   runApp(const MyApp());
 // }
@@ -23,10 +25,19 @@ import 'package:loader_overlay/loader_overlay.dart';
 //     );
 //   }
 // }
+
 import 'package:flutter/services.dart';
+import 'firebase_options.dart';
 
 Future<void> main() async {
   await AppLocalStorage.init("user_pref");
+
+  WidgetsFlutterBinding.ensureInitialized(); // Ensure that Flutter is initialized
+
+  // Initialize Firebase
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform, // If using FlutterFire CLI for automatic configuration
+  );
 
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
