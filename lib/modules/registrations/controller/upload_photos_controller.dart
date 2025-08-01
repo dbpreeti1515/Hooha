@@ -79,4 +79,10 @@ class UploadPhotosController extends GetxController {
   void removeImage(int index) {
     imageList[index].value = null;
   }
+
+  RxList<Rx<XFile?>> get selectedImagesList {
+    RxList<Rx<XFile?>> list ;
+    list = imageList.where((element) => element.value != null).toList().obs;
+    return list;
+  }
 }

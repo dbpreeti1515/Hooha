@@ -10,6 +10,7 @@ class CustomElevatedButton extends StatelessWidget {
   final bool? isLoading;
   final double? borderRadius;
   final double? buttonWidth;
+  final Color? buttonColor;
   final Color? borderColor;
   final Color? textColor;
 
@@ -21,6 +22,7 @@ class CustomElevatedButton extends StatelessWidget {
     this.isLoading = false,
     this.borderRadius,
     this.buttonWidth,
+    this.buttonColor,
     this.borderColor,
     this.textColor,
   });
@@ -30,10 +32,11 @@ class CustomElevatedButton extends StatelessWidget {
     var height = MediaQuery.sizeOf(context).height;
     var width = MediaQuery.sizeOf(context).width;
 
+
     return ElevatedButton(
       style: ElevatedButton.styleFrom(
         backgroundColor:
-        transparent == true ? Colors.transparent : AppColors.primary,
+        transparent == true ? Colors.transparent : buttonColor ?? AppColors.primary,
         elevation: 0,
         fixedSize: Size(buttonWidth ?? width, height * 0.06),
         shadowColor: Colors.transparent,

@@ -53,6 +53,7 @@ class UpdateJobScreen extends StatelessWidget {
               controller: updateBioCOntroller,
               hintText: "Marketing Specialist at a tech startup. I work on campaigns and love exploring new strategies to reach people.",
               maxLines: 3,
+              maxCharacters: 50,
               maxLengthText: "Max : 50 characters",
             ),
 

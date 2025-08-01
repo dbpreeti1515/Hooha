@@ -1,9 +1,11 @@
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooha/utils/components/snackbar/app_snackbar.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 
 import '../../../../routes/app_pages.dart';
@@ -11,13 +13,17 @@ import '../../../../utils/common/custom_elevated_button.dart';
 import '../../../../utils/constants/app_colors.dart';
 import '../../../../utils/constants/app_sizer.dart';
 import '../../../../utils/constants/app_svg.dart';
+import '../../../../utils/constants/enum.dart';
 import '../../../../utils/customTexts/my_text.dart';
+import '../../../registrations/controller/reg_controller.dart';
 import '../../../registrations/controller/upload_photos_controller.dart';
+import '../../../registrations/view/widget/max_photo_bottom_sheet.dart';
 
 class UploadPhotosScreen extends StatelessWidget {
   // const UploadPhotos({super.key});
 
   final UploadPhotosController controller = Get.put(UploadPhotosController());
+  final RegController regController = Get.put(RegController());
 
   @override
   Widget build(BuildContext context) {
@@ -102,8 +108,13 @@ class UploadPhotosScreen extends StatelessWidget {
                         CustomElevatedButton(
                           text: 'Upload Photos',
                           onPressed: () {
-                            // Navigator.pop(context);
-                            context.push(AppRoutes.HOBBIES_SCREEN);
+                            regController.imageList = controller.selectedImagesList;
+                            // log("----------------Image List: ${controller.selectedImagesList.length}");
+                            if(controller.imageList.first.value != null && controller.selectedImagesList.length <=2){
+                              context.push(AppRoutes.HOBBIES_SCREEN);
+                            }else{
+                              maxPhotoBottomSheet(context);
+                            }
                             },
                         ),
                         SizedBox(height: height * 0.1),
@@ -180,7 +191,6 @@ class UploadPhotosScreen extends StatelessWidget {
   //   );
   // }
 
-
   Widget CustomePhotoContainerWithImage(double height, double width, int index) {
     return Container(
       decoration: BoxDecoration(
@@ -227,7 +237,6 @@ class UploadPhotosScreen extends StatelessWidget {
     );
   }
 
-
   Widget ChoosePhotoTile(double height, double width) {
     return Container(
       decoration: BoxDecoration(
@@ -255,6 +264,7 @@ class UploadPhotosScreen extends StatelessWidget {
       ),
     );
   }
+
 }
 
 class UploadGuidelines extends StatelessWidget {

@@ -74,8 +74,6 @@ class SignInController extends GetxController {
     }
   }
 
-
-
   // Updated googleSignInRequest method
   Future<void> googleSignInRequest(BuildContext context) async {
     try {
