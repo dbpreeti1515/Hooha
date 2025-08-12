@@ -4,6 +4,7 @@ import 'package:hooha/utils/constants/app_images.dart';
 import 'package:swipe_cards/swipe_cards.dart';
 
 import '../model/dummy_user.dart';
+import '../repo/home_repo.dart';
 
 class HomeController extends GetxController {
   /// PageController for the Profile Images
@@ -11,6 +12,8 @@ class HomeController extends GetxController {
   late MatchEngine matchEngine;
 
   Rx<int> currentIndex = 0.obs;
+  RxList<MatchedUser> matchedUsers = <MatchedUser>[].obs;
+  RxBool isLoading = true.obs; // Observable loading state
 
   /// Update the current page index
   void updatePage(int index) {
@@ -30,15 +33,75 @@ class HomeController extends GetxController {
     imageController.previousPage(
         duration: const Duration(milliseconds: 500), curve: Curves.ease);
   }
+  // Repository instance
+  HomeRepo homeRepo = HomeRepo();
+
+// Fetch matched profiles from the API
+  // Fetch matched profiles from the API
+  // Fetch matched profiles from the API
+  Future<void> fetchMatchedProfiles() async {
+    try {
+      // Set isLoading to true when starting to fetch data
+      isLoading.value = true;
+
+      // Call the matchedProfile function from HomeRepo to get the matched profiles
+      final response = await homeRepo.matchedProfile();
+
+      // Assuming the response contains a "data" field with the matched users
+      if (response['status'] == true) {
+        // Parse the matched users
+        List<dynamic> data = response['data'];
+        if (data.isEmpty) {
+          print("No matched profiles found.");
+          return; // Exit if no matched profiles are found
+        }
+        if (data != null) {
+          print("Matched profiles fetched successfully. Total: ${data.length}");
+        } else {
+          print("No matched profiles found in the response.");
+          return; // Exit if no matched profiles are found
+        }
+
+        // Convert the raw data into MatchedUser objects
+        matchedUsers.value = data
+            .map((userJson) => MatchedUser.fromJson(userJson))
+            .toList();
+
+        // Populate the swipeItems list with MatchedUser data
+        swipeItems.clear(); // Clear any old swipe items if necessary
+        swipeItems.addAll(
+          matchedUsers.map((user) => SwipeItem(
+            content: user,
+            likeAction: () => print("Liked ${user.name}"),
+            nopeAction: () => print("Nope ${user.name}"),
+          )),
+        );
+
+        // Initialize the matchEngine after swipeItems is populated
+        matchEngine = MatchEngine(swipeItems: swipeItems);
+        update(); // Trigger UI update
+      } else {
+        print("No matched profiles found.");
+        // You can handle the case where no matched profiles were found
+      }
+    } catch (e) {
+      print("Error fetching matched profiles: $e");
+      // Handle the error (show a message or retry)
+    } finally {
+      // Set isLoading to false when the data is fetched
+      isLoading.value = false;
+    }
+  }
+  // final users= MatchedUser.fromJson(userJson).obs;
 
   final users = <DummyUser>[
     DummyUser(
-      name: 'Dawn Howell',
-      age: 23,
-      image: AppImages.dummyUserOne,
-      zodiacIcon: AppImages.ariesIcon),
+        name: 'Dawn Ho',
+        age: 23,
+        image: AppImages.dummyUserOne,
+        zodiacIcon: AppImages.ariesIcon),
     DummyUser(
-        name: 'Emma Watson',
+        name: 'Emma Won',
         age: 25,
         image: AppImages.dummyUserThree,
         zodiacIcon: AppImages.cancerIcon),
@@ -54,15 +117,9 @@ class HomeController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    fetchMatchedProfiles();
 
-    swipeItems.addAll(
-      users.map((user) => SwipeItem(
-            content: user,
-            likeAction: () => print("Liked ${user.name}"),
-            nopeAction: () => print("Nope ${user.name}"),
-          )),
-    );
 
-    matchEngine = MatchEngine(swipeItems: swipeItems);
+
   }
 }

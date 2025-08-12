@@ -6,14 +6,18 @@ import '../../../utils/constants/app_colors.dart';
 import '../../../utils/constants/app_images.dart';
 import '../../../utils/customTexts/my_sf_text.dart';
 import '../controller/home_controller.dart';
+import '../model/dummy_user.dart';
 import '../widgets/my_icon_button.dart';
 
 class UserDetailScreen extends StatelessWidget {
+  final MatchedUser user;
+
   final HomeController controller = Get.put(HomeController());
-  UserDetailScreen({super.key});
+  UserDetailScreen({super.key,required this.user});
 
   @override
   Widget build(BuildContext context) {
+    // final MatchedUser user = state.extra as MatchedUser;
     var height = MediaQuery.sizeOf(context).height;
     var width = MediaQuery.sizeOf(context).width;
 
@@ -31,11 +35,11 @@ class UserDetailScreen extends StatelessWidget {
                 height: height * 0.7,
                 child: PageView.builder(
                   controller: controller.imageController,
-                  itemCount: controller.users.length,
+                  itemCount: user.profilePicture.length,
                   onPageChanged: controller.updatePage,
                   itemBuilder: (_, index) {
-                    return Image.asset(
-                      controller.users[index].image,
+                    return Image.network(
+                      user.profilePicture,
                       fit: BoxFit.cover,
                       width: width,
                       height: height * 0.7,
@@ -159,7 +163,8 @@ class UserDetailScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           MySFText(
-                            text: 'Dawn Howell',
+                            text: user.name,
+                            fontWeight: FontWeight.w600,
                             color: AppColors.white,
                             fontSize: width * 0.062,
                           ),
@@ -169,9 +174,9 @@ class UserDetailScreen extends StatelessWidget {
                             runSpacing: height * 0.01,
                             children: [
                               TileWidget(
-                                  iconImg: AppImages.signAries, text: 'Aries'),
+                                  iconImg: AppImages.signAries, text: user.zodiacSign),
                               TileWidget(
-                                  iconImg: AppImages.balloonIcon, text: '23'),
+                                  iconImg: AppImages.balloonIcon, text: user.age.toString()),
                               TileWidget(
                                   iconImg: AppImages.femaleIcon,
                                   text: 'Female'),

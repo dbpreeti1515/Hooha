@@ -7,7 +7,7 @@ import '../model/dummy_user.dart';
 class UserCard extends StatelessWidget {
   final double height;
   final double width;
-  final DummyUser user;
+  final MatchedUser user;
   final bool? isLike;
 
   const UserCard({
@@ -62,8 +62,8 @@ class UserCard extends StatelessWidget {
               ),
               child: Stack(
                 children: [
-                  Image.asset(
-                    user.image,
+                  Image.network(
+                    user.profilePicture,
                     fit: BoxFit.cover,
                     height: double.infinity,
                     width: double.infinity,
@@ -100,7 +100,7 @@ class UserCard extends StatelessWidget {
                           ),
                           const SizedBox(height: 4),
                           SvgPicture.asset(
-                            user.zodiacIcon,
+                            user.zodiacSign,
                           ),
                         ],
                       ),

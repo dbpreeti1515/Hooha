@@ -3,8 +3,9 @@ import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/onboarding/view/screen/onboarding.dart';
 import 'package:hooha/routes/app_pages.dart';
 import 'package:video_player/video_player.dart';
-
+import '../../../../data/datasources/local/storage_utility.dart';
 import '../../../../data/datasources/local/user_prefrence.dart';
+
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -21,7 +22,6 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
   late AnimationController _largeTextController;
   late AnimationController _smallTextController;
   late bool _showSecondImage; // Flag to control the image display
-
   late Animation<double> _logoRotation;
   late Animation<double> _logoOpacity;
   late Animation<double> _largeTextOpacity;
@@ -32,7 +32,7 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
   @override
   void initState() {
     super.initState();
-    _showSecondImage = false; // Initially show the first image
+    _showSecondImage = false; // Initially show the first image// Initialize storage
     _controller = VideoPlayerController.asset('assets/video/cosmos.mp4')
       ..initialize().then((_) {
         setState(() {});

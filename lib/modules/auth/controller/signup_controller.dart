@@ -68,7 +68,9 @@ class SignUpController extends GetxController {
       final response = await authRepo.signup(body);
 
       if(response != null && response['status']==true){
-        // setUser(newUser: User.fromJson(response['data'])); //  Set User Data
+        // setUser(newUser: User.fromJson(response['data'])); //
+        // Set User Data
+        print("***********  Signup Api response ${response}");
         await prefs.setToken(response['data']['token']); // Save Token
         await prefs.setUserId(response['data']['id']); //  Store User ID
         await prefs.setIsLoggedIn(true);

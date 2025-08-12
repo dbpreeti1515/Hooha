@@ -24,7 +24,17 @@ class _HomeScreenState extends State<HomeScreen> {
     var width = MediaQuery.sizeOf(context).width;
 
     return Scaffold(
-      body: Center(
+      body:  Obx(() {
+      if (homeController.isLoading.value) {
+        // Show loader while data is loading
+        return Center(
+          child: CircularProgressIndicator(),
+        );
+      }
+
+      return
+
+        Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
@@ -40,10 +50,12 @@ class _HomeScreenState extends State<HomeScreen> {
                   SwipeCards(
                     matchEngine: homeController.matchEngine,
                     itemBuilder: (context, index) {
-                      final user = homeController.users[index];
+                      final user = homeController.matchedUsers[index];
                       return GestureDetector(
                         onTap: () {
-                          context.push(AppRoutes.USER_DETAIL_SCREEN);
+                          context.push(AppRoutes.USER_DETAIL_SCREEN,
+                            extra:  user.toJson(),
+                          );
                         },
                         child: UserCard(
                           height: height,
@@ -86,7 +98,9 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ],
         ),
-      ),
+      );
+      }),
     );
+
   }
 }
