@@ -9,6 +9,10 @@ class AppUrls {
   static Uri forgotPassword = setUrls("/api/auth/forgot-password");
   static Uri verifyOtp = setUrls("/api/auth/verify-otp");
   static Uri resetPassword = setUrls("/api/auth/reset-password");
+  static Uri socialLogin = setUrls("/api/auth/social-login");
+
+
+  static Uri dobApi = setUrls("/api/profile/add-dob");
 
   //dummy
 

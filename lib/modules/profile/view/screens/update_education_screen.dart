@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:hooha/modules/registrations/controller/reg_controller.dart';
 import 'package:hooha/utils/common/custom_app_bar.dart';
 import 'package:hooha/utils/common/custom_elevated_button.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
@@ -11,7 +12,6 @@ import '../../../../utils/constants/app_svg.dart';
 import '../../../../utils/customTexts/my_text.dart';
 import '../../controller/update_hobbies_controller.dart';
 import '../../../registrations/view/widget/custom_wrap_clips.dart';
-import '../../../registrations/controller/bio_ed_job_controller.dart';
 import '../../../registrations/view/widget/custom_dropdown_widget.dart';
 
 class UpdateEducationScreen extends StatelessWidget {
@@ -22,17 +22,8 @@ class UpdateEducationScreen extends StatelessWidget {
     var height = MediaQuery.of(context).size.height;
     var width = MediaQuery.of(context).size.width;
 
-    final EducationLevelController controller = Get.put(EducationLevelController());
+    final RegController controller = Get.put(RegController());
 
-    String selectedEducationLevel = "College/High School";
-
-    List<String> educationLevels = [
-      "College/High School",
-      "Bachelors",
-      "Masters",
-      "Ph.D.",
-      "Others"
-    ];
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -70,7 +61,7 @@ class UpdateEducationScreen extends StatelessWidget {
             ),
             SizedBox(height: AppSizer.vertical2),
             CustomWrapClip(
-              items: educationLevels,
+              items: controller.educationLevels,
               controller: controller,
             ),
 

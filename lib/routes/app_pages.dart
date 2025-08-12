@@ -34,7 +34,6 @@ import '../modules/profile/view/screens/update_education_screen.dart';
 import '../modules/profile/view/screens/update_hobbies_screen.dart';
 import '../modules/registrations/view/screen/dob_screen.dart';
 import '../modules/registrations/view/screen/looking_for_partner.dart';
-
 part 'app_routes.dart';
 
 class AppGoRouter {
@@ -43,7 +42,8 @@ class AppGoRouter {
     routes: [
       // _createRoute('/', TestingScreen()),
       // _createRoute('/', DashboardView()),
-      _createRoute('/', SplashScreen()),
+      // _createRoute('/', DateOfBirthScreen()),
+      _createRoute('/', UploadPhotosScreen()),
 
       // _createRoute('/', SubscriptionScreen()),
 
@@ -84,7 +84,6 @@ class AppGoRouter {
       _createRoute(AppRoutes.NOTIFICATION_SETTTING_SCREEN, NotificationSettingScreen()),
       _createRoute(AppRoutes.SETTING_SCREEN, SettingsScreen()),
       _createRoute(AppRoutes.TESTING_SCREEN, TestingScreen()),
-
 
       // _createRoute(AppRoutes., SignInScreen()),
 

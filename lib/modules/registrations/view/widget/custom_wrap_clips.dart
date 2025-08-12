@@ -1,16 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:hooha/modules/registrations/controller/hobbies_controller.dart';
+import 'package:hooha/modules/registrations/controller/reg_controller.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 
-import '../../controller/bio_ed_job_controller.dart'; // Assuming AppSizer is defined
-
-
 Widget CustomWrapClip({
   required List<String> items,
-  required EducationLevelController controller,
+  required RegController controller,
 }) {
   return Wrap(
     spacing: AppSizer.horizontal10, // Horizontal space between items

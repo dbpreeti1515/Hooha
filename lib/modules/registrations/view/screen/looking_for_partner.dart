@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooha/modules/registrations/controller/reg_controller.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
@@ -15,22 +16,13 @@ import '../widget/custom_floating_action_button.dart';
 import '../widget/custom_gender_checkbox.dart'; // Assuming MySFText is defined
 
 class LookingForPartner extends StatelessWidget {
-  final GenderController genderController = Get.put(GenderController());
+  final RegController  regController = Get.put(RegController());
 
   @override
   Widget build(BuildContext context) {
-    // Controllers for min and max age
-    double minAge = 18;
-    double maxAge = 100;
+
     var height = MediaQuery.of(context).size.height;
     var width = MediaQuery.of(context).size.width;
-
-    // Controllers for min and max age
-    TextEditingController minController = TextEditingController(text: minAge.toString());
-    TextEditingController maxController = TextEditingController(text: maxAge.toString());
-
-    Rx<RangeValues> rangeValues = Rx<RangeValues>(RangeValues(minAge, maxAge));
-
     return Scaffold(
       backgroundColor: Color(0xFF0B022C),
       body: SingleChildScrollView(
@@ -83,20 +75,20 @@ class LookingForPartner extends StatelessWidget {
                 children: [
                   CustomGenderCheckbox(
                     label: "Male",
-                    selected: genderController.maleSelected,
-                    onTap: () => genderController.selectGender('Male'),
+                    selected:  regController.maleSelected,
+                    onTap: () =>  regController.selectGender('Male'),
                   ),
                   SizedBox(width: AppSizer.horizontal20),
                   CustomGenderCheckbox(
                     label: "Female",
-                    selected: genderController.femaleSelected,
-                    onTap: () => genderController.selectGender('Female'),
+                    selected:  regController.femaleSelected,
+                    onTap: () =>  regController.selectGender('Female'),
                   ),
                   SizedBox(width: AppSizer.horizontal20),
                   CustomGenderCheckbox(
                     label: "Others",
-                    selected: genderController.othersSelected,
-                    onTap: () => genderController.selectGender('Others'),
+                    selected:  regController.othersSelected,
+                    onTap: () =>  regController.selectGender('Others'),
                   ),
                 ],
               ),
@@ -111,28 +103,25 @@ class LookingForPartner extends StatelessWidget {
               // Age Range Slider
               buildRangeSection(
                 context,
-                rangeValues,
-                minController,
-                maxController,
+                regController.rangeValues,
+                 regController.minController,
+                 regController.maxController,
                 unit: "yrs",
                 minRange: 18,
-                maxRange: 100,
+                maxRange: 99,
               ),
               SizedBox(height: AppSizer.vertical30), // Space before the button
-
-
             ],
           ),
         ),
       ),
         floatingActionButton: CustomFloatingActionButton(
           onPressed: () {
-            context.push(AppRoutes.UPLOAD_PHOTOS_SCREEN);
+            regController.checkPartenerPrefAndNavigate(context);
           },
           padding:  EdgeInsets.symmetric(vertical: height*0.061, horizontal: width*0.05),
           size: 40, context: context, // Optional icon size
         )
-
     );
   }
 }

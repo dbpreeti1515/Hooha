@@ -163,6 +163,8 @@
 //   }
 // }
 
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -364,7 +366,8 @@ class _SignInScreenState extends State<SignInScreen> {
                         children: [
                           GestureDetector(
                             onTap: () {
-                              // Handle Google sign-in
+                              log("************ Google sign-in clicked");
+                              signInController.googleSignInRequest(context);
                             },
                             child: SvgPicture.asset(
                               'assets/svgs/ic_google.svg', // Google icon path

@@ -3,8 +3,9 @@ import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/onboarding/view/screen/onboarding.dart';
 import 'package:hooha/routes/app_pages.dart';
 import 'package:video_player/video_player.dart';
-
 import '../../../../data/datasources/local/storage_utility.dart';
+import '../../../../data/datasources/local/user_prefrence.dart';
+
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -89,25 +90,36 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
       Future.delayed(Duration(seconds: 2), () {
         setState(() {
           _isSecondLargeTextVisible =
-              true; // Make the second large text visible after 2 seconds
+          true; // Make the second large text visible after 2 seconds
         });
       });
     });
 
-    // Delay to navigate to the next screen after all animations
-    Future.delayed(Duration(seconds: 6), () {
-      // Ensure this delay is after all animations
-      // Navigator.pushReplacement(
-      //   context,
-      //   MaterialPageRoute(
-      //     builder: (context) => OnboardingScreen(),
-      //   ), // Replace with your next screen
-      // );
 
-      context.push(AppRoutes.ONBOARDING_SCREEN);
+    Future.delayed(const Duration(seconds: 6), () {
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
+        if (context.mounted) {
+          final prefs = UserPreferences();
+          bool isFirstTime = await prefs.getIsFirstTime();
 
+          print('---------------isFirstTime---$isFirstTime');
+
+          if (isFirstTime) {
+            context.go(AppRoutes.ONBOARDING_SCREEN);
+            await prefs.setIsFirstTimeFalse();
+          } else {
+            bool isLoggedIn = await prefs.getIsLoggedIn();
+            if (isLoggedIn) {
+              context.go(AppRoutes.DASHBOARD_VIEW);
+            } else {
+              context.go(AppRoutes.SIGNIN_SCREEN);
+            }
+          }
+        }
+      });
     });
-  }
+
+      }
 
   @override
   void dispose() {
@@ -131,16 +143,16 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
             height: h,
             width: w,
             child:
-                _controller.value.isInitialized
-                    ? FittedBox(
-                      fit: BoxFit.cover,
-                      child: SizedBox(
-                        height: _controller.value.size.height,
-                        width: _controller.value.size.width,
-                        child: VideoPlayer(_controller),
-                      ),
-                    )
-                    : Container(),
+            _controller.value.isInitialized
+                ? FittedBox(
+              fit: BoxFit.cover,
+              child: SizedBox(
+                height: _controller.value.size.height,
+                width: _controller.value.size.width,
+                child: VideoPlayer(_controller),
+              ),
+            )
+                : Container(),
           ),
           // Logo animation on top of the video
           Positioned(
@@ -170,7 +182,7 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
             left: w * 0.2, // Adjust the left position as needed
             child: AnimatedBuilder(
               animation:
-                  _logoController, // This will animate when logo finishes
+              _logoController, // This will animate when logo finishes
               builder: (context, child) {
                 return Image.asset(
                   _showSecondImage
@@ -206,5 +218,3 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
     );
   }
 }
-
-
