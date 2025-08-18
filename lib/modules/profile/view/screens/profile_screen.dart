@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooha/modules/home/controller/current_user_controller.dart';
 import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
 
@@ -9,12 +11,16 @@ import '../../../../utils/constants/app_images.dart';
 import '../../../../utils/customTexts/my_sf_text.dart';
 
 class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key});
+  ProfileScreen({super.key});
+
+  final CurrentUserController currentUserController = Get.find();
 
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
+
+    var user = currentUserController.userModel.value;
 
     return Center(
       child: Column(
@@ -28,6 +34,7 @@ class ProfileScreen extends StatelessWidget {
                 CircleAvatar(
                   radius: width * 0.14,
                   backgroundImage: AssetImage(AppImages.dummyProfile),
+                  // backgroundImage: NetworkImage(user?.profilePicture ?? "https://img.freepik.com/free-vector/isolated-young-handsome-man-different-poses-white-background-illustration_632498-859.jpg"),
                 ),
                 Positioned(
                   bottom: 2,
@@ -50,7 +57,7 @@ class ProfileScreen extends StatelessWidget {
 
           /// Name
           MySFText(
-            text: 'Jason Carter',
+            text: user?.name ?? 'User',
             fontWeight: FontWeight.w600,
             fontSize: width * 0.05,
             color: Colors.white,
@@ -65,7 +72,7 @@ class ProfileScreen extends StatelessWidget {
               SvgPicture.asset(AppImages.balloonIcon), //
               SizedBox(width: width * 0.015),
               MySFText(
-                text: '06/02/1990',
+                text: user?.dob ?? "no data",
                 color: Colors.white,
                 fontSize: width * 0.034,
               ),
@@ -81,7 +88,7 @@ class ProfileScreen extends StatelessWidget {
               SvgPicture.asset(AppImages.signAries),
               SizedBox(width: width * 0.015),
               MySFText(
-                text: 'Gemini',
+                text: user?.zodiacSign ?? "no data",
                 color: Colors.white,
                 fontSize: width * 0.034,
               ),

@@ -53,7 +53,7 @@ Widget CustomWrapClip({
 
 Widget CustomWrapClipHobbies({
   required List<String> items,
-  required HobbiesController controller,
+  required RegController controller,
 }) {
   return Wrap(
     spacing: AppSizer.horizontal10, // Horizontal space between items

@@ -20,7 +20,6 @@ class BioEdJobScreen extends StatelessWidget {
    BioEdJobScreen({super.key});
 
   final RegController controller = Get.put(RegController());
-
    //form key
    final formKey = GlobalKey<FormState>();
 
@@ -127,6 +126,8 @@ class BioEdJobScreen extends StatelessWidget {
     );
   }
 }
+
+
 
 class EducationLevelSelection extends StatelessWidget {
   final RegController controller = Get.put(RegController());

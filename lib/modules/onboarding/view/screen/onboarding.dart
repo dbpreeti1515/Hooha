@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooha/utils/constants/app_sizer.dart';
+import 'package:hooha/utils/customTexts/my_sf_text.dart';
+import 'package:hooha/utils/customTexts/my_text.dart';
 
 import '../../../../routes/app_pages.dart';
 
@@ -16,23 +19,26 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     {
       'image': 'assets/images/ob.png',
       'title': 'Discover Your Cosmic Match',
-      'description': 'Dive into a universe of astrology and connection. Your perfect match is written in the stars.'
+      'description':  'Dive into a universe of astrology and connection. Your perfect match is written in the stars.'
     },
     {
       'image': 'assets/images/ob2.png',
       'title': 'Personalized Horoscope',
-      'description': 'Receive daily astrological insights tailored just for you.'
+      'description':
+          'Receive daily astrological insights tailored just for you.'
     },
     {
       'image': 'assets/images/ob3.png',
       'title': 'Find Meaningful Connections',
-      'description': 'Let the stars guide you to deeper and more meaningful relationships.'
+      'description':
+          'Let the stars guide you to deeper and more meaningful relationships.'
     },
   ];
 
   void _nextPage() {
     if (_currentPage < onboardingData.length - 1) {
-      _pageController.nextPage(duration: Duration(milliseconds: 300), curve: Curves.easeInOut);
+      _pageController.nextPage(
+          duration: Duration(milliseconds: 300), curve: Curves.easeInOut);
     } else {
       _goToHome();
     }
@@ -40,7 +46,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   void _goToHome() {
     // Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => HomeScreen()));
-    context.push(AppRoutes.SIGNIN_SCREEN);
+    context.push(AppRoutes.SIGNUP_SCREEN);
   }
 
   @override
@@ -65,11 +71,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     children: [
                       // Image container with height restriction
                       Container(
-                        height: MediaQuery.of(context).size.height * 0.7, // Set the height of the image to 70% of screen height
+                        height: MediaQuery.of(context).size.height *
+                            0.7, // Set the height of the image to 70% of screen height
                         decoration: BoxDecoration(
                           image: DecorationImage(
                             image: AssetImage(onboardingData[index]['image']!),
-                            fit: BoxFit.cover,  // Use cover to make sure the image fills the container
+                            fit: BoxFit
+                                .cover, // Use cover to make sure the image fills the container
                           ),
                         ),
                       ),
@@ -93,29 +101,30 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     child: Container(
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
-                          colors: [Colors.black.withOpacity(0.2), Colors.black.withOpacity(0.9)],
+                          colors: [
+                            Colors.black.withOpacity(0.2),
+                            Colors.black.withOpacity(0.9)
+                          ],
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
                         ),
                       ),
-                      padding: EdgeInsets.symmetric(horizontal: 24, vertical: 40),
+                      padding:
+                          EdgeInsets.symmetric(horizontal: 24, vertical: 40),
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          // Spacer(),
-                          Text(
-                            onboardingData[index]['title']!,
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 20,
-                              fontWeight: FontWeight.bold,
-                            ),
+                          MyMarkoOneText(
+                            text: onboardingData[index]['title']!,
+                            color: Colors.white,
+                            fontSize: AppSizer.fontSize20,
+                            fontWeight: FontWeight.w500,
                           ),
                           SizedBox(height: 12),
-                          Text(
-                            onboardingData[index]['description']!,
-                            style: TextStyle(color: Colors.white70, fontSize: 14),
-                          ),
+                          MySFText(
+                              text: onboardingData[index]['description']!,
+                              color: Colors.white,
+                              fontSize: AppSizer.fontSize14),
                           SizedBox(height: 24),
                           Align(
                             alignment: Alignment.bottomRight,
@@ -123,14 +132,17 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: Colors.white,
                                 foregroundColor: Colors.black,
-                                padding: EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 24, vertical: 12),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(30),
                                 ),
                               ),
                               onPressed: _nextPage,
                               child: Text(
-                                _currentPage == onboardingData.length - 1 ? "Get Started" : "Next",
+                                _currentPage == onboardingData.length - 1
+                                    ? "Get Started"
+                                    : "Next",
                               ),
                             ),
                           ),
@@ -141,8 +153,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 ],
               );
             },
-          )
-          ,
+          ),
         ],
       ),
     );
