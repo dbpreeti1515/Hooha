@@ -1,17 +1,12 @@
-
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
-import 'package:hooha/utils/constants/app_svg.dart';
 
 import '../../../../utils/constants/app_colors.dart';
 import '../../../../utils/constants/app_sizer.dart';
 import '../../../../utils/customTexts/my_sf_text.dart';
-import '../../../registrations/controller/hobbies_controller.dart';
 import '../../controller/update_hobbies_controller.dart';
 
-Widget CustomUpdateHobiesClip({
+Widget customUpdateHobiesClip({
   required Map<String, List<String>> items,
   required UpdateHobbiesController controller,
 }) {
@@ -21,24 +16,24 @@ Widget CustomUpdateHobiesClip({
     children: items['title']!.map((item) {
       int index = items['title']!.indexOf(item);
       return Obx(() {
-        bool isSelected = controller.selectedHobbies.contains(item); // Check if the hobby is selected
+        bool isSelected = controller.selectedHobbies
+            .contains(item); // Check if the hobby is selected
         return GestureDetector(
           onTap: () => controller.toggleHobby(item), // Toggle the selection
           child: Padding(
             padding: EdgeInsets.symmetric(
-                horizontal: AppSizer.width * 0.021, vertical: AppSizer.height * 0.0091),
+                horizontal: AppSizer.width * 0.021,
+                vertical: AppSizer.height * 0.0091),
             child: CustomPaint(
               painter: BorderPainter(isSelected: isSelected),
               child: Container(
                 padding: EdgeInsets.symmetric(
-                    horizontal: AppSizer.width * 0.04, vertical: AppSizer.height * 0.01),
+                    horizontal: AppSizer.width * 0.04,
+                    vertical: AppSizer.height * 0.01),
                 decoration: BoxDecoration(
                     color: isSelected ? Color(0xff231B41) : Colors.transparent,
                     borderRadius: BorderRadius.circular(15),
-                    border: Border.all(
-                        width: 1
-                    )
-                ),
+                    border: Border.all(width: 1)),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -52,11 +47,14 @@ Widget CustomUpdateHobiesClip({
                         MySFText(
                           text: item,
                           color: AppColors.white,
-                          fontSize: AppSizer.fontSize14, // Dynamically adjusting font size
+                          fontSize: AppSizer
+                              .fontSize14, // Dynamically adjusting font size
                         ),
                         SizedBox(width: AppSizer.width * 0.02),
                         Icon(
-                          isSelected ? Icons.dangerous_outlined : Icons.add, // The plus icon
+                          isSelected
+                              ? Icons.dangerous_outlined
+                              : Icons.add, // The plus icon
                           color: AppColors.white,
                           size: 18, // Adjusting icon size based on font size
                         ),
@@ -101,7 +99,8 @@ class BorderPainter extends CustomPainter {
 
     // Draw the border
     canvas.drawRRect(
-      RRect.fromRectAndRadius(Rect.fromLTWH(0, 0, size.width, size.height), Radius.circular(15)),
+      RRect.fromRectAndRadius(
+          Rect.fromLTWH(0, 0, size.width, size.height), Radius.circular(15)),
       paint,
     );
   }

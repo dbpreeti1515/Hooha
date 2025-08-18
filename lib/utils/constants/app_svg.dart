@@ -13,7 +13,8 @@ class AppSvg {
   //auth
   static const String ic_eye_opened = "assets/svgs/ic_eye_opened.svg";
   static const String ic_eye_closed = "assets/svgs/ic_eye_closed.svg";
-  static const String ic_create_pass_lock = "assets/svgs/ic_create_pass.svg.svg";
+  static const String ic_create_pass_lock =
+      "assets/svgs/ic_create_pass.svg.svg";
   static const String ic_correct = "assets/svgs/ic_correct.svg";
 
   //registartions
@@ -23,10 +24,13 @@ class AppSvg {
   static const String ic_camera = "assets/svgs/ic_camera.svg";
   static const String ic_video_games = "assets/svgs/ic_video_games.svg";
 
-
   //icons
   static const String email = "assets/icons/email.svg";
   static const String password = "assets/icons/password.svg";
   static const String notifications = "assets/icons/notifications.svg";
 
+  // Prashant
+  static const String basic = "assets/svgs/basic.svg";
+  static const String likes = "assets/svgs/likes.svg";
+  static const String zodiac = "assets/svgs/zodiac.svg";
 }

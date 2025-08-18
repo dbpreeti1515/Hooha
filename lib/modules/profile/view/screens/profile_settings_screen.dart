@@ -28,9 +28,7 @@ class ProfileDetailsScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: CustomAppBar(
-          title: "Profile Setting",
-          isBackIcon: true,
-          context: context),
+          title: "Profile Setting", isBackIcon: true, context: context),
       body: Center(
         child: SizedBox(
           width: width * 0.95,
@@ -38,12 +36,10 @@ class ProfileDetailsScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-
               Expanded(
                 child: SingleChildScrollView(
-                  child: Obx(
-                    () { controller
-                        .imageList[0].value;
+                  child: Obx(() {
+                    controller.imageList[0].value;
                     return Column(
                       mainAxisAlignment: MainAxisAlignment.start,
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -62,9 +58,8 @@ class ProfileDetailsScreen extends StatelessWidget {
                           width: width * 0.35,
                           decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(width * 0.1),
-                              color: AppColors.primary
-                          ),
-                          child :  Center(
+                              color: AppColors.primary),
+                          child: Center(
                             child: MySFText(
                               text: "Add Up to 9 Photos",
                               fontSize: AppSizer.fontSize13,
@@ -82,7 +77,7 @@ class ProfileDetailsScreen extends StatelessWidget {
                             physics: NeverScrollableScrollPhysics(),
                             itemCount: 9,
                             gridDelegate:
-                            SliverGridDelegateWithFixedCrossAxisCount(
+                                SliverGridDelegateWithFixedCrossAxisCount(
                               childAspectRatio: width * 0.0017,
                               crossAxisSpacing: width * 0.05,
                               mainAxisSpacing: width * 0.05,
@@ -94,84 +89,87 @@ class ProfileDetailsScreen extends StatelessWidget {
                                     controller.pickMultipleImages();
                                   },
                                   child: Obx(
-                                        () => controller
-                                        .imageList[index].value !=
-                                        null
+                                    () => controller.imageList[index].value !=
+                                            null
                                         ? CustomePhotoContainerWithImage(
-                                        height, width, index)
-                                        : CustomePhotoContainer(
-                                        height, width),
+                                            height, width, index)
+                                        : CustomePhotoContainer(height, width),
                                   )
-                                // CustomePhotoContainer(height, width)
-                              );
+                                  // CustomePhotoContainer(height, width)
+                                  );
                             },
                           ),
                         ),
                         SizedBox(height: height * 0.04),
-                        CustomTextFieldWithNavigation(
+                        customTextFieldWithNavigation(
                           title: "Personal Details",
                           subtitle: "Jason Carter",
                           context: context,
                           navigateToScreen: AppRoutes.PERSONAL_DETAIL_SCREEN,
-                          onTap: () => context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
+                          onTap: () =>
+                              context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
                         ),
 
-                        CustomTextFieldWithNavigation(
-                          title: "Bio",
-                          subtitle: "Adventure-Seeker, Foodie, & Gym-Goer. Love...",
-                          context: context,
-                          navigateToScreen: AppRoutes.UPDATE_BIO_SCREEN,
-                          onTap: () => (){context.push(AppRoutes.UPDATE_BIO_SCREEN);}
-                        ),
+                        customTextFieldWithNavigation(
+                            title: "Bio",
+                            subtitle:
+                                "Adventure-Seeker, Foodie, & Gym-Goer. Love...",
+                            context: context,
+                            navigateToScreen: AppRoutes.UPDATE_BIO_SCREEN,
+                            onTap: () => () {
+                                  context.push(AppRoutes.UPDATE_BIO_SCREEN);
+                                }),
 
-                        CustomTextFieldWithNavigation(
+                        customTextFieldWithNavigation(
                           title: "Job",
-                          subtitle: "Marketing Specialist at a tech startup. I wor...",
+                          subtitle:
+                              "Marketing Specialist at a tech startup. I wor...",
                           context: context,
                           navigateToScreen: AppRoutes.UPDATE_JOB_SCREEN,
-                          onTap: () => context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
+                          onTap: () =>
+                              context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
                         ),
 
-                        CustomTextFieldWithNavigation(
+                        customTextFieldWithNavigation(
                           title: "Hobbies",
                           subtitle: "Card Games, Drawing, Yoga",
                           context: context,
                           navigateToScreen: AppRoutes.UPDATE_HOBBIES_SCREEN,
-                          onTap: () => context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
+                          onTap: () =>
+                              context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
                         ),
 
-                        CustomTextFieldWithNavigation(
+                        customTextFieldWithNavigation(
                           title: "Gender",
                           subtitle: "Male",
                           context: context,
                           navigateToScreen: AppRoutes.UPDATE__GENDER_SCREEN,
-                          onTap: () => context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
+                          onTap: () =>
+                              context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
                         ),
 
-                        CustomTextFieldWithNavigation(
+                        customTextFieldWithNavigation(
                           title: "Education Level",
                           subtitle: "College/university",
                           context: context,
                           navigateToScreen: AppRoutes.UPDATE_EDUCATION_SCREEN,
-                          onTap: () => context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
+                          onTap: () =>
+                              context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
                         ),
 
-                        CustomTextFieldWithNavigation(
+                        customTextFieldWithNavigation(
                           title: "Date of Birth",
                           subtitle: "06/02/1990",
                           context: context,
                           navigateToScreen: AppRoutes.UPDATE_DOB_SCREEN,
-                          onTap: () => context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
+                          onTap: () =>
+                              context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
                         ),
-
 
                         SizedBox(height: height * 0.01),
                       ],
                     );
-
-
-  }
-                  ),
+                  }),
                 ),
               ),
             ],
@@ -196,8 +194,6 @@ class ProfileDetailsScreen extends StatelessWidget {
       ),
     );
   }
-
-
 
   Widget CustomePhotoContainerWithImage(
       double height, double width, int index) {
@@ -340,5 +336,3 @@ class UploadGuidelines extends StatelessWidget {
     );
   }
 }
-
-

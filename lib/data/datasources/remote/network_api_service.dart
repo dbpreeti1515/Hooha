@@ -5,10 +5,8 @@ import 'dart:io';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
-import '../../../routes/app_pages.dart';
 import '../../../utils/constants/app_sizer.dart';
 import '../../../utils/constants/enum.dart';
 import '../local/user_prefrence.dart';
@@ -150,8 +148,8 @@ class NetworkApiServices {
     required Uri url,
     required HttpMethod method,
     MapSS? body,
-    required Map<String,
-        List<XFile>>? files, // now supports multiple files per field
+    required Map<String, List<XFile>>?
+        files, // now supports multiple files per field
     bool includeHeaders = true,
     List<String>? values,
   }) async {
@@ -168,7 +166,6 @@ class NetworkApiServices {
       if (values != null && values.isNotEmpty) {
         // Option 1: Send as comma-separated string
         // request.fields['hobbies'] = hobbies.join(',');
-
 
         // Option 2: If API expects array notation, uncomment below and comment above
         for (int i = 0; i < values.length; i++) {
@@ -198,9 +195,7 @@ class NetworkApiServices {
               entry.key,
               fileStream,
               fileLength,
-              filename: file.path
-                  .split('/')
-                  .last,
+              filename: file.path.split('/').last,
             );
             request.files.add(multipartFile);
           }
@@ -225,13 +220,13 @@ class NetworkApiServices {
       print("🛒🛒 FILES ATTACHED:");
       request.files.forEach((file) {
         print(
-            "   File field: ${file.field}, Name: ${file.filename}, Size: ${file
-                .length}");
+            "   File field: ${file.field}, Name: ${file.filename}, Size: ${file.length}");
       });
 
       // Log all fields and files being sent
       print("Multipart Request Fields: ${request.fields}");
-      print("Multipart Request Files: ${request.files.map((f) => '${f.field}: ${f.filename}').toList()}");
+      print(
+          "Multipart Request Files: ${request.files.map((f) => '${f.field}: ${f.filename}').toList()}");
 
       final response = await _sendAndHandleRequest(request);
       return handleApiResponse(response);
@@ -433,11 +428,9 @@ class NetworkApiServices {
       } else {
         throw Exception("Unexpected error. Status code: $statusCode");
       }
-    } catch (e,s) {
+    } catch (e) {
       // print("ERROR in handle response --- $e ---stack--- $s");
       throw FetchDataException("Failed to process response: ${e.toString()}");
     }
   }
 }
-
-

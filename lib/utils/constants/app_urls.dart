@@ -1,6 +1,9 @@
 class AppUrls {
-  static const String _baseUrl = "https://hooha-dating-app-x93ea.ondigitalocean.app";
-  static Uri setUrls(String uri) {return Uri.parse("$_baseUrl$uri");}
+  static const String _baseUrl =
+      "https://hooha-dating-app-x93ea.ondigitalocean.app";
+  static Uri setUrls(String uri) {
+    return Uri.parse("$_baseUrl$uri");
+  }
 
   // -- Auth --
   // static Uri auth = setUrls("/api/authenticate");
@@ -11,14 +14,13 @@ class AppUrls {
   static Uri resetPassword = setUrls("/api/auth/reset-password");
   static Uri socialLogin = setUrls("/api/auth/social-login");
 
-
   static Uri dobApi = setUrls("/api/profile/add-dob");
   static Uri createProfile = setUrls("/api/profile/create-profile");
 
   // ---
   static Uri getUser = setUrls("/api/profile/get-profile");
 
- /// Home Screen == kk //
+  /// Home Screen == kk //
   static Uri getmatchedProfile = setUrls("/api/match/matching-profiles");
 
   //dummy
@@ -26,4 +28,6 @@ class AppUrls {
   static Uri changePassword = setUrls("/api/driver/profile/change-password");
   static Uri refreshToken = setUrls("/api/refresh-token");
 
+  // profile screens
+  static Uri userProfile = setUrls("/api/profile/get-profile");
 }

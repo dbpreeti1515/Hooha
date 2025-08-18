@@ -41,12 +41,12 @@ class HobbiesUpdateScreen extends StatelessWidget {
       ],
       'icon': [
         AppImages.ic_cards,
-        AppImages.ic_drawing,  // Assuming you have an icon for "Drawing"
+        AppImages.ic_drawing, // Assuming you have an icon for "Drawing"
         AppImages.ic_yoga,
         AppImages.ic_traveling,
         AppImages.ic_board_games,
         AppImages.ic_shoppings,
-        AppImages.ic_movies,  // Assuming you have an icon for "Movie/Web Series"
+        AppImages.ic_movies, // Assuming you have an icon for "Movie/Web Series"
         AppImages.ic_riding,
         AppImages.ic_camping,
         AppImages.ic_dancing,
@@ -54,56 +54,54 @@ class HobbiesUpdateScreen extends StatelessWidget {
       ],
     };
 
-
-
-
     return Scaffold(
-        backgroundColor: AppColors.background,
-        appBar: CustomAppBar(title: "", context: context, isBackIcon: true),
-        body: Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: width * 0.05,),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  MySFText(
-                    text: "Hobbies",
-                    fontSize: AppSizer.fontSize22,
-                    color: AppColors.white,
-                    fontWeight: FontWeight.bold,
-                  ),
-                  MySFText(
-                    text: "3 of 3",
-                    fontSize: AppSizer.fontSize12,
-                    color: AppColors.white,
-                  ),
-
-                ],
-              ),
-              SizedBox(height: AppSizer.vertical5),
-              MySFText(
-                text: "Add up to 3 Hobbies to your Profile to help you find people who share what you love",
-                fontSize: AppSizer.fontSize14,
-                color: AppColors.white,
-              ),
-
-              SizedBox(height: AppSizer.vertical20),
-              CustomUpdateHobiesClip(
-                items: hobbies, // Adventure & Sports section
-                controller: controller,
-
-              ),
-
-              Spacer(),
-              CustomElevatedButton(text: "Save", onPressed: (){Navigator.pop(context); }),
-              SizedBox(height: AppSizer.vertical40)
-            ],
-          ),
+      backgroundColor: AppColors.background,
+      appBar: CustomAppBar(title: "", context: context, isBackIcon: true),
+      body: Padding(
+        padding: EdgeInsets.symmetric(
+          horizontal: width * 0.05,
         ),
-
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                MySFText(
+                  text: "Hobbies",
+                  fontSize: AppSizer.fontSize22,
+                  color: AppColors.white,
+                  fontWeight: FontWeight.bold,
+                ),
+                MySFText(
+                  text: "3 of 3",
+                  fontSize: AppSizer.fontSize12,
+                  color: AppColors.white,
+                ),
+              ],
+            ),
+            SizedBox(height: AppSizer.vertical5),
+            MySFText(
+              text:
+                  "Add up to 3 Hobbies to your Profile to help you find people who share what you love",
+              fontSize: AppSizer.fontSize14,
+              color: AppColors.white,
+            ),
+            SizedBox(height: AppSizer.vertical20),
+            customUpdateHobiesClip(
+              items: hobbies, // Adventure & Sports section
+              controller: controller,
+            ),
+            Spacer(),
+            CustomElevatedButton(
+                text: "Save",
+                onPressed: () {
+                  Navigator.pop(context);
+                }),
+            SizedBox(height: AppSizer.vertical40)
+          ],
+        ),
+      ),
     );
   }
 }
