@@ -24,15 +24,17 @@ class NetworkApiServices {
     required HttpMethod method,
     MapSS? body,
     MapSS? queryParams,
-    Map<String, XFile>? files,
+    Map<String, List<XFile>>? files,
     String? id,
     bool includeHeaders = true,
+    List<String>? values,
   }) async {
     // Process URL with ID and query parameters
     final processedUrl = _buildUrl(url, id, queryParams);
 
     try {
-      if (files != null && files.isNotEmpty) {
+      if (files != null && files.isNotEmpty ||
+          values != null && values.isNotEmpty) {
         // Handle file upload requests
         print("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^");
         return await _sendMultipartRequest(
@@ -41,6 +43,7 @@ class NetworkApiServices {
           body: body,
           files: files,
           includeHeaders: includeHeaders,
+          values: values,
         );
       } else {
         // Handle regular requests
@@ -79,65 +82,163 @@ class NetworkApiServices {
   }) async {
     final request = _createRequest(url, method, body);
     log("request: $request");
+    print("bodyyyyyyyyy------ $body");
     if (includeHeaders) {
       final headers = await UserPreferences().getHeader();
       print("------------HEADER = -------${headers}");
       request.headers.addAll(headers);
     } else {
-      request.headers.addAll({'Content-Type': 'application/json','Accept': 'application/json'});
+      request.headers.addAll(
+          {'Content-Type': 'application/json', 'Accept': 'application/json'});
     }
 
     print("Headers: ${request.headers}");
     final response = await _sendAndHandleRequest(request);
-    return errorHandling(response,AppSizer.context);
+    return errorHandling(response, AppSizer.context);
   }
 
   // Private method to send multipart requests
+  // Future<MapSD> _sendMultipartRequest({
+  //   required Uri url,
+  //   required HttpMethod method,
+  //   MapSS? body,
+  //   required Map<String, XFile> files,
+  //   bool includeHeaders = true,
+  // }) async {
+  //
+  //   final request = http.MultipartRequest(method.name.toUpperCase(), url);
+  //
+  //   // Add fields to the request
+  //   if (body != null) {
+  //     request.fields.addAll(body);
+  //
+  //   }
+  //
+  //   // Add files to the request
+  //   for (var entry in files.entries) {
+  //     final file = entry.value;
+  //     final fileStream = http.ByteStream(file.openRead());
+  //     final fileLength = await file.length();
+  //     final multipartFile = http.MultipartFile(
+  //       entry.key,
+  //       fileStream,
+  //       fileLength,
+  //       filename: file.path.split('/').last,
+  //     );
+  //     print("(((((((((((((((+++++++++++++++)))))))))))))))");
+  //     request.files.add(multipartFile);
+  //     print("filesInserted---$files");
+  //   }
+  //
+  //   // Add headers
+  //   if (includeHeaders) {
+  //     final headers = await UserPreferences().getHeader();
+  //     request.headers.addAll(headers);
+  //   } else {
+  //     request.headers.addAll({'Accept': 'application/json'});
+  //   }
+  //
+  //   final response = await _sendAndHandleRequest(request);
+  //   print(response.statusCode);
+  //   print(response.body);
+  //   print("&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&");
+  //   return handleApiResponse(response);
+  // }
+
+  /// UPDATED BY TUSHAR
   Future<MapSD> _sendMultipartRequest({
     required Uri url,
     required HttpMethod method,
     MapSS? body,
-    required Map<String, XFile> files,
+    required Map<String,
+        List<XFile>>? files, // now supports multiple files per field
     bool includeHeaders = true,
+    List<String>? values,
   }) async {
+    try {
+      final request = http.MultipartRequest(method.name.toUpperCase(), url);
 
-    final request = http.MultipartRequest(method.name.toUpperCase(), url);
+      if (body != null) {
+        body.forEach((key, value) {
+          request.fields[key] = value;
+        });
+      }
 
-    // Add fields to the request
-    if (body != null) {
-      request.fields.addAll(body);
+      // Add hobbies as individual fields or as array notation
+      if (values != null && values.isNotEmpty) {
+        // Option 1: Send as comma-separated string
+        // request.fields['hobbies'] = hobbies.join(',');
 
+
+        // Option 2: If API expects array notation, uncomment below and comment above
+        for (int i = 0; i < values.length; i++) {
+          print("values[$i] = ${values[i]}");
+          request.fields['hobbies[$i]'] = values[i];
+        }
+
+        print(".............${request.fields} fields");
+        // Option 3: If API expects multiple fields with same name, uncomment below
+        // for (String hobby in hobbies) {
+        //   request.fields['hobbies[]'] = hobby;
+        // }
+
+        // 🔹 Optional: If backend expects multiple `hobbies` keys (like array), use this:
+        // for (var hobby in values) {
+        //   request.fields.addAll({'hobbies': hobby});
+        // }
+      }
+
+      // Add multiple files for each field
+      if (files != null) {
+        for (var entry in files.entries) {
+          for (var file in entry.value) {
+            final fileStream = http.ByteStream(file.openRead());
+            final fileLength = await file.length();
+            final multipartFile = http.MultipartFile(
+              entry.key,
+              fileStream,
+              fileLength,
+              filename: file.path
+                  .split('/')
+                  .last,
+            );
+            request.files.add(multipartFile);
+          }
+        }
+      }
+
+      // Add headers
+      if (includeHeaders) {
+        final headers = await UserPreferences().getHeader();
+        print("------------HEADER-------${headers}");
+        request.headers.addAll(headers);
+      } else {
+        request.headers.addAll({'Accept': 'application/json'});
+      }
+
+      // 📢 LOG FINAL PAYLOAD FOR DEBUGGING
+      print("🎯 FINAL MULTIPART FIELDS SENT:");
+      request.fields.forEach((key, value) {
+        print("   Field: $key = $value");
+      });
+
+      print("🛒🛒 FILES ATTACHED:");
+      request.files.forEach((file) {
+        print(
+            "   File field: ${file.field}, Name: ${file.filename}, Size: ${file
+                .length}");
+      });
+
+      // Log all fields and files being sent
+      print("Multipart Request Fields: ${request.fields}");
+      print("Multipart Request Files: ${request.files.map((f) => '${f.field}: ${f.filename}').toList()}");
+
+      final response = await _sendAndHandleRequest(request);
+      return handleApiResponse(response);
+    } catch (e, s) {
+      print("Error sending multipart request: $e ---- $s");
+      rethrow;
     }
-
-    // Add files to the request
-    for (var entry in files.entries) {
-      final file = entry.value;
-      final fileStream = http.ByteStream(file.openRead());
-      final fileLength = await file.length();
-      final multipartFile = http.MultipartFile(
-        entry.key,
-        fileStream,
-        fileLength,
-        filename: file.path.split('/').last,
-      );
-      print("(((((((((((((((+++++++++++++++)))))))))))))))");
-      request.files.add(multipartFile);
-      print("filesInserted---$files");
-    }
-
-    // Add headers
-    if (includeHeaders) {
-      final headers = await UserPreferences().getHeader();
-      request.headers.addAll(headers);
-    } else {
-      request.headers.addAll({'Accept': 'application/json'});
-    }
-
-    final response = await _sendAndHandleRequest(request);
-    print(response.statusCode);
-    print(response.body);
-    print("&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&");
-    return handleApiResponse(response);
   }
 
   // Private helper to create a request for regular HTTP methods
@@ -153,16 +254,10 @@ class NetworkApiServices {
 
   // Private helper to send the request and handle streaming
   Future<http.Response> _sendAndHandleRequest(http.BaseRequest request) async {
-
-    final streamedResponse = await request.send().timeout(const Duration(seconds: 30));
+    final streamedResponse =
+        await request.send().timeout(const Duration(seconds: 30));
     return await http.Response.fromStream(streamedResponse);
   }
-
-
-
-
-
-
 
   Future sendHttpRequest1({
     required Uri url,
@@ -171,8 +266,7 @@ class NetworkApiServices {
     Map<String, dynamic>? queryParams,
     String? id,
     bool useToken = false,
-  }) async
-  {
+  }) async {
     if (id != null) {
       url = Uri.parse("$url/$id");
     }
@@ -183,7 +277,8 @@ class NetworkApiServices {
         ? url.replace(queryParameters: {...url.queryParameters, ...queryParams})
         : url;
     print(uri);
-    print("(((((((((((((((((((((((((((((((((((((object)))))))))))))))))))))))))))))))))))))");
+    print(
+        "(((((((((((((((((((((((((((((((((((((object)))))))))))))))))))))))))))))))))))))");
     if (body != null) log("body : $body : ${uri.path}");
 
     dynamic responseJson;
@@ -228,34 +323,42 @@ class NetworkApiServices {
 
       print("Header: ${request.headers}");
 
-      http.StreamedResponse streamedResponse = await request.send().timeout(const Duration(seconds: 30));
+      http.StreamedResponse streamedResponse =
+          await request.send().timeout(const Duration(seconds: 30));
 
       http.Response response = await http.Response.fromStream(streamedResponse);
       print("response : $body :${uri.path}");
       print(response.statusCode);
       print(
           "responseJson ---------------------------- ${response.body} resssssssssssssssss");
+
       ///response handle
-      responseJson = errorHandling(response,AppSizer.context);
-      print("response : ${response.statusCode} : ${response.request!.url.path}");
+      responseJson = errorHandling(response, AppSizer.context);
+      print(
+          "response : ${response.statusCode} : ${response.request!.url.path}");
       print(
           "responseJson ---------------------------- $responseJson resssssssssssssssss");
       return responseJson;
     } on SocketException {
-      print("responseJson -----------------444444----------- ${responseJson} resssssssssssssssss");
+      print(
+          "responseJson -----------------444444----------- ${responseJson} resssssssssssssssss");
 
       throw FetchDataException("No Internet Connection");
     } on TimeoutException {
-      print("responseJson -----------------555555555----------- ${responseJson} resssssssssssssssss");
+      print(
+          "responseJson -----------------555555555----------- ${responseJson} resssssssssssssssss");
 
       throw FetchDataException("Request timed out. Please try again later.");
-    }
-    catch (e) {
-      print("responseJson -----------------66666666666----------- ${e.toString()} resssssssssssssssss");
+    } catch (e) {
+      print(
+          "responseJson -----------------66666666666----------- ${e.toString()} resssssssssssssssss");
       throw FetchDataException(e.toString());
     }
   }
-  Map<String, dynamic> errorHandling(http.Response response,BuildContext context) {
+
+  // error handling method
+  Map<String, dynamic> errorHandling(
+      http.Response response, BuildContext context) {
     UserPreferences userPreferences = UserPreferences();
     final code = response.statusCode;
     dynamic responseJson = code != 500 ? jsonDecode(response.body) : null;
@@ -293,15 +396,7 @@ class NetworkApiServices {
     }
   }
 
-
-
-
-
-
-
-
-
-
+  // To handle the api response
   MapSD handleApiResponse(http.Response response) {
     try {
       final statusCode = response.statusCode;
@@ -338,7 +433,8 @@ class NetworkApiServices {
       } else {
         throw Exception("Unexpected error. Status code: $statusCode");
       }
-    } catch (e) {
+    } catch (e,s) {
+      // print("ERROR in handle response --- $e ---stack--- $s");
       throw FetchDataException("Failed to process response: ${e.toString()}");
     }
   }

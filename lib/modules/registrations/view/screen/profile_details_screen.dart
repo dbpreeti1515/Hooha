@@ -1,5 +1,3 @@
-
-
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -26,7 +24,7 @@ class PersonalDetailsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = AppSizer.height;
     final width = AppSizer.width;
-    final regController = Get.put(RegController());
+    final RegController regController = Get.put(RegController());
 
     return Scaffold(
       backgroundColor: Color(0xFF0B022C),
@@ -167,6 +165,12 @@ class PersonalDetailsScreen extends StatelessWidget {
     );
   }
 }
+
+
+
+
+
+
 
 
 // import 'package:flutter/material.dart';

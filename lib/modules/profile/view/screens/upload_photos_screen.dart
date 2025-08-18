@@ -23,7 +23,7 @@ class UploadPhotosScreen extends StatelessWidget {
   // const UploadPhotos({super.key});
 
   final UploadPhotosController controller = Get.put(UploadPhotosController());
-  final RegController regController = Get.put(RegController());
+  final RegController regController = Get.find();
 
   @override
   Widget build(BuildContext context) {
@@ -266,6 +266,8 @@ class UploadPhotosScreen extends StatelessWidget {
   }
 
 }
+
+
 
 class UploadGuidelines extends StatelessWidget {
   const UploadGuidelines({super.key});

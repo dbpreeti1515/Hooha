@@ -85,7 +85,6 @@ class _CustomeDropDownWidgetState extends State<CustomeDropDownWidget> {
             height: 50,
             decoration: BoxDecoration(
               color: widget.hint == selectedOption ? AppColors.background : Colors.white,
-
               boxShadow: [
                 BoxShadow(
                   color: Colors.grey.withOpacity(0.5),
@@ -93,7 +92,6 @@ class _CustomeDropDownWidgetState extends State<CustomeDropDownWidget> {
                   blurRadius: 1,
                   offset: const Offset(0, 3), // changes position of shadow
                 ),
-
               ],
               borderRadius:   BorderRadius.circular(width * 0.03),
 
@@ -134,7 +132,7 @@ class _CustomeDropDownWidgetState extends State<CustomeDropDownWidget> {
             ),
           ),
         ),
-        SizedBox(height: height * 0.005),
+        // SizedBox(height: height * 0.005),
         if (isDropDownOpen)
           Container(
             padding: EdgeInsets.symmetric(horizontal: width * 0.02),
@@ -145,17 +143,18 @@ class _CustomeDropDownWidgetState extends State<CustomeDropDownWidget> {
                   color: Colors.grey.withOpacity(0.2),
                   spreadRadius: 1,
                   blurRadius: 1,
-                  offset: const Offset(0, 6), // changes position of shadow
+                  offset: const Offset(0, 6),
                 ),
               ],
             ),
-            child: ListView(
-              scrollDirection: Axis.vertical,
-              physics: ClampingScrollPhysics(),
-              primary: false,
+            child: ListView.builder(
+              padding: EdgeInsets.zero,
+              itemCount: widget.list.length,
               shrinkWrap: true,
-                children: widget.list
-                    .map((e) => InkWell(
+              physics: ClampingScrollPhysics(),
+              itemBuilder: (context, index) {
+                final e = widget.list[index];
+                return GestureDetector(
                   onTap: () {
                     setState(() {
                       selectedOption = e.text;
@@ -165,32 +164,29 @@ class _CustomeDropDownWidgetState extends State<CustomeDropDownWidget> {
                     });
                     widget.onSelected(e.text, e.icon);
                   },
-                  child: Align(
-                      alignment: Alignment.centerLeft,
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(
-                            vertical: width * 0.03),
-                        child: Row(
-                          children: [
-                            e.icon != null
-                                ? Padding(
-                              padding: EdgeInsets.only(
-                                  right: width * 0.025),
-                              child: Icon(
-                                e.icon!,
-                                size: width * 0.055,
-                              ),
-                            )
-                                : Container(),
-                            MySFText(
-                              text: e.text,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 6.0),
+                    child: Row(
+                      children: [
+                        if (e.icon != null)
+                          Padding(
+                            padding: EdgeInsets.only(right: width * 0.025),
+                            child: Icon(
+                              e.icon!,
+                              size: width * 0.055,
                               color: Colors.white,
                             ),
-                          ],
+                          ),
+                        MySFText(
+                          text: e.text,
+                          color: Colors.white,
                         ),
-                      )),
-                ))
-                    .toList()),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
           )
       ],
     );

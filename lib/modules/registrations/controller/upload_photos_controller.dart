@@ -1,9 +1,6 @@
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
-import '../../../models/user_model.dart';
 import '../../profile/view/screens/upload_photos_screen.dart';
 
 class UploadPhotosController extends GetxController {
@@ -86,3 +83,5 @@ class UploadPhotosController extends GetxController {
     return list;
   }
 }
+
+

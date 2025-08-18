@@ -13,16 +13,17 @@ class AppUrls {
 
 
   static Uri dobApi = setUrls("/api/profile/add-dob");
+  static Uri createProfile = setUrls("/api/profile/create-profile");
 
-  //dummy
-
-  static Uri logout = setUrls("/api/driver/profile/logout");
-  static Uri changePassword = setUrls("/api/driver/profile/change-password");
-  static Uri refreshToken = setUrls("/api/refresh-token");
+  // ---
+  static Uri getUser = setUrls("/api/profile/get-profile");
 
  /// Home Screen == kk //
   static Uri getmatchedProfile = setUrls("/api/match/matching-profiles");
 
-
+  //dummy
+  static Uri logout = setUrls("/api/driver/profile/logout");
+  static Uri changePassword = setUrls("/api/driver/profile/change-password");
+  static Uri refreshToken = setUrls("/api/refresh-token");
 
 }

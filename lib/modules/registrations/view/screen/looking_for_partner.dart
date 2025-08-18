@@ -16,7 +16,7 @@ import '../widget/custom_floating_action_button.dart';
 import '../widget/custom_gender_checkbox.dart'; // Assuming MySFText is defined
 
 class LookingForPartner extends StatelessWidget {
-  final RegController  regController = Get.put(RegController());
+  final RegController  regController = Get.find();
 
   @override
   Widget build(BuildContext context) {
@@ -125,3 +125,5 @@ class LookingForPartner extends StatelessWidget {
     );
   }
 }
+
+

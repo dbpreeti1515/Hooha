@@ -25,15 +25,17 @@ class SubscriptionScreen extends StatelessWidget {
 
   // Define the gradient for the selected button
   final LinearGradient selectedGradient = LinearGradient(
-    colors: [Color(0xFF48ABFF),
-      Color(0xFFF44691)],
+    colors: [Color(0xFF48ABFF), Color(0xFFF44691)],
     begin: Alignment.centerLeft,
     end: Alignment.centerRight,
   );
 
   // Define the gradient for the unselected buttons
   final LinearGradient unselectedGradient = LinearGradient(
-    colors: [Colors.transparent, Colors.transparent,],
+    colors: [
+      Colors.transparent,
+      Colors.transparent,
+    ],
     begin: Alignment.centerLeft,
     end: Alignment.centerRight,
   );
@@ -44,57 +46,49 @@ class SubscriptionScreen extends StatelessWidget {
     double width = MediaQuery.of(context).size.width;
 
     return Scaffold(
-        body: Stack(
+        body: Stack(children: [
+      Image.asset(
+        AppImages.bg_subscription_screen,
+        width: width,
+        height: height,
+        fit: BoxFit.cover,
+      ),
+      Padding(
+        padding: EdgeInsets.only(top: height * 0.05),
+        child: Center(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Image.asset(
-                AppImages.bg_subscription_screen,
-                width: width,
-                height: height,
-                fit: BoxFit.cover,
-              ),
               Padding(
-                padding: EdgeInsets.only(top: height * 0.05),
-                child: Center(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-
-                      Padding(
-                        padding:  EdgeInsets.symmetric(horizontal: width * 0.06),
-                        child: Row(
-                          children: [
-                            GestureDetector(
-                              onTap: () => Get.back(),
-                              child: Icon(
-                                Icons.arrow_back_ios,
-                                color: AppColors.white,
-                                size: AppSizer.width * 0.06,
-                              ),
-                            ),
-                            SizedBox(width: AppSizer.horizontal10),
-                            MySFText(
-                              text: "Back",
-                              fontSize: AppSizer.fontSize17,
-                              color: AppColors.white,
-                            ),
-                          ],
-                        ),
+                padding: EdgeInsets.symmetric(horizontal: width * 0.06),
+                child: Row(
+                  children: [
+                    GestureDetector(
+                      onTap: () => context.pop(),
+                      child: Icon(
+                        Icons.arrow_back_ios,
+                        color: AppColors.white,
+                        size: AppSizer.width * 0.06,
                       ),
-
-                      SubscribeCard(width, height,context),
-
-                    ],
-                  ),
+                    ),
+                    SizedBox(width: AppSizer.horizontal10),
+                    MySFText(
+                      text: "Back",
+                      fontSize: AppSizer.fontSize17,
+                      color: AppColors.white,
+                    ),
+                  ],
                 ),
-              ),]
-        )
-    )
-    ;
+              ),
+              SubscribeCard(width, height, context),
+            ],
+          ),
+        ),
+      ),
+    ]));
   }
 
   Widget featureCard(String text, dynamic value, String iconPath) {
-
-
     return Padding(
       padding: EdgeInsets.only(bottom: 0),
       child: Row(
@@ -116,8 +110,6 @@ class SubscriptionScreen extends StatelessWidget {
   }
 
   Widget SubscribeCard(double width, double height, BuildContext context) {
-
-
     return Stack(
       children: [
         Container(
@@ -125,7 +117,8 @@ class SubscriptionScreen extends StatelessWidget {
           height: height * 0.9,
           decoration: BoxDecoration(
             image: DecorationImage(
-              image: AssetImage(AppImages.subscription_card_bg), // Image background
+              image: AssetImage(
+                  AppImages.subscription_card_bg), // Image background
               fit: BoxFit.fill,
             ),
             borderRadius: BorderRadius.circular(20),
@@ -133,9 +126,10 @@ class SubscriptionScreen extends StatelessWidget {
         ),
         Positioned(
           top: AppSizer.vertical30,
-          left: AppSizer.horizontal44,
+          left: AppSizer.width * 0.085,
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            // mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               MyMarkoOneText(
@@ -151,7 +145,6 @@ class SubscriptionScreen extends StatelessWidget {
               CorosoulSlider(width, height),
               SizedBox(height: AppSizer.vertical5),
               GradientButton("Upgrade Now", context),
-
               SizedBox(height: AppSizer.vertical5),
               featureCard("Daily Horoscope Matches", "Unlimited", AppImages.ic_horoscope),
               featureCard("Advanced Hobby Filters", "10", AppImages.ic_target),
@@ -159,7 +152,6 @@ class SubscriptionScreen extends StatelessWidget {
               featureCard("Photo Uploads", "8", AppImages.ic_camera_card),
               featureCard("See Who Likes You", "✅", AppImages.ic_love_gradient),
               featureCard("Audio/Video Call", "120 mins", AppImages.ic_call),
-
             ],
           ),
         ),
@@ -173,8 +165,11 @@ class SubscriptionScreen extends StatelessWidget {
     return Stack(
       children: [
         GestureDetector(
-          onTap: (){context.pushReplacement(AppRoutes.DASHBOARD_VIEW);},
-            child: Image.asset(AppImages.chooseThePlanButton, width: width * 0.77, height: height * 0.09)),
+            onTap: () {
+              context.pushReplacement(AppRoutes.DASHBOARD_VIEW);
+            },
+            child: Image.asset(AppImages.chooseThePlanButton,
+                width: width * 0.77, height: height * 0.09)),
         Positioned(
           top: 500,
           bottom: AppSizer.vertical30,
@@ -222,24 +217,23 @@ class SubscriptionScreen extends StatelessWidget {
       {
         'badge': AppImages.basicPlanIcon,
         'title': 'Free Plan - Try it Out!',
-        'sub':   'Cancel Anytime',
+        'sub': 'Cancel Anytime',
       },
       {
         'badge': AppImages.plusPlanIcon,
         'title': '\$18/month',
-        'sub':   '',
+        'sub': '',
       },
       {
         'badge': AppImages.goldPlanIcon,
         'title': '\$28/month',
-        'sub':   '',
+        'sub': '',
       },
       {
         'badge': AppImages.platinumPlanIcon,
         'title': '\$38/month',
-        'sub':   '',
+        'sub': '',
       },
-
     ];
 
     final gradient = LinearGradient(
@@ -254,30 +248,30 @@ class SubscriptionScreen extends StatelessWidget {
       ],
     );
 
-
     return Container(
       height: height * 0.25,
-      width:  width * 0.82,
+      width: width * 0.82,
       child: CarouselSlider(
         options: CarouselOptions(
-          height:            height * 0.20,
-          viewportFraction:  0.83,
+          height: height * 0.20,
+          viewportFraction: 0.83,
           enlargeCenterPage: true,
-          autoPlay:          false,
+          autoPlay: false,
           // enable manual sliding by setting `enableInfiniteScroll` to true
           enableInfiniteScroll: true,
           // add swipe detection for manual control
           onPageChanged: (index, reason) {
             // Optionally handle page change
           },
-          scrollPhysics: BouncingScrollPhysics(), // Allows sliding with a bounce effect
+          scrollPhysics:
+              BouncingScrollPhysics(), // Allows sliding with a bounce effect
         ),
         items: plans.map((plan) {
           return Container(
             width: width * 0.65,
             padding: EdgeInsets.all(width * 0.02),
             decoration: BoxDecoration(
-              color:        Color(0xFF0B022C).withOpacity(0.5),
+              color: Color(0xFF0B022C).withOpacity(0.5),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
                 color: AppColors.primary,
@@ -294,9 +288,9 @@ class SubscriptionScreen extends StatelessWidget {
                 SizedBox(height: height * 0.03),
                 // title
                 MyMarkoOneText(
-                  text:      plan['title']!,
-                  color:     AppColors.white,
-                  fontSize:  AppSizer.fontSize18,
+                  text: plan['title']!,
+                  color: AppColors.white,
+                  fontSize: AppSizer.fontSize18,
                   fontWeight: FontWeight.w600,
                 ),
 
@@ -305,42 +299,39 @@ class SubscriptionScreen extends StatelessWidget {
                 // Spacer(),
 
                 SizedBox(height: height * 0.01),
-            Padding(
-                  padding: const EdgeInsets.symmetric( vertical: 2.0),
-                  child:  Container(
-
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(10),
-                      color: Color(0xff292143),
-                    ),
-                    child:  Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        _buildSubscriptionButton(
-                          title: '1 Month',
-                          index: 0,
-                          width: width,
-                          height: height,
-                        ),
-                        SizedBox(width: 1),
-                        _buildSubscriptionButton(
-                          title: '3 Months',
-                          index: 1,
-                          width: width,
-                          height: height,
-                        ),
-                        SizedBox(width: 1),
-                        _buildSubscriptionButton(
-                          title: '6 Months',
-                          index: 2,
-                          width: width,
-                          height: height,
-                        ),
-                      ],
-                    )
-                  ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 2.0),
+                  child: Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                        color: Color(0xff292143),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          _buildSubscriptionButton(
+                            title: '1 Month',
+                            index: 0,
+                            width: width,
+                            height: height,
+                          ),
+                          SizedBox(width: 1),
+                          _buildSubscriptionButton(
+                            title: '3 Months',
+                            index: 1,
+                            width: width,
+                            height: height,
+                          ),
+                          SizedBox(width: 1),
+                          _buildSubscriptionButton(
+                            title: '6 Months',
+                            index: 2,
+                            width: width,
+                            height: height,
+                          ),
+                        ],
+                      )),
                 ),
-
               ],
             ),
           );
@@ -350,18 +341,24 @@ class SubscriptionScreen extends StatelessWidget {
   }
 
   // Function to build each button
-  Widget _buildSubscriptionButton({required double width, required double height,required String title, required int index}) {
+  Widget _buildSubscriptionButton(
+      {required double width,
+      required double height,
+      required String title,
+      required int index}) {
     return Obx(
-        ()=>GestureDetector(
+      () => GestureDetector(
         onTap: () {
           selectedIndex.value = index; // Update the selected index
         },
         child: Container(
-          width: width*0.19,
+          width: width * 0.19,
           padding: EdgeInsets.symmetric(vertical: 12, horizontal: 12),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10),
-            gradient: selectedIndex.value == index ? selectedGradient : unselectedGradient,
+            gradient: selectedIndex.value == index
+                ? selectedGradient
+                : unselectedGradient,
           ),
           child: Text(
             title,
@@ -375,5 +372,4 @@ class SubscriptionScreen extends StatelessWidget {
       ),
     );
   }
-
 }

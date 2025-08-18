@@ -4,86 +4,25 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_images.dart';
+import 'package:hooha/utils/constants/app_list.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart'; // Assuming MySFText is defined
 import '../../../../routes/app_pages.dart';
 import '../../../../utils/constants/app_svg.dart';
 import '../../../../utils/customTexts/my_text.dart';
 import '../../controller/hobbies_controller.dart';
+import '../../controller/reg_controller.dart';
 import '../widget/custom_floating_action_button.dart';
 import '../widget/custom_wrap_clips.dart'; // Assuming AppSizer is defined
 
 class HobbiesScreen extends StatelessWidget {
-  final HobbiesController controller = Get.put(HobbiesController());
+  final RegController controller = Get.find();
+
 
   @override
   Widget build(BuildContext context) {
     var height = MediaQuery.of(context).size.height;
     var width = MediaQuery.of(context).size.width;
-
-    List<String> hobbies = [
-      "Sports",
-      "Adventure Activities",
-      "Competitive Games",
-      "Travel",
-      "Exercise",
-      "Gym",
-      "Outdoor Adventures",
-      "Hiking",
-    ];
-    List<String> competitiveGamesMusicPerformingArts = [
-      "Competitive Games",
-      "Music",
-      "Performing Arts",
-      "Fashion",
-      "Leadership Activities",
-      "Social Activities",
-      "Singing",
-      "Painting",
-      "Makeup Artist",
-      "Singing",
-      "Dance",
-    ];
-
-    List<String> learningAndIntellectualActivities = [
-      "Writing",
-      "Reading",
-      "Learning New Language",
-      "Puzzles",
-      "Caching",
-      "Leadership",
-      "Philosophy",
-      "Deep Conversations",
-      "Strategy Game",
-    ];
-
-    List<String> socialAndCulturalActivities = [
-      "Socializing",
-      "Social Activities",
-      "Volunteering",
-      "Cultural Events",
-      "Counselling",
-      "Leadership Activities",
-      "Social Gatherings",
-    ];
-
-    List<String> craftHealthAndWellness = [
-      "Gardening",
-      "Cooking",
-      "Baking",
-      "Home Decor",
-      "DIY Crafts",
-      "Organizing",
-      "Fitness",
-      "Yoga",
-      "Health & Wellness",
-      "Mediation",
-      "Technology Projects",
-      "Innovation",
-      "Research",
-      "Problem-Solving",
-    ];
-
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SingleChildScrollView(
@@ -115,7 +54,7 @@ class HobbiesScreen extends StatelessWidget {
               HobbiesTitle(icon: AppImages.ic_adventures, text: "Adventure & Sports"),
               SizedBox(height: AppSizer.vertical5),
               CustomWrapClipHobbies(
-                items: hobbies, // Adventure & Sports section
+                items: AppList.hobbies, // Adventure & Sports section
                 controller: controller,
               ),
 
@@ -124,8 +63,7 @@ class HobbiesScreen extends StatelessWidget {
               HobbiesTitle(icon: AppImages.ic_creatives, text: "Creative arts & Performance"),
               SizedBox(height: AppSizer.vertical5),
               CustomWrapClipHobbies(
-                items:
-                    learningAndIntellectualActivities, // Creative Arts section
+                items: AppList.learningAndIntellectualActivities, // Creative Arts section
                 controller: controller,
               ),
 
@@ -134,8 +72,7 @@ class HobbiesScreen extends StatelessWidget {
               HobbiesTitle(icon: AppImages.ic_social_culture, text: "Social & Cultural Activities"),
               SizedBox(height: AppSizer.vertical5),
               CustomWrapClipHobbies(
-                items:
-                    socialAndCulturalActivities, // Learning & Intellectual section
+                items: AppList.socialAndCulturalActivities, // Learning & Intellectual section
                 controller: controller,
               ),
 
@@ -144,8 +81,7 @@ class HobbiesScreen extends StatelessWidget {
               HobbiesTitle(icon: AppImages.ic_learning_intelluctual, text: "Learning & Intellectual Activities"),
               SizedBox(height: AppSizer.vertical5),
               CustomWrapClipHobbies(
-                items:
-                    craftHealthAndWellness, // Learning & Intellectual section
+                items: AppList.craftHealthAndWellness, // Learning & Intellectual section
                 controller: controller,
               ),
 
@@ -155,8 +91,8 @@ class HobbiesScreen extends StatelessWidget {
         ),
       ),
         floatingActionButton: CustomFloatingActionButton(
-          onPressed: () {
-            context.push(AppRoutes.SUBSCRIPTION_SCREEN);
+          onPressed: () async {
+            await controller.submitProfile(context);
           },
           padding:  EdgeInsets.symmetric(vertical: height*0.061, horizontal: width*0.05),
           size: 40, context: context, // Optional icon size
@@ -164,6 +100,8 @@ class HobbiesScreen extends StatelessWidget {
     );
   }
 }
+
+
 
 Widget HobbiesTitle({
   required String icon,

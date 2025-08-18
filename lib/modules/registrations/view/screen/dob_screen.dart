@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/registrations/controller/dob_controller.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_images.dart';
+import 'package:hooha/utils/constants/app_list.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 import 'package:hooha/utils/common/custom_dropdown.dart'; // Custom dropdown widget
 import 'package:hooha/utils/constants/app_sizer.dart';
@@ -21,59 +22,6 @@ class DateOfBirthScreen extends StatelessWidget {
 
   String selectedYear = "1990";
 
-  // Data for months, dates, and years
-  List<String> months = [
-    "Jan",
-    "Feb",
-    "Mar",
-    "Apr",
-    "May",
-    "Jun",
-    "Jul",
-    "Aug",
-    "Sep",
-    "Oct",
-    "Nov",
-    "Dec"
-  ];
-
-  List<String> dates = [
-    "01",
-    "02",
-    "03",
-    "04",
-    "05",
-    "06",
-    "07",
-    "08",
-    "09",
-    "10",
-    "11",
-    "12",
-    "13",
-    "14",
-    "15",
-    "16",
-    "17",
-    "18",
-    "19",
-    "20",
-    "21",
-    "22",
-    "23",
-    "24",
-    "25",
-    "26",
-    "27",
-    "28",
-    "29",
-    "30",
-    "31"
-  ];
-
-  List<String> years = List.generate(
-      30, (index) => (1990 + index).toString());
- // Years from 1990 to 2020
   var dobController = Get.put(DobController());
 
   @override
@@ -182,15 +130,14 @@ class DateOfBirthScreen extends StatelessWidget {
                             width: width *
                                 0.25, // Ensure the dropdown has a finite width
                             child: CustomeDropDownWidget(
-                              list: months
-                                  .map((month) =>
-                                      CustomDropdownModel(text: month))
+                              list: AppList.months
+                                  .map((month) =>  CustomDropdownModel(text: month))
                                   .toList(),
                               hint: "Month",
                               onSelected: (value, icon) {
                                   selectedMonth = value;
                                   dobController.month.value = value;
-                                  dobController.zodaicCheck(context);
+                                // dobController.zodaicCheck(context);
                               },
                             ),
                           ),
@@ -202,7 +149,7 @@ class DateOfBirthScreen extends StatelessWidget {
                             width: width *
                                 0.25, // Ensure the dropdown has a finite width
                             child: CustomeDropDownWidget(
-                              list: dates
+                              list: AppList.dates
                                   .map(
                                       (date) => CustomDropdownModel(text: date))
                                   .toList(),
@@ -222,7 +169,7 @@ class DateOfBirthScreen extends StatelessWidget {
                             width: width *
                                 0.25, // Ensure the dropdown has a finite width
                             child: CustomeDropDownWidget(
-                              list: years
+                              list: AppList.years
                                   .map(
                                       (year) => CustomDropdownModel(text: year))
                                   .toList(),
@@ -230,14 +177,13 @@ class DateOfBirthScreen extends StatelessWidget {
                               onSelected: (value, icon) {
                                 selectedYear = value;
                                 dobController.year.value = selectedYear;
-                                // dobController.zodaicCheck(context);
+                                dobController.zodaicCheck(context);
                               },
                             ),
                           ),
                         ],
                       ),
                     ),
-
                     SizedBox(height: AppSizer.vertical30),
                   ],
                 ),
@@ -254,8 +200,7 @@ class DateOfBirthScreen extends StatelessWidget {
             dobController.addDob(context);
           },
           backgroundColor: AppColors.primary,
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
           child: Icon(
             Icons.navigate_next_sharp,
             color: AppColors.white,

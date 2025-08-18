@@ -1,88 +1,124 @@
 class AppList {
-  static final List<String> educations = [
-    'High-School',
-    'College/university',
-    'Bachelors',
-    'Masters',
-    'Ph.D.',
+
+  // Data for months, dates, and years
+ static List<String> months = [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec"
   ];
 
-  static final List<String> ethnicities = [
-    'White',
-    'African',
-    'Caribbean',
-    'Indian',
-    'Melanesian',
-    'Australian/Aboriginal',
-    'Chinese',
-    'Guamanian',
-    'Japanese',
-    'Korean',
-    'Polynesian',
-    'European/Anglo-Saxon',
-    'Other Pacific Islander',
-    'Latin American',
-    'Arabic',
-    'Vietnamese',
-    'Micronesian',
-    'Other Hispanic',
-    'US or Canadian Indian',
-    'Other Asian',
-    'Puerto Rican',
-    'Filipino',
-    'Mexican',
-    'Alaskan Native',
-    'Cuban',
+ static List<String> dates = [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30",
+    "31"
   ];
 
-  static final List<String> religions = [
-    'Christianity',
-    'Buddhism',
-    'Islam',
-    'Judaism',
-    'Jainism',
-    'Non-Religious',
-    'Folk Religion',
-    'Zoroastrianism',
-    'Hinduism',
-    "Baha'i Faith",
-    'Sikhism',
-    'Taoism',
-    'Shinto',
-  ];
+  // Years from 1990 to 2020
+  static List<String> years = List.generate(
+      30, (index) => (1990 + index).toString());
 
-  static final List<String> kidsOptions = [
-    'Have kids',
-    "Don't want kids",
-    'Want kids',
-    "Haven’t decided yet",
-  ];
+  static final List<String> days = List.generate(31, (index) => (index + 1).toString());
 
-  static List<String> months = [
-    'January',
-    'February',
-    'March',
-    'April',
-    'May',
-    'June',
-    'July',
-    'August',
-    'September',
-    'October',
-    'November',
-    'December',
-  ];
+ static List<String> hobbies = [
+   "Sports",
+   "Adventure Activities",
+   "Competitive Games",
+   "Travel",
+   "Exercise",
+   "Gym",
+   "Outdoor Adventures",
+   "Hiking",
+ ];
 
-  static final List<String> days =
-  List.generate(31, (index) => (index + 1).toString());
-
-  static final List<String> years =
-  List.generate(100, (index) => (DateTime.now().year - index).toString());
+ static List<String> competitiveGamesMusicPerformingArts = [
+   "Competitive Games",
+   "Music",
+   "Performing Arts",
+   "Fashion",
+   "Leadership Activities",
+   "Social Activities",
+   "Singing",
+   "Painting",
+   "Makeup Artist",
+   "Singing",
+   "Dance",
+ ];
 
 
-  static final List<String> feets =
-  List.generate(8, (index) => (index + 1).toString());
+ static List<String> learningAndIntellectualActivities = [
+   "Writing",
+   "Reading",
+   "Learning New Language",
+   "Puzzles",
+   "Caching",
+   "Leadership",
+   "Philosophy",
+   "Deep Conversations",
+   "Strategy Game",
+ ];
 
-  static final List<String> inches =
-  List.generate(11, (index) => (index + 1).toString());
+ static List<String> socialAndCulturalActivities = [
+   "Socializing",
+   "Social Activities",
+   "Volunteering",
+   "Cultural Events",
+   "Counselling",
+   "Leadership Activities",
+   "Social Gatherings",
+ ];
+
+ static List<String> craftHealthAndWellness = [
+   "Gardening",
+   "Cooking",
+   "Baking",
+   "Home Decor",
+   "DIY Crafts",
+   "Organizing",
+   "Fitness",
+   "Yoga",
+   "Health & Wellness",
+   "Mediation",
+   "Technology Projects",
+   "Innovation",
+   "Research",
+   "Problem-Solving",
+ ];
+
 }
