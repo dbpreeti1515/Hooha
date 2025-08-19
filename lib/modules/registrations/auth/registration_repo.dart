@@ -23,7 +23,7 @@ class RegistrationRepo {
   // Personal Details API
   Future<MapSD> createProfile({
     required MapSS body,
-     required Map<String, List<XFile>> files,
+    required Map<String, List<XFile>> files,
     required List<String> hobbies,
   }) async {
     try {
@@ -45,5 +45,6 @@ class RegistrationRepo {
     }
   }
 }
+
 
 

@@ -9,7 +9,6 @@ import 'package:hooha/utils/components/snackbar/app_snackbar.dart';
 import 'package:hooha/utils/constants/enum.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:loader_overlay/loader_overlay.dart';
-
 import '../../../routes/app_pages.dart';
 
 class RegController extends GetxController {
@@ -134,6 +133,7 @@ class RegController extends GetxController {
   }
 
   ///looking for partner job screen methods
+
   // This method toggles selection and ensures only one option is selected at a time
   void selectGender(String gender) {
     if (gender == 'Male') {
@@ -153,7 +153,7 @@ class RegController extends GetxController {
     }
   }
 
-// Check if all fields are valid and navigate
+  // Check if all fields are valid and navigate
   void checkPartenerPrefAndNavigate(BuildContext context) {
     log("************************** male ${(maleSelected.value)}");
     log("************************** female ${(femaleSelected.value ||
@@ -190,18 +190,20 @@ class RegController extends GetxController {
       if (othersSelected.value) partnerLookingFor.add("Others");
 
       // Validate required fields
-      if (firstNameController.text.isEmpty ||
-          lastNameController.text.isEmpty ||
-          selectedNationality.value.isEmpty ||
-          bioController.text.isEmpty ||
-          selectedEducationLevel.value.isEmpty ||
-          jobController.text.isEmpty ||
-          partnerLookingFor.isEmpty ||
-          selectedHobbies.isEmpty ||
-          imageList.where((img) => img.value != null).isEmpty) {
+      if (selectedHobbies.isEmpty)
+      // (firstNameController.text.isEmpty ||
+      //     lastNameController.text.isEmpty ||
+      //     selectedNationality.value.isEmpty ||
+      //     bioController.text.isEmpty ||
+      //     selectedEducationLevel.value.isEmpty ||
+      //     jobController.text.isEmpty ||
+      //     partnerLookingFor.isEmpty ||
+      //     selectedHobbies.isEmpty ||
+      //     imageList.where((img) => img.value != null).isEmpty)
+      {
         AppSnackBar.showSnackbar(
           context: context,
-          title: "STATIC- Please fill all required fields",
+          title: "Please select at least one hobby",
           type: SnackbarType.error,
         );
         context.loaderOverlay.hide();
@@ -246,7 +248,7 @@ class RegController extends GetxController {
           " \n partnerAgeRangeMIN : ${rangeValues.value.start.toInt().toString()}"
           " \n partnerAgeRangeMAX : ${rangeValues.value.end.toInt().toString()}"
           " \n hobbies : ${selectedHobbies.join(", ")}"
-          " \n images count : ${files['images']?.length ?? 0}"
+          // " \n images count : ${files['images']?.length ?? 0}"
       );
 
       log("body--------------->>>> ${body.toString()}");
@@ -286,3 +288,4 @@ class RegController extends GetxController {
     }
   }
 }
+

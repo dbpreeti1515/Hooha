@@ -97,7 +97,7 @@ class NetworkApiServices {
     return errorHandling(response, AppSizer.context);
   }
 
-  // Private method to send multipart requests
+  /// Private method to send multipart requests
   // Future<MapSD> _sendMultipartRequest({
   //   required Uri url,
   //   required HttpMethod method,
@@ -145,13 +145,12 @@ class NetworkApiServices {
   //   return handleApiResponse(response);
   // }
 
-  /// UPDATED BY TUSHAR
+  /// UPDATED BY T
   Future<MapSD> _sendMultipartRequest({
     required Uri url,
     required HttpMethod method,
     MapSS? body,
-    required Map<String,
-        List<XFile>>? files, // now supports multiple files per field
+    required Map<String, List<XFile>>? files, // now supports multiple files per field
     bool includeHeaders = true,
     List<String>? values,
   }) async {
@@ -190,26 +189,54 @@ class NetworkApiServices {
 
       // Add multiple files for each field
       if (files != null) {
+
+        print("CODE IN _sendMultipartRequest in files!=null condition and the files: $files");
+        // Old one
+        // for (var entry in files.entries) {
+        //   for (var file in entry.value) {
+        //     final fileStream = http.ByteStream(file.openRead());
+        //     final fileLength = await file.length();
+        //     final multipartFile = http.MultipartFile(
+        //       entry.key,
+        //       fileStream,
+        //       fileLength,
+        //       filename: file.path
+        //           .split('/')
+        //           .last,
+        //     );
+        //     request.files.add(multipartFile);
+        //   }
+        // }
+
+        // New one
         for (var entry in files.entries) {
+          print(" ----entry.key: ${entry.key}");
           for (var file in entry.value) {
             final fileStream = http.ByteStream(file.openRead());
             final fileLength = await file.length();
+
+            print(" ----fileStream: $fileStream");
+            print(" ----fileLength: $fileLength");
+
             final multipartFile = http.MultipartFile(
               entry.key,
               fileStream,
               fileLength,
-              filename: file.path
-                  .split('/')
-                  .last,
+              filename: file.path.split('/').last,
             );
+
+            print(" ----multipartFile: $multipartFile");
+
             request.files.add(multipartFile);
           }
         }
+
       }
 
       // Add headers
       if (includeHeaders) {
         final headers = await UserPreferences().getHeader();
+        headers.remove('Content-Type');
         print("------------HEADER-------${headers}");
         request.headers.addAll(headers);
       } else {
@@ -222,11 +249,9 @@ class NetworkApiServices {
         print("   Field: $key = $value");
       });
 
-      print("🛒🛒 FILES ATTACHED:");
+      print("📂📂 FILES ATTACHED:");
       request.files.forEach((file) {
-        print(
-            "   File field: ${file.field}, Name: ${file.filename}, Size: ${file
-                .length}");
+        print("   File field: ${file.field}, Name: ${file.filename}, Size: ${file.length}");
       });
 
       // Log all fields and files being sent
@@ -434,10 +459,12 @@ class NetworkApiServices {
         throw Exception("Unexpected error. Status code: $statusCode");
       }
     } catch (e,s) {
-      // print("ERROR in handle response --- $e ---stack--- $s");
+      print("ERROR in handle response stack--- $s");
       throw FetchDataException("Failed to process response: ${e.toString()}");
     }
   }
 }
+
+
 
 

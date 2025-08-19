@@ -21,7 +21,7 @@ class AppText {
 
   static const String emailOrContact = 'Email address';
   static const String password = 'Password';
-  static const String forgotPassword = "forgot password ?";
+  static const String forgotPassword = "Forgot password ?";
   static const String newHere = "New Here?  ";
   static const String continueWith = "Continue with ";
 
