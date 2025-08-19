@@ -1,19 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
-import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/utils/common/custom_app_bar.dart';
 import 'package:hooha/utils/common/custom_elevated_button.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_images.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart'; // Assuming MySFText is defined
-import '../../../../utils/constants/app_svg.dart';
-import '../../../../utils/customTexts/my_text.dart';
-import '../../../registrations/controller/hobbies_controller.dart';
-import '../../../registrations/view/widget/custom_floating_action_button.dart';
-import '../../../registrations/view/widget/custom_wrap_clips.dart';
 import '../../controller/update_hobbies_controller.dart';
 import '../widgets/custom_update_hobies_clip.dart';
 
@@ -22,7 +14,7 @@ class HobbiesUpdateScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var height = MediaQuery.of(context).size.height;
+    // var height = MediaQuery.of(context).size.height;
     var width = MediaQuery.of(context).size.width;
 
     Map<String, List<String>> hobbies = {
@@ -41,12 +33,12 @@ class HobbiesUpdateScreen extends StatelessWidget {
       ],
       'icon': [
         AppImages.ic_cards,
-        AppImages.ic_drawing, // Assuming you have an icon for "Drawing"
+        AppImages.ic_drawing,
         AppImages.ic_yoga,
         AppImages.ic_traveling,
         AppImages.ic_board_games,
         AppImages.ic_shoppings,
-        AppImages.ic_movies, // Assuming you have an icon for "Movie/Web Series"
+        AppImages.ic_movies,
         AppImages.ic_riding,
         AppImages.ic_camping,
         AppImages.ic_dancing,

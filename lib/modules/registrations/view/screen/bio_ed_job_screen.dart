@@ -1,12 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/registrations/controller/reg_controller.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
-
-import '../../../../routes/app_pages.dart';
 import '../../../../utils/constants/app_sizer.dart';
 import '../../../../utils/constants/app_svg.dart';
 import '../../../../utils/customTexts/my_text.dart';
@@ -14,28 +11,25 @@ import '../widget/custom_floating_action_button.dart';
 import '../widget/custom_unbounded_textfield.dart';
 import '../widget/custom_wrap_clips.dart';
 
-
-
 class BioEdJobScreen extends StatelessWidget {
-   BioEdJobScreen({super.key});
+  BioEdJobScreen({super.key});
 
   final RegController controller = Get.put(RegController());
-   //form key
-   final formKey = GlobalKey<FormState>();
+  final formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
     var height = MediaQuery.of(context).size.height;
     var width = MediaQuery.of(context).size.width;
 
-
     return Scaffold(
       backgroundColor: Color(0xFF0B022C),
       body: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: width * 0.05, vertical: height * 0.09),
+          padding: EdgeInsets.symmetric(
+              horizontal: width * 0.05, vertical: height * 0.09),
           child: Form(
-            key:formKey ,
+            key: formKey,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -72,7 +66,7 @@ class BioEdJobScreen extends StatelessWidget {
                   fontWeight: FontWeight.w600,
                 ),
                 SizedBox(height: AppSizer.vertical2),
-                CustomUnboundedTextField(
+                customUnboundedTextField(
                   controller: controller.bioController,
                   hintText: "Write a few sentences about you ...",
                   maxLines: 1,
@@ -98,14 +92,15 @@ class BioEdJobScreen extends StatelessWidget {
                 SizedBox(height: AppSizer.vertical10),
                 MySFText(
                   text: "Job",
-                  fontSize:AppSizer.fontSize20,
+                  fontSize: AppSizer.fontSize20,
                   color: AppColors.pink,
                   fontWeight: FontWeight.w600,
                 ),
                 SizedBox(height: AppSizer.vertical2),
-                CustomUnboundedTextField(
+                customUnboundedTextField(
                   controller: controller.jobController,
-                  hintText: "Share a bit about what you do! This can help others get to know you better.",
+                  hintText:
+                      "Share a bit about what you do! This can help others get to know you better.",
                   maxLines: 2,
                   maxCharacters: 250,
                   maxLengthText: "Max : 250 characters",
@@ -116,72 +111,73 @@ class BioEdJobScreen extends StatelessWidget {
         ),
       ),
       floatingActionButton: Padding(
-        padding:  EdgeInsets.symmetric(vertical: height*0.061, horizontal: width*0.05),
+        padding: EdgeInsets.symmetric(
+            vertical: height * 0.061, horizontal: width * 0.05),
         child: CustomFloatingActionButton(
           onPressed: () {
             controller.checkBioJobEdAndNavigate(context);
-          }, context: context,
+          },
+          context: context,
         ),
       ),
     );
   }
 }
 
+// class EducationLevelSelection extends StatelessWidget {
+//   final RegController controller = Get.put(RegController());
 
+//   @override
+//   Widget build(BuildContext context) {
+//     List<String> educationLevels = [
+//       "College/High School",
+//       "Bachelors",
+//       "Masters",
+//       "Ph.D.",
+//       "Others"
+//     ];
 
-class EducationLevelSelection extends StatelessWidget {
-  final RegController controller = Get.put(RegController());
-
-  @override
-  Widget build(BuildContext context) {
-    List<String> educationLevels = [
-      "College/High School",
-      "Bachelors",
-      "Masters",
-      "Ph.D.",
-      "Others"
-    ];
-
-    return Wrap(
-      spacing: AppSizer.horizontal10, // Horizontal space between items
-      runSpacing: AppSizer.vertical10, // Vertical space between items
-      children: educationLevels.map((item) {
-        return Obx(() {
-          bool isSelected = controller.selectedEducationLevel.value == item;
-          return GestureDetector(
-            onTap: () => controller.setSelectedLevel(item),
-            child: Container(
-              padding: EdgeInsets.symmetric(
-                  horizontal: AppSizer.width * 0.04,
-                  vertical: AppSizer.height * 0.01),
-              decoration: BoxDecoration(
-                color: isSelected ? AppColors.primary : Colors.transparent,
-                borderRadius: BorderRadius.circular(15),
-                border: Border.all(
-                  color: isSelected ? AppColors.primary : Colors.white,
-                ),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  MySFText(
-                    text: item,
-                    color: isSelected ? AppColors.white : AppColors.white,
-                    fontSize: AppSizer.fontSize14, // Dynamically adjusting font size using AppSizer
-                  ),
-                  SizedBox(width: 5), // Space between text and the plus icon
-                  Icon(
-                    Icons.add, // The plus icon
-                    color: isSelected ? AppColors.white : AppColors.white,
-                    size: AppSizer.fontSize14, // Adjusting icon size based on font size
-                  ),
-                ],
-              ),
-            ),
-          );
-        });
-      }).toList(),
-    );
-  }
-}
-
+//     return Wrap(
+//       spacing: AppSizer.horizontal10, // Horizontal space between items
+//       runSpacing: AppSizer.vertical10, // Vertical space between items
+//       children: educationLevels.map((item) {
+//         return Obx(() {
+//           bool isSelected = controller.selectedEducationLevel.value == item;
+//           return GestureDetector(
+//             onTap: () => controller.setSelectedLevel(item),
+//             child: Container(
+//               padding: EdgeInsets.symmetric(
+//                   horizontal: AppSizer.width * 0.04,
+//                   vertical: AppSizer.height * 0.01),
+//               decoration: BoxDecoration(
+//                 color: isSelected ? AppColors.primary : Colors.transparent,
+//                 borderRadius: BorderRadius.circular(15),
+//                 border: Border.all(
+//                   color: isSelected ? AppColors.primary : Colors.white,
+//                 ),
+//               ),
+//               child: Row(
+//                 mainAxisSize: MainAxisSize.min,
+//                 children: [
+//                   MySFText(
+//                     text: item,
+//                     color: isSelected ? AppColors.white : AppColors.white,
+//                     fontSize: AppSizer
+//                         .fontSize14, // Dynamically adjusting font size using AppSizer
+//                   ),
+//                   SizedBox(width: 5), // Space between text and the plus icon
+//                   Icon(
+//                     Icons.add, // The plus icon
+//                     color: isSelected ? AppColors.white : AppColors.white,
+//                     size: AppSizer
+//                         .fontSize14, // Adjusting icon size based on font size
+//                   ),
+//                 ],
+//               ),
+//             ),
+//           );
+//         });
+//       }).toList(),
+//     );
+//   }
+// }

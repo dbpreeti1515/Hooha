@@ -1,5 +1,67 @@
 import 'package:hooha/data/datasources/remote/network_api_service.dart';
+import 'package:hooha/utils/constants/app_urls.dart';
+import 'package:hooha/utils/constants/enum.dart';
 
 class ProfileRepo {
   final NetworkApiServices services = NetworkApiServices();
+
+  Future<MapSD> logOut() async {
+    try {
+      return await services.sendHttpRequest(
+        url: AppUrls.logout,
+        method: HttpMethod.post,
+        includeHeaders: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<MapSD> updateUserBio(MapSS body) async {
+    try {
+      return await services.sendHttpRequest(
+          url: AppUrls.updateUserBio,
+          method: HttpMethod.put,
+          includeHeaders: true,
+          body: body);
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<MapSD> updateUserJob(MapSS body) async {
+    try {
+      return await services.sendHttpRequest(
+          url: AppUrls.updateUserJob,
+          method: HttpMethod.put,
+          includeHeaders: true,
+          body: body);
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<MapSD> updateUserEducation(MapSS body) async {
+    try {
+      return await services.sendHttpRequest(
+          url: AppUrls.updateUserEducation,
+          method: HttpMethod.put,
+          includeHeaders: true,
+          body: body);
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<MapSD> getNotoficationSetting() async {
+    try {
+      return await services.sendHttpRequest(
+        url: AppUrls.notificationSetting,
+        method: HttpMethod.get,
+        includeHeaders: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
 }

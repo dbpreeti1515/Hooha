@@ -1,8 +1,11 @@
-// notification_setting_controller.dart
-
 import 'package:get/get.dart';
+import 'package:hooha/modules/profile/models/notificaion_setting_model.dart';
+import 'package:hooha/modules/profile/repositories/profile_repo.dart';
 
 class NotificationController extends GetxController {
+// ------------------- Variables --------------------------
+  RxBool isLoading = false.obs;
+
   /// Whether all notifications are enabled
   final allNotifications = false.obs;
 
@@ -23,5 +26,33 @@ class NotificationController extends GetxController {
     if (allNotifications.value) {
       chatCallNotifications.value = value;
     }
+  }
+
+// ----------------Dependency Injection------------------------------
+  final ProfileRepo profileRepo = ProfileRepo();
+
+// ----------------------------Api Functions---------------------------
+  Future<void> getNotificationSetting() async {
+    try {
+      isLoading.value = true;
+      final response = await profileRepo.getNotoficationSetting();
+      final value = NotificationSettingModel.fromJson(response);
+      print(response);
+      if (value.status == true) {
+        allNotifications.value = value.data!.allNotifications ?? false;
+        chatCallNotifications.value =
+            value.data!.chatCallNotifications ?? false;
+      }
+    } catch (e) {
+      print(e.toString());
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  @override
+  void onInit() {
+    super.onInit();
+    getNotificationSetting();
   }
 }

@@ -1,30 +1,32 @@
 import 'dart:io';
-
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooha/modules/home/controller/current_user_controller.dart';
+import 'package:hooha/modules/profile/controller/profile_setting_screen_controller.dart';
 import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/utils/common/custom_app_bar.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
-
-import '../../../../utils/common/custom_elevated_button.dart';
+import 'package:image_picker/image_picker.dart';
 import '../../../../utils/constants/app_colors.dart';
 import '../../../../utils/constants/app_sizer.dart';
-import '../../../../utils/constants/app_svg.dart';
-import '../../../../utils/customTexts/my_text.dart';
-import '../../../registrations/controller/upload_photos_controller.dart';
 import '../widgets/text_field_naviation.dart';
 
 class ProfileDetailsScreen extends StatelessWidget {
-  // const UploadPhotos({super.key});
+  final ProfileSettingScreenController controller =
+      Get.put(ProfileSettingScreenController());
 
-  final UploadPhotosController controller = Get.put(UploadPhotosController());
+  final CurrentUserController currentUserController =
+      Get.find<CurrentUserController>();
+
+  ProfileDetailsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     var width = MediaQuery.sizeOf(context).width;
     var height = MediaQuery.sizeOf(context).height;
+    final user = currentUserController.userModel.value;
+
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: CustomAppBar(
@@ -68,98 +70,160 @@ class ProfileDetailsScreen extends StatelessWidget {
                           ),
                         ),
                         SizedBox(height: AppSizer.vertical10),
-                        Container(
-                          height: height * 0.65,
-                          padding: EdgeInsets.all(width * 0.02),
-                          // width: double.infinity,
-                          child: GridView.builder(
-                            padding: EdgeInsets.zero,
-                            physics: NeverScrollableScrollPhysics(),
-                            itemCount: 9,
-                            gridDelegate:
-                                SliverGridDelegateWithFixedCrossAxisCount(
-                              childAspectRatio: width * 0.0017,
-                              crossAxisSpacing: width * 0.05,
-                              mainAxisSpacing: width * 0.05,
-                              crossAxisCount: 3,
-                            ),
-                            itemBuilder: (context, index) {
-                              return InkWell(
-                                  onTap: () {
-                                    controller.pickMultipleImages();
-                                  },
-                                  child: Obx(
-                                    () => controller.imageList[index].value !=
-                                            null
-                                        ? CustomePhotoContainerWithImage(
-                                            height, width, index)
-                                        : CustomePhotoContainer(height, width),
-                                  )
-                                  // CustomePhotoContainer(height, width)
+                        // At the top of your widget tree (so whole grid rebuilds when imageList changes)
+                        Obx(() {
+                          final apiImages = (user?.data?.images ?? [])
+                              .where((u) => u.isNotEmpty)
+                              .toList(); // List<String>
+                          final pickedFiles = controller.imageList
+                              .map((rx) => rx.value)
+                              .whereType<XFile>()
+                              .toList(); // List<XFile>
+
+                          // Build slots fresh each rebuild
+                          final List<dynamic> slots = [
+                            ...apiImages,
+                            ...pickedFiles
+                          ];
+
+                          // Pad with nulls to 9, or trim safely
+                          if (slots.length < 9) {
+                            slots.addAll(List.filled(9 - slots.length, null));
+                          } else if (slots.length > 9) {
+                            slots.removeRange(
+                                9, slots.length); // only runs if length > 9
+                          }
+
+                          return Container(
+                            height: height * 0.65,
+                            padding: EdgeInsets.all(width * 0.02),
+                            child: GridView.builder(
+                              padding: EdgeInsets.zero,
+                              physics: const NeverScrollableScrollPhysics(),
+                              itemCount: slots.length, // always 9
+                              gridDelegate:
+                                  SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 3,
+                                crossAxisSpacing: width * 0.03,
+                                mainAxisSpacing: width * 0.04,
+                                childAspectRatio: width * 0.002,
+                              ),
+                              itemBuilder: (context, index) {
+                                final item = slots[index];
+
+                                if (item is String) {
+                                  return KeyedSubtree(
+                                    key: ValueKey('net-$item'),
+                                    child: customePhotoContainerWithImage(
+                                      height,
+                                      width,
+                                      index,
+                                      imageSource: item,
+                                      showDelete: false,
+                                    ),
                                   );
-                            },
-                          ),
-                        ),
-                        SizedBox(height: height * 0.04),
+                                }
+
+                                if (item is XFile) {
+                                  return KeyedSubtree(
+                                    key: ValueKey('file-${item.path}'),
+                                    child: customePhotoContainerWithImage(
+                                      height,
+                                      width,
+                                      index,
+                                      imageSource: item,
+                                      showDelete: true,
+                                      onDelete: () {
+                                        controller.imageList.removeWhere((rx) =>
+                                            rx.value?.path == item.path);
+                                      },
+                                    ),
+                                  );
+                                }
+
+                                // Empty slot
+                                return KeyedSubtree(
+                                  key: ValueKey('empty-$index'),
+                                  child: InkWell(
+                                    onTap: () =>
+                                        controller.pickMultipleImages(),
+                                    child: customePhotoContainer(height, width),
+                                  ),
+                                );
+                              },
+                            ),
+                          );
+                        }),
+
+                        SizedBox(height: height * 0.01),
                         customTextFieldWithNavigation(
                           title: "Personal Details",
-                          subtitle: "Jason Carter",
+                          subtitle: user?.data?.name.toString() ?? '',
                           context: context,
-                          navigateToScreen: AppRoutes.PERSONAL_DETAIL_SCREEN,
+                          navigateToScreen: AppRoutes.updatePersonalDetail,
                           onTap: () =>
-                              context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
+                              context.push(AppRoutes.updatePersonalDetail),
                         ),
 
-                        customTextFieldWithNavigation(
+                        Obx(() {
+                          final user = currentUserController.userModel.value;
+                          return customTextFieldWithNavigation(
                             title: "Bio",
-                            subtitle:
-                                "Adventure-Seeker, Foodie, & Gym-Goer. Love...",
+                            subtitle: user?.data?.bio.toString() ?? '',
                             context: context,
                             navigateToScreen: AppRoutes.UPDATE_BIO_SCREEN,
-                            onTap: () => () {
-                                  context.push(AppRoutes.UPDATE_BIO_SCREEN);
-                                }),
+                            onTap: () =>
+                                context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
+                          );
+                        }),
 
-                        customTextFieldWithNavigation(
-                          title: "Job",
-                          subtitle:
-                              "Marketing Specialist at a tech startup. I wor...",
-                          context: context,
-                          navigateToScreen: AppRoutes.UPDATE_JOB_SCREEN,
-                          onTap: () =>
-                              context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
-                        ),
+                        Obx(() {
+                          final user = currentUserController.userModel.value;
+                          return customTextFieldWithNavigation(
+                            title: "Job",
+                            subtitle: user?.data?.job.toString() ?? '',
+                            context: context,
+                            navigateToScreen: AppRoutes.UPDATE_JOB_SCREEN,
+                            onTap: () =>
+                                context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
+                          );
+                        }),
 
                         customTextFieldWithNavigation(
                           title: "Hobbies",
-                          subtitle: "Card Games, Drawing, Yoga",
+                          subtitle:
+                              user?.data?.hobbies?.join(", ") ?? "No hobbies",
                           context: context,
                           navigateToScreen: AppRoutes.UPDATE_HOBBIES_SCREEN,
                           onTap: () =>
                               context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
                         ),
 
-                        customTextFieldWithNavigation(
-                          title: "Gender",
-                          subtitle: "Male",
-                          context: context,
-                          navigateToScreen: AppRoutes.UPDATE__GENDER_SCREEN,
-                          onTap: () =>
-                              context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
-                        ),
+                        // customTextFieldWithNavigation(
+                        //   title: "Gender",
+                        //   subtitle: user?.data?.gender.toString() ?? '',
+                        //   context: context,
+                        //   navigateToScreen: AppRoutes.UPDATE__GENDER_SCREEN,
+                        //   onTap: () =>
+                        //       context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
+                        // ),
 
-                        customTextFieldWithNavigation(
-                          title: "Education Level",
-                          subtitle: "College/university",
-                          context: context,
-                          navigateToScreen: AppRoutes.UPDATE_EDUCATION_SCREEN,
-                          onTap: () =>
-                              context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
-                        ),
+                        Obx(() {
+                          final user = currentUserController.userModel.value;
+                          return customTextFieldWithNavigation(
+                            title: "Education Level",
+                            subtitle:
+                                user?.data?.educationLevel.toString() ?? '',
+                            context: context,
+                            navigateToScreen: AppRoutes.UPDATE_EDUCATION_SCREEN,
+                            onTap: () =>
+                                context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
+                          );
+                        }),
 
                         customTextFieldWithNavigation(
                           title: "Date of Birth",
-                          subtitle: "06/02/1990",
+                          subtitle: user?.data?.dob.toString() ?? '',
                           context: context,
                           navigateToScreen: AppRoutes.UPDATE_DOB_SCREEN,
                           onTap: () =>
@@ -179,7 +243,7 @@ class ProfileDetailsScreen extends StatelessWidget {
     );
   }
 
-  Widget CustomePhotoContainer(double height, double width) {
+  Widget customePhotoContainer(double height, double width) {
     return Container(
       decoration: BoxDecoration(
         color: Colors.grey.shade300,
@@ -195,54 +259,80 @@ class ProfileDetailsScreen extends StatelessWidget {
     );
   }
 
-  Widget CustomePhotoContainerWithImage(
-      double height, double width, int index) {
+  Widget customePhotoContainerWithImage(
+    double height,
+    double width,
+    int index, {
+    required dynamic imageSource,
+    bool showDelete = false,
+    VoidCallback? onDelete,
+  }) {
+    final border = BorderRadius.circular(width * 0.04);
+
+    Widget imageChild;
+    if (imageSource == null) {
+      imageChild = Container(
+        color: Colors.grey.shade200,
+        height: height * 0.2,
+        width: width * 0.3,
+        child: Icon(Icons.broken_image, size: width * 0.08, color: Colors.grey),
+      );
+    } else if (imageSource is String) {
+      imageChild = Image.network(
+        imageSource,
+        fit: BoxFit.cover,
+        height: height * 0.2,
+        width: width * 0.3,
+        errorBuilder: (_, __, ___) => Container(
+          color: Colors.grey.shade200,
+          alignment: Alignment.center,
+          child:
+              Icon(Icons.broken_image, size: width * 0.08, color: Colors.grey),
+        ),
+      );
+    } else if (imageSource is XFile) {
+      imageChild = Image.file(
+        File(imageSource.path),
+        fit: BoxFit.cover,
+        height: height * 0.2,
+        width: width * 0.3,
+      );
+    } else {
+      imageChild = SizedBox.shrink();
+    }
+
     return Container(
       decoration: BoxDecoration(
         color: Colors.grey.shade300,
-        borderRadius: BorderRadius.circular(width * 0.04),
+        borderRadius: border,
       ),
       child: Stack(
         children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(width * 0.04),
-            child: Image.file(
-              File(controller.imageList[index].value!.path),
-              fit: BoxFit.fill,
-              height: height * 0.2,
-              width: width * 0.3,
-            ),
-          ),
-          Positioned(
-            top: 0,
-            right: 0,
-            child: InkWell(
-              onTap: () {
-                controller.removeImage(index);
-              },
-              child: Container(
-                width: width * 0.06,
-                height: width * 0.06,
-                decoration: BoxDecoration(
-                  color: AppColors.primary, // Background color
-                  shape: BoxShape.circle, // Shape of the container
-                ),
-                child: Center(
-                  child: Icon(
-                    Icons.close,
-                    color: Colors.white,
-                    size: width * 0.045,
+          ClipRRect(borderRadius: border, child: imageChild),
+          if (showDelete)
+            Positioned(
+              top: 4,
+              right: 4,
+              child: InkWell(
+                onTap: onDelete,
+                child: Container(
+                  width: width * 0.06,
+                  height: width * 0.06,
+                  decoration: const BoxDecoration(
+                    color: AppColors.primary,
+                    shape: BoxShape.circle,
                   ),
+                  child: Icon(Icons.close,
+                      color: Colors.white, size: width * 0.045),
                 ),
               ),
             ),
-          ),
         ],
       ),
     );
   }
 
-  Widget ChoosePhotoTile(double height, double width) {
+  Widget choosePhotoTile(double height, double width) {
     return Container(
       decoration: BoxDecoration(
         color: Colors.transparent,

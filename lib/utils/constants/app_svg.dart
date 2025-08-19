@@ -33,4 +33,5 @@ class AppSvg {
   static const String basic = "assets/svgs/basic.svg";
   static const String likes = "assets/svgs/likes.svg";
   static const String zodiac = "assets/svgs/zodiac.svg";
+  static const String planSign = "assets/svgs/plan_sign.svg";
 }

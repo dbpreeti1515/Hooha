@@ -24,7 +24,7 @@ class CurrentUserController extends GetxController {
       isLoading.value = true;
       final response = await _userRepository.getUser();
       if (response['data'] != null) {
-        userModel.value = UserModel.fromJson(response['data']);
+        userModel.value = UserModel.fromJson(response);
       } else {
         throw Exception('Failed to load user data');
       }

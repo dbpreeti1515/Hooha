@@ -26,7 +26,6 @@ import 'package:hooha/modules/testing_screen.dart';
 import '../modules/auth/view/screen/forget_password_screen.dart';
 import '../modules/home/model/dummy_user.dart';
 import '../modules/notification/view/notification_screen.dart';
-import '../modules/onboarding/view/screen/splash_screen.dart';
 import '../modules/profile/view/screens/notification_setting_screen.dart';
 import '../modules/profile/view/screens/profile_settings_screen.dart';
 import '../modules/profile/view/screens/update_bio_screen.dart';
@@ -78,13 +77,17 @@ class AppGoRouter {
       _createRoute(AppRoutes.UPDATE_BIO_SCREEN, UpdateBioScreen()),
       _createRoute(AppRoutes.UPDATE__GENDER_SCREEN, UpdateGenderScreen()),
       _createRoute(AppRoutes.UPDATE_EDUCATION_SCREEN, UpdateEducationScreen()),
-      _createRoute(AppRoutes.UPDATE_PROFILE_DETAILS_SCREEN, UpdatePersonalDetailsScreen()),
+      _createRoute(
+          AppRoutes.UPDATE_PROFILE_DETAILS_SCREEN, PersonalDetailsScreen()),
       _createRoute(AppRoutes.PROFILE_DETAILS_SCREEN, PersonalDetailsScreen()),
       _createRoute(AppRoutes.UPDATE_JOB_SCREEN, UpdateJobScreen()),
       _createRoute(AppRoutes.UPDATE_DOB_SCREEN, UpdateDobScreen()),
-      _createRoute(AppRoutes.NOTIFICATION_SETTTING_SCREEN, NotificationSettingScreen()),
+      _createRoute(
+          AppRoutes.NOTIFICATION_SETTTING_SCREEN, NotificationSettingScreen()),
       _createRoute(AppRoutes.SETTING_SCREEN, SettingsScreen()),
       _createRoute(AppRoutes.TESTING_SCREEN, TestingScreen()),
+      _createRoute(
+          AppRoutes.updatePersonalDetail, UpdatePersonalDetailScreen()),
 
       // _createRoute(AppRoutes., SignInScreen()),
 
@@ -129,7 +132,7 @@ class AppGoRouter {
           // Convert the Map to MatchedUser
           final matchedUser = MatchedUser.fromJson(user);
 
-          return UserDetailScreen(user: matchedUser);  // Pass the user data
+          return UserDetailScreen(user: matchedUser); // Pass the user data
         },
       ),
       _createRoute(AppRoutes.NOTIFICATION_SCREEN, NotificationScreen()),

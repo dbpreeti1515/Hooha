@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
@@ -66,25 +65,6 @@ class HobbiesContainer extends StatelessWidget {
             fontSize: AppSizer.fontSize14, // Dynamically adjusting font size
           ),
         ],
-      ),
-    );
-  }
-}
-
-class ImageContainer extends StatelessWidget {
-  final String imageUrl;
-  const ImageContainer({super.key, required this.imageUrl});
-
-  @override
-  Widget build(BuildContext context) {
-    var mq = MediaQuery.of(context).size;
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(mq.width * .035),
-      child: Image.network(
-        imageUrl,
-        width: mq.width * .25,
-        height: mq.width * .25,
-        fit: BoxFit.cover,
       ),
     );
   }

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
-import 'package:hooha/modules/registrations/controller/hobbies_controller.dart';
 import 'package:hooha/modules/registrations/controller/reg_controller.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
@@ -20,7 +19,8 @@ Widget CustomWrapClip({
           onTap: () => controller.setSelectedLevel(item),
           child: Container(
             padding: EdgeInsets.symmetric(
-                horizontal: AppSizer.width * 0.04, vertical: AppSizer.height * 0.01),
+                horizontal: AppSizer.width * 0.04,
+                vertical: AppSizer.height * 0.01),
             decoration: BoxDecoration(
               color: isSelected ? AppColors.white : Colors.transparent,
               borderRadius: BorderRadius.circular(15),
@@ -34,13 +34,15 @@ Widget CustomWrapClip({
                 MySFText(
                   text: item,
                   color: isSelected ? AppColors.black : AppColors.white,
-                  fontSize: AppSizer.fontSize14, // Dynamically adjusting font size
+                  fontSize:
+                      AppSizer.fontSize14, // Dynamically adjusting font size
                 ),
                 SizedBox(width: 5), // Space between text and the plus icon
                 Icon(
                   Icons.add, // The plus icon
                   color: isSelected ? AppColors.black : AppColors.white,
-                  size: AppSizer.fontSize14, // Adjusting icon size based on font size
+                  size: AppSizer
+                      .fontSize14, // Adjusting icon size based on font size
                 ),
               ],
             ),
@@ -60,12 +62,14 @@ Widget CustomWrapClipHobbies({
     runSpacing: AppSizer.vertical10, // Vertical space between items
     children: items.map((item) {
       return Obx(() {
-        bool isSelected = controller.selectedHobbies.contains(item); // Check if the hobby is selected
+        bool isSelected = controller.selectedHobbies
+            .contains(item); // Check if the hobby is selected
         return GestureDetector(
           onTap: () => controller.toggleHobby(item), // Toggle the selection
           child: Container(
             padding: EdgeInsets.symmetric(
-                horizontal: AppSizer.width * 0.04, vertical: AppSizer.height * 0.01),
+                horizontal: AppSizer.width * 0.04,
+                vertical: AppSizer.height * 0.01),
             decoration: BoxDecoration(
               color: isSelected ? AppColors.white : Colors.transparent,
               borderRadius: BorderRadius.circular(15),
@@ -79,7 +83,8 @@ Widget CustomWrapClipHobbies({
                 MySFText(
                   text: item,
                   color: isSelected ? AppColors.black : AppColors.white,
-                  fontSize: AppSizer.fontSize14, // Dynamically adjusting font size
+                  fontSize:
+                      AppSizer.fontSize14, // Dynamically adjusting font size
                 ),
               ],
             ),

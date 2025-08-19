@@ -148,6 +148,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooha/modules/profile/controller/profile_setting_screen_controller.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
@@ -156,11 +157,17 @@ import '../../../../utils/common/custom_app_bar.dart';
 import '../../../../utils/constants/app_images.dart';
 
 class SettingsScreen extends StatelessWidget {
+  SettingsScreen({super.key});
+
+  final ProfileSettingScreenController controller =
+      Get.find<ProfileSettingScreenController>();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Color(0xFF0B022C),
-      appBar: CustomAppBar(title: "Setting", context: context, isBackIcon: true),
+      appBar:
+          CustomAppBar(title: "Setting", context: context, isBackIcon: true),
       body: Padding(
         padding: EdgeInsets.symmetric(
           horizontal: AppSizer.width * 0.05,
@@ -177,7 +184,6 @@ class SettingsScreen extends StatelessWidget {
               },
             ),
             SizedBox(height: AppSizer.vertical10),
-
             SettingsItem(
               icon: AppImages.ic_privacy_policy,
               title: "Privacy Policy",
@@ -186,14 +192,13 @@ class SettingsScreen extends StatelessWidget {
               },
             ),
             SizedBox(height: AppSizer.vertical10),
-
             SettingsItem(
               icon: AppImages.logout,
               title: "Logout",
               onTap: () {
+                // controller.logOutAccount(context);
                 context.go(AppRoutes.SIGNIN_SCREEN);
               },
-
               backgroundColor: Color(0xff370B29),
               borderColor: Color(0xfffE92D1F),
             ),
@@ -225,7 +230,8 @@ class SettingsItem extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: EdgeInsets.symmetric(vertical: AppSizer.vertical8, horizontal: AppSizer.horizontal10),
+        padding: EdgeInsets.symmetric(
+            vertical: AppSizer.vertical8, horizontal: AppSizer.horizontal10),
         decoration: BoxDecoration(
           color: backgroundColor,
           borderRadius: BorderRadius.circular(10),
@@ -249,11 +255,13 @@ class SettingsItem extends StatelessWidget {
               color: AppColors.white,
             ),
             Spacer(),
-            title == "Logout" ? SizedBox() : Icon(
-              Icons.arrow_forward_ios,
-              color: AppColors.white.withOpacity(0.7),
-              size: 16,
-            ),
+            title == "Logout"
+                ? SizedBox()
+                : Icon(
+                    Icons.arrow_forward_ios,
+                    color: AppColors.white.withOpacity(0.7),
+                    size: 16,
+                  ),
             SizedBox(width: AppSizer.width * 0.03),
           ],
         ),

@@ -24,10 +24,15 @@ class AppUrls {
   static Uri getmatchedProfile = setUrls("/api/match/matching-profiles");
 
   //dummy
-  static Uri logout = setUrls("/api/driver/profile/logout");
   static Uri changePassword = setUrls("/api/driver/profile/change-password");
   static Uri refreshToken = setUrls("/api/refresh-token");
 
   // profile screens
-  static Uri userProfile = setUrls("/api/profile/get-profile");
+  static Uri getProfileSetting = setUrls("/api/profile/profile-settings");
+  static Uri updateUserBio = setUrls("/api/profile/update-bio");
+  static Uri updateUserJob = setUrls("/api/profile/update-job");
+  static Uri updateUserEducation = setUrls("/api/profile/update-education");
+  static Uri logout = setUrls("/api/profile/logout");
+
+  static Uri notificationSetting = setUrls("/api/notification/get-settings");
 }

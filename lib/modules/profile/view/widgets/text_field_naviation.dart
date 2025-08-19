@@ -36,11 +36,14 @@ Widget customTextFieldWithNavigation(
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                subtitle,
-                style: TextStyle(
-                  fontSize: AppSizer.fontSize14,
-                  color: Colors.grey.shade500,
+              Expanded(
+                child: Text(
+                  subtitle,
+                  maxLines: 1,
+                  style: TextStyle(
+                      fontSize: AppSizer.fontSize14,
+                      color: Colors.grey.shade500,
+                      overflow: TextOverflow.ellipsis),
                 ),
               ),
               Icon(
