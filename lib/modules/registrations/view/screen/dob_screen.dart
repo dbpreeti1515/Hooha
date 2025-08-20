@@ -63,7 +63,7 @@ class DateOfBirthScreen extends StatelessWidget {
                               children: [
                                 Image.network(
                                   dobController.zodiacImage,
-                                  height: height * 0.15,
+                                  height: height * 0.2,
                                 ),
                                 Padding(
                                   padding: EdgeInsets.symmetric(
@@ -104,8 +104,7 @@ class DateOfBirthScreen extends StatelessWidget {
 
                     // Description
                     MySFText(
-                      text:
-                          "Drop your birthday and let the stars spill the tea.",
+                      text: "Drop your birthday and let the stars spill the tea.",
                       fontSize: AppSizer.fontSize14,
                       color: AppColors.white,
                     ),

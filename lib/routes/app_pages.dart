@@ -10,7 +10,6 @@ import 'package:hooha/modules/auth/view/screen/signup_screen.dart';
 import 'package:hooha/modules/chat/view/chat_detail_screen.dart';
 import 'package:hooha/modules/dashboard/views/dashboard_view.dart';
 import 'package:hooha/modules/home/view/user_detail_screen.dart';
-import 'package:hooha/modules/onboarding/view/screen/onboarding.dart';
 import 'package:hooha/modules/profile/view/screens/setting_screen.dart';
 import 'package:hooha/modules/profile/view/screens/update_dob_screen.dart';
 import 'package:hooha/modules/profile/view/screens/update_job_screen.dart';
@@ -26,7 +25,6 @@ import 'package:hooha/modules/testing_screen.dart';
 import '../modules/auth/view/screen/forget_password_screen.dart';
 import '../modules/home/model/dummy_user.dart';
 import '../modules/notification/view/notification_screen.dart';
-import '../modules/onboarding/view/screen/splash_screen.dart';
 import '../modules/profile/view/screens/notification_setting_screen.dart';
 import '../modules/profile/view/screens/profile_settings_screen.dart';
 import '../modules/profile/view/screens/update_bio_screen.dart';
@@ -34,13 +32,15 @@ import '../modules/profile/view/screens/update_education_screen.dart';
 import '../modules/profile/view/screens/update_hobbies_screen.dart';
 import '../modules/registrations/view/screen/dob_screen.dart';
 import '../modules/registrations/view/screen/looking_for_partner.dart';
+import '../modules/static/onboarding/view/screen/onboarding.dart';
+import '../modules/static/onboarding/view/screen/splash_screen.dart';
 part 'app_routes.dart';
 
 class AppGoRouter {
   static GoRouter router = GoRouter(
     // navigatorKey: navigatorKey,
     routes: [
-      _createRoute('/', DashboardView()),
+      _createRoute('/', SplashScreen()),
       // _createRoute('/', TestingScreen()),
       // _createRoute('/', DashboardView()),
       // _createRoute('/', DateOfBirthScreen()),

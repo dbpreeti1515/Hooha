@@ -43,7 +43,7 @@ class ProfileDetailsScreen extends StatelessWidget {
                 child: SingleChildScrollView(
                   child: Obx(
                     () { controller
-                        .imageList[0].value;
+                        .imageList[0];
                     return Column(
                       mainAxisAlignment: MainAxisAlignment.start,
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -95,8 +95,7 @@ class ProfileDetailsScreen extends StatelessWidget {
                                   },
                                   child: Obx(
                                         () => controller
-                                        .imageList[index].value !=
-                                        null
+                                        .imageList[index] != null
                                         ? CustomePhotoContainerWithImage(
                                         height, width, index)
                                         : CustomePhotoContainer(
@@ -211,7 +210,7 @@ class ProfileDetailsScreen extends StatelessWidget {
           ClipRRect(
             borderRadius: BorderRadius.circular(width * 0.04),
             child: Image.file(
-              File(controller.imageList[index].value!.path),
+              File(controller.imageList[index].path),
               fit: BoxFit.fill,
               height: height * 0.2,
               width: width * 0.3,

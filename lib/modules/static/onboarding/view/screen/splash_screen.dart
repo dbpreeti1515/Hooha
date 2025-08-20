@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hooha/modules/onboarding/view/screen/onboarding.dart';
 import 'package:hooha/routes/app_pages.dart';
 import 'package:video_player/video_player.dart';
-import '../../../../data/datasources/local/storage_utility.dart';
-import '../../../../data/datasources/local/user_prefrence.dart';
+import '../../../../../data/datasources/local/user_prefrence.dart';
 
 
 class SplashScreen extends StatefulWidget {

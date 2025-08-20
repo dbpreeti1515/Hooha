@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -94,10 +95,10 @@ class NetworkApiServices {
 
     print("Headers: ${request.headers}");
     final response = await _sendAndHandleRequest(request);
-    return errorHandling(response, AppSizer.context);
+    return errorHandling(response);
   }
 
-  // Private method to send multipart requests
+  /// Private method to send multipart requests
   // Future<MapSD> _sendMultipartRequest({
   //   required Uri url,
   //   required HttpMethod method,
@@ -145,13 +146,12 @@ class NetworkApiServices {
   //   return handleApiResponse(response);
   // }
 
-  /// UPDATED BY TUSHAR
+  /// UPDATED BY T
   Future<MapSD> _sendMultipartRequest({
     required Uri url,
     required HttpMethod method,
     MapSS? body,
-    required Map<String,
-        List<XFile>>? files, // now supports multiple files per field
+    required Map<String, List<XFile>>? files, // now supports multiple files per field
     bool includeHeaders = true,
     List<String>? values,
   }) async {
@@ -190,26 +190,54 @@ class NetworkApiServices {
 
       // Add multiple files for each field
       if (files != null) {
+
+        print("CODE IN _sendMultipartRequest in files!=null condition and the files: $files");
+        // Old one
+        // for (var entry in files.entries) {
+        //   for (var file in entry.value) {
+        //     final fileStream = http.ByteStream(file.openRead());
+        //     final fileLength = await file.length();
+        //     final multipartFile = http.MultipartFile(
+        //       entry.key,
+        //       fileStream,
+        //       fileLength,
+        //       filename: file.path
+        //           .split('/')
+        //           .last,
+        //     );
+        //     request.files.add(multipartFile);
+        //   }
+        // }
+
+        // New one
         for (var entry in files.entries) {
+          print(" ----entry.key: ${entry.key}");
           for (var file in entry.value) {
             final fileStream = http.ByteStream(file.openRead());
             final fileLength = await file.length();
+
+            print(" ----fileStream: $fileStream");
+            print(" ----fileLength: $fileLength");
+
             final multipartFile = http.MultipartFile(
               entry.key,
               fileStream,
               fileLength,
-              filename: file.path
-                  .split('/')
-                  .last,
+              filename: file.path.split('/').last,
             );
+
+            print(" ----multipartFile: $multipartFile");
+
             request.files.add(multipartFile);
           }
         }
+
       }
 
       // Add headers
       if (includeHeaders) {
         final headers = await UserPreferences().getHeader();
+        headers.remove('Content-Type');
         print("------------HEADER-------${headers}");
         request.headers.addAll(headers);
       } else {
@@ -222,11 +250,9 @@ class NetworkApiServices {
         print("   Field: $key = $value");
       });
 
-      print("🛒🛒 FILES ATTACHED:");
+      print("📂📂 FILES ATTACHED:");
       request.files.forEach((file) {
-        print(
-            "   File field: ${file.field}, Name: ${file.filename}, Size: ${file
-                .length}");
+        print("   File field: ${file.field}, Name: ${file.filename}, Size: ${file.length}");
       });
 
       // Log all fields and files being sent
@@ -333,7 +359,7 @@ class NetworkApiServices {
           "responseJson ---------------------------- ${response.body} resssssssssssssssss");
 
       ///response handle
-      responseJson = errorHandling(response, AppSizer.context);
+      responseJson = errorHandling(response); //AppSizer.context
       print(
           "response : ${response.statusCode} : ${response.request!.url.path}");
       print(
@@ -358,7 +384,7 @@ class NetworkApiServices {
 
   // error handling method
   Map<String, dynamic> errorHandling(
-      http.Response response, BuildContext context) {
+      http.Response response, ) { //BuildContext context
     UserPreferences userPreferences = UserPreferences();
     final code = response.statusCode;
     dynamic responseJson = code != 500 ? jsonDecode(response.body) : null;
@@ -434,10 +460,137 @@ class NetworkApiServices {
         throw Exception("Unexpected error. Status code: $statusCode");
       }
     } catch (e,s) {
-      // print("ERROR in handle response --- $e ---stack--- $s");
+      print("ERROR in handle response stack--- $s");
       throw FetchDataException("Failed to process response: ${e.toString()}");
     }
   }
+
+
+  // NEW METHOD
+  Future sendHttpRequest0({
+    required Uri url,
+    required HttpMethod method,
+    Map<String, dynamic>? body,
+    Map<String, dynamic>? queryParams,
+    List<Map<String, dynamic>>? files, // List of file maps
+    // List<Map<String, String>>? files, // Your current structure
+    Map<String, String>? headers,
+    String? id,
+    bool useToken = false,
+    List<String>? values,
+  }) async {
+    var connectivityResult = await (Connectivity().checkConnectivity());
+
+    // connection
+    if (connectivityResult == ConnectivityResult.none) {
+      throw FetchDataException(
+          "No Internet Connection. Please check your network settings.");
+    }
+
+
+    if (id != null) {
+      url = Uri.parse('$url/$id');
+      print(':paperclip: Final URL with ID: $url');
+    }
+
+
+    final uri = queryParams != null && queryParams.isNotEmpty
+        ? url.replace(queryParameters: {...url.queryParameters, ...queryParams})
+        : url;
+
+
+    print(':globe_with_meridians: Full URI: $uri');
+
+    final getHeader = await UserPreferences().getHeader();
+
+    print(':package: Headers: $getHeader');
+
+    try {
+      http.BaseRequest request;
+
+
+      final request1 = http.MultipartRequest(method.name.toUpperCase(), url);
+
+      // Values logic like hobbies
+      // Add hobbies as individual fields or as array notation
+      if (values != null && values.isNotEmpty) {
+        for (int i = 0; i < values.length; i++) {
+          print("values[$i] = ${values[i]}");
+          request1.fields['hobbies[$i]'] = values[i];
+        }
+        (".............${request1.fields} fields");
+      }
+
+      if (files != null && files.isNotEmpty) {
+        print(':file_folder: Preparing Multipart Request...');
+        if (method == HttpMethod.get) {
+          throw FetchDataException(
+              "GET method is not supported for multipart requests.");
+        }
+        http.MultipartRequest multipartRequest =
+        http.MultipartRequest(method.name, uri)..headers.addAll(getHeader);
+        if (body != null) {
+          body.forEach((key, value) {
+            multipartRequest.fields[key] = value.toString();
+          });
+        }
+        for (var fileMap in files) {
+          for (var entry in fileMap.entries) {
+            final key = entry.key;
+            final path = entry.value;
+            print(":frame_with_picture: Adding file to multipart - key: $key, path: $path");
+            multipartRequest.files
+                .add(await http.MultipartFile.fromPath(key, path));
+          }
+        }
+
+
+        // for (var file in files) {
+        //   String key = file.keys.first;
+        //   String path = file.values.first;
+        //   print(":frame_with_picture: Adding file to multipart - key: $key, path: $path");
+        //   multipartRequest.files
+        //       .add(await http.MultipartFile.fromPath(key, path));
+        // }
+
+        print(":receipt: Multipart Fields: ${multipartRequest.fields}");
+        request = multipartRequest;
+      } else {
+
+        print(':outbox_tray: Preparing JSON Request...');
+        http.Request httpRequest = http.Request(method.name, uri)
+          ..headers.addAll(getHeader);
+        if (method != HttpMethod.get && body != null) {
+          httpRequest.headers["Content-Type"] = "application/json";
+          httpRequest.body = jsonEncode(body);
+          print(":receipt: JSON Body: ${httpRequest.body}");
+        }
+        request = httpRequest;
+      }
+      print(":rocket: Sending ${method.name} request to: $uri");
+      http.StreamedResponse streamedResponse =
+      await request.send().timeout(const Duration(seconds: 30));
+      http.Response response = await http.Response.fromStream(streamedResponse);
+
+      print(":mailbox_with_mail: Status Code: ${response.statusCode}");
+      print(":incoming_envelope: Raw Response Body: ${response.body}");
+
+      dynamic responseJson = errorHandling(response);
+      print("---------- Parsed Response JSON: $responseJson");
+      return responseJson;
+    } on SocketException {
+      throw FetchDataException("No Internet Connection");
+    } on TimeoutException {
+      throw FetchDataException("Request timed out. Please try again later.");
+    } catch (e) {
+      print('⚡⚡ Error occurred: $e');
+      print('⚡⚡ Headers received (if any): ${HttpHeaders.responseHeaders}');
+      throw FetchDataException(e.toString());
+    }
+  }
+
 }
+
+
 
 
