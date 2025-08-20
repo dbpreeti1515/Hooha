@@ -40,10 +40,8 @@ class ProfileDetailsScreen extends StatelessWidget {
             children: [
               Expanded(
                 child: SingleChildScrollView(
-
-                  child: Obx(
-                    () { controller
-                        .imageList[0];
+                  child: Obx(() {
+                    controller.imageList[0].value;
                     return Column(
                       mainAxisAlignment: MainAxisAlignment.start,
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -81,13 +79,11 @@ class ProfileDetailsScreen extends StatelessWidget {
                               .map((rx) => rx.value)
                               .whereType<XFile>()
                               .toList(); // List<XFile>
-
                           // Build slots fresh each rebuild
                           final List<dynamic> slots = [
                             ...apiImages,
                             ...pickedFiles
                           ];
-
                           // Pad with nulls to 9, or trim safely
                           if (slots.length < 9) {
                             slots.addAll(List.filled(9 - slots.length, null));
@@ -95,7 +91,6 @@ class ProfileDetailsScreen extends StatelessWidget {
                             slots.removeRange(
                                 9, slots.length); // only runs if length > 9
                           }
-
                           return Container(
                             height: height * 0.65,
                             padding: EdgeInsets.all(width * 0.02),
@@ -104,7 +99,7 @@ class ProfileDetailsScreen extends StatelessWidget {
                               physics: const NeverScrollableScrollPhysics(),
                               itemCount: slots.length, // always 9
                               gridDelegate:
-                                  SliverGridDelegateWithFixedCrossAxisCount(
+                              SliverGridDelegateWithFixedCrossAxisCount(
                                 crossAxisCount: 3,
                                 crossAxisSpacing: width * 0.03,
                                 mainAxisSpacing: width * 0.04,
@@ -112,7 +107,6 @@ class ProfileDetailsScreen extends StatelessWidget {
                               ),
                               itemBuilder: (context, index) {
                                 final item = slots[index];
-
                                 if (item is String) {
                                   return KeyedSubtree(
                                     key: ValueKey('net-$item'),
@@ -125,7 +119,6 @@ class ProfileDetailsScreen extends StatelessWidget {
                                     ),
                                   );
                                 }
-
                                 if (item is XFile) {
                                   return KeyedSubtree(
                                     key: ValueKey('file-${item.path}'),
@@ -137,12 +130,11 @@ class ProfileDetailsScreen extends StatelessWidget {
                                       showDelete: true,
                                       onDelete: () {
                                         controller.imageList.removeWhere((rx) =>
-                                            rx.value?.path == item.path);
+                                        rx.value?.path == item.path);
                                       },
                                     ),
                                   );
                                 }
-
                                 // Empty slot
                                 return KeyedSubtree(
                                   key: ValueKey('empty-$index'),
@@ -154,33 +146,10 @@ class ProfileDetailsScreen extends StatelessWidget {
                                 );
                               },
                             ),
-
                           );
                         }),
-
                         SizedBox(height: height * 0.01),
                         customTextFieldWithNavigation(
-                            itemBuilder: (context, index) {
-                              return InkWell(
-                                  onTap: () {
-                                    controller.pickMultipleImages();
-                                  },
-                                  child: Obx(
-                                        () => controller
-                                        .imageList[index] != null
-                                        ? CustomePhotoContainerWithImage(
-                                        height, width, index)
-                                        : CustomePhotoContainer(
-                                        height, width),
-                                  )
-                                // CustomePhotoContainer(height, width)
-                              );
-                            },
-                          ),
-                        ),
-                        SizedBox(height: height * 0.04),
-                        CustomTextFieldWithNavigation(
-
                           title: "Personal Details",
                           subtitle: user?.data?.name.toString() ?? '',
                           context: context,
@@ -188,7 +157,6 @@ class ProfileDetailsScreen extends StatelessWidget {
                           onTap: () =>
                               context.push(AppRoutes.updatePersonalDetail),
                         ),
-
                         Obx(() {
                           final user = currentUserController.userModel.value;
                           return customTextFieldWithNavigation(
@@ -200,7 +168,6 @@ class ProfileDetailsScreen extends StatelessWidget {
                                 context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
                           );
                         }),
-
                         Obx(() {
                           final user = currentUserController.userModel.value;
                           return customTextFieldWithNavigation(
@@ -212,17 +179,15 @@ class ProfileDetailsScreen extends StatelessWidget {
                                 context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
                           );
                         }),
-
                         customTextFieldWithNavigation(
                           title: "Hobbies",
                           subtitle:
-                              user?.data?.hobbies?.join(", ") ?? "No hobbies",
+                          user?.data?.hobbies?.join(", ") ?? "No hobbies",
                           context: context,
                           navigateToScreen: AppRoutes.UPDATE_HOBBIES_SCREEN,
                           onTap: () =>
                               context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
                         ),
-
                         // customTextFieldWithNavigation(
                         //   title: "Gender",
                         //   subtitle: user?.data?.gender.toString() ?? '',
@@ -231,20 +196,18 @@ class ProfileDetailsScreen extends StatelessWidget {
                         //   onTap: () =>
                         //       context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
                         // ),
-
                         Obx(() {
                           final user = currentUserController.userModel.value;
                           return customTextFieldWithNavigation(
                             title: "Education Level",
                             subtitle:
-                                user?.data?.educationLevel.toString() ?? '',
+                            user?.data?.educationLevel.toString() ?? '',
                             context: context,
                             navigateToScreen: AppRoutes.UPDATE_EDUCATION_SCREEN,
                             onTap: () =>
                                 context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
                           );
                         }),
-
                         customTextFieldWithNavigation(
                           title: "Date of Birth",
                           subtitle: user?.data?.dob.toString() ?? '',
@@ -253,7 +216,6 @@ class ProfileDetailsScreen extends StatelessWidget {
                           onTap: () =>
                               context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
                         ),
-
                         SizedBox(height: height * 0.01),
                       ],
                     );
@@ -284,15 +246,14 @@ class ProfileDetailsScreen extends StatelessWidget {
   }
 
   Widget customePhotoContainerWithImage(
-    double height,
-    double width,
-    int index, {
-    required dynamic imageSource,
-    bool showDelete = false,
-    VoidCallback? onDelete,
-  }) {
+      double height,
+      double width,
+      int index, {
+        required dynamic imageSource,
+        bool showDelete = false,
+        VoidCallback? onDelete,
+      }) {
     final border = BorderRadius.circular(width * 0.04);
-
     Widget imageChild;
     if (imageSource == null) {
       imageChild = Container(
@@ -311,7 +272,7 @@ class ProfileDetailsScreen extends StatelessWidget {
           color: Colors.grey.shade200,
           alignment: Alignment.center,
           child:
-              Icon(Icons.broken_image, size: width * 0.08, color: Colors.grey),
+          Icon(Icons.broken_image, size: width * 0.08, color: Colors.grey),
         ),
       );
     } else if (imageSource is XFile) {
@@ -324,7 +285,6 @@ class ProfileDetailsScreen extends StatelessWidget {
     } else {
       imageChild = SizedBox.shrink();
     }
-
     return Container(
       decoration: BoxDecoration(
         color: Colors.grey.shade300,
@@ -345,11 +305,6 @@ class ProfileDetailsScreen extends StatelessWidget {
                   decoration: const BoxDecoration(
                     color: AppColors.primary,
                     shape: BoxShape.circle,
-                child: Center(
-                  child: Icon(
-                    Icons.close,
-                    color: Colors.white,
-                    size: width * 0.045,
                   ),
                   child: Icon(Icons.close,
                       color: Colors.white, size: width * 0.045),
