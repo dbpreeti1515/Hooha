@@ -4,7 +4,8 @@ import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 import 'package:hooha/utils/customTexts/my_text.dart';
 
-import '../../../../routes/app_pages.dart';
+import '../../../../../routes/app_pages.dart';
+
 
 class OnboardingScreen extends StatefulWidget {
   @override

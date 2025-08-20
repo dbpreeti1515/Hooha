@@ -66,7 +66,7 @@ class RegController extends GetxController {
   Rx<RangeValues> rangeValues = Rx<RangeValues>(RangeValues(18, 99));
 
   ///UPLOAD PHOTO SCREEN VARIABLES
-  RxList<Rx<XFile?>> imageList = <Rx<XFile?>>[].obs;
+  RxList<File> imageList = <File>[].obs;
 
   /// Hobbies screen variables
   var selectedHobbies = <String>[].obs;
@@ -228,12 +228,14 @@ class RegController extends GetxController {
       final hobbiesList = List<String>.from(selectedHobbies);
 
       // Add images as multiple files
-      final files = <String, List<XFile>>{
-        'images': imageList
-            .where((img) => img.value != null)
-            .map((img) => img.value!)
-            .toList()
-      };
+      List<Map<String, String>> files =
+      imageList.map((file) => {'images': file.path}).toList();
+      // final files = <String, List<XFile>>{
+      //   'images': imageList
+      //       .where((img) => img.value != null)
+      //       .map((img) => img.value!)
+      //       .toList()
+      // };
 
 
       log("---- The Data user entered till now"
@@ -288,4 +290,6 @@ class RegController extends GetxController {
     }
   }
 }
+
+
 

@@ -23,20 +23,21 @@ class RegistrationRepo {
   // Personal Details API
   Future<MapSD> createProfile({
     required MapSS body,
-    required Map<String, List<XFile>> files,
+    // required Map<String, List<XFile>> files,
+    required List<Map<String, String>> files,
     required List<String> hobbies,
   }) async {
     try {
       print("Repository ----- body: $body");
       print("Repository ----- hobbies: $hobbies");
-      print("Repository ----- files count: ${files['images']?.length ?? 0}");
-      return await services.sendHttpRequest(
+      // print("Repository ----- files count: ${files['images']?.length ?? 0}");
+      return await services.sendHttpRequest0(
         url: AppUrls.createProfile,
         method: HttpMethod.post,
         body: body,
         files: files,
         values: hobbies,
-        includeHeaders: true,
+        useToken: true,
       );
     } catch (e,s) {
       print("🚨 Repository error: $e");

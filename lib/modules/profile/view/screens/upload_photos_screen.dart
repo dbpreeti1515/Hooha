@@ -66,7 +66,7 @@ class UploadPhotosScreen extends StatelessWidget {
               Expanded(
                 child: SingleChildScrollView(
                   child: Obx(
-                        () => controller.imageList.first.value == null
+                        () => controller.imageList.first == null
                         ? InkWell(
                       onTap: () => controller.pickMultipleImages(),
                       child: ChoosePhotoTile(height, width),
@@ -93,8 +93,7 @@ class UploadPhotosScreen extends StatelessWidget {
                                     controller.pickMultipleImages();
                                   },
                                   child: Obx(
-                                        () => controller.imageList[index].value !=
-                                        null
+                                        () => controller.imageList[index] != null
                                         ? CustomePhotoContainerWithImage(
                                         height, width, index)
                                         : CustomePhotoContainer(height, width),
@@ -109,13 +108,14 @@ class UploadPhotosScreen extends StatelessWidget {
                           text: 'Upload Photos',
                           onPressed: () {
                             regController.imageList = controller.selectedImagesList;
+
                             // log("----------------Image List: ${controller.selectedImagesList.length}");
-                            if(controller.imageList.first.value != null && controller.selectedImagesList.length <=2){
+                            if(controller.imageList.isNotEmpty && controller.selectedImagesList.length <=2){
                               context.push(AppRoutes.HOBBIES_SCREEN);
                             }else{
                               maxPhotoBottomSheet(context);
                             }
-                            },
+                         },
                         ),
                         SizedBox(height: height * 0.1),
                       ],
@@ -202,7 +202,7 @@ class UploadPhotosScreen extends StatelessWidget {
           ClipRRect(
             borderRadius: BorderRadius.circular(width * 0.04),
             child: Image.file(
-              File(controller.imageList[index].value!.path),
+              File(controller.imageList[index].path),
               fit: BoxFit.fill,
               height: height * 0.2,
               width: width * 0.3,
