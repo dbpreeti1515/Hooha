@@ -15,7 +15,7 @@ class UpdatePersonalDetailScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final width = AppSizer.width;
     final UpdateProfileController controller =
-        Get.put(UpdateProfileController());
+        Get.find<UpdateProfileController>();
 
     return Scaffold(
       backgroundColor: Color(0xFF0B022C),
@@ -76,6 +76,8 @@ class UpdatePersonalDetailScreen extends StatelessWidget {
               // Gender Selection using GetX Checkbox
               SizedBox(height: AppSizer.vertical10),
               MyTextFiled(
+                suffixIconImg: Icons.lock,
+                readOnly: true,
                 controller: controller.emailController,
                 hintText: "Email",
                 title: "Email address",
@@ -146,7 +148,9 @@ class UpdatePersonalDetailScreen extends StatelessWidget {
       ),
       floatingActionButton: CustomElevatedButton(
         text: "Save",
-        onPressed: () {},
+        onPressed: () {
+          controller.updatePersonalDetail(context);
+        },
         buttonColor: AppColors.primary,
         textColor: AppColors.offWhite,
         buttonWidth: width * .9,

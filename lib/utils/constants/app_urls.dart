@@ -31,10 +31,14 @@ class AppUrls {
   static Uri getHoroScopes = setUrls("/api/horoscope");
 
   // profile screens
+
   static Uri getProfileSetting = setUrls("/api/profile/profile-settings");
+  static Uri updateUserName = setUrls("/api/profile/update-name");
   static Uri updateUserBio = setUrls("/api/profile/update-bio");
   static Uri updateUserJob = setUrls("/api/profile/update-job");
   static Uri updateUserEducation = setUrls("/api/profile/update-education");
+  static Uri updateHobbies = setUrls("/api/profile/update-hobbies");
+
   static Uri logout = setUrls("/api/profile/logout");
 
   static Uri notificationSetting = setUrls("/api/notification/get-settings");

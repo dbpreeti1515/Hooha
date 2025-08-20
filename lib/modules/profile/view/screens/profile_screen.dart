@@ -15,7 +15,7 @@ class ProfileScreen extends StatelessWidget {
   ProfileScreen({super.key});
 
   final CurrentUserController currentUserController =
-      Get.find<CurrentUserController>();
+      Get.put(CurrentUserController());
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +27,7 @@ class ProfileScreen extends StatelessWidget {
       if (currentUserController.isLoading.value) {
         /// Loader while fetching API
         return const Center(
-          child: CircularProgressIndicator(color: Colors.white),
+          child: CircularProgressIndicator(color: AppColors.white),
         );
       }
 
@@ -88,12 +88,15 @@ class ProfileScreen extends StatelessWidget {
             SizedBox(height: width * 0.01),
 
             /// Name
-            MySFText(
-              text: user.data?.name ?? 'User',
-              fontWeight: FontWeight.w600,
-              fontSize: width * 0.05,
-              color: Colors.white,
-            ),
+            Obx(() {
+              final user = currentUserController.userModel.value;
+              return MySFText(
+                text: user?.data?.name ?? 'User',
+                fontWeight: FontWeight.w600,
+                fontSize: width * 0.05,
+                color: Colors.white,
+              );
+            }),
 
             SizedBox(height: height * 0.015),
 
@@ -130,14 +133,17 @@ class ProfileScreen extends StatelessWidget {
             SizedBox(height: width * 0.035),
 
             /// Bio
-            MySFText(
-              text: user.data?.bio ??
-                  'Adventure-Seeker, Foodie, & Gym-Goer. Love nature hikes, DIY projects & good conversations. Let’s chat!',
-              textAlign: TextAlign.center,
-              fontSize: AppSizer.fontSize14,
-              fontWeight: FontWeight.w400,
-              color: AppColors.white,
-            ),
+            Obx(() {
+              final user = currentUserController.userModel.value;
+
+              return MySFText(
+                text: user?.data?.bio ?? '',
+                textAlign: TextAlign.center,
+                fontSize: AppSizer.fontSize14,
+                fontWeight: FontWeight.w400,
+                color: AppColors.white,
+              );
+            }),
 
             SizedBox(height: height * 0.03),
 

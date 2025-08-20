@@ -11,8 +11,8 @@ import '../../../registrations/view/widget/custom_unbounded_textfield.dart';
 class UpdateJobScreen extends StatelessWidget {
   UpdateJobScreen({super.key});
 
-  final UpdateProfileController controller = Get.put(UpdateProfileController());
-
+  final UpdateProfileController controller =
+      Get.find<UpdateProfileController>();
   @override
   Widget build(BuildContext context) {
     var height = MediaQuery.of(context).size.height;
