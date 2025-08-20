@@ -1,21 +1,17 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../profile/view/screens/upload_photos_screen.dart';
 
 class UploadPhotosController extends GetxController {
-  @override
-  void onInit() async {
-    super.onInit();
-    // Show the bottom sheet when the screen loads
-    // WidgetsBinding.instance.addPostFrameCallback((_) {
-    //   showBottomSheet();
-    // });
 
-    for (int i = 0; i <= 8; i++) {
-      imageList.add(Rx<XFile?>(null));
-    }
-  }
+  ImagePicker picker = ImagePicker();
+  RxList<File> imageList = <File>[].obs;
+  bool _isImagePickerActive = false;
+
+
   void showBottomSheet() {
     Get.bottomSheet(
       UploadGuidelines(),
@@ -26,21 +22,19 @@ class UploadPhotosController extends GetxController {
       isScrollControlled: true,
     );
   }
-  ImagePicker picker = ImagePicker();
-  RxList<Rx<XFile?>> imageList = <Rx<XFile?>>[].obs;
-  bool _isImagePickerActive = false;
+
 
   Future<void> pickMultipleImages() async {
     // Check if image picker is already active
     if (_isImagePickerActive) {
       print("Image picker is already active.");
-      return; // Exit if already picking images
+      return;
     }
     try {
       _isImagePickerActive = true; // Set the flag to true
       // Count how many images have already been selected (i.e., are not null)
-      int selectedImagesCount =
-          imageList.where((element) => element.value != null).length;
+
+      int selectedImagesCount = imageList.length;
 
       // Calculate how many more images can be selected
       int remainingSlots = 9 - selectedImagesCount;
@@ -52,18 +46,15 @@ class UploadPhotosController extends GetxController {
 
       // Pick multiple images
       final List<XFile>? pickedImages = await picker.pickMultiImage();
+
       if (pickedImages != null && pickedImages.isNotEmpty) {
         // Trim the selected images to the available remaining slots
-        List<XFile> imagesToAdd = pickedImages.take(remainingSlots).toList();
+        List<File> filesToAdd = pickedImages
+            .take(remainingSlots)
+            .map((xfile) => File(xfile.path))
+            .toList();
 
-        int index = 0;
-        // Fill the empty slots in imageList with the selected images
-        for (int i = 0; i < imageList.length; i++) {
-          if (imageList[i].value == null && index < imagesToAdd.length) {
-            imageList[i].value = imagesToAdd[index];
-            index++;
-          }
-        }
+        imageList.addAll(filesToAdd);
       }
     } catch (e) {
       print("Error picking images: $e");
@@ -74,14 +65,12 @@ class UploadPhotosController extends GetxController {
   }
 
   void removeImage(int index) {
-    imageList[index].value = null;
+    if (index >= 0 && index < imageList.length) {
+      imageList.removeAt(index);
+    }
   }
 
-  RxList<Rx<XFile?>> get selectedImagesList {
-    RxList<Rx<XFile?>> list ;
-    list = imageList.where((element) => element.value != null).toList().obs;
-    return list;
-  }
+  RxList<File> get selectedImagesList => imageList;
 }
 
 

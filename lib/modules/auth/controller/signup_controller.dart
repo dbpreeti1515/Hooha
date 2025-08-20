@@ -73,7 +73,7 @@ class SignUpController extends GetxController {
         print("***********  Signup Api response ${response}");
         await prefs.setToken(response['data']['token']); // Save Token
         await prefs.setUserId(response['data']['id']); //  Store User ID
-        await prefs.setIsLoggedIn(true);
+        // await prefs.setIsLoggedIn(true);
         if (context.mounted) {
           emailController.clear();
           passwordController.clear();

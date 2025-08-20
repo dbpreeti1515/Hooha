@@ -1,6 +1,3 @@
-
-
-
 /** WORKING FINE WITHOUT VIDEO BG*/
 // class SignInScreen extends GetView<SignInController> {
 //   const SignInScreen({super.key});

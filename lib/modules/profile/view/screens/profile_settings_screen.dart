@@ -40,8 +40,10 @@ class ProfileDetailsScreen extends StatelessWidget {
             children: [
               Expanded(
                 child: SingleChildScrollView(
-                  child: Obx(() {
-                    controller.imageList[0].value;
+
+                  child: Obx(
+                    () { controller
+                        .imageList[0];
                     return Column(
                       mainAxisAlignment: MainAxisAlignment.start,
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -152,11 +154,33 @@ class ProfileDetailsScreen extends StatelessWidget {
                                 );
                               },
                             ),
+
                           );
                         }),
 
                         SizedBox(height: height * 0.01),
                         customTextFieldWithNavigation(
+                            itemBuilder: (context, index) {
+                              return InkWell(
+                                  onTap: () {
+                                    controller.pickMultipleImages();
+                                  },
+                                  child: Obx(
+                                        () => controller
+                                        .imageList[index] != null
+                                        ? CustomePhotoContainerWithImage(
+                                        height, width, index)
+                                        : CustomePhotoContainer(
+                                        height, width),
+                                  )
+                                // CustomePhotoContainer(height, width)
+                              );
+                            },
+                          ),
+                        ),
+                        SizedBox(height: height * 0.04),
+                        CustomTextFieldWithNavigation(
+
                           title: "Personal Details",
                           subtitle: user?.data?.name.toString() ?? '',
                           context: context,
@@ -321,6 +345,11 @@ class ProfileDetailsScreen extends StatelessWidget {
                   decoration: const BoxDecoration(
                     color: AppColors.primary,
                     shape: BoxShape.circle,
+                child: Center(
+                  child: Icon(
+                    Icons.close,
+                    color: Colors.white,
+                    size: width * 0.045,
                   ),
                   child: Icon(Icons.close,
                       color: Colors.white, size: width * 0.045),

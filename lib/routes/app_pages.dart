@@ -34,13 +34,15 @@ import '../modules/profile/view/screens/update_education_screen.dart';
 import '../modules/profile/view/screens/update_hobbies_screen.dart';
 import '../modules/registrations/view/screen/dob_screen.dart';
 import '../modules/registrations/view/screen/looking_for_partner.dart';
+import '../modules/static/onboarding/view/screen/onboarding.dart';
+import '../modules/static/onboarding/view/screen/splash_screen.dart';
 part 'app_routes.dart';
 
 class AppGoRouter {
   static GoRouter router = GoRouter(
     // navigatorKey: navigatorKey,
     routes: [
-      _createRoute('/', DashboardView()),
+      _createRoute('/', SplashScreen()),
       // _createRoute('/', TestingScreen()),
       // _createRoute('/', DashboardView()),
       // _createRoute('/', DateOfBirthScreen()),

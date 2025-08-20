@@ -147,9 +147,13 @@ class _CustomeDropDownWidgetState extends State<CustomeDropDownWidget> {
                 ),
               ],
             ),
-            child: ListView.builder(
-              padding: EdgeInsets.zero,
+            child: ListView.separated(
+              padding: EdgeInsets.only(top: 6),
               itemCount: widget.list.length,
+              separatorBuilder: (context, index) => Divider(
+                color: Colors.white,
+                height: 0.5,
+              ),
               shrinkWrap: true,
               physics: ClampingScrollPhysics(),
               itemBuilder: (context, index) {

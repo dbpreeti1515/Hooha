@@ -43,7 +43,6 @@ class UserPreferences {
     print("Login Status Removed");
   }
 
-
   //------------------------------------ Token Management ------------------------------------//
 
   // -- Set token (auth token)

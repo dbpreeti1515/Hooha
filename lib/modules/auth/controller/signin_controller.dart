@@ -53,14 +53,23 @@ class SignInController extends GetxController {
       // print("***********    $response");
       if(response['status']==true){
         print("***********     response ${response}");
+
         // setUser(newUser: User.fromJson(response['data'])); //  Set User Data
         await prefs.setToken(response['data']['token']); // Save Token
         await prefs.setUserId(response['data']['id']); //  Store User ID
         await prefs.setIsLoggedIn(true);
+
+        // -- checking boolean hasHobbies
+        final bool hasHobbies = response['data']['hasHobbies'] ?? false;
+
+        log("--------------------HasHobbies $hasHobbies-------------------------");
         if (context.mounted) {
-          context.pushReplacement(AppRoutes.DASHBOARD_VIEW);
-          emailController.clear();
-          passwordController.clear();
+          if (hasHobbies) {
+            context.pushReplacement(AppRoutes.DASHBOARD_VIEW);
+          } else {
+            context.pushReplacement(AppRoutes.DOB_SCREEN);
+          }
+          clearControllers();
         }
       }
     } catch (error, stackTrace) {
@@ -123,14 +132,21 @@ class SignInController extends GetxController {
         // print("***********    $response");
         if(response['status']==true){
           print("***********     response ${response}");
+
           // setUser(newUser: User.fromJson(response['data'])); //  Set User Data
           await prefs.setToken(response['data']['token']); // Save Token
           await prefs.setUserId(response['data']['id']); //  Store User ID
           await prefs.setIsLoggedIn(true);
+
+          final bool hasHobbies = response['data']['hasHobbies'] ?? false;
+
           if (context.mounted) {
-            context.pushReplacement(AppRoutes.DASHBOARD_VIEW);
-            emailController.clear();
-            passwordController.clear();
+            if (hasHobbies) {
+              context.pushReplacement(AppRoutes.DASHBOARD_VIEW);
+            } else {
+              context.pushReplacement(AppRoutes.DOB_SCREEN);
+            }
+            clearControllers();
           }
         }
       } catch (error, stackTrace) {
