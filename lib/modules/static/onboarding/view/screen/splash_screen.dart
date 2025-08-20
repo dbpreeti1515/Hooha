@@ -107,7 +107,7 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
             await prefs.setIsFirstTimeFalse();
           } else {
             bool isLoggedIn = await prefs.getIsLoggedIn();
-            if (!isLoggedIn) {
+            if (isLoggedIn) {
               context.go(AppRoutes.DASHBOARD_VIEW);
             } else {
               context.go(AppRoutes.SIGNIN_SCREEN);

@@ -29,7 +29,6 @@ abstract class AppRoutes {
       '/update_personal_details_screen';
   static const NOTIIFICATION_SCREEN = '/notification_screen';
   // static const SETTINGS_SCREEN = '/settings_screen';
-  static const PERSONAL_DETAILS_SCREEN = '/personal_details_screen';
   static const JOB_SCREEN = '/job_screen';
   static const DATE_OF_BIRTH_SCREEN = '/dob_screen';
   static const PRIVACY_POLICY_SCREEN = '/policy_policy_screen';

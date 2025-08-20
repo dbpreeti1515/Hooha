@@ -68,7 +68,7 @@ class AppGoRouter {
       _createRoute(AppRoutes.CONFIRM_EMAIL_SCREEN, ConfirmEmailScreen()),
       _createRoute(AppRoutes.PASSWORD_CHANGED_SCREEN, PasswordChangedScreen()),
       _createRoute(AppRoutes.DOB_SCREEN, DateOfBirthScreen()),
-      // _createRoute(AppRoutes.PERSONAL_DETAIL_SCREEN, PersonalDetailsScreen()),
+      _createRoute(AppRoutes.PERSONAL_DETAIL_SCREEN, PersonalDetailsScreen()),
       // _createRoute(AppRoutes.BIO_ED_JOB_SCREEN, BioEdJobScreen()),
       _createRoute(AppRoutes.LOOKING_FOR_PARTNER, LookingForPartner()),
       _createRoute(AppRoutes.UPLOAD_PHOTOS_SCREEN, UploadPhotosScreen()),
@@ -80,8 +80,8 @@ class AppGoRouter {
       _createRoute(AppRoutes.UPDATE__GENDER_SCREEN, UpdateGenderScreen()),
       _createRoute(AppRoutes.UPDATE_EDUCATION_SCREEN, UpdateEducationScreen()),
       _createRoute(
-          AppRoutes.UPDATE_PROFILE_DETAILS_SCREEN, PersonalDetailsScreen()),
-      // _createRoute(AppRoutes.PROFILE_DETAILS_SCREEN, PersonalDetailsScreen()),
+          AppRoutes.UPDATE_PROFILE_DETAILS_SCREEN, UpdatePersonalDetailScreen()),
+      _createRoute(AppRoutes.PROFILE_DETAILS_SCREEN, ProfileDetailsScreen()),
       _createRoute(AppRoutes.UPDATE_JOB_SCREEN, UpdateJobScreen()),
       _createRoute(AppRoutes.UPDATE_DOB_SCREEN, UpdateDobScreen()),
       _createRoute(
