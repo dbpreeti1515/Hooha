@@ -27,6 +27,9 @@ class AppUrls {
   static Uri changePassword = setUrls("/api/driver/profile/change-password");
   static Uri refreshToken = setUrls("/api/refresh-token");
 
+  // horoscope screen
+  static Uri getHoroScopes = setUrls("/api/horoscope");
+
   // profile screens
   static Uri getProfileSetting = setUrls("/api/profile/profile-settings");
   static Uri updateUserBio = setUrls("/api/profile/update-bio");
@@ -35,4 +38,7 @@ class AppUrls {
   static Uri logout = setUrls("/api/profile/logout");
 
   static Uri notificationSetting = setUrls("/api/notification/get-settings");
+  static Uri updateNotificationSetting =
+      setUrls("/api/notification/update-settings");
+  static Uri getPrivacyPolicy = setUrls("/api/page/privacy-policy");
 }

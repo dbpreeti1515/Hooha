@@ -15,7 +15,7 @@ class ProfileScreen extends StatelessWidget {
   ProfileScreen({super.key});
 
   final CurrentUserController currentUserController =
-      Get.put(CurrentUserController());
+      Get.find<CurrentUserController>();
 
   @override
   Widget build(BuildContext context) {

@@ -7,6 +7,8 @@ import '../../../../utils/common/custom_app_bar.dart';
 import '../../controller/notification_setting_controller.dart';
 
 class NotificationSettingScreen extends StatelessWidget {
+  const NotificationSettingScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     // Instantiate (or find) the controller
@@ -40,9 +42,12 @@ class NotificationSettingScreen extends StatelessWidget {
                         activeColor: AppColors.primary,
                         inactiveThumbColor:
                             Colors.white, // White initial thumb color
-                        inactiveTrackColor: AppColors.white
-                            .withOpacity(0.8), // Light track color when off
-                        onChanged: controller.toggleAllNotifications,
+                        inactiveTrackColor: AppColors.white.withAlpha(
+                            (0.8 * 255).round()), // Light track color when off
+                        onChanged: (value) {
+                          controller.allNotifications.value = value;
+                          controller.updateNotificationValue();
+                        },
                       ),
                     ],
                   )),
@@ -66,7 +71,8 @@ class NotificationSettingScreen extends StatelessWidget {
                               MySFText(
                                 text:
                                     "Receive notifications when a new message arrives.",
-                                color: AppColors.white.withOpacity(0.7),
+                                color: AppColors.white
+                                    .withAlpha((0.7 * 255).round()),
                                 fontSize: AppSizer.fontSize12,
                               ),
                             ],
@@ -76,8 +82,9 @@ class NotificationSettingScreen extends StatelessWidget {
                             activeColor: AppColors.primary,
                             inactiveThumbColor:
                                 Colors.white, // White initial thumb color
-                            inactiveTrackColor: AppColors.white
-                                .withOpacity(0.8), // Light track color when off
+                            inactiveTrackColor: AppColors.white.withAlpha(
+                                (0.8 * 255)
+                                    .round()), // Light track color when off
                             onChanged: controller.toggleChatCallNotifications,
                           ),
                         ],

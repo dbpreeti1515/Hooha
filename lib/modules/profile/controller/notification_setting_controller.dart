@@ -50,6 +50,31 @@ class NotificationController extends GetxController {
     }
   }
 
+  Future<void> updateNotificationValue() async {
+    try {
+      isLoading.value = true;
+
+      final body = {
+        "allNotifications": allNotifications.value,
+        "chatCallNotifications": chatCallNotifications.value
+      };
+
+      final response = await profileRepo.updateNotificationSetting(body);
+      final value = NotificationSettingModel.fromJson(response);
+      print(response);
+
+      if (value.status == true) {
+        allNotifications.value = value.data?.allNotifications ?? false;
+        chatCallNotifications.value =
+            value.data?.chatCallNotifications ?? false;
+      }
+    } catch (e) {
+      print("⚠️ updateNotificationValue error: $e");
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
   @override
   void onInit() {
     super.onInit();

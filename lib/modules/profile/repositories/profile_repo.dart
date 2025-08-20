@@ -64,4 +64,29 @@ class ProfileRepo {
       rethrow;
     }
   }
+
+  Future<MapSD> getPrivacyPolicy() async {
+    try {
+      return await services.sendHttpRequest(
+        url: AppUrls.getPrivacyPolicy,
+        method: HttpMethod.get,
+        includeHeaders: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<MapSD> updateNotificationSetting(MapSD body) async {
+    try {
+      return await services.sendHttpRequest1(
+        url: AppUrls.updateNotificationSetting,
+        method: HttpMethod.patch,
+        useToken: true,
+        body: body,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
 }

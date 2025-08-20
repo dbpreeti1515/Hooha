@@ -1,13 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/chat/view/chat_screen.dart';
 import 'package:hooha/modules/horoscope/view/horoscope_screen.dart';
 import 'package:hooha/modules/liked_by/view/liked_by_screen.dart';
 import 'package:hooha/modules/profile/view/screens/profile_screen.dart';
-import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/utils/constants/app_images.dart';
-import 'package:hooha/utils/constants/app_sizer.dart';
 
 import '../../home/view/home_screen.dart';
 
@@ -109,6 +106,3 @@ class BottomBarItemModel {
     required this.unselectedIcon,
   });
 }
-
-
-

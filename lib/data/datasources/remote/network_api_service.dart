@@ -314,6 +314,11 @@ class NetworkApiServices {
           }
           request.headers.addAll(getHeader);
           break;
+        case HttpMethod.patch:
+          request = http.Request('PATCH', uri);
+          request.body = jsonEncode(body); // Encode body as JSON
+          request.headers.addAll(getHeader);
+          break;
       }
 
       print("Header: ${request.headers}");
