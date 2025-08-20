@@ -99,8 +99,34 @@ class UserCard extends StatelessWidget {
                             fontWeight: FontWeight.w600,
                           ),
                           const SizedBox(height: 4),
-                          SvgPicture.asset(
-                            user.zodiacSign,
+                          // SvgPicture.asset(
+                          //   user.zodiacSign,
+                          // ),
+                          Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: width * 0.03,
+                              vertical: height * 0.0045,
+                            ),
+                            decoration: BoxDecoration(
+                              border: Border.all(color: Colors.white),
+                              borderRadius: BorderRadius.circular(50),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Image.network(
+                                  user.zodiacImage,
+                                  height: width * 0.045,
+                                ),
+                                SizedBox(width: width * 0.02),
+                                MySFText(
+                                  text: user.zodiacSign,
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w500,
+                                  fontSize: width * 0.035,
+                                ),
+                              ],
+                            ),
                           ),
                         ],
                       ),

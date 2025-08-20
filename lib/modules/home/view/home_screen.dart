@@ -26,77 +26,94 @@ class _HomeScreenState extends State<HomeScreen> {
     // var user = currentUserController.userModel.value;
 
     return Scaffold(
-      body: Obx(() {
-        // if (homeController.isLoading.value) {
-        //   // Show loader while data is loading
-        //   return Center(
-        //     child: CircularProgressIndicator(),
-        //   );
-        // }
+      body: // if (homeController.isLoading.value) {
+      //   // Show loader while data is loading
+      //   return Center(
+      //     child: CircularProgressIndicator(),
+      //   );
+      // }
 
-        return Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: <Widget>[
-              SizedBox(height: height * 0.02),
-              SizedBox(
-                height: height * 0.7,
-                child: Stack(
-                  alignment: Alignment.topCenter,
-                  children: [
-                    SwipeCards(
-                      matchEngine: homeController.matchEngine,
-                      itemBuilder: (context, index) {
-                        final user = homeController.matchedUsers[index];
-                        return GestureDetector(
-                          onTap: () {
-                            context.push(
-                              AppRoutes.USER_DETAIL_SCREEN,
-                              extra: user.toJson(),
-                            );
-                          },
-                          child: UserCard(
-                            height: height,
-                            width: width,
-                            user: user,
-                          ),
-                        );
-                      },
-                      onStackFinished: () {
-                        print('End of deck');
-                      },
-                      itemChanged: (SwipeItem item, int index) {
-                        print("Card changed $index");
-                      },
-                      upSwipeAllowed: false,
-                      fillSpace: false,
+      Center(
+    child: Column(
+    mainAxisAlignment: MainAxisAlignment.center,
+      children: <Widget>[
+        SizedBox(height: height * 0.02),
+        SizedBox(
+          height: height * 0.7,
+          child: Obx(
+            () {
+              if(homeController.isLoading.value){
+                return const Center(child: CircularProgressIndicator(),);
+              }
+
+              return homeController.matchedUsers.isNotEmpty
+                  ? Stack(
+                alignment: Alignment.topCenter,
+                children: [
+                  SwipeCards(
+                    matchEngine: homeController.matchEngine,
+                    itemBuilder: (context, index) {
+                      final user = homeController.matchedUsers[index];
+                      return GestureDetector(
+                        onTap: () {
+                          context.push(
+                            AppRoutes.USER_DETAIL_SCREEN,
+                            extra: user.toJson(),
+                          );
+                        },
+                        child: UserCard(
+                          height: height,
+                          width: width,
+                          user: user,
+                        ),
+                      );
+                    },
+                    onStackFinished: () {
+                      print('End of deck');
+                    },
+                    itemChanged: (SwipeItem item, int index) {
+                      print("Card changed $index");
+                    },
+                    upSwipeAllowed: false,
+                    fillSpace: false,
+                  ),
+                  Positioned(
+                    top: height * 0.58,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        MyIconButton(
+                          width: width,
+                          iconImg: AppImages.dislikeIcon,
+                          onTap: () {},
+                        ),
+                        SizedBox(width: width * 0.065),
+                        MyIconButton(
+                          width: width,
+                          iconImg: AppImages.likeIcon,
+                          onTap: () {},
+                        ),
+                      ],
                     ),
-                    Positioned(
-                      top: height * 0.58,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          MyIconButton(
-                            width: width,
-                            iconImg: AppImages.dislikeIcon,
-                            onTap: () {},
-                          ),
-                          SizedBox(width: width * 0.065),
-                          MyIconButton(
-                            width: width,
-                            iconImg: AppImages.likeIcon,
-                            onTap: () {},
-                          ),
-                        ],
-                      ),
+                  ),
+                ],
+              )
+                  : const Center(
+                child: Text(
+                    'No matched users',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
                     ),
-                  ],
                 ),
-              ),
-            ],
+              );
+            },
           ),
-        );
-      }),
+        ),
+      ],
+    ),
+    ),
     );
   }
 }

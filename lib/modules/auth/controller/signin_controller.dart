@@ -64,7 +64,7 @@ class SignInController extends GetxController {
 
         log("--------------------HasHobbies $hasHobbies-------------------------");
         if (context.mounted) {
-          if (hasHobbies) {
+          if (!hasHobbies) {
             context.pushReplacement(AppRoutes.DASHBOARD_VIEW);
           } else {
             context.pushReplacement(AppRoutes.DOB_SCREEN);
