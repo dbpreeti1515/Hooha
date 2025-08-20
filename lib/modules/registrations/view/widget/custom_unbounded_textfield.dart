@@ -4,13 +4,9 @@ import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart'; // Importing MySFText
 
+// Importing MySFText
 
-import 'package:flutter/material.dart';
-import 'package:hooha/utils/constants/app_colors.dart';
-import 'package:hooha/utils/constants/app_sizer.dart';
-import 'package:hooha/utils/customTexts/my_sf_text.dart'; // Importing MySFText
-
-Widget CustomUnboundedTextField({
+Widget customUnboundedTextField({
   required TextEditingController controller,
   required String hintText,
   int? maxLines,
@@ -33,7 +29,7 @@ Widget CustomUnboundedTextField({
           hintText: hintText,
           hintStyle: TextStyle(
             color: AppColors.white,
-            fontSize: AppSizer.fontSize13,  // Decreased font size for hint text
+            fontSize: AppSizer.fontSize13, // Decreased font size for hint text
           ),
           enabledBorder: UnderlineInputBorder(
             borderSide: BorderSide(color: AppColors.white),
@@ -44,7 +40,7 @@ Widget CustomUnboundedTextField({
         ),
         style: TextStyle(
           color: AppColors.white,
-          fontSize: AppSizer.fontSize14,  // Decreased font size for input text
+          fontSize: AppSizer.fontSize14, // Decreased font size for input text
         ),
       ),
       SizedBox(height: 5),
@@ -54,14 +50,14 @@ Widget CustomUnboundedTextField({
         alignment: Alignment.centerRight,
         child: MySFText(
           text: maxLengthText,
-          fontSize: AppSizer.fontSize12,  // Decreased font size for maxLengthText
+          fontSize:
+              AppSizer.fontSize12, // Decreased font size for maxLengthText
           color: AppColors.white,
         ),
       ),
     ],
   );
 }
-
 
 // Widget CustomUnboundedTextField({
 //   required TextEditingController controller,

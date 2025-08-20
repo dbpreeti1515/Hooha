@@ -10,6 +10,8 @@ import 'package:hooha/modules/auth/view/screen/signup_screen.dart';
 import 'package:hooha/modules/chat/view/chat_detail_screen.dart';
 import 'package:hooha/modules/dashboard/views/dashboard_view.dart';
 import 'package:hooha/modules/home/view/user_detail_screen.dart';
+import 'package:hooha/modules/onboarding/view/screen/onboarding.dart';
+import 'package:hooha/modules/profile/view/screens/privacy_policy_screen.dart';
 import 'package:hooha/modules/profile/view/screens/setting_screen.dart';
 import 'package:hooha/modules/profile/view/screens/update_dob_screen.dart';
 import 'package:hooha/modules/profile/view/screens/update_job_screen.dart';
@@ -58,7 +60,7 @@ class AppGoRouter {
       _createRoute(AppRoutes.CONFIRM_EMAIL_SCREEN, ConfirmEmailScreen()),
       _createRoute(AppRoutes.PASSWORD_CHANGED_SCREEN, PasswordChangedScreen()),
       _createRoute(AppRoutes.DOB_SCREEN, DateOfBirthScreen()),
-      _createRoute(AppRoutes.PERSONAL_DETAIL_SCREEN, PersonalDetailsScreen()),
+      // _createRoute(AppRoutes.PERSONAL_DETAIL_SCREEN, PersonalDetailsScreen()),
       _createRoute(AppRoutes.BIO_ED_JOB_SCREEN, BioEdJobScreen()),
 
       _createRoute(AppRoutes.CREATE_PASSWORD_SCREEN, CreatePasswordScreen()),
@@ -67,7 +69,7 @@ class AppGoRouter {
       _createRoute(AppRoutes.CONFIRM_EMAIL_SCREEN, ConfirmEmailScreen()),
       _createRoute(AppRoutes.PASSWORD_CHANGED_SCREEN, PasswordChangedScreen()),
       _createRoute(AppRoutes.DOB_SCREEN, DateOfBirthScreen()),
-      _createRoute(AppRoutes.PERSONAL_DETAIL_SCREEN, PersonalDetailsScreen()),
+      // _createRoute(AppRoutes.PERSONAL_DETAIL_SCREEN, PersonalDetailsScreen()),
       // _createRoute(AppRoutes.BIO_ED_JOB_SCREEN, BioEdJobScreen()),
       _createRoute(AppRoutes.LOOKING_FOR_PARTNER, LookingForPartner()),
       _createRoute(AppRoutes.UPLOAD_PHOTOS_SCREEN, UploadPhotosScreen()),
@@ -78,13 +80,18 @@ class AppGoRouter {
       _createRoute(AppRoutes.UPDATE_BIO_SCREEN, UpdateBioScreen()),
       _createRoute(AppRoutes.UPDATE__GENDER_SCREEN, UpdateGenderScreen()),
       _createRoute(AppRoutes.UPDATE_EDUCATION_SCREEN, UpdateEducationScreen()),
-      _createRoute(AppRoutes.UPDATE_PROFILE_DETAILS_SCREEN, UpdatePersonalDetailsScreen()),
-      _createRoute(AppRoutes.PROFILE_DETAILS_SCREEN, PersonalDetailsScreen()),
+      _createRoute(
+          AppRoutes.UPDATE_PROFILE_DETAILS_SCREEN, PersonalDetailsScreen()),
+      // _createRoute(AppRoutes.PROFILE_DETAILS_SCREEN, PersonalDetailsScreen()),
       _createRoute(AppRoutes.UPDATE_JOB_SCREEN, UpdateJobScreen()),
       _createRoute(AppRoutes.UPDATE_DOB_SCREEN, UpdateDobScreen()),
-      _createRoute(AppRoutes.NOTIFICATION_SETTTING_SCREEN, NotificationSettingScreen()),
+      _createRoute(
+          AppRoutes.NOTIFICATION_SETTTING_SCREEN, NotificationSettingScreen()),
       _createRoute(AppRoutes.SETTING_SCREEN, SettingsScreen()),
       _createRoute(AppRoutes.TESTING_SCREEN, TestingScreen()),
+      _createRoute(AppRoutes.PRIVACY_POLICY_SCREEN, PrivacyPolicyScreen()),
+      _createRoute(
+          AppRoutes.updatePersonalDetail, UpdatePersonalDetailScreen()),
 
       // _createRoute(AppRoutes., SignInScreen()),
 
@@ -129,7 +136,7 @@ class AppGoRouter {
           // Convert the Map to MatchedUser
           final matchedUser = MatchedUser.fromJson(user);
 
-          return UserDetailScreen(user: matchedUser);  // Pass the user data
+          return UserDetailScreen(user: matchedUser); // Pass the user data
         },
       ),
       _createRoute(AppRoutes.NOTIFICATION_SCREEN, NotificationScreen()),

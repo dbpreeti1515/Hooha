@@ -1,99 +1,109 @@
 class UserModel {
-  UserModel({
-    String? userId,
-    String? name,
-    String? profilePicture,
-    String? zodiacSign,
-    String? zodiacImage,
-    String? dob,
-    List<String>? hobbies,
-    num? likedProfilesCount,
-    String? planName,
-    String? credits,
-  }) {
-    _userId = userId;
-    _name = name;
-    _profilePicture = profilePicture;
-    _zodiacSign = zodiacSign;
-    _zodiacImage = zodiacImage;
-    _dob = dob;
-    _hobbies = hobbies;
-    _likedProfilesCount = likedProfilesCount;
-    _planName = planName;
-    _credits = credits;
-  }
+  bool? status;
+  String? message;
+  UserData? data;
 
-  UserModel.fromJson(dynamic json) {
-    _userId = json['userId'];
-    _name = json['name'];
-    _profilePicture = json['profilePicture'];
-    _zodiacSign = json['zodiacSign'];
-    _zodiacImage = json['zodiacImage'];
-    _dob = json['dob'];
-    _hobbies = json['hobbies'] != null
-        ? json['hobbies'].cast<String>()
-        : [];
-    _likedProfilesCount = json['likedProfilesCount'];
-    _planName = json['planName'];
-    _credits = json['credits'];
+  UserModel({this.status, this.message, this.data});
+
+  UserModel.fromJson(Map<String, dynamic> json) {
+    status = json['status'];
+    message = json['message'];
+    data = json['data'] != null ? UserData.fromJson(json['data']) : null;
   }
-  String? _userId;
-  String? _name;
-  String? _profilePicture;
-  String? _zodiacSign;
-  String? _zodiacImage;
-  String? _dob;
-  List<String>? _hobbies;
-  num? _likedProfilesCount;
-  String? _planName;
-  String? _credits;
-  UserModel copyWith({
-    String? userId,
-    String? name,
-    String? profilePicture,
-    String? zodiacSign,
-    String? zodiacImage,
-    String? dob,
-    List<String>? hobbies,
-    num? likedProfilesCount,
-    String? planName,
-    String? credits,
-  }) =>
-      UserModel(
-        userId: userId ?? _userId,
-        name: name ?? _name,
-        profilePicture: profilePicture ?? _profilePicture,
-        zodiacSign: zodiacSign ?? _zodiacSign,
-        zodiacImage: zodiacImage ?? _zodiacImage,
-        dob: dob ?? _dob,
-        hobbies: hobbies ?? _hobbies,
-        likedProfilesCount: likedProfilesCount ?? _likedProfilesCount,
-        planName: planName ?? _planName,
-        credits: credits ?? _credits,
-      );
-  String? get userId => _userId;
-  String? get name => _name;
-  String? get profilePicture => _profilePicture;
-  String? get zodiacSign => _zodiacSign;
-  String? get zodiacImage => _zodiacImage;
-  String? get dob => _dob;
-  List<String>? get hobbies => _hobbies;
-  num? get likedProfilesCount => _likedProfilesCount;
-  String? get planName => _planName;
-  String? get credits => _credits;
 
   Map<String, dynamic> toJson() {
-    final map = <String, dynamic>{};
-    map['userId'] = _userId;
-    map['name'] = _name;
-    map['profilePicture'] = _profilePicture;
-    map['zodiacSign'] = _zodiacSign;
-    map['zodiacImage'] = _zodiacImage;
-    map['dob'] = _dob;
-    map['hobbies'] = _hobbies;
-    map['likedProfilesCount'] = _likedProfilesCount;
-    map['planName'] = _planName;
-    map['credits'] = _credits;
+    final Map<String, dynamic> map = {};
+    map['status'] = status;
+    map['message'] = message;
+    if (data != null) {
+      map['data'] = data!.toJson();
+    }
+    return map;
+  }
+}
+
+class UserData {
+  String? userId;
+  String? firstname;
+  String? lastname;
+  String? name;
+  String? email;
+  String? job;
+  String? profilePicture;
+  List<String>? images;
+  String? educationLevel;
+  String? zodiacSign;
+  String? zodiacImage;
+  String? dob;
+  String? gender;
+  String? bio;
+  List<String>? hobbies;
+  int? likedProfilesCount;
+  String? planName;
+  String? credits;
+
+  UserData({
+    this.userId,
+    this.firstname,
+    this.lastname,
+    this.name,
+    this.email,
+    this.job,
+    this.profilePicture,
+    this.images,
+    this.educationLevel,
+    this.zodiacSign,
+    this.zodiacImage,
+    this.dob,
+    this.gender,
+    this.bio,
+    this.hobbies,
+    this.likedProfilesCount,
+    this.planName,
+    this.credits,
+  });
+
+  UserData.fromJson(Map<String, dynamic> json) {
+    userId = json['userId'];
+    firstname = json['firstname'];
+    lastname = json['lastname'];
+    name = json['name'];
+    email = json['email'];
+    job = json['job'];
+    profilePicture = json['profilePicture'];
+    images = json['images'] != null ? List<String>.from(json['images']) : [];
+    educationLevel = json['educationLevel'];
+    zodiacSign = json['zodiacSign'];
+    zodiacImage = json['zodiacImage'];
+    dob = json['dob'];
+    gender = json['gender'];
+    bio = json['bio'];
+    hobbies = json['hobbies'] != null ? List<String>.from(json['hobbies']) : [];
+    likedProfilesCount = json['likedProfilesCount'];
+    planName = json['planName'];
+    credits = json['credits'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> map = {};
+    map['userId'] = userId;
+    map['firstname'] = firstname;
+    map['lastname'] = lastname;
+    map['name'] = name;
+    map['email'] = email;
+    map['job'] = job;
+    map['profilePicture'] = profilePicture;
+    map['images'] = images;
+    map['educationLevel'] = educationLevel;
+    map['zodiacSign'] = zodiacSign;
+    map['zodiacImage'] = zodiacImage;
+    map['dob'] = dob;
+    map['gender'] = gender;
+    map['bio'] = bio;
+    map['hobbies'] = hobbies;
+    map['likedProfilesCount'] = likedProfilesCount;
+    map['planName'] = planName;
+    map['credits'] = credits;
     return map;
   }
 }

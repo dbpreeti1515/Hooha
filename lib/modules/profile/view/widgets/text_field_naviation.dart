@@ -1,19 +1,14 @@
-
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
 
-import '../../../../routes/app_pages.dart';
-
-Widget CustomTextFieldWithNavigation({
-  required String title,
-  required String subtitle,
-  required BuildContext context,
-  required String navigateToScreen,
-   //ontap
-  required VoidCallback onTap
-}) {
+Widget customTextFieldWithNavigation(
+    {required String title,
+    required String subtitle,
+    required BuildContext context,
+    required String navigateToScreen,
+    //ontap
+    required VoidCallback onTap}) {
   return GestureDetector(
     onTap: () {
       context.push(navigateToScreen);
@@ -41,17 +36,20 @@ Widget CustomTextFieldWithNavigation({
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                subtitle,
-                style: TextStyle(
-                  fontSize: AppSizer.fontSize14,
-                  color: Colors.grey.shade500,
+              Expanded(
+                child: Text(
+                  subtitle,
+                  maxLines: 1,
+                  style: TextStyle(
+                      fontSize: AppSizer.fontSize14,
+                      color: Colors.grey.shade500,
+                      overflow: TextOverflow.ellipsis),
                 ),
               ),
               Icon(
                 Icons.arrow_forward_ios,
                 color: Colors.grey,
-                size: AppSizer.width*0.04,
+                size: AppSizer.width * 0.04,
               ),
             ],
           ),

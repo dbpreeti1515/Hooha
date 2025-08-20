@@ -25,7 +25,8 @@ abstract class AppRoutes {
   static const UPDATE_BIO_SCREEN = '/update_bio_screen';
   static const UPDATE__GENDER_SCREEN = '/update_gender_screen';
   static const UPDATE_EDUCATION_SCREEN = '/update_education_screen';
-  static const UPDATE_PROFILE_DETAILS_SCREEN = '/update_personal_details_screen';
+  static const UPDATE_PROFILE_DETAILS_SCREEN =
+      '/update_personal_details_screen';
   static const NOTIIFICATION_SCREEN = '/notification_screen';
   // static const SETTINGS_SCREEN = '/settings_screen';
   static const PERSONAL_DETAILS_SCREEN = '/personal_details_screen';
@@ -38,17 +39,6 @@ abstract class AppRoutes {
   static const SETTING_SCREEN = '/setting_screen';
   static const TESTING_SCREEN = '/testing_screen';
 
-
-
-
-
-
-
-
-
-
-
-
   // TUSHAR
   static const DASHBOARD_VIEW = '/dashboard_view';
   // static const HOME_SCREEN = '/home_screen';
@@ -59,6 +49,9 @@ abstract class AppRoutes {
   static const CHAT_DETAIL_SCREEN = '/chat_detail_screen';
   static const USER_DETAIL_SCREEN = '/user_detail_screen';
   static const NOTIFICATION_SCREEN = '/notification_screen';
+
+  // Prashant
+  static const updatePersonalDetail = '/update_personal_detail_screen';
 
   // static Widget getScreenByRoute(String route) {
   //   switch (route) {
@@ -76,7 +69,4 @@ abstract class AppRoutes {
   //       return const SizedBox();
   //   }
   // }
-
-
 }
-

@@ -1,6 +1,9 @@
 class AppUrls {
-  static const String _baseUrl = "https://hooha-dating-app-x93ea.ondigitalocean.app";
-  static Uri setUrls(String uri) {return Uri.parse("$_baseUrl$uri");}
+  static const String _baseUrl =
+      "https://hooha-dating-app-x93ea.ondigitalocean.app";
+  static Uri setUrls(String uri) {
+    return Uri.parse("$_baseUrl$uri");
+  }
 
   // -- Auth --
   // static Uri auth = setUrls("/api/authenticate");
@@ -11,19 +14,31 @@ class AppUrls {
   static Uri resetPassword = setUrls("/api/auth/reset-password");
   static Uri socialLogin = setUrls("/api/auth/social-login");
 
-
   static Uri dobApi = setUrls("/api/profile/add-dob");
   static Uri createProfile = setUrls("/api/profile/create-profile");
 
   // ---
   static Uri getUser = setUrls("/api/profile/get-profile");
 
- /// Home Screen == kk //
+  /// Home Screen == kk //
   static Uri getmatchedProfile = setUrls("/api/match/matching-profiles");
 
   //dummy
-  static Uri logout = setUrls("/api/driver/profile/logout");
   static Uri changePassword = setUrls("/api/driver/profile/change-password");
   static Uri refreshToken = setUrls("/api/refresh-token");
 
+  // horoscope screen
+  static Uri getHoroScopes = setUrls("/api/horoscope");
+
+  // profile screens
+  static Uri getProfileSetting = setUrls("/api/profile/profile-settings");
+  static Uri updateUserBio = setUrls("/api/profile/update-bio");
+  static Uri updateUserJob = setUrls("/api/profile/update-job");
+  static Uri updateUserEducation = setUrls("/api/profile/update-education");
+  static Uri logout = setUrls("/api/profile/logout");
+
+  static Uri notificationSetting = setUrls("/api/notification/get-settings");
+  static Uri updateNotificationSetting =
+      setUrls("/api/notification/update-settings");
+  static Uri getPrivacyPolicy = setUrls("/api/page/privacy-policy");
 }

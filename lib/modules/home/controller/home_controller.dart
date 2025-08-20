@@ -33,6 +33,7 @@ class HomeController extends GetxController {
     imageController.previousPage(
         duration: const Duration(milliseconds: 500), curve: Curves.ease);
   }
+
   // Repository instance
   HomeRepo homeRepo = HomeRepo();
 

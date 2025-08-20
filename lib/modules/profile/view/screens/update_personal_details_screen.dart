@@ -1,143 +1,157 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:hooha/modules/profile/controller/update_profile_controller.dart';
 import 'package:hooha/utils/common/custom_app_bar.dart';
 import 'package:hooha/utils/common/custom_elevated_button.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
-import 'package:hooha/utils/constants/app_images.dart';
+import 'package:hooha/utils/customTexts/my_sf_text.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
-import 'package:hooha/utils/customTexts/my_sf_text.dart'; // Assuming MySFText is defined
-import '../../../../utils/common/my_text_field.dart';
-import '../../../../utils/constants/app_svg.dart';
-import '../../../../utils/customTexts/my_text.dart';
-import '../../../registrations/controller/hobbies_controller.dart';
-import '../../../registrations/view/widget/custom_floating_action_button.dart';
-import '../../../registrations/view/widget/custom_unbounded_textfield.dart';
-import '../../../registrations/view/widget/custom_wrap_clips.dart';
-import '../../controller/update_hobbies_controller.dart';
-import '../widgets/custom_update_hobies_clip.dart';
+import 'package:hooha/utils/common/my_text_field.dart';
 
-class UpdatePersonalDetailsScreen extends StatefulWidget {
-  @override
-  State<UpdatePersonalDetailsScreen> createState() => _UpdatePersonalDetailsScreenState();
-}
-
-class _UpdatePersonalDetailsScreenState extends State<UpdatePersonalDetailsScreen> {
-
-  late TextEditingController firstNameController;
-  late TextEditingController lastNameController;
-  late TextEditingController emailController;
-  late TextEditingController passwordController;
-  @override
-  void initState() {
-    super.initState();
-
-    firstNameController = TextEditingController();
-    lastNameController = TextEditingController();
-    emailController = TextEditingController();
-    passwordController = TextEditingController();
-    passwordController.text = "123456";
-  }
-
+class UpdatePersonalDetailScreen extends StatelessWidget {
+  const UpdatePersonalDetailScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    var height = MediaQuery.of(context).size.height;
-    var width = MediaQuery.of(context).size.width;
-
-
-
-    RxBool obscurePassword = true.obs;
-    RxBool obscureConfirmPassword = true.obs;
-
-
+    final width = AppSizer.width;
+    final UpdateProfileController controller =
+        Get.put(UpdateProfileController());
 
     return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: CustomAppBar(title: "", context: context, isBackIcon: true),
-      body: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: width * 0.05,),
-        child: SingleChildScrollView(
+      backgroundColor: Color(0xFF0B022C),
+      appBar: CustomAppBar(title: '', context: context, isBackIcon: true),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: EdgeInsets.only(
+            left: width * 0.05,
+            right: width * 0.05,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  MySFText(
-                    text: "Personal Details",
-                    fontSize: AppSizer.fontSize22,
-                    color: AppColors.white,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ],
+              SizedBox(height: AppSizer.vertical1),
+
+              // Title and Description
+              MySFText(
+                text: "Personal Detail",
+                fontSize: AppSizer.fontSize32,
+                color: AppColors.white,
+                fontWeight: FontWeight.bold,
               ),
+              SizedBox(width: AppSizer.horizontal10),
               SizedBox(height: AppSizer.vertical5),
               MySFText(
-                text: "Select all that describe you so we can match your profile with like-minded people and show you relevant connections.",
-                fontSize: AppSizer.fontSize14,
+                text:
+                    "Select all that describe you so we can match your profile with like-minded people and show you relevant connections.",
+                fontSize: AppSizer.fontSize12,
                 color: AppColors.white,
+                maxLines: 2,
               ),
+              SizedBox(height: AppSizer.vertical20),
+
+              // Personal Details Heading
+              MySFText(
+                text: "Personal Details",
+                fontSize: AppSizer.fontSize18,
+                color: AppColors.pink,
+                fontWeight: FontWeight.w600,
+              ),
+
+              // First Name TextField
               SizedBox(height: AppSizer.vertical10),
               MyTextFiled(
-                controller: firstNameController,
-                hintText: "Jason",
-                title: "First Name",
+                controller: controller.firstNameController,
+                hintText: "Your first name",
+                title: "First name",
               ),
-          
-              SizedBox(height: AppSizer.vertical15),
-          
-              // Confirm Password field
+
+              // Last Name TextField
+              SizedBox(height: AppSizer.vertical10),
               MyTextFiled(
-                controller: lastNameController,
-                hintText: "Carter",
-                title: "Last Name",
-                onTap: () {
-                  setState(() {
-          
-                  });
-                },
+                controller: controller.lastNameController,
+                hintText: "Your last name",
+                title: "Last name",
               ),
-          
-              SizedBox(height: AppSizer.vertical15),
-          
+
+              // Gender Selection using GetX Checkbox
+              SizedBox(height: AppSizer.vertical10),
               MyTextFiled(
-                controller: emailController,
-                hintText: "jason.carter@example.com",
+                controller: controller.emailController,
+                hintText: "Email",
                 title: "Email address",
               ),
-          
-              SizedBox(height: AppSizer.vertical15),
-          
-              // Confirm Password field
-              MyTextFiled(
-                controller: passwordController,
-                hintText: "",
-                title: "Password",
-                isPassword: true,
-                onTap: () {
-                  setState(() {
-                    obscurePassword.value =
-                    !obscurePassword.value;
-                  });
-                },
-              ),
-          
-              SizedBox(height: height*0.1),
-          
+              // Padding(
+              //   padding: EdgeInsets.symmetric(horizontal: width * 0.01),
+              //   child: MySFText(
+              //     text: "Gender",
+              //     fontSize: AppSizer.fontSize14,
+              //     color: AppColors.white,
+              //   ),
+              // ),
+              // SizedBox(height: AppSizer.vertical5),
+              // Row(
+              //   children: [
+              //     CustomDropdownRadioButton(
+              //       value: regController.isMale,
+              //       label: "Male",
+              //       onTap: () {
+              //         regController.updateGender('Male');
+              //       },
+              //     ),
+              //     SizedBox(width: width * 0.05),
+              //     CustomDropdownRadioButton(
+              //       value: regController.isFemale,
+              //       label: "Female",
+              //       onTap: () {
+              //         regController.updateGender('Female');
+              //       },
+              //     ),
+              //     SizedBox(width: width * 0.05),
+              //     CustomDropdownRadioButton(
+              //       value: regController.isOthers,
+              //       label: "Others",
+              //       onTap: () {
+              //         regController.updateGender('Others');
+              //       },
+              //     )
+              //   ],
+              // ),
 
-              CustomElevatedButton(text: "Submit", onPressed: (){
-                Navigator.pop(context);
-              }),
+              // Nationality Dropdown
+              // SizedBox(height: AppSizer.vertical10),
+              // MySFText(
+              //   text: "Select Your Nationality",
+              //   fontSize: AppSizer.fontSize14,
+              //   color: AppColors.white,
+              // ),
+              // SizedBox(height: AppSizer.vertical5),
+              // Obx(() {
+              //   regController.selectedNationality.value;
+              //   return CustomeDropDownWidget(
+              //     list: regController.nationality
+              //         .map((month) => CustomDropdownModel(text: month))
+              //         .toList(),
+              //     hint: "Select Nationality",
+              //     onSelected: (value, icon) {
+              //       regController.selectedNationality.value = value;
+              //     },
+              //   );
+              // }),
 
+              // Next Button
+              SizedBox(height: AppSizer.vertical20),
             ],
           ),
         ),
       ),
-
+      floatingActionButton: CustomElevatedButton(
+        text: "Save",
+        onPressed: () {},
+        buttonColor: AppColors.primary,
+        textColor: AppColors.offWhite,
+        buttonWidth: width * .9,
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
     );
   }
 }
-
-

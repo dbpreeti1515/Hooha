@@ -6,10 +6,8 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
-import '../../../routes/app_pages.dart';
 import '../../../utils/constants/app_sizer.dart';
 import '../../../utils/constants/enum.dart';
 import '../local/user_prefrence.dart';
@@ -169,7 +167,6 @@ class NetworkApiServices {
         // Option 1: Send as comma-separated string
         // request.fields['hobbies'] = hobbies.join(',');
 
-
         // Option 2: If API expects array notation, uncomment below and comment above
         for (int i = 0; i < values.length; i++) {
           print("values[$i] = ${values[i]}");
@@ -257,7 +254,8 @@ class NetworkApiServices {
 
       // Log all fields and files being sent
       print("Multipart Request Fields: ${request.fields}");
-      print("Multipart Request Files: ${request.files.map((f) => '${f.field}: ${f.filename}').toList()}");
+      print(
+          "Multipart Request Files: ${request.files.map((f) => '${f.field}: ${f.filename}').toList()}");
 
       final response = await _sendAndHandleRequest(request);
       return handleApiResponse(response);
@@ -343,6 +341,11 @@ class NetworkApiServices {
           if (body != null) {
             request.body = jsonEncode(body); // Encode body as JSON
           }
+          request.headers.addAll(getHeader);
+          break;
+        case HttpMethod.patch:
+          request = http.Request('PATCH', uri);
+          request.body = jsonEncode(body); // Encode body as JSON
           request.headers.addAll(getHeader);
           break;
       }
@@ -459,7 +462,7 @@ class NetworkApiServices {
       } else {
         throw Exception("Unexpected error. Status code: $statusCode");
       }
-    } catch (e,s) {
+    }  catch (e,s) {
       print("ERROR in handle response stack--- $s");
       throw FetchDataException("Failed to process response: ${e.toString()}");
     }
@@ -590,7 +593,3 @@ class NetworkApiServices {
   }
 
 }
-
-
-
-

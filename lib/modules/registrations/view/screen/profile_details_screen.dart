@@ -31,10 +31,7 @@ class PersonalDetailsScreen extends StatelessWidget {
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.only(
-              left: width * 0.05,
-              right: width * 0.05,
-              top: height * 0.06
-          ),
+              left: width * 0.05, right: width * 0.05, top: height * 0.06),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -91,7 +88,7 @@ class PersonalDetailsScreen extends StatelessWidget {
               // Gender Selection using GetX Checkbox
               SizedBox(height: AppSizer.vertical10),
               Padding(
-                padding:  EdgeInsets.symmetric(horizontal: width*0.01),
+                padding: EdgeInsets.symmetric(horizontal: width * 0.01),
                 child: MySFText(
                   text: "Gender",
                   fontSize: AppSizer.fontSize14,
@@ -155,7 +152,8 @@ class PersonalDetailsScreen extends StatelessWidget {
         ),
       ),
       floatingActionButton: CustomFloatingActionButton(
-        padding:  EdgeInsets.symmetric(vertical: height*0.061, horizontal: width*0.05),
+        padding: EdgeInsets.symmetric(
+            vertical: height * 0.061, horizontal: width * 0.05),
         onPressed: () {
           regController.checkProfileAndNavigate(context);
           print("--------------NEXT");

@@ -1,36 +1,30 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:hooha/modules/registrations/controller/reg_controller.dart';
+import 'package:hooha/modules/profile/controller/update_profile_controller.dart';
+import 'package:hooha/modules/profile/view/widgets/education_selection.dart';
 import 'package:hooha/utils/common/custom_app_bar.dart';
 import 'package:hooha/utils/common/custom_elevated_button.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
-import 'package:hooha/utils/constants/app_images.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
-import 'package:hooha/utils/customTexts/my_sf_text.dart'; // Assuming MySFText is defined
-import '../../../../utils/constants/app_svg.dart';
-import '../../../../utils/customTexts/my_text.dart';
-import '../../controller/update_hobbies_controller.dart';
-import '../../../registrations/view/widget/custom_wrap_clips.dart';
-import '../../../registrations/view/widget/custom_dropdown_widget.dart';
+import 'package:hooha/utils/customTexts/my_sf_text.dart';
 
 class UpdateEducationScreen extends StatelessWidget {
-  final UpdateHobbiesController controller = Get.put(UpdateHobbiesController());
+  UpdateEducationScreen({super.key});
+
+  final UpdateProfileController controller = Get.put(UpdateProfileController());
 
   @override
   Widget build(BuildContext context) {
     var height = MediaQuery.of(context).size.height;
     var width = MediaQuery.of(context).size.width;
 
-    final RegController controller = Get.put(RegController());
-
-
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: CustomAppBar(title: "", context: context, isBackIcon: true),
       body: Padding(
         padding: EdgeInsets.symmetric(
-          horizontal: width * 0.05,),
+          horizontal: width * 0.05,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -47,7 +41,8 @@ class UpdateEducationScreen extends StatelessWidget {
             ),
             SizedBox(height: AppSizer.vertical5),
             MySFText(
-              text: "Select all that describe you so we can match your profile with like-minded people and show you relevant connections.",
+              text:
+                  "Select all that describe you so we can match your profile with like-minded people and show you relevant connections.",
               fontSize: AppSizer.fontSize14,
               color: AppColors.white,
             ),
@@ -60,22 +55,21 @@ class UpdateEducationScreen extends StatelessWidget {
               fontWeight: FontWeight.w500,
             ),
             SizedBox(height: AppSizer.vertical2),
-            CustomWrapClip(
+            educationSelection(
               items: controller.educationLevels,
               controller: controller,
             ),
-
-
             Spacer(),
-            CustomElevatedButton(text: "Save", onPressed: (){Navigator.pop(context);}),
-
+            CustomElevatedButton(
+                text: "Save",
+                onPressed: () {
+                  controller.updateEducationDetail(context);
+                  // Navigator.pop(context);
+                }),
             SizedBox(height: height * 0.09)
           ],
         ),
       ),
-
     );
   }
 }
-
-
