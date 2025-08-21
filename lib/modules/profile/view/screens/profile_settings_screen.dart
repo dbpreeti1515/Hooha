@@ -99,7 +99,7 @@ class ProfileDetailsScreen extends StatelessWidget {
                               physics: const NeverScrollableScrollPhysics(),
                               itemCount: slots.length, // always 9
                               gridDelegate:
-                              SliverGridDelegateWithFixedCrossAxisCount(
+                                  SliverGridDelegateWithFixedCrossAxisCount(
                                 crossAxisCount: 3,
                                 crossAxisSpacing: width * 0.03,
                                 mainAxisSpacing: width * 0.04,
@@ -130,7 +130,7 @@ class ProfileDetailsScreen extends StatelessWidget {
                                       showDelete: true,
                                       onDelete: () {
                                         controller.imageList.removeWhere((rx) =>
-                                        rx.value?.path == item.path);
+                                            rx.value?.path == item.path);
                                       },
                                     ),
                                   );
@@ -149,14 +149,17 @@ class ProfileDetailsScreen extends StatelessWidget {
                           );
                         }),
                         SizedBox(height: height * 0.01),
-                        customTextFieldWithNavigation(
-                          title: "Personal Details",
-                          subtitle: user?.data?.name.toString() ?? '',
-                          context: context,
-                          navigateToScreen: AppRoutes.updatePersonalDetail,
-                          onTap: () =>
-                              context.push(AppRoutes.updatePersonalDetail),
-                        ),
+                        Obx(() {
+                          final user = currentUserController.userModel.value;
+                          return customTextFieldWithNavigation(
+                            title: "Personal Details",
+                            subtitle: user?.data?.name.toString() ?? '',
+                            context: context,
+                            navigateToScreen: AppRoutes.updatePersonalDetail,
+                            onTap: () =>
+                                context.push(AppRoutes.updatePersonalDetail),
+                          );
+                        }),
                         Obx(() {
                           final user = currentUserController.userModel.value;
                           return customTextFieldWithNavigation(
@@ -182,26 +185,26 @@ class ProfileDetailsScreen extends StatelessWidget {
                         customTextFieldWithNavigation(
                           title: "Hobbies",
                           subtitle:
-                          user?.data?.hobbies?.join(", ") ?? "No hobbies",
+                              user?.data?.hobbies?.join(", ") ?? "No hobbies",
                           context: context,
                           navigateToScreen: AppRoutes.UPDATE_HOBBIES_SCREEN,
                           onTap: () =>
                               context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
                         ),
-                        // customTextFieldWithNavigation(
-                        //   title: "Gender",
-                        //   subtitle: user?.data?.gender.toString() ?? '',
-                        //   context: context,
-                        //   navigateToScreen: AppRoutes.UPDATE__GENDER_SCREEN,
-                        //   onTap: () =>
-                        //       context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
-                        // ),
+                        customTextFieldWithNavigation(
+                          title: "Preferences",
+                          subtitle: user?.data?.gender.toString() ?? '',
+                          context: context,
+                          navigateToScreen: AppRoutes.UPDATE__GENDER_SCREEN,
+                          onTap: () =>
+                              context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
+                        ),
                         Obx(() {
                           final user = currentUserController.userModel.value;
                           return customTextFieldWithNavigation(
                             title: "Education Level",
                             subtitle:
-                            user?.data?.educationLevel.toString() ?? '',
+                                user?.data?.educationLevel.toString() ?? '',
                             context: context,
                             navigateToScreen: AppRoutes.UPDATE_EDUCATION_SCREEN,
                             onTap: () =>
@@ -246,13 +249,13 @@ class ProfileDetailsScreen extends StatelessWidget {
   }
 
   Widget customePhotoContainerWithImage(
-      double height,
-      double width,
-      int index, {
-        required dynamic imageSource,
-        bool showDelete = false,
-        VoidCallback? onDelete,
-      }) {
+    double height,
+    double width,
+    int index, {
+    required dynamic imageSource,
+    bool showDelete = false,
+    VoidCallback? onDelete,
+  }) {
     final border = BorderRadius.circular(width * 0.04);
     Widget imageChild;
     if (imageSource == null) {
@@ -272,7 +275,7 @@ class ProfileDetailsScreen extends StatelessWidget {
           color: Colors.grey.shade200,
           alignment: Alignment.center,
           child:
-          Icon(Icons.broken_image, size: width * 0.08, color: Colors.grey),
+              Icon(Icons.broken_image, size: width * 0.08, color: Colors.grey),
         ),
       );
     } else if (imageSource is XFile) {

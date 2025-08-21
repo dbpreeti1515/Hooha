@@ -1,108 +1,111 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
-import 'package:hooha/routes/app_pages.dart';
+import 'package:hooha/modules/profile/controller/update_profile_controller.dart';
+import 'package:hooha/modules/registrations/view/widget/age_range_slider.dart';
+import 'package:hooha/modules/registrations/view/widget/custom_gender_checkbox.dart';
 import 'package:hooha/utils/common/custom_app_bar.dart';
 import 'package:hooha/utils/common/custom_elevated_button.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
-import 'package:hooha/utils/constants/app_images.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
-import 'package:hooha/utils/customTexts/my_sf_text.dart'; // Assuming MySFText is defined
-import '../../../../utils/constants/app_svg.dart';
-import '../../../../utils/customTexts/my_text.dart';
-import '../../controller/update_hobbies_controller.dart';
-import '../../../registrations/controller/hobbies_controller.dart';
-import '../../../registrations/view/widget/custom_floating_action_button.dart';
-import '../../../registrations/view/widget/custom_unbounded_textfield.dart';
-import '../../../registrations/view/widget/custom_wrap_clips.dart';
-import '../../../registrations/view/widget/custom_dropdown_widget.dart';
+import 'package:hooha/utils/customTexts/my_sf_text.dart';
 
 class UpdateGenderScreen extends StatelessWidget {
-  final UpdateHobbiesController controller = Get.put(UpdateHobbiesController());
+  UpdateGenderScreen({super.key});
+
+  final UpdateProfileController controller =
+      Get.find<UpdateProfileController>();
 
   @override
   Widget build(BuildContext context) {
     var height = MediaQuery.of(context).size.height;
     var width = MediaQuery.of(context).size.width;
 
-    final RxBool isMale = false.obs; // GetX Controller for Gender Selection
-    final RxBool isFemale = false.obs;
-    final RxBool isOthers = false.obs;
-
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: CustomAppBar(title: "", context: context, isBackIcon: true),
-      body: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: width * 0.05,),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                MySFText(
-                  text: "My Gender",
-                  fontSize: AppSizer.fontSize22,
-                  color: AppColors.white,
-                  fontWeight: FontWeight.bold,
-                ),
-              ],
-            ),
-            SizedBox(height: AppSizer.vertical5),
-            MySFText(
-              text: "Select all that describe you so we can match your profile with like-minded people and show you relevant connections.",
-              fontSize: AppSizer.fontSize14,
-              color: AppColors.white,
-            ),
-            SizedBox(height: AppSizer.vertical10),
-            SizedBox(height: AppSizer.vertical5),
-            Column(
-              children: [
-                CustomRadioButtonFullWidth(
-                  value: isMale,
-                  label: "Male",
-                  onTap: () {
-                    isMale.toggle();
-                    isFemale.value = false;
-                    isOthers.value = false;
-                  },
-                ),
-                SizedBox(height: height * 0.03),
-                CustomRadioButtonFullWidth(
-                  value: isFemale,
-                  label: "Female",
-                  onTap: () {
-                    isFemale.toggle();
-                    isMale.value = false;
-                    isOthers.value = false;
-                  },
-                ),
-                SizedBox(height: height * 0.03),
-                CustomRadioButtonFullWidth(
-                  value: isOthers,
-                  label: "Others",
-                  onTap: () {
-                    isOthers.toggle();
-                    isMale.value = false;
-                    isFemale.value = false;
-                  },
-                ),
-              ],
-            ),
+      appBar: CustomAppBar(
+          title: "Preferences", context: context, isBackIcon: true),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+              horizontal: width * 0.05, vertical: height * 0.02),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Partner Looking For Heading
+              MySFText(
+                text: "Partner Looking For",
+                fontSize: AppSizer.fontSize20,
+                color: AppColors.pink,
+                fontWeight: FontWeight.w500,
+              ),
+              SizedBox(height: AppSizer.vertical5),
 
+              MySFText(
+                text: "Gender",
+                fontSize: AppSizer.fontSize14,
+                color: AppColors.white,
+              ),
+              SizedBox(height: AppSizer.vertical2),
+              // Gender Checkboxes
+              Row(
+                children: [
+                  Obx(() => CustomGenderCheckbox(
+                        label: "Male",
+                        selected:
+                            controller.selectedGenders.contains("Male").obs,
+                        onTap: () => controller.selectGender('Male'),
+                      )),
+                  SizedBox(width: AppSizer.horizontal20),
+                  Obx(() => CustomGenderCheckbox(
+                        label: "Female",
+                        selected:
+                            controller.selectedGenders.contains("Female").obs,
+                        onTap: () => controller.selectGender('Female'),
+                      )),
+                  SizedBox(width: AppSizer.horizontal20),
+                  Obx(() => CustomGenderCheckbox(
+                        label: "Others",
+                        selected:
+                            controller.selectedGenders.contains("Others").obs,
+                        onTap: () => controller.selectGender('Others'),
+                      )),
+                ],
+              ),
+              SizedBox(height: AppSizer.vertical20),
 
-            Spacer(),
-            CustomElevatedButton(text: "Save", onPressed: (){Navigator.pop(context);}),
-
-            SizedBox(height: height * 0.09)
-          ],
+              MySFText(
+                text: "Age Range",
+                fontSize: AppSizer.fontSize14,
+                color: AppColors.white,
+              ),
+              SizedBox(height: AppSizer.vertical2),
+              // Age Range Slider
+              buildRangeSection(
+                context,
+                controller.rangeValues,
+                controller.minController,
+                controller.maxController,
+                unit: "yrs",
+                minRange: 18,
+                maxRange: 99,
+              ),
+              SizedBox(height: AppSizer.vertical30), // Space before the button
+            ],
+          ),
         ),
       ),
-
+      floatingActionButton: CustomElevatedButton(
+        text: "Save",
+        onPressed: () {
+          print("Selected Genders: ${controller.selectedGenders.join(', ')}");
+          print(
+              "Age Range: ${controller.minController.text} - ${controller.maxController.text} yrs");
+        },
+        buttonColor: AppColors.primary,
+        textColor: AppColors.offWhite,
+        buttonWidth: width * .9,
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
     );
   }
 }
-
-

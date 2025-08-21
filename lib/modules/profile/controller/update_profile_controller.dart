@@ -17,6 +17,9 @@ class UpdateProfileController extends GetxController {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController bioController = TextEditingController();
   final TextEditingController jobController = TextEditingController();
+  TextEditingController minController = TextEditingController(text: "18");
+  TextEditingController maxController = TextEditingController(text: "99");
+  Rx<RangeValues> rangeValues = Rx<RangeValues>(RangeValues(18, 99));
 
   List<String> educationLevels = [
     "College/High School",
@@ -27,7 +30,12 @@ class UpdateProfileController extends GetxController {
   ];
 
 // ------------------------------- Variables ----------------------
+  var selectedHobbies = <String>[].obs;
+  var selectedGenders = <String>[].obs;
   var selectedEducationLevel = ''.obs;
+  var maleSelected = false.obs;
+  var femaleSelected = false.obs;
+  var othersSelected = false.obs;
 
   @override
   void onInit() {
@@ -41,6 +49,7 @@ class UpdateProfileController extends GetxController {
         bioController.text = user.data!.bio ?? "";
         jobController.text = user.data!.job ?? "";
         selectedEducationLevel.value = user.data!.educationLevel ?? "";
+        selectedHobbies.value = user.data!.hobbies ?? [];
       }
     });
   }
@@ -56,6 +65,7 @@ class UpdateProfileController extends GetxController {
       bioController.text = currentUser.data!.bio ?? "";
       jobController.text = currentUser.data!.job ?? "";
       selectedEducationLevel.value = currentUser.data!.educationLevel ?? "";
+      selectedHobbies.value = currentUser.data!.hobbies ?? [];
     }
   }
 
@@ -67,10 +77,70 @@ class UpdateProfileController extends GetxController {
     }
   }
 
+  /// Toggle gender selection (multi-select)
+  void selectGender(String gender) {
+    if (selectedGenders.contains(gender)) {
+      selectedGenders.remove(gender);
+    } else {
+      selectedGenders.add(gender);
+    }
+  }
+
+  void toggleHobby(String hobby) {
+    if (selectedHobbies.contains(hobby)) {
+      selectedHobbies.remove(hobby); // Deselect the item if already selected
+    } else {
+      selectedHobbies.add(hobby); // Add the hobby to the selected list
+    }
+  }
+
   // -----------------------Dependency injection-----------------------
   final ProfileRepo profileRepo = ProfileRepo();
 
 // ----------------------------Api Functions ---------------------------
+
+//********Update Bio */
+  Future<void> updatePersonalDetail(BuildContext context) async {
+    try {
+      // show loader
+      context.loaderOverlay.show();
+
+      final body = {
+        "firstName": firstNameController.text,
+        "lastName": lastNameController.text
+      };
+      final response = await profileRepo.updateUserName(body);
+
+      if (response['status'] == true) {
+        currentUserController.userModel.update((user) {
+          if (user != null) {
+            user.data?.firstname = firstNameController.text;
+            user.data?.lastname = lastNameController.text;
+          }
+        });
+
+        await currentUserController.getCurrentUser();
+
+        if (context.mounted) {
+          context.pop();
+          Fluttertoast.showToast(msg: response['message']);
+        }
+
+        print('personal details updated successfully: ${response['message']}');
+      } else {
+        if (context.mounted) {
+          Fluttertoast.showToast(msg: response['message'] ?? "Update failed");
+        }
+      }
+    } catch (e) {
+      if (context.mounted) {
+        Fluttertoast.showToast(msg: "Error: $e");
+      }
+    } finally {
+      // ✅ always hide loader last
+      if (context.mounted) context.loaderOverlay.hide();
+    }
+  }
 
 //********Update Bio */
   Future<void> updateBioDetail(BuildContext context) async {
@@ -174,6 +244,45 @@ class UpdateProfileController extends GetxController {
         }
 
         print('Education updated successfully: ${response['message']}');
+      } else {
+        if (context.mounted) {
+          Fluttertoast.showToast(msg: response['message'] ?? "Update failed");
+        }
+      }
+    } catch (e) {
+      if (context.mounted) {
+        Fluttertoast.showToast(msg: "Error: $e");
+      }
+    } finally {
+      // ✅ always hide loader last
+      if (context.mounted) context.loaderOverlay.hide();
+    }
+  }
+
+//********Update Hobbies */
+  Future<void> updateUserHobbies(BuildContext context) async {
+    try {
+      // show loader
+      context.loaderOverlay.show();
+
+      final body = {"hobbies": selectedHobbies};
+      final response = await profileRepo.updateHobbies(body);
+
+      if (response['status'] == true) {
+        currentUserController.userModel.update((user) {
+          if (user != null) {
+            user.data?.hobbies = selectedHobbies;
+          }
+        });
+
+        await currentUserController.getCurrentUser();
+
+        if (context.mounted) {
+          context.pop();
+          Fluttertoast.showToast(msg: response['message']);
+        }
+
+        print('Hobbies updated successfully: ${response['message']}');
       } else {
         if (context.mounted) {
           Fluttertoast.showToast(msg: response['message'] ?? "Update failed");

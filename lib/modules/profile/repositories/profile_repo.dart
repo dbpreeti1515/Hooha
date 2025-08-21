@@ -17,6 +17,18 @@ class ProfileRepo {
     }
   }
 
+  Future<MapSD> updateUserName(MapSS body) async {
+    try {
+      return await services.sendHttpRequest(
+          url: AppUrls.updateUserName,
+          method: HttpMethod.put,
+          includeHeaders: true,
+          body: body);
+    } catch (e) {
+      rethrow;
+    }
+  }
+
   Future<MapSD> updateUserBio(MapSS body) async {
     try {
       return await services.sendHttpRequest(
@@ -35,6 +47,18 @@ class ProfileRepo {
           url: AppUrls.updateUserJob,
           method: HttpMethod.put,
           includeHeaders: true,
+          body: body);
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<MapSD> updateHobbies(MapSD body) async {
+    try {
+      return await services.sendHttpRequest1(
+          url: AppUrls.updateHobbies,
+          method: HttpMethod.put,
+          useToken: true,
           body: body);
     } catch (e) {
       rethrow;
