@@ -14,6 +14,7 @@ import '../../../../utils/customTexts/my_sf_text.dart';
 class ProfileScreen extends StatelessWidget {
   ProfileScreen({super.key});
 
+  // Prefer Get.find if controller is already put at app start.
   final CurrentUserController currentUserController =
       Get.put(CurrentUserController());
 
@@ -21,22 +22,19 @@ class ProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-    final user = currentUserController.userModel.value;
 
     return Obx(() {
+      final user = currentUserController.userModel.value; // <-- read inside Obx
+
       if (currentUserController.isLoading.value) {
-        /// Loader while fetching API
         return const Center(
-          child: CircularProgressIndicator(color: AppColors.white),
-        );
+            child: CircularProgressIndicator(color: AppColors.white));
       }
 
-      if (user == null) {
+      if (user == null || user.data == null) {
         return const Center(
-          child: Text(
-            "No user data found",
-            style: TextStyle(color: Colors.white),
-          ),
+          child:
+              Text("No user data found", style: TextStyle(color: Colors.white)),
         );
       }
 
@@ -51,35 +49,33 @@ class ProfileScreen extends StatelessWidget {
                 children: [
                   CircleAvatar(
                     radius: width * 0.14,
-                    backgroundImage: (user.data?.profilePicture != null &&
+                    backgroundImage: (user.data!.profilePicture != null &&
                             user.data!.profilePicture!.isNotEmpty)
                         ? NetworkImage(user.data!.profilePicture!)
-                        : AssetImage(AppImages.dummyProfile),
+                        : AssetImage(AppImages.dummyProfile) as ImageProvider,
                   ),
                   Positioned(
                     bottom: 2,
                     child: Container(
-                        padding: EdgeInsets.symmetric(
-                            horizontal: width * 0.015, vertical: width * 0.005),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(4),
-                          color: AppColors.white,
-                        ),
-                        child: Row(
-                          children: [
-                            SvgPicture.asset(
-                              AppSvg.basic,
-                              fit: BoxFit.scaleDown,
-                              width: width * .037,
-                              height: width * .06,
-                            ),
-                            SizedBox(
-                              width: width * .01,
-                            ),
-                            MySFText(
-                                text: user.data?.planName?.toString() ?? ''),
-                          ],
-                        )),
+                      padding: EdgeInsets.symmetric(
+                          horizontal: width * 0.015, vertical: width * 0.005),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(4),
+                        color: AppColors.white,
+                      ),
+                      child: Row(
+                        children: [
+                          SvgPicture.asset(
+                            AppSvg.basic,
+                            fit: BoxFit.scaleDown,
+                            width: width * .037,
+                            height: width * .06,
+                          ),
+                          SizedBox(width: width * .01),
+                          MySFText(text: user.data?.planName?.toString() ?? ''),
+                        ],
+                      ),
+                    ),
                   ),
                 ],
               ),
@@ -87,20 +83,17 @@ class ProfileScreen extends StatelessWidget {
 
             SizedBox(height: width * 0.01),
 
-            /// Name
-            Obx(() {
-              final user = currentUserController.userModel.value;
-              return MySFText(
-                text: user?.data?.name ?? 'User',
-                fontWeight: FontWeight.w600,
-                fontSize: width * 0.05,
-                color: Colors.white,
-              );
-            }),
+            // Name (no inner Obx)
+            MySFText(
+              text: user.data?.name ?? 'User',
+              fontWeight: FontWeight.w600,
+              fontSize: width * 0.05,
+              color: Colors.white,
+            ),
 
             SizedBox(height: height * 0.015),
 
-            /// Info Row
+            // Info Row
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -132,35 +125,29 @@ class ProfileScreen extends StatelessWidget {
 
             SizedBox(height: width * 0.035),
 
-            /// Bio
-            Obx(() {
-              final user = currentUserController.userModel.value;
-
-              return MySFText(
-                text: user?.data?.bio ?? '',
-                textAlign: TextAlign.center,
-                fontSize: AppSizer.fontSize14,
-                fontWeight: FontWeight.w400,
-                color: AppColors.white,
-              );
-            }),
+            // Bio (no inner Obx)
+            MySFText(
+              text: user.data?.bio ?? '',
+              textAlign: TextAlign.center,
+              fontSize: AppSizer.fontSize14,
+              fontWeight: FontWeight.w400,
+              color: AppColors.white,
+            ),
 
             SizedBox(height: height * 0.03),
 
-            /// Edit Profile Button
+            // Edit Profile Button
             Center(
               child: SizedBox(
                 width: width * 0.4,
                 height: height * 0.05,
                 child: ElevatedButton(
-                  onPressed: () {
-                    context.push(AppRoutes.PROFILE_DETAILS_SCREEN);
-                  },
+                  onPressed: () =>
+                      context.push(AppRoutes.PROFILE_DETAILS_SCREEN),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFF858196),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(24),
-                    ),
+                        borderRadius: BorderRadius.circular(24)),
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -181,27 +168,25 @@ class ProfileScreen extends StatelessWidget {
 
             SizedBox(height: width * .05),
 
-            /// Preferences Row
+            // Preferences Row
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 PreferenceCard(
-                  imageUrl: AppSvg.basic,
-                  title: user.data?.planName ?? '',
-                ),
+                    imageUrl: AppSvg.basic, title: user.data?.planName ?? ''),
                 PreferenceCard(
-                  imageUrl: AppSvg.likes,
-                  title: '${user.data?.likedProfilesCount} Likes',
-                ),
+                    imageUrl: AppSvg.likes,
+                    title: '${user.data?.likedProfilesCount ?? 0} Likes'),
                 PreferenceCard(
-                  imageUrl: AppSvg.zodiac,
-                  title: user.data?.zodiacSign ?? '',
-                )
+                    imageUrl: AppSvg.zodiac,
+                    title: user.data?.zodiacSign ?? ''),
               ],
             ),
+
             SizedBox(height: width * .05),
 
-            if (user.data?.hobbies != null && user.data!.hobbies!.isNotEmpty)
+            // Hobbies
+            if ((user.data?.hobbies ?? []).isNotEmpty)
               Wrap(
                 spacing: width * .015,
                 runSpacing: width * .025,
@@ -212,32 +197,32 @@ class ProfileScreen extends StatelessWidget {
 
             SizedBox(height: width * .05),
 
-            /// Images
-            if (user.data?.images != null && user.data!.images!.isNotEmpty)
+            // Images
+            if ((user.data?.images ?? []).isNotEmpty)
               Wrap(
                 spacing: width * .05,
                 runSpacing: width * .025,
                 children: user.data!.images!
-                    .map((img) => ClipRRect(
-                          borderRadius: BorderRadius.circular(12),
-                          child: Image.network(
-                            img,
-                            width: width * .25,
-                            height: width * .25,
-                            fit: BoxFit.cover,
-                            errorBuilder: (context, error, stackTrace) {
-                              return Container(
-                                width: width * .25,
-                                height: width * .25,
-                                color: Colors.grey[300],
-                                child: Image.asset(
-                                  AppImages.dummyProfile,
-                                  fit: BoxFit.cover,
-                                ),
-                              );
-                            },
-                          ),
-                        ))
+                    .map(
+                      (img) => ClipRRect(
+                        borderRadius: BorderRadius.circular(12),
+                        child: Image.network(
+                          img,
+                          width: width * .25,
+                          height: width * .25,
+                          fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) {
+                            return Container(
+                              width: width * .25,
+                              height: width * .25,
+                              color: Colors.grey[300],
+                              child: Image.asset(AppImages.dummyProfile,
+                                  fit: BoxFit.cover),
+                            );
+                          },
+                        ),
+                      ),
+                    )
                     .toList(),
               ),
           ],

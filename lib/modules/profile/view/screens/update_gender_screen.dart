@@ -86,8 +86,8 @@ class UpdateGenderScreen extends StatelessWidget {
                 controller.minController,
                 controller.maxController,
                 unit: "yrs",
-                minRange: 18,
-                maxRange: 99,
+                minRange: 10,
+                maxRange: 100,
               ),
               SizedBox(height: AppSizer.vertical30), // Space before the button
             ],
