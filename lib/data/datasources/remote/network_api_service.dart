@@ -502,7 +502,7 @@ class NetworkApiServices {
         : url;
 
 
-    log('🎁🎁🎁 Full URI: $uri');
+    log('~~~~~~~~~~ Full URI: $uri');
 
     final getHeader = await UserPreferences().getHeader();
 
@@ -542,7 +542,7 @@ class NetworkApiServices {
           for (var entry in fileMap.entries) {
             final key = entry.key;
             final path = entry.value;
-            log("💎💎💎 Adding file to multipart - key: $key, path: $path");
+            log("➡➡➡➡➡➡➡➡➡➡➡➡ Adding file to multipart - key: $key, path: $path");
             multipartRequest.files.add(await http.MultipartFile.fromPath(key, path));
           }
         }
@@ -554,7 +554,7 @@ class NetworkApiServices {
         //       .add(await http.MultipartFile.fromPath(key, path));
         // }
 
-        log("🧹🧹🧹 Multipart Fields: ${multipartRequest.fields}");
+        log("!!!!!!!!!! Multipart Fields: ${multipartRequest.fields}");
         request = multipartRequest;
       } else {
         log('........ Preparing JSON Request...');
@@ -571,7 +571,7 @@ class NetworkApiServices {
       await request.send().timeout(const Duration(seconds: 30));
       http.Response response = await http.Response.fromStream(streamedResponse);
 
-      log("🧭🧭 Status Code: ${response.statusCode}");
+      log("➡➡➡➡➡➡ Status Code: ${response.statusCode}");
       log("🛒🛒 Raw Response Body: ${response.body}");
 
       dynamic responseJson = errorHandling(response);
@@ -585,6 +585,97 @@ class NetworkApiServices {
       print('⚡⚡ Error occurred: $e');
       print('⚡⚡ Headers received (if any): ${HttpHeaders.responseHeaders}');
       print('⚡⚡ STACK: $s');
+      throw FetchDataException(e.toString());
+    }
+  }
+
+
+  // MAIN
+  Future sendHttpRequest11({
+    required Uri url,
+    required HttpMethod method,
+    Map<String, dynamic>? body,
+    Map<String, dynamic>? queryParams,
+    List<Map<String, dynamic>>? files, // List of file maps
+    String? id,
+    bool useToken = false,
+  }) async
+  {
+    var connectivityResult = await (Connectivity().checkConnectivity());
+    if (connectivityResult == ConnectivityResult.none) {
+      throw FetchDataException("No Internet Connection. Please check your network settings.");
+    }
+
+    if (id != null) {
+      url = Uri.parse('$url/$id');
+    }
+
+    print('url: $url');
+
+    final uri = queryParams != null && queryParams.isNotEmpty
+        ? url.replace(queryParameters: {...url.queryParameters, ...queryParams})
+        : url;
+    print(uri);
+
+    final getHeader = await UserPreferences().getHeader();
+    print(getHeader);
+
+    try {
+      http.BaseRequest request;
+
+      if (files != null && files.isNotEmpty) {
+        if (method == HttpMethod.get) {
+          throw FetchDataException("GET method is not supported for multipart requests.");
+        }
+        http.MultipartRequest multipartRequest = http.MultipartRequest(method.name, uri)
+          ..headers.addAll(getHeader);
+
+        if (body != null) {
+          body.forEach((key, value) {
+            multipartRequest.fields[key] = value.toString();
+          });
+        }
+
+        for (var file in files) {
+          String key = file.keys.first;
+          String value = file.values.first;
+          multipartRequest.files.add(await http.MultipartFile.fromPath(key, value));
+        }
+
+           // multipartRequest.files.add(await http.MultipartFile.fromPath("images", files[0]["image"]));
+
+
+        request = multipartRequest;
+      } else {
+        // Handle regular requests (GET, POST, PUT, DELETE with JSON body)
+        http.Request httpRequest = http.Request(method.name, uri)
+          ..headers.addAll(getHeader);
+
+        if (method != HttpMethod.get && body != null) {
+          httpRequest.headers["Content-Type"] = "application/json";
+          httpRequest.body = jsonEncode(body);
+        }
+        request = httpRequest;
+      }
+
+      http.StreamedResponse streamedResponse = await request.send().timeout(const Duration(seconds: 30));
+      http.Response response = await http.Response.fromStream(streamedResponse);
+      print(response.statusCode);
+      print("responseJson ---------------------------- ${response.body}");
+
+      dynamic responseJson = errorHandling(response);
+      print("responseJson ---------------------------- $responseJson");
+      return responseJson;
+    } on SocketException {
+      throw FetchDataException("No Internet Connection");
+    } on TimeoutException {
+      throw FetchDataException("Request timed out. Please try again later.");
+    } catch (e, s) {
+      print('⚡⚡ Error occurred: $s');
+
+
+      print(HttpHeaders.responseHeaders);
+      print(e);
       throw FetchDataException(e.toString());
     }
   }

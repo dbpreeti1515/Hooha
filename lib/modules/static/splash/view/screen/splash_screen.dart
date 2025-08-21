@@ -101,6 +101,7 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
           bool isFirstTime = await prefs.getIsFirstTime();
 
           print('---------------isFirstTime---$isFirstTime');
+          print('---------------isLoggedin---${prefs.getIsLoggedIn()}');
 
           if (isFirstTime) {
             context.go(AppRoutes.ONBOARDING_SCREEN);

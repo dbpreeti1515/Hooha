@@ -26,18 +26,15 @@ class RegistrationRepo {
   Future<MapSD> createProfile({
     required MapSS body,
     required List<Map<String, String>> files,
-    required List<String> hobbies,
   }) async {
     try {
       log("Repository ----- body: $body");
-      log("Repository ----- hobbies: $hobbies");
-      log("Repository ----- files count: ${files.first.values}");
-      return await services.sendHttpRequest0(
+      log("Repository ----- files: ${files.first.values} & ${files.last.values}");
+      return await services.sendHttpRequest11(
         url: AppUrls.createProfile,
         method: HttpMethod.post,
         body: body,
         files: files,
-        values: hobbies,
         useToken: true,
       );
     } catch (e,s) {
