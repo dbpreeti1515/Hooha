@@ -119,7 +119,6 @@ class UserPreferences {
     final String? token = await getToken();
     return {
       // if(useToken)
-
       'Authorization': 'Bearer $token',
       'Content-Type': 'application/json',
       "Accept": "application/json"

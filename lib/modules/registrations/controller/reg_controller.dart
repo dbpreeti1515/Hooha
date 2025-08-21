@@ -109,7 +109,7 @@ class RegController extends GetxController {
   void setSelectedLevel(String level) {
     if (selectedEducationLevel.value == level) {
       selectedEducationLevel.value =
-      ''; // Deselect the item if it's already selected
+          ''; // Deselect the item if it's already selected
     } else {
       selectedEducationLevel.value = level; // Select the new item
     }
@@ -117,8 +117,7 @@ class RegController extends GetxController {
 
   // Check if all fields are valid and navigate
   void checkBioJobEdAndNavigate(BuildContext context) {
-    log("************************** logicsss ${bioController.text.isNotEmpty &&
-        jobController.text.isNotEmpty && selectedEducationLevel.isNotEmpty}");
+    log("************************** logicsss ${bioController.text.isNotEmpty && jobController.text.isNotEmpty && selectedEducationLevel.isNotEmpty}");
     if (bioController.text.isNotEmpty &&
         jobController.text.isNotEmpty &&
         selectedEducationLevel.isNotEmpty) {
@@ -156,8 +155,7 @@ class RegController extends GetxController {
   // Check if all fields are valid and navigate
   void checkPartenerPrefAndNavigate(BuildContext context) {
     log("************************** male ${(maleSelected.value)}");
-    log("************************** female ${(femaleSelected.value ||
-        othersSelected.value)}");
+    log("************************** female ${(femaleSelected.value || othersSelected.value)}");
     log("************************** other ${(othersSelected.value)}");
     if ((maleSelected.value || femaleSelected.value || othersSelected.value)) {
       context.push(AppRoutes
@@ -176,12 +174,13 @@ class RegController extends GetxController {
   Future<void> submitProfile(BuildContext context) async {
     context.loaderOverlay.show();
     try {
+      log("Function in try");
       // Gender string
       String gender = isMale.value
           ? "Male"
           : isFemale.value
-          ? "Female"
-          : "Others";
+              ? "Female"
+              : "Others";
 
       // Partner looking for list
       List<String> partnerLookingFor = [];
@@ -229,14 +228,13 @@ class RegController extends GetxController {
 
       // Add images as multiple files
       List<Map<String, String>> files =
-      imageList.map((file) => {'images': file.path}).toList();
+          imageList.map((file) => {'images': file.path}).toList();
       // final files = <String, List<XFile>>{
       //   'images': imageList
       //       .where((img) => img.value != null)
       //       .map((img) => img.value!)
       //       .toList()
       // };
-
 
       log("---- The Data user entered till now"
           " \n firstName : ${firstNameController.text}"
@@ -250,17 +248,18 @@ class RegController extends GetxController {
           " \n partnerAgeRangeMIN : ${rangeValues.value.start.toInt().toString()}"
           " \n partnerAgeRangeMAX : ${rangeValues.value.end.toInt().toString()}"
           " \n hobbies : ${selectedHobbies.join(", ")}"
-          // " \n images count : ${files['images']?.length ?? 0}"
-      );
+          " \n images count : ${imageList.map((file) => {
+                file.path
+              }).toList()}");
 
       log("body--------------->>>> ${body.toString()}");
 
       // Call API
       final response = await regRepo.createProfile(
-          body: body,
-          files: files,
-          hobbies: hobbiesList
+          body: body, files: files, hobbies: hobbiesList
       );
+
+      log("----response : $response");
 
       if (response['status'] == true) {
         AppSnackBar.showSnackbar(
@@ -290,6 +289,3 @@ class RegController extends GetxController {
     }
   }
 }
-
-
-

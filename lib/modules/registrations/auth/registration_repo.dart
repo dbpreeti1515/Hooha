@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:image_picker/image_picker.dart';
 import '../../../data/datasources/remote/network_api_service.dart';
 import '../../../utils/constants/app_urls.dart';
@@ -23,14 +25,13 @@ class RegistrationRepo {
   // Personal Details API
   Future<MapSD> createProfile({
     required MapSS body,
-    // required Map<String, List<XFile>> files,
     required List<Map<String, String>> files,
     required List<String> hobbies,
   }) async {
     try {
-      print("Repository ----- body: $body");
-      print("Repository ----- hobbies: $hobbies");
-      // print("Repository ----- files count: ${files['images']?.length ?? 0}");
+      log("Repository ----- body: $body");
+      log("Repository ----- hobbies: $hobbies");
+      log("Repository ----- files count: ${files.first.values}");
       return await services.sendHttpRequest0(
         url: AppUrls.createProfile,
         method: HttpMethod.post,

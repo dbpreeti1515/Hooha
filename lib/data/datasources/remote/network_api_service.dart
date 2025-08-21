@@ -493,7 +493,7 @@ class NetworkApiServices {
 
     if (id != null) {
       url = Uri.parse('$url/$id');
-      print(':paperclip: Final URL with ID: $url');
+      log('👉👉👉 Final URL with ID: $url');
     }
 
 
@@ -502,11 +502,13 @@ class NetworkApiServices {
         : url;
 
 
-    print(':globe_with_meridians: Full URI: $uri');
+    log('🎁🎁🎁 Full URI: $uri');
 
     final getHeader = await UserPreferences().getHeader();
 
-    print(':package: Headers: $getHeader');
+    getHeader.remove('Content-Type');
+
+    log('➡➡➡➡➡➡➡➡➡➡➡➡ Headers: $getHeader');
 
     try {
       http.BaseRequest request;
@@ -518,17 +520,16 @@ class NetworkApiServices {
       // Add hobbies as individual fields or as array notation
       if (values != null && values.isNotEmpty) {
         for (int i = 0; i < values.length; i++) {
-          print("values[$i] = ${values[i]}");
+          log("..values[$i] = ${values[i]}");
           request1.fields['hobbies[$i]'] = values[i];
         }
-        (".............${request1.fields} fields");
+        log(".............${request1.fields} fields");
       }
 
       if (files != null && files.isNotEmpty) {
-        print(':file_folder: Preparing Multipart Request...');
+        log('~~~~~~~ Preparing Multipart Request...');
         if (method == HttpMethod.get) {
-          throw FetchDataException(
-              "GET method is not supported for multipart requests.");
+          throw FetchDataException(   "GET method is not supported for multipart requests.");
         }
         http.MultipartRequest multipartRequest =
         http.MultipartRequest(method.name, uri)..headers.addAll(getHeader);
@@ -541,13 +542,10 @@ class NetworkApiServices {
           for (var entry in fileMap.entries) {
             final key = entry.key;
             final path = entry.value;
-            print(":frame_with_picture: Adding file to multipart - key: $key, path: $path");
-            multipartRequest.files
-                .add(await http.MultipartFile.fromPath(key, path));
+            log("💎💎💎 Adding file to multipart - key: $key, path: $path");
+            multipartRequest.files.add(await http.MultipartFile.fromPath(key, path));
           }
         }
-
-
         // for (var file in files) {
         //   String key = file.keys.first;
         //   String path = file.values.first;
@@ -556,38 +554,37 @@ class NetworkApiServices {
         //       .add(await http.MultipartFile.fromPath(key, path));
         // }
 
-        print(":receipt: Multipart Fields: ${multipartRequest.fields}");
+        log("🧹🧹🧹 Multipart Fields: ${multipartRequest.fields}");
         request = multipartRequest;
       } else {
-
-        print(':outbox_tray: Preparing JSON Request...');
-        http.Request httpRequest = http.Request(method.name, uri)
-          ..headers.addAll(getHeader);
+        log('........ Preparing JSON Request...');
+        http.Request httpRequest = http.Request(method.name, uri)..headers.addAll(getHeader);
         if (method != HttpMethod.get && body != null) {
           httpRequest.headers["Content-Type"] = "application/json";
           httpRequest.body = jsonEncode(body);
-          print(":receipt: JSON Body: ${httpRequest.body}");
+          log("-------- JSON Body: ${httpRequest.body}");
         }
         request = httpRequest;
       }
-      print(":rocket: Sending ${method.name} request to: $uri");
+      log("🚀🚀 Sending ${method.name} request to: $uri");
       http.StreamedResponse streamedResponse =
       await request.send().timeout(const Duration(seconds: 30));
       http.Response response = await http.Response.fromStream(streamedResponse);
 
-      print(":mailbox_with_mail: Status Code: ${response.statusCode}");
-      print(":incoming_envelope: Raw Response Body: ${response.body}");
+      log("🧭🧭 Status Code: ${response.statusCode}");
+      log("🛒🛒 Raw Response Body: ${response.body}");
 
       dynamic responseJson = errorHandling(response);
-      print("---------- Parsed Response JSON: $responseJson");
+      log("---------- Parsed Response JSON: $responseJson");
       return responseJson;
     } on SocketException {
       throw FetchDataException("No Internet Connection");
     } on TimeoutException {
       throw FetchDataException("Request timed out. Please try again later.");
-    } catch (e) {
+    } catch (e,s) {
       print('⚡⚡ Error occurred: $e');
       print('⚡⚡ Headers received (if any): ${HttpHeaders.responseHeaders}');
+      print('⚡⚡ STACK: $s');
       throw FetchDataException(e.toString());
     }
   }
