@@ -250,16 +250,14 @@ class RegController extends GetxController {
           " \n images count : ${imageList.map((file) => {
                 file.path
               }).toList()}");
-          );
 
       log("body--------------->>>> ${body.toString()}");
 
       // Call API
       final response = await regRepo.createProfile(
-          body: body, files: files, hobbies: hobbiesList
-      );
+          body: body, files: files, hobbies: hobbiesList);
 
-     log("----response : $response");
+      log("----response : $response");
 
       if (response['status'] == true) {
         AppSnackBar.showSnackbar(
