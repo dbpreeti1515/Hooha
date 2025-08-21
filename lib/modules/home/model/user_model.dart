@@ -30,6 +30,7 @@ class UserData {
   String? email;
   String? job;
   String? profilePicture;
+  PartnerPreferences? partnerPreferences;
   List<String>? images;
   String? educationLevel;
   String? zodiacSign;
@@ -40,7 +41,7 @@ class UserData {
   List<String>? hobbies;
   int? likedProfilesCount;
   String? planName;
-  String? credits;
+  int? credits;
 
   UserData({
     this.userId,
@@ -50,6 +51,7 @@ class UserData {
     this.email,
     this.job,
     this.profilePicture,
+    this.partnerPreferences,
     this.images,
     this.educationLevel,
     this.zodiacSign,
@@ -71,6 +73,11 @@ class UserData {
     email = json['email'];
     job = json['job'];
     profilePicture = json['profilePicture'];
+
+    partnerPreferences = json['partnerPreferences'] != null
+        ? PartnerPreferences.fromJson(json['partnerPreferences'])
+        : null;
+
     images = json['images'] != null ? List<String>.from(json['images']) : [];
     educationLevel = json['educationLevel'];
     zodiacSign = json['zodiacSign'];
@@ -79,9 +86,28 @@ class UserData {
     gender = json['gender'];
     bio = json['bio'];
     hobbies = json['hobbies'] != null ? List<String>.from(json['hobbies']) : [];
-    likedProfilesCount = json['likedProfilesCount'];
+
+    // Handle likedProfilesCount safely (int or string or empty)
+    if (json['likedProfilesCount'] is int) {
+      likedProfilesCount = json['likedProfilesCount'];
+    } else if (json['likedProfilesCount'] is String &&
+        json['likedProfilesCount'].toString().isNotEmpty) {
+      likedProfilesCount = int.tryParse(json['likedProfilesCount']);
+    } else {
+      likedProfilesCount = 0;
+    }
+
     planName = json['planName'];
-    credits = json['credits'];
+
+    // Handle credits safely (int or string or empty)
+    if (json['credits'] is int) {
+      credits = json['credits'];
+    } else if (json['credits'] is String &&
+        json['credits'].toString().isNotEmpty) {
+      credits = int.tryParse(json['credits']);
+    } else {
+      credits = 0;
+    }
   }
 
   Map<String, dynamic> toJson() {
@@ -93,6 +119,9 @@ class UserData {
     map['email'] = email;
     map['job'] = job;
     map['profilePicture'] = profilePicture;
+    if (partnerPreferences != null) {
+      map['partnerPreferences'] = partnerPreferences!.toJson();
+    }
     map['images'] = images;
     map['educationLevel'] = educationLevel;
     map['zodiacSign'] = zodiacSign;
@@ -104,6 +133,47 @@ class UserData {
     map['likedProfilesCount'] = likedProfilesCount;
     map['planName'] = planName;
     map['credits'] = credits;
+    return map;
+  }
+}
+
+class PartnerPreferences {
+  AgeRange? ageRange;
+  List<String>? gender;
+
+  PartnerPreferences({this.ageRange, this.gender});
+
+  PartnerPreferences.fromJson(Map<String, dynamic> json) {
+    ageRange =
+        json['ageRange'] != null ? AgeRange.fromJson(json['ageRange']) : null;
+    gender = json['gender'] != null ? List<String>.from(json['gender']) : [];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> map = {};
+    if (ageRange != null) {
+      map['ageRange'] = ageRange!.toJson();
+    }
+    map['gender'] = gender;
+    return map;
+  }
+}
+
+class AgeRange {
+  int? min;
+  int? max;
+
+  AgeRange({this.min, this.max});
+
+  AgeRange.fromJson(Map<String, dynamic> json) {
+    min = json['min'];
+    max = json['max'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> map = {};
+    map['min'] = min;
+    map['max'] = max;
     return map;
   }
 }
