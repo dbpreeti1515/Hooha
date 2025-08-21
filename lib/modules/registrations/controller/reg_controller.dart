@@ -173,6 +173,7 @@ class RegController extends GetxController {
   Future<void> submitProfile(BuildContext context) async {
     context.loaderOverlay.show();
     try {
+      log("Function in try");
       // Gender string
       String gender = isMale.value
           ? "Male"
@@ -246,14 +247,19 @@ class RegController extends GetxController {
           " \n partnerAgeRangeMIN : ${rangeValues.value.start.toInt().toString()}"
           " \n partnerAgeRangeMAX : ${rangeValues.value.end.toInt().toString()}"
           " \n hobbies : ${selectedHobbies.join(", ")}"
-          // " \n images count : ${files['images']?.length ?? 0}"
+          " \n images count : ${imageList.map((file) => {
+                file.path
+              }).toList()}");
           );
 
       log("body--------------->>>> ${body.toString()}");
 
       // Call API
       final response = await regRepo.createProfile(
-          body: body, files: files, hobbies: hobbiesList);
+          body: body, files: files, hobbies: hobbiesList
+      );
+
+     log("----response : $response");
 
       if (response['status'] == true) {
         AppSnackBar.showSnackbar(

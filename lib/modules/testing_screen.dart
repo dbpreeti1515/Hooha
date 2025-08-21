@@ -472,7 +472,7 @@ class _SubscriptionScreenState extends State<TestingScreen> {
 //   ////
 //
 //
-//
+///
 //   Future<MapSD> _sendMultipartRequest({
 //     required Uri url,
 //     required HttpMethod method,
@@ -557,7 +557,6 @@ class _SubscriptionScreenState extends State<TestingScreen> {
 //             request.files.add(multipartFile);
 //           }
 //         }
-//
 //       }
 //
 //       // Add headers
@@ -592,3 +591,106 @@ class _SubscriptionScreenState extends State<TestingScreen> {
 //       rethrow;
 //     }
 //   }
+
+
+// Future sendHttpRequest1({
+//   required Uri url,
+//   required HttpMethod method,
+//   Map<String, dynamic>? body,
+//   Map<String, dynamic>? queryParams,
+//   String? id,
+//   bool useToken = false,
+// }) async {
+//   if (id != null) {
+//     url = Uri.parse("$url/$id");
+//   }
+//
+//   print('url: $url');
+//
+//   final uri = queryParams != null && queryParams.isNotEmpty
+//       ? url.replace(queryParameters: {...url.queryParameters, ...queryParams})
+//       : url;
+//   print(uri);
+//   print(
+//       "(((((((((((((((((((((((((((((((((((((object)))))))))))))))))))))))))))))))))))))");
+//   if (body != null) log("body : $body : ${uri.path}");
+//
+//   dynamic responseJson;
+//
+//   print(useToken);
+//   final getHeader = await UserPreferences().getHeader1(useToken);
+//   print(getHeader);
+//   try {
+//     late final http.Request request;
+//     switch (method) {
+//       case HttpMethod.get:
+//         request = http.Request('GET', uri);
+//         request.headers.addAll(getHeader);
+//         break;
+//       case HttpMethod.post:
+//         request = http.Request('POST', uri);
+//         if (body != null) {
+//           print("Request body before encoding: $body");
+//
+//           request.body = jsonEncode(body); // Encode body as JSON
+//         }
+//         request.headers.addAll({
+//           ...getHeader,
+//           "Content-Type": "application/json", // Use JSON content-type
+//         });
+//         break;
+//
+//       case HttpMethod.put:
+//         request = http.Request('PUT', uri);
+//         request.body = jsonEncode(body); // Encode body as JSON
+//         request.headers.addAll(getHeader);
+//         break;
+//
+//       case HttpMethod.delete:
+//         request = http.Request('DELETE', uri);
+//         if (body != null) {
+//           request.body = jsonEncode(body); // Encode body as JSON
+//         }
+//         request.headers.addAll(getHeader);
+//         break;
+//       case HttpMethod.patch:
+//         request = http.Request('PATCH', uri);
+//         request.body = jsonEncode(body); // Encode body as JSON
+//         request.headers.addAll(getHeader);
+//         break;
+//     }
+//
+//     print("Header: ${request.headers}");
+//
+//     http.StreamedResponse streamedResponse =
+//     await request.send().timeout(const Duration(seconds: 30));
+//
+//     http.Response response = await http.Response.fromStream(streamedResponse);
+//     print("response : $body :${uri.path}");
+//     print(response.statusCode);
+//     print(
+//         "responseJson ---------------------------- ${response.body} resssssssssssssssss");
+//
+//     ///response handle
+//     responseJson = errorHandling(response); //AppSizer.context
+//     print(
+//         "response : ${response.statusCode} : ${response.request!.url.path}");
+//     print(
+//         "responseJson ---------------------------- $responseJson resssssssssssssssss");
+//     return responseJson;
+//   } on SocketException {
+//     print(
+//         "responseJson -----------------444444----------- ${responseJson} resssssssssssssssss");
+//
+//     throw FetchDataException("No Internet Connection");
+//   } on TimeoutException {
+//     print(
+//         "responseJson -----------------555555555----------- ${responseJson} resssssssssssssssss");
+//
+//     throw FetchDataException("Request timed out. Please try again later.");
+//   } catch (e) {
+//     print(
+//         "responseJson -----------------66666666666----------- ${e.toString()} resssssssssssssssss");
+//     throw FetchDataException(e.toString());
+//   }
+// }

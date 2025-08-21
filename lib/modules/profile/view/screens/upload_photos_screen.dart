@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hooha/utils/components/snackbar/app_snackbar.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 
 import '../../../../routes/app_pages.dart';
@@ -57,7 +56,8 @@ class UploadPhotosScreen extends StatelessWidget {
               Align(
                 alignment: Alignment.centerLeft,
                 child: MySFText(
-                  text: "Add a photo so people know it’s really you — it only takes a sec!",
+                  text:
+                      "Add a photo so people know it’s really you — it only takes a sec!",
                   fontSize: AppSizer.fontSize14,
                   color: AppColors.white,
                 ),
@@ -66,60 +66,62 @@ class UploadPhotosScreen extends StatelessWidget {
               Expanded(
                 child: SingleChildScrollView(
                   child: Obx(
-                        () => controller.imageList.first == null
+                    () => controller.imageList.isEmpty
                         ? InkWell(
-                      onTap: () => controller.pickMultipleImages(),
-                      child: ChoosePhotoTile(height, width),
-                    )
+                            onTap: () => controller.pickMultipleImages(),
+                            child: ChoosePhotoTile(height, width),
+                          )
                         : Column(
-                      children: [
-                        SizedBox(
-                          height: height * 0.65,
-                          // width: double.infinity,
-                          child: GridView.builder(
-                            padding: EdgeInsets.zero,
-                            physics: NeverScrollableScrollPhysics(),
-                            itemCount: 9,
-                            gridDelegate:
-                            SliverGridDelegateWithFixedCrossAxisCount(
-                              childAspectRatio: width * 0.0017,
-                              crossAxisSpacing: width * 0.05,
-                              mainAxisSpacing: width * 0.05,
-                              crossAxisCount: 3,
-                            ),
-                            itemBuilder: (context, index) {
-                              return InkWell(
-                                  onTap: () {
-                                    controller.pickMultipleImages();
+                            children: [
+                              SizedBox(
+                                height: height * 0.65,
+                                // width: double.infinity,
+                                child: GridView.builder(
+                                  padding: EdgeInsets.zero,
+                                  physics: NeverScrollableScrollPhysics(),
+                                  gridDelegate:
+                                      SliverGridDelegateWithFixedCrossAxisCount(
+                                    childAspectRatio: width * 0.0017,
+                                    crossAxisSpacing: width * 0.05,
+                                    mainAxisSpacing: width * 0.05,
+                                    crossAxisCount: 3,
+                                  ),
+                                  itemCount: 9,
+                                  itemBuilder: (context, index) {
+                                    return InkWell(onTap: () {
+                                      controller.pickMultipleImages();
+                                    }, child: Obx(() {
+                                      if (index < controller.imageList.length) {
+                                        return CustomePhotoContainerWithImage(
+                                            height, width, index);
+                                      } else {
+                                        return CustomePhotoContainer(
+                                            height, width);
+                                      }
+                                    }));
                                   },
-                                  child: Obx(
-                                        () => controller.imageList[index] != null
-                                        ? CustomePhotoContainerWithImage(
-                                        height, width, index)
-                                        : CustomePhotoContainer(height, width),
-                                  )
-                                // CustomePhotoContainer(height, width)
-                              );
-                            },
-                          ),
-                        ),
-                        SizedBox(height: height * 0.04),
-                        CustomElevatedButton(
-                          text: 'Upload Photos',
-                          onPressed: () {
-                            regController.imageList = controller.selectedImagesList;
+                                ),
+                              ),
+                              SizedBox(height: height * 0.04),
+                              CustomElevatedButton(
+                                text: 'Upload Photos',
+                                onPressed: () {
+                                  regController.imageList =
+                                      controller.selectedImagesList;
 
-                            // log("----------------Image List: ${controller.selectedImagesList.length}");
-                            if(controller.imageList.isNotEmpty && controller.selectedImagesList.length <=2){
-                              context.push(AppRoutes.HOBBIES_SCREEN);
-                            }else{
-                              maxPhotoBottomSheet(context);
-                            }
-                         },
-                        ),
-                        SizedBox(height: height * 0.1),
-                      ],
-                    ),
+                                  // log("----------------Image List: ${controller.selectedImagesList.length}");
+                                  if (controller.imageList.isNotEmpty &&
+                                      controller.selectedImagesList.length <=
+                                          2) {
+                                    context.push(AppRoutes.HOBBIES_SCREEN);
+                                  } else {
+                                    maxPhotoBottomSheet(context);
+                                  }
+                                },
+                              ),
+                              SizedBox(height: height * 0.1),
+                            ],
+                          ),
                   ),
                 ),
               ),
@@ -191,7 +193,8 @@ class UploadPhotosScreen extends StatelessWidget {
   //   );
   // }
 
-  Widget CustomePhotoContainerWithImage(double height, double width, int index) {
+  Widget CustomePhotoContainerWithImage(
+      double height, double width, int index) {
     return Container(
       decoration: BoxDecoration(
         color: Colors.grey.shade300,
@@ -264,10 +267,7 @@ class UploadPhotosScreen extends StatelessWidget {
       ),
     );
   }
-
 }
-
-
 
 class UploadGuidelines extends StatelessWidget {
   const UploadGuidelines({super.key});
