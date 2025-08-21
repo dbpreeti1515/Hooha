@@ -17,9 +17,9 @@ class UpdateProfileController extends GetxController {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController bioController = TextEditingController();
   final TextEditingController jobController = TextEditingController();
-  TextEditingController minController = TextEditingController(text: "18");
-  TextEditingController maxController = TextEditingController(text: "99");
-  Rx<RangeValues> rangeValues = Rx<RangeValues>(RangeValues(18, 99));
+  TextEditingController minController = TextEditingController();
+  TextEditingController maxController = TextEditingController();
+  Rx<RangeValues> rangeValues = Rx<RangeValues>(RangeValues(18, 35));
 
   List<String> educationLevels = [
     "College/High School",
@@ -50,6 +50,11 @@ class UpdateProfileController extends GetxController {
         jobController.text = user.data!.job ?? "";
         selectedEducationLevel.value = user.data!.educationLevel ?? "";
         selectedHobbies.value = user.data!.hobbies ?? [];
+        selectedGenders.value = user.data!.partnerPreferences!.gender ?? [];
+        minController.text =
+            user.data!.partnerPreferences!.ageRange!.min.toString();
+        maxController.text =
+            user.data!.partnerPreferences!.ageRange!.max.toString();
       }
     });
   }
@@ -66,6 +71,12 @@ class UpdateProfileController extends GetxController {
       jobController.text = currentUser.data!.job ?? "";
       selectedEducationLevel.value = currentUser.data!.educationLevel ?? "";
       selectedHobbies.value = currentUser.data!.hobbies ?? [];
+      selectedGenders.value =
+          currentUser.data!.partnerPreferences!.gender ?? [];
+      minController.text =
+          currentUser.data!.partnerPreferences!.ageRange!.min.toString();
+      maxController.text =
+          currentUser.data!.partnerPreferences!.ageRange!.max.toString();
     }
   }
 
@@ -269,14 +280,7 @@ class UpdateProfileController extends GetxController {
       final response = await profileRepo.updateHobbies(body);
 
       if (response['status'] == true) {
-        currentUserController.userModel.update((user) {
-          if (user != null) {
-            user.data?.hobbies = selectedHobbies;
-          }
-        });
-
-        await currentUserController.getCurrentUser();
-
+        currentUserController.userModel.refresh();
         if (context.mounted) {
           context.pop();
           Fluttertoast.showToast(msg: response['message']);

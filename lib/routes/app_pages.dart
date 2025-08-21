@@ -74,14 +74,14 @@ class AppGoRouter {
       _createRoute(AppRoutes.UPLOAD_PHOTOS_SCREEN, UploadPhotosScreen()),
       _createRoute(AppRoutes.HOBBIES_SCREEN, HobbiesScreen()),
       _createRoute(AppRoutes.SUBSCRIPTION_SCREEN, SubscriptionScreen()),
-      _createRoute(AppRoutes.PROFILE_DETAILS_SCREEN, ProfileDetailsScreen()),
+      _createRoute(AppRoutes.PROFILE_DETAILS_SCREEN, ProfileSettingScreen()),
       _createRoute(AppRoutes.UPDATE_HOBBIES_SCREEN, HobbiesUpdateScreen()),
       _createRoute(AppRoutes.UPDATE_BIO_SCREEN, UpdateBioScreen()),
       _createRoute(AppRoutes.UPDATE__GENDER_SCREEN, UpdateGenderScreen()),
       _createRoute(AppRoutes.UPDATE_EDUCATION_SCREEN, UpdateEducationScreen()),
-      _createRoute(
-          AppRoutes.UPDATE_PROFILE_DETAILS_SCREEN, UpdatePersonalDetailScreen()),
-      _createRoute(AppRoutes.PROFILE_DETAILS_SCREEN, ProfileDetailsScreen()),
+      _createRoute(AppRoutes.UPDATE_PROFILE_DETAILS_SCREEN,
+          UpdatePersonalDetailScreen()),
+      _createRoute(AppRoutes.PROFILE_DETAILS_SCREEN, ProfileSettingScreen()),
       _createRoute(AppRoutes.UPDATE_JOB_SCREEN, UpdateJobScreen()),
       _createRoute(AppRoutes.UPDATE_DOB_SCREEN, UpdateDobScreen()),
       _createRoute(
