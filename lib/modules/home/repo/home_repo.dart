@@ -6,7 +6,7 @@ class HomeRepo {
   NetworkApiServices services = NetworkApiServices();
 
   // Get Matched Profile
-  Future<MapSD> matchedProfile() async {
+  Future<MapSD> matchedProfiles() async {
     try {
       return await services.sendHttpRequest(
         url: AppUrls.getmatchedProfile,
