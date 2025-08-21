@@ -39,6 +39,7 @@ class AppUrls {
   static Uri updateUserEducation = setUrls("/api/profile/update-education");
   static Uri updateHobbies = setUrls("/api/profile/update-hobbies");
   static Uri updatePreferences = setUrls("/api/profile/update-preferences");
+  static Uri updateProfileImages = setUrls("/api/profile/update-images");
 
   static Uri logout = setUrls("/api/profile/logout");
 

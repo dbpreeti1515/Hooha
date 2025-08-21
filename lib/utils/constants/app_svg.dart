@@ -34,4 +34,19 @@ class AppSvg {
   static const String likes = "assets/svgs/likes.svg";
   static const String zodiac = "assets/svgs/zodiac.svg";
   static const String planSign = "assets/svgs/plan_sign.svg";
+
+  // all homoscope signs
+
+  static const String aries = "assets/svgs/aries.svg";
+  static const String taurus = "assets/svgs/taurus.svg";
+  static const String gemini = "assets/svgs/gemini.svg";
+  static const String cancer = "assets/svgs/cancer.svg";
+  static const String leo = "assets/svgs/leo.svg";
+  static const String virgo = "assets/svgs/virgo.svg";
+  static const String libra = "assets/svgs/libra.svg";
+  static const String scorpio = "assets/svgs/scorpio.svg";
+  static const String sagittarius = "assets/svgs/sagittarius.svg";
+  static const String capricorn = "assets/svgs/capricorn.svg";
+  static const String aquarius = "assets/svgs/aquarius.svg";
+  static const String pisces = "assets/svgs/pisces.svg";
 }
