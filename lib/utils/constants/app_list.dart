@@ -1,7 +1,6 @@
 class AppList {
-
   // Data for months, dates, and years
- static List<String> months = [
+  static List<String> months = [
     "Jan",
     "Feb",
     "Mar",
@@ -16,7 +15,7 @@ class AppList {
     "Dec"
   ];
 
- static List<String> dates = [
+  static List<String> dates = [
     "01",
     "02",
     "03",
@@ -51,74 +50,77 @@ class AppList {
   ];
 
   // Years from 1990 to 2020
-  static List<String> years = List.generate(
-      30, (index) => (1990 + index).toString());
+  static List<String> years =
+      List.generate(30, (index) => (1990 + index).toString());
 
-  static final List<String> days = List.generate(31, (index) => (index + 1).toString());
+  static final List<String> days =
+      List.generate(31, (index) => (index + 1).toString());
 
- static List<String> hobbies = [
-   "Sports",
-   "Adventure Activities",
-   "Competitive Games",
-   "Travel",
-   "Exercise",
-   "Gym",
-   "Outdoor Adventures",
-   "Hiking",
- ];
+// Adventure and sports
+  static List<String> hobbies = [
+    "Sports",
+    "Adventure Activities",
+    "Competitive Games",
+    "Travel",
+    "Exercise",
+    "Gym",
+    "Outdoor Adventures",
+    "Hiking",
+  ];
 
- static List<String> competitiveGamesMusicPerformingArts = [
-   "Competitive Games",
-   "Music",
-   "Performing Arts",
-   "Fashion",
-   "Leadership Activities",
-   "Social Activities",
-   "Singing",
-   "Painting",
-   "Makeup Artist",
-   "Singing",
-   "Dance",
- ];
+// creative and artistic activities
+  static List<String> competitiveGamesMusicPerformingArts = [
+    "Competitive Games",
+    "Music",
+    "Performing Arts",
+    "Fashion",
+    "Leadership Activities",
+    "Social Activities",
+    "Singing",
+    "Painting",
+    "Makeup Artist",
+    "Singing",
+    "Dance",
+  ];
 
+// Learning and Intellectual Activities
+  static List<String> learningAndIntellectualActivities = [
+    "Writing",
+    "Reading",
+    "Learning New Language",
+    "Puzzles",
+    "Caching",
+    "Leadership",
+    "Philosophy",
+    "Deep Conversations",
+    "Strategy Game",
+  ];
 
- static List<String> learningAndIntellectualActivities = [
-   "Writing",
-   "Reading",
-   "Learning New Language",
-   "Puzzles",
-   "Caching",
-   "Leadership",
-   "Philosophy",
-   "Deep Conversations",
-   "Strategy Game",
- ];
+// Social and Cultural Activities
+  static List<String> socialAndCulturalActivities = [
+    "Socializing",
+    "Social Activities",
+    "Volunteering",
+    "Cultural Events",
+    "Counselling",
+    "Leadership Activities",
+    "Social Gatherings",
+  ];
 
- static List<String> socialAndCulturalActivities = [
-   "Socializing",
-   "Social Activities",
-   "Volunteering",
-   "Cultural Events",
-   "Counselling",
-   "Leadership Activities",
-   "Social Gatherings",
- ];
-
- static List<String> craftHealthAndWellness = [
-   "Gardening",
-   "Cooking",
-   "Baking",
-   "Home Decor",
-   "DIY Crafts",
-   "Organizing",
-   "Fitness",
-   "Yoga",
-   "Health & Wellness",
-   "Mediation",
-   "Technology Projects",
-   "Innovation",
-   "Research",
-   "Problem-Solving",
- ];
-
+  static List<String> craftHealthAndWellness = [
+    "Gardening",
+    "Cooking",
+    "Baking",
+    "Home Decor",
+    "DIY Crafts",
+    "Organizing",
+    "Fitness",
+    "Yoga",
+    "Health & Wellness",
+    "Mediation",
+    "Technology Projects",
+    "Innovation",
+    "Research",
+    "Problem-Solving",
+  ];
 }

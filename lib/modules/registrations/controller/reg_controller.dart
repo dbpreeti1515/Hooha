@@ -7,7 +7,6 @@ import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/registrations/auth/registration_repo.dart';
 import 'package:hooha/utils/components/snackbar/app_snackbar.dart';
 import 'package:hooha/utils/constants/enum.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import '../../../routes/app_pages.dart';
 
@@ -251,6 +250,7 @@ class RegController extends GetxController {
           " \n images count : ${imageList.map((file) => {
                 file.path
               }).toList()}");
+          );
 
       log("body--------------->>>> ${body.toString()}");
 
@@ -259,7 +259,7 @@ class RegController extends GetxController {
           body: body, files: files, hobbies: hobbiesList
       );
 
-      log("----response : $response");
+     log("----response : $response");
 
       if (response['status'] == true) {
         AppSnackBar.showSnackbar(

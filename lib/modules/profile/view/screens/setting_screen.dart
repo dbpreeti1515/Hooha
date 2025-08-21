@@ -48,8 +48,8 @@ class SettingsScreen extends StatelessWidget {
               icon: AppImages.logout,
               title: "Logout",
               onTap: () {
-                controller.logOutAccount(context);
-                // context.go(AppRoutes.SIGNIN_SCREEN);
+                // controller.logOutAccount(context);
+                context.go(AppRoutes.SIGNIN_SCREEN);
               },
               backgroundColor: Color(0xff370B29),
               borderColor: Color(0xfffE92D1F),

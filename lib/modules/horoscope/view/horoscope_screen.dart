@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hooha/modules/horoscope/controllers/horoscope_screen_controller.dart';
+import 'package:hooha/utils/components/images/cache_image.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
-import 'package:hooha/utils/constants/app_images.dart';
 import '../../../utils/customTexts/my_sf_text.dart';
 
 class HoroscopeScreen extends StatelessWidget {
@@ -36,13 +36,18 @@ class HoroscopeScreen extends StatelessWidget {
                         Center(
                           child: Column(
                             children: [
-                              Image.network(
-                                controller.horoScopeData.value?.data?.image ??
+                              CacheImage(
+                                image: controller
+                                        .horoScopeData.value?.data?.image ??
                                     '',
+                                height: height * 0.2,
+                                width: height * 0.2,
                               ),
                               SizedBox(height: height * 0.01),
                               MySFText(
-                                text: 'Gemini',
+                                text: controller
+                                        .horoScopeData.value?.data?.name ??
+                                    '',
                                 fontWeight: FontWeight.w500,
                                 fontSize: height * 0.025,
                                 color: Colors.white,
@@ -64,12 +69,14 @@ class HoroscopeScreen extends StatelessWidget {
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: MySFText(
-                            text:
-                                "Curiosity drives you to explore new ideas and opportunities. This week, your communication skills will open doors, especially in work or social settings. Be mindful of overcommitting; balance your time to avoid burnout. Take a moment to reflect and organize your priorities for better clarity.Curiosity drives you to explore new ideas and opportunities. This week, your communication skills will open doors, especially in work or social settings. Be mindful of overcommitting; balance your time to avoid burnout. Take a moment to reflect and organize your priorities for better clarity. Curiosity drives you to explore new ideas and opportunities. ",
+                            text: controller
+                                    .horoScopeData.value?.data?.description ??
+                                '',
                             color: Color(0xFFDDDDDD),
                             fontSize: width * 0.038,
                             fontWeight: FontWeight.w400,
                             maxLines: 1000,
+                            textAlign: TextAlign.center,
                           ),
                         ),
                       ],

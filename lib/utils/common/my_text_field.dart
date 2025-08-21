@@ -2,21 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get_rx/src/rx_types/rx_types.dart';
 import '../constants/app_colors.dart';
-import '../constants/app_images.dart';
-import '../constants/app_sizer.dart';  // Import AppSizer
+import '../constants/app_sizer.dart'; // Import AppSizer
 import '../constants/app_svg.dart';
 import '../customTexts/my_sf_text.dart'; // Import MySFText
 
-
-
 class MyTextFiled extends StatefulWidget {
   final String? prefixIconImg;
+  final IconData? suffixIconImg;
   final String? title; // Non-required parameter for title
   final String? hintText; // For the placeholder text
   final String? Function(String?)? validator;
   final bool isPassword;
   final void Function()? onTap;
   final TextEditingController? controller;
+  final bool readOnly;
 
   MyTextFiled({
     super.key,
@@ -27,6 +26,8 @@ class MyTextFiled extends StatefulWidget {
     this.isPassword = false,
     this.onTap,
     this.controller,
+    this.suffixIconImg,
+    this.readOnly = false,
   });
 
   @override
@@ -34,8 +35,7 @@ class MyTextFiled extends StatefulWidget {
 }
 
 class _MyTextFiledState extends State<MyTextFiled> {
-
-  RxBool obscure = true.obs ;
+  RxBool obscure = true.obs;
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +49,8 @@ class _MyTextFiledState extends State<MyTextFiled> {
         // If title is provided, display it above the text field
         if (widget.title != null)
           Padding(
-            padding: EdgeInsets.only(left: AppSizer.horizontal10, bottom: AppSizer.vertical5),
+            padding: EdgeInsets.only(
+                left: AppSizer.horizontal10, bottom: AppSizer.vertical5),
             child: MySFText(
               text: widget.title!,
               fontSize: AppSizer.fontSize14, // Use AppSizer for font size
@@ -66,23 +67,24 @@ class _MyTextFiledState extends State<MyTextFiled> {
             children: [
               widget.prefixIconImg != null
                   ? Row(
-                children: [
-                  Container(
-                    padding: EdgeInsets.all(6),
-                    child: SvgPicture.asset(widget.prefixIconImg ?? ''),
-                  ),
-                  Container(
-                    width: 1, // Divider width
-                    height: 40, // Divider height matches TextFormField
-                    color: AppColors.border,
-                  ),
-                ],
-              )
+                      children: [
+                        Container(
+                          padding: EdgeInsets.all(6),
+                          child: SvgPicture.asset(widget.prefixIconImg ?? ''),
+                        ),
+                        Container(
+                          width: 1, // Divider width
+                          height: 40, // Divider height matches TextFormField
+                          color: AppColors.border,
+                        ),
+                      ],
+                    )
                   : SizedBox(),
               Expanded(
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 6.0),
                   child: TextFormField(
+                    readOnly: widget.readOnly,
                     onTap: widget.onTap,
                     keyboardType: TextInputType.text,
                     controller: widget.controller,
@@ -90,37 +92,58 @@ class _MyTextFiledState extends State<MyTextFiled> {
 
                     decoration: InputDecoration(
                       isDense: true,
-                      hintText: widget.hintText, // Set the hint text instead of labelText
+                      hintText: widget
+                          .hintText, // Set the hint text instead of labelText
                       hintStyle: TextStyle(
                         color: AppColors.white,
-                        fontSize: AppSizer.fontSize14, // Use AppSizer for font size
+                        fontSize:
+                            AppSizer.fontSize14, // Use AppSizer for font size
                       ),
                       border: OutlineInputBorder(borderSide: BorderSide.none),
 
                       contentPadding: EdgeInsets.only(top: 14, left: 12),
-
                     ),
                     validator: widget.validator,
-                    style: TextStyle(fontSize: AppSizer.fontSize14, color: Colors.white), // Use AppSizer for font size
+                    style: TextStyle(
+                        fontSize: AppSizer.fontSize14,
+                        color: Colors.white), // Use AppSizer for font size
                   ),
                 ),
               ),
+              widget.suffixIconImg != null
+                  ? Row(
+                      children: [
+                        // Container(
+                        //   width: 1, // Divider width
+                        //   height: 40, // Divider height matches TextFormField
+                        //   color: AppColors.border,
+                        // ),
+                        Container(
+                          padding: EdgeInsets.all(6),
+                          child: Icon(
+                            widget.suffixIconImg,
+                            color: AppColors.white,
+                          ),
+                        ),
+                      ],
+                    )
+                  : SizedBox(),
               widget.isPassword
                   ? GestureDetector(
-                onTap: () {
-                  setState(() {
-                    obscure.value = !obscure.value;
-                  });
-                },
-                child: Container(
-                  padding: EdgeInsets.all(12),
-                  child: SvgPicture.asset(
-                    obscure.value
-                        ?  AppSvg.ic_eye_closed
-                        :  AppSvg.ic_eye_opened,
-                  ),
-                ),
-              )
+                      onTap: () {
+                        setState(() {
+                          obscure.value = !obscure.value;
+                        });
+                      },
+                      child: Container(
+                        padding: EdgeInsets.all(12),
+                        child: SvgPicture.asset(
+                          obscure.value
+                              ? AppSvg.ic_eye_closed
+                              : AppSvg.ic_eye_opened,
+                        ),
+                      ),
+                    )
                   : SizedBox(),
             ],
           ),
@@ -129,7 +152,6 @@ class _MyTextFiledState extends State<MyTextFiled> {
     );
   }
 }
-
 
 /** WORKING BUT dont have mysftext */
 // class MyTextFiled extends StatefulWidget {
