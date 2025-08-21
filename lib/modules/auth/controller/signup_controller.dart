@@ -62,7 +62,7 @@ class SignUpController extends GetxController {
         "password": passwordController.text,
         "confirmPassword": confirmPasswordController.text,
         "deviceToken": token.toString(),
-        "referralCode": "28E8CA",
+        // "referralCode": "28E8CA",
       };
 
       final response = await authRepo.signup(body);

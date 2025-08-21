@@ -8,6 +8,7 @@ import 'package:hooha/modules/registrations/auth/registration_repo.dart';
 import 'package:hooha/utils/components/snackbar/app_snackbar.dart';
 import 'package:hooha/utils/constants/enum.dart';
 import 'package:loader_overlay/loader_overlay.dart';
+import '../../../data/datasources/remote/network_api_service.dart';
 import '../../../routes/app_pages.dart';
 
 class RegController extends GetxController {
@@ -198,6 +199,7 @@ class RegController extends GetxController {
       //     partnerLookingFor.isEmpty ||
       //     selectedHobbies.isEmpty ||
       //     imageList.where((img) => img.value != null).isEmpty)
+
       {
         AppSnackBar.showSnackbar(
           context: context,
@@ -222,12 +224,41 @@ class RegController extends GetxController {
         'partnerAgeRange[max]': rangeValues.value.end.toInt().toString(),
       };
 
-      // Hobbies
-      final hobbiesList = List<String>.from(selectedHobbies);
+      // final body = <String, String>{
+      //   'firstName': 'profile one',
+      //   'lastName': 'Bazzar',
+      //   'gender': 'Female',
+      //   'nationality': 'Indian',
+      //   'bio': 'I love coding',
+      //   'educationLevel': 'Bachelors',
+      //   'job': 'Software Developer',
+      //   'partnerGender': 'Male',
+      //   'partnerAgeRange[min]': '25',
+      //   'partnerAgeRange[max]': '30',
+      //   'hobbies[0]': 'Reading',
+      //   'hobbies[1]': 'Music'
+      // };
+
+
+      for (int i = 0; i < selectedHobbies.length; i++) {
+        body['hobbies[$i]'] = selectedHobbies[i];
+      }
 
       // Add images as multiple files
-      List<Map<String, String>> files =
-          imageList.map((file) => {'images': file.path}).toList();
+      List<Map<String, String>> files = imageList.map((file) => {'images': file.path}).toList();
+
+
+      // log("######### Images List: ");
+      // for (int i = 0; i < imageList.length; i++) {
+      //   log("images[$i] : ${imageList[i].path}");
+      // }
+
+
+      // for (int i = 0; i < imageList.length; i++) {
+      //   ['images[$i]'] = imageList[i].path;
+      // }
+
+
       // final files = <String, List<XFile>>{
       //   'images': imageList
       //       .where((img) => img.value != null)
@@ -255,7 +286,7 @@ class RegController extends GetxController {
 
       // Call API
       final response = await regRepo.createProfile(
-          body: body, files: files, hobbies: hobbiesList);
+          body: body, files: files );
 
       log("----response : $response");
 
@@ -265,8 +296,8 @@ class RegController extends GetxController {
           title: "Profile created successfully!",
           type: SnackbarType.success,
         );
-        context.push(AppRoutes.SUBSCRIPTION_SCREEN);
-        // context.push(AppRoutes.DASHBOARD_VIEW);
+        // context.push(AppRoutes.SUBSCRIPTION_SCREEN);
+        context.push(AppRoutes.DASHBOARD_VIEW);
       } else {
         AppSnackBar.showSnackbar(
           context: context,
