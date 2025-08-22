@@ -19,7 +19,6 @@ class SignInController extends GetxController {
   RxBool showPasswordField = false.obs;
   var isLoading = false.obs;
 
-
   TextEditingController passwordController = TextEditingController();
   TextEditingController emailController = TextEditingController();
 
@@ -51,7 +50,7 @@ class SignInController extends GetxController {
 
       final response = await authRepo.login(body);
       // print("***********    $response");
-      if(response['status']==true){
+      if (response['status'] == true) {
         print("***********     response ${response}");
 
         // setUser(newUser: User.fromJson(response['data'])); //  Set User Data
@@ -101,7 +100,8 @@ class SignInController extends GetxController {
       }
 
       // Get authentication details
-      final GoogleSignInAuthentication googleAuth = await googleUser.authentication;
+      final GoogleSignInAuthentication googleAuth =
+          await googleUser.authentication;
 
       // Check if the idToken is available
       if (googleAuth.idToken == null) {
@@ -116,9 +116,7 @@ class SignInController extends GetxController {
       log("********** device token  is: ${token}");
       log("---------------------------------------------");
 
-
       try {
-
         final body = {
           "firstName": googleUser.displayName!.split(' ').first,
           "lastName": googleUser.displayName!.split(' ').sublist(1).join(' '),
@@ -130,7 +128,7 @@ class SignInController extends GetxController {
 
         final response = await authRepo.socialLogin(body);
         // print("***********    $response");
-        if(response['status']==true){
+        if (response['status'] == true) {
           print("***********     response ${response}");
 
           // setUser(newUser: User.fromJson(response['data'])); //  Set User Data
@@ -157,7 +155,6 @@ class SignInController extends GetxController {
         ErrorHandler().onErrorHandler(error, stackTrace);
       }
 
-
       // Use GoogleAuthProvider to create credentials for Firebase
       // final firebase_auth.AuthCredential credential = firebase_auth.GoogleAuthProvider.credential(
       //   idToken: googleAuth.idToken,
@@ -175,9 +172,6 @@ class SignInController extends GetxController {
     }
   }
 }
-
-
-
 
 class ForgotPasswordController extends GetxController {
   final mailFormKey = GlobalKey<FormState>();

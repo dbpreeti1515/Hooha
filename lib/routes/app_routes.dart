@@ -51,6 +51,7 @@ abstract class AppRoutes {
 
   // Prashant
   static const updatePersonalDetail = '/update_personal_detail_screen';
+  static const updateImagesScreen = '/update_images_screen';
 
   // static Widget getScreenByRoute(String route) {
   //   switch (route) {

@@ -3,19 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
-import 'package:hooha/modules/profile/controller/profile_setting_screen_controller.dart';
 import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/utils/common/custom_app_bar.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../../../utils/constants/app_colors.dart';
-import '../../../../utils/constants/app_sizer.dart';
 import '../widgets/text_field_naviation.dart';
 
 class ProfileSettingScreen extends StatelessWidget {
-  final ProfileSettingScreenController controller =
-      Get.put(ProfileSettingScreenController());
-
   final CurrentUserController currentUserController =
       Get.put(CurrentUserController());
 
@@ -41,20 +36,8 @@ class ProfileSettingScreen extends StatelessWidget {
                 child: SingleChildScrollView(
                   child: Obx(() {
                     final user = currentUserController.userModel.value;
-                    final apiImages = (user?.data?.images ?? [])
-                        .where((u) => u.isNotEmpty)
-                        .toList(); // List<String>
-                    final pickedFiles = controller.imageList
-                        .map((rx) => rx.value)
-                        .whereType<XFile>()
-                        .toList(); // List<XFile>
-                    final List<dynamic> slots = [...apiImages, ...pickedFiles];
 
-                    if (slots.length < 9) {
-                      slots.addAll(List.filled(9 - slots.length, null));
-                    } else if (slots.length > 9) {
-                      slots.removeRange(9, slots.length);
-                    }
+                    // ✅ Pad or trim to always keep exactly 9
 
                     return Column(
                       mainAxisAlignment: MainAxisAlignment.start,
@@ -62,85 +45,90 @@ class ProfileSettingScreen extends StatelessWidget {
                       children: [
                         SizedBox(height: height * 0.021),
                         // Title and Icon
-                        MySFText(
-                          text: "Media",
-                          fontSize: AppSizer.fontSize22,
-                          color: AppColors.white,
-                          fontWeight: FontWeight.w600,
-                        ),
-                        SizedBox(height: height * 0.021),
-                        Container(
-                          height: height * 0.035,
-                          width: width * 0.35,
-                          decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(width * 0.1),
-                              color: AppColors.primary),
-                          child: Center(
-                            child: MySFText(
-                              text: "Add Up to 9 Photos",
-                              fontSize: AppSizer.fontSize13,
-                              color: AppColors.white,
-                            ),
-                          ),
-                        ),
-                        SizedBox(height: AppSizer.vertical10),
-                        // Image Grid
-                        Container(
-                          height: height * 0.65,
-                          padding: EdgeInsets.all(width * 0.02),
-                          child: GridView.builder(
-                            padding: EdgeInsets.zero,
-                            physics: const NeverScrollableScrollPhysics(),
-                            itemCount: slots.length, // always 9
-                            gridDelegate:
-                                SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: 3,
-                              crossAxisSpacing: width * 0.03,
-                              mainAxisSpacing: width * 0.04,
-                              childAspectRatio: width * 0.002,
-                            ),
-                            itemBuilder: (context, index) {
-                              final item = slots[index];
-                              if (item is String) {
-                                return KeyedSubtree(
-                                  key: ValueKey('net-$item'),
-                                  child: customePhotoContainerWithImage(
-                                    height,
-                                    width,
-                                    index,
-                                    imageSource: item,
-                                    showDelete: false,
-                                  ),
-                                );
-                              }
-                              if (item is XFile) {
-                                return KeyedSubtree(
-                                  key: ValueKey('file-${item.path}'),
-                                  child: customePhotoContainerWithImage(
-                                    height,
-                                    width,
-                                    index,
-                                    imageSource: item,
-                                    showDelete: true,
-                                    onDelete: () {
-                                      controller.imageList.removeWhere(
-                                          (rx) => rx.value?.path == item.path);
-                                    },
-                                  ),
-                                );
-                              }
-                              // Empty slot
-                              return KeyedSubtree(
-                                key: ValueKey('empty-$index'),
-                                child: InkWell(
-                                  onTap: () => controller.pickMultipleImages(),
-                                  child: customePhotoContainer(height, width),
-                                ),
-                              );
-                            },
-                          ),
-                        ),
-                        SizedBox(height: height * 0.01),
+                        // MySFText(
+                        //   text: "Media",
+                        //   fontSize: AppSizer.fontSize22,
+                        //   color: AppColors.white,
+                        //   fontWeight: FontWeight.w600,
+                        // ),
+                        // SizedBox(height: height * 0.021),
+                        // Container(
+                        //   height: height * 0.035,
+                        //   width: width * 0.35,
+                        //   decoration: BoxDecoration(
+                        //       borderRadius: BorderRadius.circular(width * 0.1),
+                        //       color: AppColors.primary),
+                        //   child: Center(
+                        //     child: MySFText(
+                        //       text: "Add Up to 9 Photos",
+                        //       fontSize: AppSizer.fontSize13,
+                        //       color: AppColors.white,
+                        //     ),
+                        //   ),
+                        // ),
+                        // SizedBox(height: AppSizer.vertical10),
+                        // // Image Grid
+                        // Obx(() {
+                        //   return Container(
+                        //     height: height * 0.65,
+                        //     padding: EdgeInsets.all(width * 0.02),
+                        //     child: GridView.builder(
+                        //       padding: EdgeInsets.zero,
+                        //       physics: const NeverScrollableScrollPhysics(),
+                        //       itemCount:
+                        //           controller.imageList.length, // always 9 slots
+                        //       gridDelegate:
+                        //           SliverGridDelegateWithFixedCrossAxisCount(
+                        //         crossAxisCount: 3,
+                        //         crossAxisSpacing: width * 0.03,
+                        //         mainAxisSpacing: width * 0.04,
+                        //         childAspectRatio: width * 0.002,
+                        //       ),
+                        //       itemBuilder: (context, index) {
+                        //         final Rx<XFile?> item =
+                        //             controller.imageList[index];
+
+                        //         if (item.value != null) {
+                        //           // ✅ Local picked image
+                        //           return KeyedSubtree(
+                        //             key: ValueKey('file-${item.value!.path}'),
+                        //             child: customePhotoContainerWithImage(
+                        //               height,
+                        //               width,
+                        //               index,
+                        //               imageSource: item.value!, // XFile
+                        //               showDelete: true,
+                        //               onDelete: () {
+                        //                 controller.removeImage(
+                        //                     index); // free that slot
+                        //               },
+                        //             ),
+                        //           );
+                        //         }
+
+                        //         // ✅ Empty slot
+                        //         return KeyedSubtree(
+                        //           key: ValueKey('empty-$index'),
+                        //           child: InkWell(
+                        //             onTap: () {
+                        //               int selectedCount = controller.imageList
+                        //                   .where((img) => img.value != null)
+                        //                   .length;
+
+                        //               if (selectedCount < 9) {
+                        //                 controller.pickMultipleImages();
+                        //               } else {
+                        //                 Fluttertoast.showToast(
+                        //                     msg: "Max 9 images allowed");
+                        //               }
+                        //             },
+                        //             child: customePhotoContainer(height, width),
+                        //           ),
+                        //         );
+                        //       },
+                        //     ),
+                        //   );
+                        // }),
 
                         // Profile fields
                         customTextFieldWithNavigation(
@@ -166,6 +154,15 @@ class ProfileSettingScreen extends StatelessWidget {
                           navigateToScreen: AppRoutes.UPDATE_JOB_SCREEN,
                           onTap: () =>
                               context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
+                        ),
+                        customTextFieldWithNavigation(
+                          title: "Update Media",
+                          subtitle:
+                              "Uploaded Images : ${user?.data?.images?.length}",
+                          context: context,
+                          navigateToScreen: AppRoutes.updateImagesScreen,
+                          onTap: () =>
+                              context.push(AppRoutes.updatePersonalDetail),
                         ),
                         customTextFieldWithNavigation(
                           title: "Hobbies",

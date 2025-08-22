@@ -3,14 +3,12 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
-import '../../profile/view/screens/upload_photos_screen.dart';
+import '../view/screen/upload_photos_screen.dart';
 
 class UploadPhotosController extends GetxController {
-
   ImagePicker picker = ImagePicker();
   RxList<File> imageList = <File>[].obs;
   bool _isImagePickerActive = false;
-
 
   void showBottomSheet() {
     Get.bottomSheet(
@@ -22,7 +20,6 @@ class UploadPhotosController extends GetxController {
       isScrollControlled: true,
     );
   }
-
 
   Future<void> pickMultipleImages() async {
     // Check if image picker is already active
@@ -60,7 +57,7 @@ class UploadPhotosController extends GetxController {
       print("Error picking images: $e");
     } finally {
       _isImagePickerActive =
-      false; // Reset the flag after image picking is done
+          false; // Reset the flag after image picking is done
     }
   }
 
@@ -72,5 +69,3 @@ class UploadPhotosController extends GetxController {
 
   RxList<File> get selectedImagesList => imageList;
 }
-
-

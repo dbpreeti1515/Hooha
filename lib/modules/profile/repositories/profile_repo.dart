@@ -77,6 +77,32 @@ class ProfileRepo {
     }
   }
 
+  Future<MapSD> updateUserPreferences(MapSD body) async {
+    try {
+      return await services.sendHttpRequest1(
+          url: AppUrls.updatePreferences,
+          method: HttpMethod.put,
+          useToken: true,
+          body: body);
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<MapSD> updateProfileImages(files, MapSD body) async {
+    try {
+      return await services.sendHttpRequest1(
+          url: AppUrls.updateProfileImages,
+          method: HttpMethod.put,
+          useToken: true,
+          useFormData: true,
+          files: files,
+          body: body);
+    } catch (e) {
+      rethrow;
+    }
+  }
+
   Future<MapSD> getNotoficationSetting() async {
     try {
       return await services.sendHttpRequest(

@@ -30,7 +30,6 @@ class CurrentUserController extends GetxController {
       }
     } catch (e) {
       print('Error fetching user data: $e');
-      rethrow;
     } finally {
       isLoading.value = false;
     }
