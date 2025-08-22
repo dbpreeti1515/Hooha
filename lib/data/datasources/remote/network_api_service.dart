@@ -96,55 +96,7 @@ class NetworkApiServices {
     return errorHandling(response);
   }
 
-  /// Private method to send multipart requests
-  // Future<MapSD> _sendMultipartRequest({
-  //   required Uri url,
-  //   required HttpMethod method,
-  //   MapSS? body,
-  //   required Map<String, XFile> files,
-  //   bool includeHeaders = true,
-  // }) async {
-  //
-  //   final request = http.MultipartRequest(method.name.toUpperCase(), url);
-  //
-  //   // Add fields to the request
-  //   if (body != null) {
-  //     request.fields.addAll(body);
-  //
-  //   }
-  //
-  //   // Add files to the request
-  //   for (var entry in files.entries) {
-  //     final file = entry.value;
-  //     final fileStream = http.ByteStream(file.openRead());
-  //     final fileLength = await file.length();
-  //     final multipartFile = http.MultipartFile(
-  //       entry.key,
-  //       fileStream,
-  //       fileLength,
-  //       filename: file.path.split('/').last,
-  //     );
-  //     print("(((((((((((((((+++++++++++++++)))))))))))))))");
-  //     request.files.add(multipartFile);
-  //     print("filesInserted---$files");
-  //   }
-  //
-  //   // Add headers
-  //   if (includeHeaders) {
-  //     final headers = await UserPreferences().getHeader();
-  //     request.headers.addAll(headers);
-  //   } else {
-  //     request.headers.addAll({'Accept': 'application/json'});
-  //   }
-  //
-  //   final response = await _sendAndHandleRequest(request);
-  //   print(response.statusCode);
-  //   print(response.body);
-  //   print("&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&");
-  //   return handleApiResponse(response);
-  // }
-
-  /// UPDATED BY T
+  ///
   Future<MapSD> _sendMultipartRequest({
     required Uri url,
     required HttpMethod method,
@@ -169,11 +121,11 @@ class NetworkApiServices {
 
         // Option 2: If API expects array notation, uncomment below and comment above
         for (int i = 0; i < values.length; i++) {
-          print("values[$i] = ${values[i]}");
+          // print("values[$i] = ${values[i]}");
           request.fields['hobbies[$i]'] = values[i];
         }
 
-        print(".............${request.fields} fields");
+        // print(".............${request.fields} fields");
         // Option 3: If API expects multiple fields with same name, uncomment below
         // for (String hobby in hobbies) {
         //   request.fields['hobbies[]'] = hobby;
@@ -189,46 +141,22 @@ class NetworkApiServices {
       if (files != null) {
 
         print("CODE IN _sendMultipartRequest in files!=null condition and the files: $files");
-        // Old one
-        // for (var entry in files.entries) {
-        //   for (var file in entry.value) {
-        //     final fileStream = http.ByteStream(file.openRead());
-        //     final fileLength = await file.length();
-        //     final multipartFile = http.MultipartFile(
-        //       entry.key,
-        //       fileStream,
-        //       fileLength,
-        //       filename: file.path
-        //           .split('/')
-        //           .last,
-        //     );
-        //     request.files.add(multipartFile);
-        //   }
-        // }
 
-        // New one
         for (var entry in files.entries) {
-          print(" ----entry.key: ${entry.key}");
           for (var file in entry.value) {
             final fileStream = http.ByteStream(file.openRead());
             final fileLength = await file.length();
-
-            print(" ----fileStream: $fileStream");
-            print(" ----fileLength: $fileLength");
-
             final multipartFile = http.MultipartFile(
               entry.key,
               fileStream,
               fileLength,
-              filename: file.path.split('/').last,
+              filename: file.path
+                  .split('/')
+                  .last,
             );
-
-            print(" ----multipartFile: $multipartFile");
-
             request.files.add(multipartFile);
           }
         }
-
       }
 
       // Add headers
@@ -468,128 +396,6 @@ class NetworkApiServices {
     }
   }
 
-
-  // NEW METHOD
-  Future sendHttpRequest0({
-    required Uri url,
-    required HttpMethod method,
-    Map<String, dynamic>? body,
-    Map<String, dynamic>? queryParams,
-    List<Map<String, dynamic>>? files, // List of file maps
-    // List<Map<String, String>>? files, // Your current structure
-    Map<String, String>? headers,
-    String? id,
-    bool useToken = false,
-    List<String>? values,
-  }) async {
-    var connectivityResult = await (Connectivity().checkConnectivity());
-
-    // connection
-    if (connectivityResult == ConnectivityResult.none) {
-      throw FetchDataException(
-          "No Internet Connection. Please check your network settings.");
-    }
-
-
-    if (id != null) {
-      url = Uri.parse('$url/$id');
-      log('👉👉👉 Final URL with ID: $url');
-    }
-
-
-    final uri = queryParams != null && queryParams.isNotEmpty
-        ? url.replace(queryParameters: {...url.queryParameters, ...queryParams})
-        : url;
-
-
-    log('~~~~~~~~~~ Full URI: $uri');
-
-    final getHeader = await UserPreferences().getHeader();
-
-    getHeader.remove('Content-Type');
-
-    log('➡➡➡➡➡➡➡➡➡➡➡➡ Headers: $getHeader');
-
-    try {
-      http.BaseRequest request;
-
-
-      final request1 = http.MultipartRequest(method.name.toUpperCase(), url);
-
-      // Values logic like hobbies
-      // Add hobbies as individual fields or as array notation
-      if (values != null && values.isNotEmpty) {
-        for (int i = 0; i < values.length; i++) {
-          log("..values[$i] = ${values[i]}");
-          request1.fields['hobbies[$i]'] = values[i];
-        }
-        log(".............${request1.fields} fields");
-      }
-
-      if (files != null && files.isNotEmpty) {
-        log('~~~~~~~ Preparing Multipart Request...');
-        if (method == HttpMethod.get) {
-          throw FetchDataException(   "GET method is not supported for multipart requests.");
-        }
-        http.MultipartRequest multipartRequest =
-        http.MultipartRequest(method.name, uri)..headers.addAll(getHeader);
-        if (body != null) {
-          body.forEach((key, value) {
-            multipartRequest.fields[key] = value.toString();
-          });
-        }
-        for (var fileMap in files) {
-          for (var entry in fileMap.entries) {
-            final key = entry.key;
-            final path = entry.value;
-            log("➡➡➡➡➡➡➡➡➡➡➡➡ Adding file to multipart - key: $key, path: $path");
-            multipartRequest.files.add(await http.MultipartFile.fromPath(key, path));
-          }
-        }
-        // for (var file in files) {
-        //   String key = file.keys.first;
-        //   String path = file.values.first;
-        //   print(":frame_with_picture: Adding file to multipart - key: $key, path: $path");
-        //   multipartRequest.files
-        //       .add(await http.MultipartFile.fromPath(key, path));
-        // }
-
-        log("!!!!!!!!!! Multipart Fields: ${multipartRequest.fields}");
-        request = multipartRequest;
-      } else {
-        log('........ Preparing JSON Request...');
-        http.Request httpRequest = http.Request(method.name, uri)..headers.addAll(getHeader);
-        if (method != HttpMethod.get && body != null) {
-          httpRequest.headers["Content-Type"] = "application/json";
-          httpRequest.body = jsonEncode(body);
-          log("-------- JSON Body: ${httpRequest.body}");
-        }
-        request = httpRequest;
-      }
-      log("🚀🚀 Sending ${method.name} request to: $uri");
-      http.StreamedResponse streamedResponse =
-      await request.send().timeout(const Duration(seconds: 30));
-      http.Response response = await http.Response.fromStream(streamedResponse);
-
-      log("➡➡➡➡➡➡ Status Code: ${response.statusCode}");
-      log("🛒🛒 Raw Response Body: ${response.body}");
-
-      dynamic responseJson = errorHandling(response);
-      log("---------- Parsed Response JSON: $responseJson");
-      return responseJson;
-    } on SocketException {
-      throw FetchDataException("No Internet Connection");
-    } on TimeoutException {
-      throw FetchDataException("Request timed out. Please try again later.");
-    } catch (e,s) {
-      print('⚡⚡ Error occurred: $e');
-      print('⚡⚡ Headers received (if any): ${HttpHeaders.responseHeaders}');
-      print('⚡⚡ STACK: $s');
-      throw FetchDataException(e.toString());
-    }
-  }
-
-
   // MAIN
   Future sendHttpRequest11({
     required Uri url,
@@ -641,9 +447,6 @@ class NetworkApiServices {
           String value = file.values.first;
           multipartRequest.files.add(await http.MultipartFile.fromPath(key, value));
         }
-
-           // multipartRequest.files.add(await http.MultipartFile.fromPath("images", files[0]["image"]));
-
 
         request = multipartRequest;
       } else {

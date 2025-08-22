@@ -34,7 +34,7 @@ class DobController extends GetxController {
 
     context.loaderOverlay.show();
     try {
-      log("***********     ${ "${getMonthNumber(month.value)}-${date.value}-${year.value}"}");
+      log("***********getMonthNumber     ${ "${getMonthNumber(month.value)}-${date.value}-${year.value}"}");
       context.loaderOverlay.show();
       final body = {
         "dob": "${getMonthNumber(month.value)}-${date.value}-${year.value}",
@@ -45,7 +45,8 @@ class DobController extends GetxController {
       if(response['status']==true){
 
         if (context.mounted) {
-          context.push(AppRoutes.PERSONAL_DETAIL_SCREEN);
+          // context.push(AppRoutes.PERSONAL_DETAIL_SCREEN);
+          context.push(AppRoutes.UPLOAD_PHOTOS_SCREEN);
         }
       }
     } catch (error, stackTrace) {
@@ -67,16 +68,17 @@ class DobController extends GetxController {
     context.loaderOverlay.show();
     try {
       log("***********     ${ "${getMonthNumber(month.value)}-${date.value}-${year.value}"}");
+      log("******~~~~ ${getMonthNumber(month.value)}-01-2000");
       context.loaderOverlay.show();
       final body = {
-        "dob": "${getMonthNumber(month.value)}-01-2000",
+        "dob": "${getMonthNumber(month.value)}-${date.value}-${year.value}",
       };
 
       final response = await regRepo.dobApi(body);
       // print("***********    $response");
       if(response['status']==true){
 
-        print("***********     response ${response}");
+        print("***********response ${response}");
 
         zodiacImage = response['data']['zodiacImageUrl'];
         zodiacSign = response['data']['zodiacSign'];
