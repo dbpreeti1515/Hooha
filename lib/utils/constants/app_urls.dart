@@ -22,7 +22,12 @@ class AppUrls {
   static Uri getUserById = setUrls("/api/match/profile-details");
 
 
+  // --
   static Uri getmatchedProfile = setUrls("/api/match/matching-profiles");
+  // like api
+  static Uri likeApi = setUrls("/api/match/like-button");
+  // dislike api
+  static Uri dislikeApi = setUrls("/api/match/dislike");
 
   //dummy
   static Uri changePassword = setUrls("/api/driver/profile/change-password");

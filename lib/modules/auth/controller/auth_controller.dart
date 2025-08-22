@@ -34,7 +34,7 @@ class AuthController extends GetxController {
       if (response != null && response['status'] == true) {
         // Navigate to reset password screen
         if (context.mounted) {
-          context.push(AppRoutes.CONFIRM_EMAIL_SCREEN);
+          context.push(AppRoutes.CONFIRM_EMAIL_SCREEN, extra: emailController.text);
           Fluttertoast.showToast(msg: response['message']);
         }
       }

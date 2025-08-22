@@ -19,7 +19,7 @@ class HomeRepo {
   }
 
   // Get User By ID
-  Future<MapSD> getUserById(Map<String, dynamic>? body) async {
+  Future<MapSD> getUserById(MapSD? body) async {
     try {
       return await services.sendHttpRequest11(
           url: AppUrls.getUserById,
@@ -32,18 +32,29 @@ class HomeRepo {
     }
   }
 
-  Future<MapSD> likeApiCall(String userId) async {
-     MapSS? body;
-    body = {
-      "targetUserId": userId,
-    };
+  // Like API
+  Future<MapSD> likeApiCall(MapSS? body) async {
     try {
       return await services.sendHttpRequest11(
-          url: AppUrls.getUserById,
-          method: HttpMethod.get,
+          url: AppUrls.likeApi,
+          method: HttpMethod.post,
           body: body,
           useToken: true,
           );
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  // Like API
+  Future<MapSD> dislikeApiCall(MapSS? body) async {
+    try {
+      return await services.sendHttpRequest11(
+        url: AppUrls.dislikeApi,
+        method: HttpMethod.post,
+        body: body,
+        useToken: true,
+      );
     } catch (e) {
       rethrow;
     }
