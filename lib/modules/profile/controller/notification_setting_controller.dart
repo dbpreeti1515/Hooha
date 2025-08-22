@@ -2,7 +2,7 @@ import 'package:get/get.dart';
 import 'package:hooha/modules/profile/models/notificaion_setting_model.dart';
 import 'package:hooha/modules/profile/repositories/profile_repo.dart';
 
-class NotificationController extends GetxController {
+class NotificationSettingController extends GetxController {
 // ------------------- Variables --------------------------
   RxBool isLoading = false.obs;
 
@@ -35,7 +35,7 @@ class NotificationController extends GetxController {
   Future<void> getNotificationSetting() async {
     try {
       isLoading.value = true;
-      final response = await profileRepo.getNotoficationSetting();
+      final response = await profileRepo.getNotificationSetting();
       final value = NotificationSettingModel.fromJson(response);
       print(response);
       if (value.status == true) {

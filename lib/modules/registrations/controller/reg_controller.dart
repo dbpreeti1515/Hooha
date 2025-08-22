@@ -214,7 +214,7 @@ class RegController extends GetxController {
       // };
 
       final body = <String, String>{
-        'firstName': 'Fourth',
+        'firstName': 'Sixth',
         'lastName': 'User',
         'gender': 'Female',
         'nationality': 'Indian',
@@ -226,13 +226,18 @@ class RegController extends GetxController {
         'partnerAgeRange[max]': '45',
       };
 
-
       for (int i = 0; i < selectedHobbies.length; i++) {
         body['hobbies[$i]'] = selectedHobbies[i];
       }
 
       // Add images as multiple files
-      List<Map<String, String>> files = imageList.map((file) => {'images': file.path}).toList();
+      List<Map<String, String>> files = [];
+      for (int i = 0; i < imageList.length; i++) {
+        files.add({'images[$i]': imageList[i].path});
+      }
+
+      // List<Map<String, String>> files =
+      //     imageList.map((file) => {'images': file.path}).toList();
 
       // log("######### Images List: ");
       // for (int i = 0; i < imageList.length; i++) {
@@ -258,8 +263,7 @@ class RegController extends GetxController {
       log("body--------------->>>> ${body.toString()}");
 
       // Call API
-      final response = await regRepo.createProfile(
-          body: body, files: files );
+      final response = await regRepo.createProfile(body: body, files: files);
 
       log("----response : $response");
 

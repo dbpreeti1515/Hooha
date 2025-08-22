@@ -103,7 +103,7 @@ class ProfileRepo {
     }
   }
 
-  Future<MapSD> getNotoficationSetting() async {
+  Future<MapSD> getNotificationSetting() async {
     try {
       return await services.sendHttpRequest(
         url: AppUrls.notificationSetting,
