@@ -147,8 +147,8 @@ class AppGoRouter {
         path: AppRoutes.USER_DETAIL_SCREEN,
         builder: (context, state) {
           // Retrieve the user data from the `extra` parameter
-          final user = state.extra as ProfileModel;
-          return UserDetailScreen(user: user);
+          final userId = state.extra as String;
+          return UserDetailScreen(userId: userId);
         },
       ),
 

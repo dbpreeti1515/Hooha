@@ -7,17 +7,21 @@ import '../../../utils/constants/app_colors.dart';
 import '../../../utils/constants/app_images.dart';
 import '../../../utils/customTexts/my_sf_text.dart';
 import '../controller/home_controller.dart';
+import '../controller/user_detail_controller.dart';
 import '../model/dummy_user.dart';
 import '../widgets/my_icon_button.dart';
 
 class UserDetailScreen extends StatelessWidget {
-  final ProfileModel user;
+  final String userId;
 
   final HomeController controller = Get.put(HomeController());
-  UserDetailScreen({super.key, required this.user});
+  UserDetailScreen({super.key, required this.userId});
+  final UserDetailController userDetailController =
+      Get.put(UserDetailController());
 
   @override
   Widget build(BuildContext context) {
+    userDetailController.getUserDetails(userId);
     // final MatchedUser user = state.extra as MatchedUser;
     var height = MediaQuery.sizeOf(context).height;
     var width = MediaQuery.sizeOf(context).width;
@@ -36,11 +40,15 @@ class UserDetailScreen extends StatelessWidget {
                 height: height * 0.7,
                 child: PageView.builder(
                   controller: controller.imageController,
-                  itemCount: user.profilePicture.length,
+                  itemCount: userDetailController
+                          .userModel.value?.data?.images?.length ??
+                      0,
                   onPageChanged: controller.updatePage,
                   itemBuilder: (_, index) {
                     return Image.network(
-                      user.profilePicture,
+                      userDetailController
+                              .userModel.value?.data?.images?[index] ??
+                          '',
                       fit: BoxFit.cover,
                       width: width,
                       height: height * 0.7,
@@ -144,7 +152,9 @@ class UserDetailScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           MySFText(
-                            text: user.name,
+                            text: userDetailController
+                                    .userModel.value?.data?.name ??
+                                '',
                             fontWeight: FontWeight.w600,
                             color: AppColors.white,
                             fontSize: width * 0.062,
@@ -156,10 +166,14 @@ class UserDetailScreen extends StatelessWidget {
                             children: [
                               TileWidget(
                                   iconImg: AppImages.signAries,
-                                  text: user.zodiacSign),
+                                  text: userDetailController
+                                          .userModel.value?.data?.zodiacSign ??
+                                      ''),
                               TileWidget(
                                   iconImg: AppImages.balloonIcon,
-                                  text: user.age.toString()),
+                                  text: userDetailController
+                                          .userModel.value?.data?.age ??
+                                      ''),
                               TileWidget(
                                   iconImg: AppImages.femaleIcon,
                                   text: 'Female'),
