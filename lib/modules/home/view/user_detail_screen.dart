@@ -172,7 +172,7 @@ class UserDetailScreen extends StatelessWidget {
                               TileWidget(
                                   iconImg: AppImages.balloonIcon,
                                   text: userDetailController
-                                          .userModel.value?.data?.age ??
+                                          .userModel.value?.data?.dob ??
                                       ''),
                               TileWidget(
                                   iconImg: AppImages.femaleIcon,
