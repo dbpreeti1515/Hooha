@@ -13,6 +13,7 @@ import 'package:hooha/modules/home/view/user_detail_screen.dart';
 import 'package:hooha/modules/profile/view/screens/privacy_policy_screen.dart';
 import 'package:hooha/modules/profile/view/screens/setting_screen.dart';
 import 'package:hooha/modules/profile/view/screens/update_dob_screen.dart';
+import 'package:hooha/modules/profile/view/screens/update_images_screen.dart';
 import 'package:hooha/modules/profile/view/screens/update_job_screen.dart';
 import 'package:hooha/modules/profile/view/screens/update_personal_details_screen.dart';
 import 'package:hooha/modules/registrations/view/screen/bio_ed_job_screen.dart';
@@ -20,7 +21,7 @@ import 'package:hooha/modules/registrations/view/screen/hobbies_screen.dart';
 import 'package:hooha/modules/registrations/view/screen/profile_details_screen.dart';
 import 'package:hooha/modules/registrations/view/screen/subscription_screen.dart';
 import 'package:hooha/modules/profile/view/screens/update_gender_screen.dart';
-import 'package:hooha/modules/profile/view/screens/upload_photos_screen.dart';
+import 'package:hooha/modules/registrations/view/screen/upload_photos_screen.dart';
 import 'package:hooha/modules/testing_screen.dart';
 
 import '../modules/auth/view/screen/forget_password_screen.dart';
@@ -96,6 +97,7 @@ class AppGoRouter {
       _createRoute(AppRoutes.SETTING_SCREEN, SettingsScreen()),
       _createRoute(AppRoutes.TESTING_SCREEN, TestingScreen()),
       _createRoute(AppRoutes.PRIVACY_POLICY_SCREEN, PrivacyPolicyScreen()),
+      _createRoute(AppRoutes.updateImagesScreen, UpdateImagesScreen()),
       _createRoute(
           AppRoutes.updatePersonalDetail, UpdatePersonalDetailScreen()),
 

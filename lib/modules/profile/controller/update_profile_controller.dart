@@ -301,4 +301,39 @@ class UpdateProfileController extends GetxController {
       if (context.mounted) context.loaderOverlay.hide();
     }
   }
+
+//********Update Preferences  */
+  Future<void> updateUserPreference(BuildContext context) async {
+    try {
+      // show loader
+      context.loaderOverlay.show();
+
+      final body = {
+        "ageRange": {"min": minController.text, "max": maxController.text},
+        "gender": selectedGenders
+      };
+      final response = await profileRepo.updateUserPreferences(body);
+
+      if (response['status'] == true) {
+        currentUserController.userModel.refresh();
+        if (context.mounted) {
+          context.pop();
+          Fluttertoast.showToast(msg: response['message']);
+        }
+
+        print('Preferences updated successfully: ${response['message']}');
+      } else {
+        if (context.mounted) {
+          Fluttertoast.showToast(msg: response['message'] ?? "Update failed");
+        }
+      }
+    } catch (e) {
+      if (context.mounted) {
+        Fluttertoast.showToast(msg: "Error: $e");
+      }
+    } finally {
+      // ✅ always hide loader last
+      if (context.mounted) context.loaderOverlay.hide();
+    }
+  }
 }

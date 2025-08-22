@@ -8,6 +8,7 @@ import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/constants/app_svg.dart';
+import 'package:hooha/utils/utils.dart';
 import '../../../../utils/constants/app_images.dart';
 import '../../../../utils/customTexts/my_sf_text.dart';
 
@@ -113,7 +114,7 @@ class ProfileScreen extends StatelessWidget {
                   fontSize: AppSizer.fontSize14,
                 ),
                 SizedBox(width: width * 0.06),
-                SvgPicture.asset(AppImages.signAries),
+                Utils.getZodiacIcon(user.data?.zodiacSign ?? "No Sign"),
                 SizedBox(width: width * 0.015),
                 MySFText(
                   text: user.data?.zodiacSign ?? "No Sign",
@@ -177,9 +178,7 @@ class ProfileScreen extends StatelessWidget {
                 PreferenceCard(
                     imageUrl: AppSvg.likes,
                     title: '${user.data?.likedProfilesCount ?? 0} Likes'),
-                PreferenceCard(
-                    imageUrl: AppSvg.zodiac,
-                    title: user.data?.zodiacSign ?? ''),
+                PreferenceCard(title: user.data?.zodiacSign ?? ''),
               ],
             ),
 
@@ -199,31 +198,34 @@ class ProfileScreen extends StatelessWidget {
 
             // Images
             if ((user.data?.images ?? []).isNotEmpty)
-              Wrap(
-                spacing: width * .05,
-                runSpacing: width * .025,
-                children: user.data!.images!
-                    .map(
-                      (img) => ClipRRect(
-                        borderRadius: BorderRadius.circular(12),
-                        child: Image.network(
-                          img,
-                          width: width * .25,
-                          height: width * .25,
-                          fit: BoxFit.cover,
-                          errorBuilder: (context, error, stackTrace) {
-                            return Container(
-                              width: width * .25,
-                              height: width * .25,
-                              color: Colors.grey[300],
-                              child: Image.asset(AppImages.dummyProfile,
-                                  fit: BoxFit.cover),
-                            );
-                          },
+              Align(
+                alignment: Alignment.topLeft,
+                child: Wrap(
+                  spacing: width * .03,
+                  runSpacing: width * .025,
+                  children: user.data!.images!
+                      .map(
+                        (img) => ClipRRect(
+                          borderRadius: BorderRadius.circular(12),
+                          child: Image.network(
+                            img,
+                            width: width * .25,
+                            height: width * .25,
+                            fit: BoxFit.cover,
+                            errorBuilder: (context, error, stackTrace) {
+                              return Container(
+                                width: width * .25,
+                                height: width * .25,
+                                color: Colors.grey[300],
+                                child: Icon(Icons.broken_image,
+                                    size: width * 0.08, color: Colors.grey),
+                              );
+                            },
+                          ),
                         ),
-                      ),
-                    )
-                    .toList(),
+                      )
+                      .toList(),
+                ),
               ),
           ],
         ),

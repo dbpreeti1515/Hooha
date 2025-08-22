@@ -1,6 +1,4 @@
-import 'dart:developer';
 import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -12,14 +10,13 @@ import '../../../../utils/common/custom_elevated_button.dart';
 import '../../../../utils/constants/app_colors.dart';
 import '../../../../utils/constants/app_sizer.dart';
 import '../../../../utils/constants/app_svg.dart';
-import '../../../../utils/constants/enum.dart';
 import '../../../../utils/customTexts/my_text.dart';
-import '../../../registrations/controller/reg_controller.dart';
-import '../../../registrations/controller/upload_photos_controller.dart';
-import '../../../registrations/view/widget/max_photo_bottom_sheet.dart';
+import '../../controller/reg_controller.dart';
+import '../../controller/upload_photos_controller.dart';
+import '../widget/max_photo_bottom_sheet.dart';
 
 class UploadPhotosScreen extends StatelessWidget {
-  // const UploadPhotos({super.key});
+  UploadPhotosScreen({super.key});
 
   final UploadPhotosController controller = Get.put(UploadPhotosController());
   final RegController regController = Get.find();

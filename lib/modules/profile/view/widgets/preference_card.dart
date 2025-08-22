@@ -3,6 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
+import 'package:hooha/utils/utils.dart';
 
 class PreferenceCard extends StatelessWidget {
   final String? imageUrl;
@@ -15,17 +16,24 @@ class PreferenceCard extends StatelessWidget {
     return Column(
       children: [
         Container(
+          alignment: Alignment.center,
           width: mq.width * .25,
           height: mq.width * .18,
           decoration: BoxDecoration(
               color: AppColors.white.withAlpha((.1 * 255).round()),
               borderRadius: BorderRadius.circular(mq.width * .025)),
-          child: SvgPicture.asset(
-            imageUrl.toString(),
-            height: mq.width * 0.093,
-            width: mq.width * 0.093,
-            fit: BoxFit.scaleDown,
-          ),
+          child: imageUrl != null
+              ? SvgPicture.asset(
+                  imageUrl.toString(),
+                  height: mq.width * 0.093,
+                  width: mq.width * 0.093,
+                  fit: BoxFit.scaleDown,
+                )
+              : Utils.getZodiacIcon(
+                  title ?? '',
+                  height: mq.width * 0.093,
+                  width: mq.width * 0.093,
+                ),
         ),
         SizedBox(height: mq.height * 0.01),
         MySFText(

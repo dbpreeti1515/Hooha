@@ -86,7 +86,7 @@ class UpdateGenderScreen extends StatelessWidget {
                 controller.minController,
                 controller.maxController,
                 unit: "yrs",
-                minRange: 10,
+                minRange: 18,
                 maxRange: 100,
               ),
               SizedBox(height: AppSizer.vertical30), // Space before the button
@@ -97,7 +97,8 @@ class UpdateGenderScreen extends StatelessWidget {
       floatingActionButton: CustomElevatedButton(
         text: "Save",
         onPressed: () {
-          print("Selected Genders: ${controller.selectedGenders.join(', ')}");
+          controller.updateUserPreference(context);
+          print("Selected Genders: ${controller.selectedGenders}");
           print(
               "Age Range: ${controller.minController.text} - ${controller.maxController.text} yrs");
         },
