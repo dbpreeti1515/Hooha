@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/home/controller/home_controller.dart';
+import 'package:hooha/modules/liked_by/controller/liked_by_controller.dart';
 import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 
@@ -11,7 +12,7 @@ import '../../home/widgets/user_card.dart';
 import '../widgets/mystery_card.dart';
 
 class LikedByScreen extends StatelessWidget {
-  final HomeController homeController = Get.put(HomeController());
+  final LikedByController controller = Get.put(LikedByController());
 
   LikedByScreen({super.key});
 
@@ -19,6 +20,9 @@ class LikedByScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     var height = MediaQuery.sizeOf(context).height;
     var width = MediaQuery.sizeOf(context).width;
+
+    var users = controller.likedByUsers.value!.data;
+
     return Scaffold(
       body: Center(
         child: SizedBox(
@@ -34,7 +38,7 @@ class LikedByScreen extends StatelessWidget {
               ),
 
               SizedBox(height: height * 0.02),
-              homeController.users.isEmpty
+              users!.isEmpty
                   ? SizedBox(
                       height: height * 0.6,
                       child: Center(
@@ -52,22 +56,24 @@ class LikedByScreen extends StatelessWidget {
                           mainAxisSpacing: width * 0.06,
                           crossAxisCount: 2,
                         ),
-                        itemCount: homeController.users.length + 1,
+                        itemCount: users.length , // +1
                         itemBuilder: (context, index) {
-                          if (index == homeController.users.length) {
+                          if (index == users.length) {
                             return MysteryCard(height: height, width: width);
                           }
-                          var user = homeController.users[index];
+                          var user = users[index];
                           return GestureDetector(
                             onTap: () {
                               context.push(AppRoutes.USER_DETAIL_SCREEN);
                             },
-                            // child: UserCard(
-                            //   height: height,
-                            //   width: width,
-                            //   user: user,
-                            //   isLike: true,
-                            // ),
+                            child: UserCard(
+                              height: height,
+                              width: width,
+                              isLike: true,
+                              name: user.name ,
+                              age: user.age ,
+                              image: user.profilePicture,
+                            ),
                           );
                         },
                       ),
