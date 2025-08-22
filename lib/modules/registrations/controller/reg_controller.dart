@@ -189,42 +189,43 @@ class RegController extends GetxController {
       if (othersSelected.value) partnerLookingFor.add("Others");
 
       // Validate required fields
-      if (selectedHobbies.isEmpty) {
-        AppSnackBar.showSnackbar(
-          context: context,
-          title: "Please select at least one hobby",
-          type: SnackbarType.error,
-        );
-        context.loaderOverlay.hide();
-        return;
-      }
+      // if (selectedHobbies.isEmpty) {
+      //   AppSnackBar.showSnackbar(
+      //     context: context,
+      //     title: "Please select at least one hobby",
+      //     type: SnackbarType.error,
+      //   );
+      //   context.loaderOverlay.hide();
+      //   return;
+      // }
 
       // Prepare request body
+      final body = <String, String>{
+        'firstName': firstNameController.text,
+        'lastName': lastNameController.text,
+        'gender': gender,
+        'nationality': selectedNationality.value,
+        'bio': bioController.text,
+        'educationLevel': selectedEducationLevel.value,
+        'job': jobController.text,
+        'partnerGender': partnerLookingFor.join(","),
+        'partnerAgeRange[min]': rangeValues.value.start.toInt().toString(),
+        'partnerAgeRange[max]': rangeValues.value.end.toInt().toString(),
+      };
+
       // final body = <String, String>{
-      //   'firstName': firstNameController.text,
-      //   'lastName': lastNameController.text,
-      //   'gender': gender,
-      //   'nationality': selectedNationality.value,
-      //   'bio': bioController.text,
-      //   'educationLevel': selectedEducationLevel.value,
-      //   'job': jobController.text,
-      //   'partnerGender': partnerLookingFor.join(","),
-      //   'partnerAgeRange[min]': rangeValues.value.start.toInt().toString(),
-      //   'partnerAgeRange[max]': rangeValues.value.end.toInt().toString(),
+      //   'firstName': 'Fourth',
+      //   'lastName': 'User',
+      //   'gender': 'Female',
+      //   'nationality': 'Indian',
+      //   'bio': 'Coding Vo-ding',
+      //   'educationLevel': 'Bachelors',
+      //   'job': 'Software Dev Eng',
+      //   'partnerGender': 'Male',
+      //   'partnerAgeRange[min]': '18',
+      //   'partnerAgeRange[max]': '45',
       // };
 
-      final body = <String, String>{
-        'firstName': 'Sixth',
-        'lastName': 'User',
-        'gender': 'Female',
-        'nationality': 'Indian',
-        'bio': 'Coding Vo-ding',
-        'educationLevel': 'Bachelors',
-        'job': 'Software Dev Eng',
-        'partnerGender': 'Male',
-        'partnerAgeRange[min]': '18',
-        'partnerAgeRange[max]': '45',
-      };
 
       for (int i = 0; i < selectedHobbies.length; i++) {
         body['hobbies[$i]'] = selectedHobbies[i];
@@ -239,10 +240,10 @@ class RegController extends GetxController {
       // List<Map<String, String>> files =
       //     imageList.map((file) => {'images': file.path}).toList();
 
-      // log("######### Images List: ");
-      // for (int i = 0; i < imageList.length; i++) {
-      //   log("images[$i] : ${imageList[i].path}");
-      // }
+      log("######### Images List: ");
+      for (int i = 0; i < imageList.length; i++) {
+        log("images[$i] : ${imageList[i].path}");
+      }
 
       log("---- The Data user entered till now"
           " \n firstName : ${firstNameController.text}"
@@ -274,7 +275,7 @@ class RegController extends GetxController {
           type: SnackbarType.success,
         );
         // context.push(AppRoutes.SUBSCRIPTION_SCREEN);
-        context.push(AppRoutes.DASHBOARD_VIEW);
+        context.go(AppRoutes.DASHBOARD_VIEW);
       } else {
         AppSnackBar.showSnackbar(
           context: context,

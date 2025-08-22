@@ -74,9 +74,9 @@ class UserDetailScreen extends StatelessWidget {
                           InkWell(
                             onTap: () => context.pop(),
                             child: Container(
-                              padding: const EdgeInsets.all(6),
+                              padding: EdgeInsets.all(8),
                               decoration: BoxDecoration(
-                                color: Colors.grey,
+                                color: AppColors.black.withOpacity(0.4),
                                 shape: BoxShape.circle,
                               ),
                               child: Icon(
@@ -85,7 +85,6 @@ class UserDetailScreen extends StatelessWidget {
                               ),
                             ),
                           ),
-
                           SizedBox(width: width * 0.28),
                           Obx(
                             () => Row(
@@ -100,7 +99,8 @@ class UserDetailScreen extends StatelessWidget {
                                       ? 40
                                       : 20,
                                   decoration: BoxDecoration(
-                                    color: controller.currentIndex.value == index
+                                    color:
+                                        controller.currentIndex.value == index
                                             ? Colors.white
                                             : Colors.white24,
                                     borderRadius: BorderRadius.circular(12),
@@ -205,8 +205,7 @@ class UserDetailScreen extends StatelessWidget {
                             fontWeight: FontWeight.w500,
                             color: AppColors.pink,
                           ),
-                          SizedBox(height: height * 0.01),
-
+                          // SizedBox(height: height * 0.01),
                           MySFText(
                             text: userDetailController
                                     .userModel.value?.data?.bio ??
@@ -223,7 +222,7 @@ class UserDetailScreen extends StatelessWidget {
                             fontWeight: FontWeight.w500,
                             color: AppColors.pink,
                           ),
-                          SizedBox(height: height * 0.01),
+                          // SizedBox(height: height * 0.01),
 
                           MySFText(
                             text: (userDetailController.userModel.value?.data
@@ -243,7 +242,7 @@ class UserDetailScreen extends StatelessWidget {
                             fontSize: width * 0.04,
                             fontWeight: FontWeight.w500,
                           ),
-                          SizedBox(height: height * 0.01),
+                          // SizedBox(height: height * 0.01),
 
                           MySFText(
                             text: userDetailController
@@ -353,12 +352,12 @@ class TileWidget extends StatelessWidget {
 class CommonSelectWidget extends StatelessWidget {
   final String text;
   final bool isStatic;
-  final String? iconImg;
+  // final String? iconImg;
 
   const CommonSelectWidget({
     super.key,
     required this.text,
-    this.iconImg,
+    // this.iconImg,
     this.isStatic = false,
   });
 
@@ -376,20 +375,27 @@ class CommonSelectWidget extends StatelessWidget {
         borderRadius: BorderRadius.circular(28),
         border: Border.all(color: Colors.white24),
       ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          SvgPicture.asset(AppImages.ic_social_culture,
-              height: width * 0.045), // optional per type
-          SizedBox(width: width * 0.02),
-          MySFText(
-            text: text,
-            fontSize: width * 0.033,
-            fontWeight: FontWeight.w400,
-            color: Colors.white,
-          ),
-        ],
+      child: MySFText(
+        text: text,
+        fontSize: width * 0.033,
+        fontWeight: FontWeight.w400,
+        color: Colors.white,
       ),
+
+      // child: Row(
+      //   mainAxisSize: MainAxisSize.min,
+      //   children: [
+      //     SvgPicture.asset(AppImages.ic_social_culture,
+      //         height: width * 0.045), // optional per type
+      //     SizedBox(width: width * 0.02),
+      //     MySFText(
+      //       text: text,
+      //       fontSize: width * 0.033,
+      //       fontWeight: FontWeight.w400,
+      //       color: Colors.white,
+      //     ),
+      //   ],
+      // ),
     );
   }
 }

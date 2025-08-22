@@ -45,8 +45,8 @@ class DobController extends GetxController {
       if(response['status']==true){
 
         if (context.mounted) {
-          // context.push(AppRoutes.PERSONAL_DETAIL_SCREEN);
-          context.push(AppRoutes.UPLOAD_PHOTOS_SCREEN);
+          context.push(AppRoutes.PERSONAL_DETAIL_SCREEN);
+          // context.push(AppRoutes.UPLOAD_PHOTOS_SCREEN);
         }
       }
     } catch (error, stackTrace) {
