@@ -41,9 +41,9 @@ class AppGoRouter {
   static GoRouter router = GoRouter(
     // navigatorKey: navigatorKey,
     routes: [
-      _createRoute('/', SplashScreen()),
+      // _createRoute('/', SplashScreen()),
       // _createRoute('/', TestingScreen()),
-      // _createRoute('/', DashboardView()),
+      _createRoute('/', DashboardView()),
       // _createRoute('/', DateOfBirthScreen()),
       // _createRoute('/', UploadPhotosScreen()),
 
@@ -81,7 +81,14 @@ class AppGoRouter {
       _createRoute(AppRoutes.UPDATE_EDUCATION_SCREEN, UpdateEducationScreen()),
       _createRoute(AppRoutes.UPDATE_PROFILE_DETAILS_SCREEN,
           UpdatePersonalDetailScreen()),
-      _createRoute(AppRoutes.PROFILE_DETAILS_SCREEN, ProfileSettingScreen()),
+
+      // _createRoute(AppRoutes.PROFILE_DETAILS_SCREEN, ProfileSettingScreen()),
+      // GoRoute(
+      //   path: AppRoutes.PROFILE_DETAILS_SCREEN,
+      //   builder: (context, state) {
+      //     return ProfileSettingScreen();
+      //   },
+      // ),
       _createRoute(AppRoutes.UPDATE_JOB_SCREEN, UpdateJobScreen()),
       _createRoute(AppRoutes.UPDATE_DOB_SCREEN, UpdateDobScreen()),
       _createRoute(
@@ -112,7 +119,13 @@ class AppGoRouter {
       // ),
 
       /// # Tushar
-      _createRoute(AppRoutes.DASHBOARD_VIEW, DashboardView()),
+      // _createRoute(AppRoutes.DASHBOARD_VIEW, DashboardView()),
+      GoRoute(
+        path: AppRoutes.DASHBOARD_VIEW,
+        builder: (context, state) {
+          return DashboardView();
+        },
+      ),
       // ShellRoute(
       //   builder: (context, state, child) {
       //     return DashboardView(child: child); // includes AppBar, BottomNav
