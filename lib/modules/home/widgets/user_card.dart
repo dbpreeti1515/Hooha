@@ -8,7 +8,11 @@ import '../model/dummy_user.dart';
 class UserCard extends StatelessWidget {
   final double height;
   final double width;
-  final ProfileModel user;
+  final String? image;
+  final String? zodiacImage;
+  final String? zodiacSign;
+  final String? name;
+  final String? age;
   final bool? isLike;
   final bool? isZodiac;
 
@@ -16,7 +20,11 @@ class UserCard extends StatelessWidget {
     super.key,
     required this.height,
     required this.width,
-    required this.user,
+    this.image,
+    this.zodiacImage,
+    this.zodiacSign,
+    this.name,
+    this.age,
     this.isLike = false,
     this.isZodiac = false,
   });
@@ -65,14 +73,13 @@ class UserCard extends StatelessWidget {
               ),
               child: Stack(
                 children: [
-                  user.profilePicture != ""
-                      ? Image.network(
-                          user.profilePicture,
-                          fit: BoxFit.cover,
-                          height: double.infinity,
-                          width: double.infinity,
-                        )
-                      : Container(),
+                  Image.network(
+                    image ??
+                        'https://images.unsplash.com/photo-1754811344841-cc66b5a26eb1?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHwyfHx8ZW58MHx8fHx8',
+                    fit: BoxFit.cover,
+                    height: double.infinity,
+                    width: double.infinity,
+                  ),
                   isLike == true
                       ? const SizedBox()
                       : Container(
@@ -98,7 +105,7 @@ class UserCard extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           MySFText(
-                            text: '${user.name}, ${user.age}',
+                            text: '$name, $age',
                             color: Colors.white,
                             fontSize: width * 0.055,
                             fontWeight: FontWeight.w600,
@@ -120,12 +127,12 @@ class UserCard extends StatelessWidget {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 Image.network(
-                                  user.zodiacImage,
+                                  zodiacImage ?? '',
                                   height: width * 0.045,
                                 ),
                                 SizedBox(width: width * 0.02),
                                 MySFText(
-                                  text: user.zodiacSign,
+                                  text: zodiacSign ?? '',
                                   color: Colors.white,
                                   fontWeight: FontWeight.w500,
                                   fontSize: width * 0.035,
@@ -153,7 +160,7 @@ class UserCard extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(top: 8, left: 4),
             child: MySFText(
-              text: '${user.name}  ${user.age}',
+              text: '$name  $age',
               color: Colors.white,
               fontSize: width * 0.035,
               fontWeight: FontWeight.w500,

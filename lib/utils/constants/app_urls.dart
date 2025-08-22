@@ -21,18 +21,20 @@ class AppUrls {
   static Uri getUser = setUrls("/api/profile/get-profile");
   static Uri getUserById = setUrls("/api/match/profile-details");
 
-  /// Home Screen == kk //
+
   static Uri getmatchedProfile = setUrls("/api/match/matching-profiles");
 
   //dummy
   static Uri changePassword = setUrls("/api/driver/profile/change-password");
   static Uri refreshToken = setUrls("/api/refresh-token");
 
+  // Like flow
+  static Uri getLikedByProfiles = setUrls("/api/likes/user-likes");
+
   // horoscope screen
   static Uri getHoroScopes = setUrls("/api/horoscope");
 
   // profile screens
-
   static Uri getProfileSetting = setUrls("/api/profile/profile-settings");
   static Uri updateUserName = setUrls("/api/profile/update-name");
   static Uri updateUserBio = setUrls("/api/profile/update-bio");
