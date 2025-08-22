@@ -22,7 +22,6 @@ class AppUrls {
   static Uri getUserById = setUrls("/api/match/profile-details");
 
 
-  // --
   static Uri getmatchedProfile = setUrls("/api/match/matching-profiles");
   // like api
   static Uri likeApi = setUrls("/api/match/like-button");
@@ -50,6 +49,8 @@ class AppUrls {
   static Uri updateProfileImages = setUrls("/api/profile/update-images");
 
   static Uri logout = setUrls("/api/profile/logout");
+
+  static Uri getNotification = setUrls("/api/notification");
 
   static Uri notificationSetting = setUrls("/api/notification/get-settings");
   static Uri updateNotificationSetting =

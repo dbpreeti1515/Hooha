@@ -226,6 +226,7 @@ class RegController extends GetxController {
       //   'partnerAgeRange[max]': '45',
       // };
 
+
       for (int i = 0; i < selectedHobbies.length; i++) {
         body['hobbies[$i]'] = selectedHobbies[i];
       }
@@ -235,6 +236,7 @@ class RegController extends GetxController {
       for (int i = 0; i < imageList.length; i++) {
         files.add({'images[$i]': imageList[i].path});
       }
+
       // List<Map<String, String>> files =
       //     imageList.map((file) => {'images': file.path}).toList();
 

@@ -12,7 +12,8 @@ class NotificationSettingScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Instantiate (or find) the controller
-    final NotificationController controller = Get.put(NotificationController());
+    final NotificationSettingController controller =
+        Get.put(NotificationSettingController());
 
     return Scaffold(
       backgroundColor: Color(0xFF0B022C),

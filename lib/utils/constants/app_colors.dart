@@ -2,7 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 
-class AppColors{
+class AppColors {
   // Colors
   static const Color primary = Color(0xff04B2F8);
   static const Color secondary = Color(0xFF121212);
@@ -18,6 +18,9 @@ class AppColors{
   static const Color tile = Color(0xFD82220D);
 
   static const Color pink = Color(0xFFFB5D9A);
+  static const Color chatPink = Color(0xFFFC5E9B);
+  static const Color chatBlueGrey = Color(0xFF292145);
+  static const Color whiteBlur = Color(0xFFEEEEEE);
 
   /// Subscription Background Gradient Colors
   static const List<Color> subscriptionColors = [
@@ -47,6 +50,4 @@ class AppColors{
     Colors.black.withOpacity(0),
     Colors.black.withOpacity(0),
   ];
-
 }
-

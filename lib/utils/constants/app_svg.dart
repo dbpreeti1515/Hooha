@@ -28,6 +28,10 @@ class AppSvg {
   static const String email = "assets/icons/email.svg";
   static const String password = "assets/icons/password.svg";
   static const String notifications = "assets/icons/notifications.svg";
+  static const String markAll = "assets/svgs/mark_all.svg";
+  static const String videoCall = "assets/svgs/video_call.svg";
+  static const String callIcon = "assets/svgs/call_icon.svg";
+  static const String gift = "assets/svgs/gift.svg";
 
   // Prashant
   static const String basic = "assets/svgs/basic.svg";
