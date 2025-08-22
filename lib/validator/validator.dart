@@ -60,8 +60,8 @@ class Validator {
   static String? isPasswordValid({required String? value}) {
     if (value == null || value.trim().toString().isEmpty) {
       return "Please enter password";
-    } else if (value.trim().length < 8) {
-      return "Please enter at least 8 characters";
+    } else if (!RegExp(r'^(?=.*[A-Z])').hasMatch(value)) {
+      return "Please enter at least one capital letter";
     } else {
       return null;
     }

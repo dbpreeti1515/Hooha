@@ -56,7 +56,7 @@ class LikedByScreen extends StatelessWidget {
                           mainAxisSpacing: width * 0.06,
                           crossAxisCount: 2,
                         ),
-                        itemCount: users.length , // +1
+                        itemCount: users.length, // +1
                         itemBuilder: (context, index) {
                           if (index == users.length) {
                             return MysteryCard(height: height, width: width);
@@ -64,14 +64,15 @@ class LikedByScreen extends StatelessWidget {
                           var user = users[index];
                           return GestureDetector(
                             onTap: () {
-                              context.push(AppRoutes.USER_DETAIL_SCREEN);
+                              context.push(AppRoutes.USER_DETAIL_SCREEN,
+                                  extra: user.id);
                             },
                             child: UserCard(
                               height: height,
                               width: width,
                               isLike: true,
-                              name: user.name ,
-                              age: user.age ,
+                              name: user.name,
+                              age: user.age,
                               image: user.profilePicture,
                             ),
                           );
