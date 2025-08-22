@@ -60,7 +60,11 @@ class _HomeScreenState extends State<HomeScreen> {
                                   child: UserCard(
                                     height: height,
                                     width: width,
-                                    user: user,
+                                    name: user.name,
+                                    age: user.age.toString(),
+                                    image: user.profilePicture,
+                                    zodiacImage: user.zodiacImage,
+                                    zodiacSign: user.zodiacSign,
                                     isZodiac : isZodiac
                                   ),
                                 );
