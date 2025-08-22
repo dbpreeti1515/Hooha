@@ -4,16 +4,16 @@ import '../model/user_model.dart';
 import '../repo/user_details_repo.dart';
 
 class UserDetailController extends GetxController {
-  static final _repo = Get.find<UserDtailsRepository>();
+  static final _repo = Get.put(UserDtailsRepository());
   var isLoading = false.obs;
-  var userModel = Rxn<UserDetailsModelModel>();
+  var userModel = Rxn<UserDetailsModel>();
 
   Future<void> getUserDetails(String userId) async {
     try {
       isLoading.value = true;
       final res = await _repo.getUserDetail(userId);
       userModel.value =
-          res['data'] != null ? UserDetailsModelModel.fromJson(res) : null;
+          res['data'] != null ? UserDetailsModel.fromJson(res) : null;
     } catch (e) {
       print('Error: $e');
     } finally {

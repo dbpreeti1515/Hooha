@@ -32,4 +32,21 @@ class HomeRepo {
     }
   }
 
+  Future<MapSD> likeApiCall(String userId) async {
+     MapSS? body;
+    body = {
+      "targetUserId": userId,
+    };
+    try {
+      return await services.sendHttpRequest11(
+          url: AppUrls.getUserById,
+          method: HttpMethod.get,
+          body: body,
+          useToken: true,
+          );
+    } catch (e) {
+      rethrow;
+    }
+  }
+
 }
