@@ -3,12 +3,10 @@ import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 import 'package:connectivity_plus/connectivity_plus.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
-import '../../../utils/constants/app_sizer.dart';
 import '../../../utils/constants/enum.dart';
 import '../local/user_prefrence.dart';
 import '../../exceptions/app_exception.dart';
@@ -140,10 +138,9 @@ class NetworkApiServices {
 
       // Add multiple files for each field
       if (files != null) {
- 
+        print(
+            "CODE IN _sendMultipartRequest in files!=null condition and the files: $files");
 
-        print("CODE IN _sendMultipartRequest in files!=null condition and the files: $files");
- 
         print(
             "CODE IN _sendMultipartRequest in files!=null condition and the files: $files");
         // Old one
@@ -162,7 +159,6 @@ class NetworkApiServices {
         //     request.files.add(multipartFile);
         //   }
         // }
- 
 
         for (var entry in files.entries) {
           for (var file in entry.value) {
@@ -172,9 +168,7 @@ class NetworkApiServices {
               entry.key,
               fileStream,
               fileLength,
-              filename: file.path
-                  .split('/')
-                  .last,
+              filename: file.path.split('/').last,
             );
             request.files.add(multipartFile);
           }
@@ -430,7 +424,7 @@ class NetworkApiServices {
       throw FetchDataException("Failed to process response: ${e.toString()}");
     }
   }
- 
+
   // NEW METHOD
   Future sendHttpRequest0({
     required Uri url,
@@ -549,7 +543,7 @@ class NetworkApiServices {
       throw FetchDataException(e.toString());
     }
   }
- 
+
   // MAIN
   Future sendHttpRequest11({
     required Uri url,
