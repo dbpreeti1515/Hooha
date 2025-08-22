@@ -71,7 +71,7 @@ class HomeController extends GetxController {
             print("Liked ${user.name}");
           },
           nopeAction: () async {
-            // await dislikeUser(user.uid ?? '');
+            await dislikeApi(user.id ?? '');
             print("Nope ${user.name}");
           },
           // onSlideUpdate: (region) {
@@ -182,7 +182,7 @@ class HomeController extends GetxController {
       final body = {
         'dislikedUserId': userId
       };
-      await homeRepo.likeApiCall(body);
+      await homeRepo.dislikeApiCall(body);
 
       await fetchMatchedProfiles();
 
