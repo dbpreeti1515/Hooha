@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:hooha/utils/constants/app_images.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
+import 'package:hooha/utils/utils.dart';
 import '../../../models/profile_model.dart';
 import '../model/dummy_user.dart';
 
@@ -117,33 +118,36 @@ class UserCard extends StatelessWidget {
                             fontWeight: FontWeight.w600,
                           ),
                           const SizedBox(height: 4),
-                          // SvgPicture.asset(
-                          //   user.zodiacSign,
-                          // ),
                           Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: width * 0.03,
-                              vertical: height * 0.0045,
-                            ),
                             decoration: BoxDecoration(
-                              border: Border.all(color: Colors.white),
                               borderRadius: BorderRadius.circular(50),
+                              gradient: gradient,
                             ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Image.network(
-                                  zodiacImage ?? '',
-                                  height: width * 0.045,
+                            padding: const EdgeInsets.all(1),
+                            child: Container(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: width * 0.03,
+                                vertical: height * 0.0045,
+                              ),
+                              decoration: BoxDecoration(
+                                color: Colors.black,
+                                borderRadius: borderRadius.subtract(
+                                  const BorderRadius.all(Radius.circular(2)),
                                 ),
-                                SizedBox(width: width * 0.02),
-                                MySFText(
-                                  text: zodiacSign ?? '',
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w500,
-                                  fontSize: width * 0.035,
-                                ),
-                              ],
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Utils.getZodiacIcon(zodiacSign ?? '', height: height * 0.02,),
+                                  SizedBox(width: width * 0.02),
+                                  MySFText(
+                                    text: zodiacSign ?? '',
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w500,
+                                    fontSize: width * 0.035,
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         ],

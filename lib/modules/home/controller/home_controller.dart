@@ -3,45 +3,87 @@ import 'package:get/get.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
 import 'package:hooha/utils/constants/app_images.dart';
 import 'package:swipe_cards/swipe_cards.dart';
-
 import '../../../models/profile_model.dart';
 import '../model/dummy_user.dart';
 import '../repo/home_repo.dart';
 
 class HomeController extends GetxController {
-  /// PageController for the Profile Images
-  final PageController imageController = PageController();
-  late MatchEngine matchEngine;
-
+  final HomeRepo homeRepo = HomeRepo();
   final CurrentUserController currentUserController = Get.find();
 
+  // PageController for the Profile Images
+  final PageController imageController = PageController();
   Rx<int> currentIndex = 0.obs;
-  RxList<ProfileModel> profileModel = <ProfileModel>[].obs;
-  RxBool isLoading = true.obs; // Observable loading state
 
-  /// Update the current page index
+  // Booleans
+  var isUserFetched = false.obs;
+  var isFilterApplied = false.obs;
+  final RxBool showingHearts = false.obs;
+  final RxBool isStackFinished = false.obs;
+  RxBool isLoading = true.obs;
+
+  // Swipe and users
+  final List<SwipeItem> swipeItems = [];
+  RxList<ProfileModel> profileModel = <ProfileModel>[].obs;
+  // match engine for swiping
+  late MatchEngine matchEngine;
+
+
+  // onInit()
+  @override
+  void onInit() {
+    super.onInit();
+    // initializeSwipeItems();
+    fetchMatchedProfiles();
+  }
+
+  // -- FOR Image swiping logic
+  // Update the current page index
   void updatePage(int index) {
     currentIndex.value = index;
   }
 
-  /// Navigate to the next page
+  // Navigate to the next page
   void nextPage() {
     currentIndex.value++;
     imageController.nextPage(
         duration: const Duration(milliseconds: 500), curve: Curves.ease);
   }
 
-  /// Navigate to the previous page
+  // Navigate to the previous page
   void previousPage() {
     currentIndex.value--;
     imageController.previousPage(
         duration: const Duration(milliseconds: 500), curve: Curves.ease);
   }
+  // --
 
-  // Repository instance
-  HomeRepo homeRepo = HomeRepo();
+  // Initialize swipe items
+  void initializeSwipeItems() {
+    swipeItems.clear();
+    for (var user in profileModel) {
+      swipeItems.add(
+        SwipeItem(
+          content: user,
+          likeAction: () async {
+            await likeUser(user.id ?? '');
+            showHearts();
+            print("Liked ${user.name}");
+          },
+          nopeAction: () async {
+            // await dislikeUser(user.uid ?? '');
+            print("Nope ${user.name}");
+          },
+          // onSlideUpdate: (region) {
+          //   // Optionally show overlay text
+          // },
+        ),
+      );
+    }
+    matchEngine = MatchEngine(swipeItems: swipeItems);
+  }
 
-// Fetch matched profiles from the API
+  // Fetch matched profiles from the API
   Future<void> fetchMatchedProfiles() async {
     try {
       isLoading.value = true;
@@ -88,25 +130,11 @@ class HomeController extends GetxController {
       isLoading.value = false;
     }
   }
-  // final users= MatchedUser.fromJson(userJson).obs;
 
   // Fetch matched profiles from the API
   Future<void> fetchUserById(String id) async {
     try {
       isLoading.value = true;
-      var user = currentUserController.userModel.value;
-
-      // User's own birth year
-      int currentYear = DateTime.now().year;
-
-      // Convert partner's age preference (18–30) to years
-      int? minAge = user?.data?.partnerPreferences?.ageRange?.min;
-      int? maxAge = user?.data?.partnerPreferences?.ageRange?.max;
-
-      int? fromYear = maxAge != null ? currentYear - maxAge : null;
-      int? toYear = minAge != null ? currentYear - minAge : null;
-
-      print( "fromYear: $fromYear, toYear: $toYear --- DOB : ${user?.data?.dob}");
 
       final body = {
         'targetUserId': id
@@ -134,7 +162,42 @@ class HomeController extends GetxController {
     }
   }
 
+  // Like user
+  Future<void> likeUser(String userId) async {
+    try {
+      final body = {
+        'likedUserId': userId
+      };
+      await homeRepo.likeApiCall(body);
 
+      await fetchMatchedProfiles();
+
+    } catch (e) {
+      print("Error liking user: $e");
+    }
+  }
+
+  Future<void> dislikeApi(String userId) async {
+    try {
+      final body = {
+        'dislikedUserId': userId
+      };
+      await homeRepo.likeApiCall(body);
+
+      await fetchMatchedProfiles();
+
+    } catch (e) {
+      print("Error liking user: $e");
+    }
+  }
+
+  // Show hearts
+  void showHearts() {
+    showingHearts.value = true;
+    Future.delayed(const Duration(seconds: 1), () {
+      showingHearts.value = false;
+    });
+  }
 
   final users = <DummyUser>[
     DummyUser(
@@ -154,40 +217,4 @@ class HomeController extends GetxController {
         zodiacIcon: AppImages.leoIcon),
   ];
 
-  late final swipeItems = <SwipeItem>[];
-
-  void initializeSwipeItems() {
-    swipeItems.clear();
-    for (var user in profileModel) {
-      //for (var user in preferenceFilteredUsers)
-      // print('-=-=-=-=-=FILTERED USERS VALUE-=--=-==-= ${filteredUsers.isEmpty}');
-      swipeItems.add(
-        SwipeItem(
-          content: user,
-          likeAction: () async {
-            // await likeUser(user.uid ?? '');
-            // undoUserList.add(user.uid ?? '');
-            // showHearts();
-            print("Liked ${user.name}");
-          },
-          nopeAction: () async {
-            // await dislikeUser(user.uid ?? '');
-            // undoUserList.add(user.uid ?? '');
-            print("Nope ${user.name}");
-          },
-          // onSlideUpdate: (region) {
-          //   // Optionally show overlay text
-          // },
-        ),
-      );
-    }
-    matchEngine = MatchEngine(swipeItems: swipeItems);
-  }
-
-  @override
-  void onInit() {
-    super.onInit();
-    // initializeSwipeItems();
-    fetchMatchedProfiles();
-  }
 }

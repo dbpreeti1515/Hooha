@@ -189,55 +189,59 @@ class RegController extends GetxController {
       if (othersSelected.value) partnerLookingFor.add("Others");
 
       // Validate required fields
-      if (selectedHobbies.isEmpty) {
-        AppSnackBar.showSnackbar(
-          context: context,
-          title: "Please select at least one hobby",
-          type: SnackbarType.error,
-        );
-        context.loaderOverlay.hide();
-        return;
-      }
+      // if (selectedHobbies.isEmpty) {
+      //   AppSnackBar.showSnackbar(
+      //     context: context,
+      //     title: "Please select at least one hobby",
+      //     type: SnackbarType.error,
+      //   );
+      //   context.loaderOverlay.hide();
+      //   return;
+      // }
 
       // Prepare request body
-      // final body = <String, String>{
-      //   'firstName': firstNameController.text,
-      //   'lastName': lastNameController.text,
-      //   'gender': gender,
-      //   'nationality': selectedNationality.value,
-      //   'bio': bioController.text,
-      //   'educationLevel': selectedEducationLevel.value,
-      //   'job': jobController.text,
-      //   'partnerGender': partnerLookingFor.join(","),
-      //   'partnerAgeRange[min]': rangeValues.value.start.toInt().toString(),
-      //   'partnerAgeRange[max]': rangeValues.value.end.toInt().toString(),
-      // };
-
       final body = <String, String>{
-        'firstName': 'Fourth',
-        'lastName': 'User',
-        'gender': 'Female',
-        'nationality': 'Indian',
-        'bio': 'Coding Vo-ding',
-        'educationLevel': 'Bachelors',
-        'job': 'Software Dev Eng',
-        'partnerGender': 'Male',
-        'partnerAgeRange[min]': '18',
-        'partnerAgeRange[max]': '45',
+        'firstName': firstNameController.text,
+        'lastName': lastNameController.text,
+        'gender': gender,
+        'nationality': selectedNationality.value,
+        'bio': bioController.text,
+        'educationLevel': selectedEducationLevel.value,
+        'job': jobController.text,
+        'partnerGender': partnerLookingFor.join(","),
+        'partnerAgeRange[min]': rangeValues.value.start.toInt().toString(),
+        'partnerAgeRange[max]': rangeValues.value.end.toInt().toString(),
       };
 
+      // final body = <String, String>{
+      //   'firstName': 'Fourth',
+      //   'lastName': 'User',
+      //   'gender': 'Female',
+      //   'nationality': 'Indian',
+      //   'bio': 'Coding Vo-ding',
+      //   'educationLevel': 'Bachelors',
+      //   'job': 'Software Dev Eng',
+      //   'partnerGender': 'Male',
+      //   'partnerAgeRange[min]': '18',
+      //   'partnerAgeRange[max]': '45',
+      // };
 
       for (int i = 0; i < selectedHobbies.length; i++) {
         body['hobbies[$i]'] = selectedHobbies[i];
       }
 
       // Add images as multiple files
-      List<Map<String, String>> files = imageList.map((file) => {'images': file.path}).toList();
+      List<Map<String, String>> files = [];
+      for (int i = 0; i < imageList.length; i++) {
+        files.add({'images[$i]': imageList[i].path});
+      }
+      // List<Map<String, String>> files =
+      //     imageList.map((file) => {'images': file.path}).toList();
 
-      // log("######### Images List: ");
-      // for (int i = 0; i < imageList.length; i++) {
-      //   log("images[$i] : ${imageList[i].path}");
-      // }
+      log("######### Images List: ");
+      for (int i = 0; i < imageList.length; i++) {
+        log("images[$i] : ${imageList[i].path}");
+      }
 
       log("---- The Data user entered till now"
           " \n firstName : ${firstNameController.text}"
@@ -258,8 +262,7 @@ class RegController extends GetxController {
       log("body--------------->>>> ${body.toString()}");
 
       // Call API
-      final response = await regRepo.createProfile(
-          body: body, files: files );
+      final response = await regRepo.createProfile(body: body, files: files);
 
       log("----response : $response");
 
@@ -270,7 +273,7 @@ class RegController extends GetxController {
           type: SnackbarType.success,
         );
         // context.push(AppRoutes.SUBSCRIPTION_SCREEN);
-        context.push(AppRoutes.DASHBOARD_VIEW);
+        context.go(AppRoutes.DASHBOARD_VIEW);
       } else {
         AppSnackBar.showSnackbar(
           context: context,

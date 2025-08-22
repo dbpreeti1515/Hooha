@@ -43,9 +43,8 @@ class AppGoRouter {
   static GoRouter router = GoRouter(
     // navigatorKey: navigatorKey,
     routes: [
-      // _createRoute('/', SplashScreen()),
-      // _createRoute('/', TestingScreen()),
-      _createRoute('/', DashboardView()),
+      _createRoute('/', SplashScreen()),
+      // _createRoute('/', DashboardView()),
       // _createRoute('/', DateOfBirthScreen()),
       // _createRoute('/', UploadPhotosScreen()),
 
@@ -58,20 +57,18 @@ class AppGoRouter {
       _createRoute(AppRoutes.CREATE_PASSWORD_SCREEN, CreatePasswordScreen()),
       _createRoute(AppRoutes.FORGET_PASSWORD_SCREEN, ForgetPasswordScreen()),
       _createRoute(AppRoutes.RESET_PASSWORD_SCREEN, ResetPasswordScreen()),
-      _createRoute(AppRoutes.CONFIRM_EMAIL_SCREEN, ConfirmEmailScreen()),
       _createRoute(AppRoutes.PASSWORD_CHANGED_SCREEN, PasswordChangedScreen()),
       _createRoute(AppRoutes.DOB_SCREEN, DateOfBirthScreen()),
-      // _createRoute(AppRoutes.PERSONAL_DETAIL_SCREEN, PersonalDetailsScreen()),
       _createRoute(AppRoutes.BIO_ED_JOB_SCREEN, BioEdJobScreen()),
-
-      _createRoute(AppRoutes.CREATE_PASSWORD_SCREEN, CreatePasswordScreen()),
-      _createRoute(AppRoutes.FORGET_PASSWORD_SCREEN, ForgetPasswordScreen()),
-      _createRoute(AppRoutes.RESET_PASSWORD_SCREEN, ResetPasswordScreen()),
-      _createRoute(AppRoutes.CONFIRM_EMAIL_SCREEN, ConfirmEmailScreen()),
-      _createRoute(AppRoutes.PASSWORD_CHANGED_SCREEN, PasswordChangedScreen()),
-      _createRoute(AppRoutes.DOB_SCREEN, DateOfBirthScreen()),
+      GoRoute(
+        path: AppRoutes.CONFIRM_EMAIL_SCREEN,
+        builder: (context, state) {
+          // Retrieve the user data from the `extra` parameter
+          final email = state.extra as String;
+          return ConfirmEmailScreen(email: email);
+        },
+      ),
       _createRoute(AppRoutes.PERSONAL_DETAIL_SCREEN, PersonalDetailsScreen()),
-      // _createRoute(AppRoutes.BIO_ED_JOB_SCREEN, BioEdJobScreen()),
       _createRoute(AppRoutes.LOOKING_FOR_PARTNER, LookingForPartner()),
       _createRoute(AppRoutes.UPLOAD_PHOTOS_SCREEN, UploadPhotosScreen()),
       _createRoute(AppRoutes.HOBBIES_SCREEN, HobbiesScreen()),

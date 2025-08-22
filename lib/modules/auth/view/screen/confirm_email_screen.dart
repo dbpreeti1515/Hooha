@@ -13,7 +13,8 @@ import '../../../../utils/constants/app_text.dart';
 import '../../../../utils/customTexts/my_text.dart';
 
 class ConfirmEmailScreen extends StatefulWidget {
-  const ConfirmEmailScreen({super.key});
+  final String email;
+  const ConfirmEmailScreen({super.key, required this.email});
 
   @override
   _ConfirmEmailScreenState createState() => _ConfirmEmailScreenState();
@@ -34,7 +35,9 @@ class _ConfirmEmailScreenState extends State<ConfirmEmailScreen> {
         children: [
           SingleChildScrollView(
             child: Padding(
-              padding: EdgeInsets.only(bottom: height * 0.2), // Add padding to avoid content overlap with button
+              padding: EdgeInsets.only(
+                  bottom: height *
+                      0.2), // Add padding to avoid content overlap with button
               child: Column(
                 children: [
                   Center(
@@ -54,7 +57,8 @@ class _ConfirmEmailScreenState extends State<ConfirmEmailScreen> {
                                 fontSize: AppSizer.fontSize20,
                                 color: AppColors.white,
                               ),
-                              Image.asset(AppImages.email_box, width: width * 0.08),
+                              Image.asset(AppImages.email_box,
+                                  width: width * 0.08),
                             ],
                           ),
 
@@ -62,7 +66,8 @@ class _ConfirmEmailScreenState extends State<ConfirmEmailScreen> {
 
                           // Description text
                           MySFText(
-                            text: "We sent your code to youremail@gmail.com, go ahead and enter it below.",
+                            text:
+                                "We sent your code to ${widget.email}, go ahead and enter it below.",
                             fontSize: AppSizer.fontSize14,
                             color: AppColors.white,
                           ),
@@ -78,7 +83,8 @@ class _ConfirmEmailScreenState extends State<ConfirmEmailScreen> {
                               defaultPinTheme: PinTheme(
                                 width: 50,
                                 height: 50,
-                                textStyle: TextStyle(fontSize: 20, color: AppColors.white),
+                                textStyle: TextStyle(
+                                    fontSize: 20, color: AppColors.white),
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(8),
                                   border: Border.all(color: AppColors.white),
@@ -98,7 +104,8 @@ class _ConfirmEmailScreenState extends State<ConfirmEmailScreen> {
                             children: [
                               MySubheadingText(
                                 text: AppText.rememberPassword,
-                                fontSize: AppSizer.fontSize14,  // Use AppSizer for font size
+                                fontSize: AppSizer
+                                    .fontSize14, // Use AppSizer for font size
                                 color: AppColors.white,
                               ),
                               InkWell(
@@ -107,7 +114,8 @@ class _ConfirmEmailScreenState extends State<ConfirmEmailScreen> {
                                 },
                                 child: MySFText(
                                   text: AppText.signIn,
-                                  fontSize: AppSizer.fontSize14,  // Use AppSizer for font size
+                                  fontSize: AppSizer
+                                      .fontSize14, // Use AppSizer for font size
                                   color: AppColors.pink,
                                 ),
                               ),
@@ -128,7 +136,10 @@ class _ConfirmEmailScreenState extends State<ConfirmEmailScreen> {
           Align(
             alignment: Alignment.bottomCenter,
             child: Padding(
-              padding: EdgeInsets.only(bottom: AppSizer.vertical30, left: AppSizer.horizontal15, right: AppSizer.horizontal15),
+              padding: EdgeInsets.only(
+                  bottom: AppSizer.vertical30,
+                  left: AppSizer.horizontal15,
+                  right: AppSizer.horizontal15),
               child: CustomElevatedButton(
                 text: "Continue",
                 onPressed: () {
@@ -142,4 +153,3 @@ class _ConfirmEmailScreenState extends State<ConfirmEmailScreen> {
     );
   }
 }
-

@@ -6,11 +6,14 @@ import 'package:hooha/modules/home/controller/current_user_controller.dart';
 import 'package:hooha/modules/profile/repositories/profile_repo.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 
+import '../../home/controller/home_controller.dart';
+
 class UpdateProfileController extends GetxController {
   //------------------------------- for loading a data find controller -----------------
   final CurrentUserController currentUserController =
       Get.find<CurrentUserController>();
 
+  final HomeController homeController = Get.put(HomeController());
 // -----------------------------TextFields controller ---------------------------
   final TextEditingController firstNameController = TextEditingController();
   final TextEditingController lastNameController = TextEditingController();
@@ -321,6 +324,8 @@ class UpdateProfileController extends GetxController {
           Fluttertoast.showToast(msg: response['message']);
         }
 
+        await homeController.fetchMatchedProfiles();
+
         print('Preferences updated successfully: ${response['message']}');
       } else {
         if (context.mounted) {
@@ -332,8 +337,7 @@ class UpdateProfileController extends GetxController {
         Fluttertoast.showToast(msg: "Error: $e");
       }
     } finally {
-      // ✅ always hide loader last
-      if (context.mounted) context.loaderOverlay.hide();
+      context.loaderOverlay.hide();
     }
   }
 }

@@ -21,7 +21,7 @@ class Utils {
   /// Returns an [SvgPicture] widget for the given zodiac sign
   static Widget getZodiacIcon(String zodiac, {double? height, double? width}) {
     final path =
-        _zodiacIcons[zodiac.trim()] ?? 'assets/icons/zodiac/default.svg';
+        _zodiacIcons[zodiac.trim()] ?? AppSvg.zodiac;
     return SvgPicture.asset(
       path,
       height: height,
