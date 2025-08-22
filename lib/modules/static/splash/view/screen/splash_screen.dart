@@ -4,7 +4,6 @@ import 'package:hooha/routes/app_pages.dart';
 import 'package:video_player/video_player.dart';
 import '../../../../../data/datasources/local/user_prefrence.dart';
 
-
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
@@ -12,7 +11,8 @@ class SplashScreen extends StatefulWidget {
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMixin {
+class _SplashScreenState extends State<SplashScreen>
+    with TickerProviderStateMixin {
   late VideoPlayerController _controller;
 
   // Animation Controllers for rotation and opacity
@@ -88,11 +88,10 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
       Future.delayed(Duration(seconds: 2), () {
         setState(() {
           _isSecondLargeTextVisible =
-          true; // Make the second large text visible after 2 seconds
+              true; // Make the second large text visible after 2 seconds
         });
       });
     });
-
 
     Future.delayed(const Duration(seconds: 6), () {
       WidgetsBinding.instance.addPostFrameCallback((_) async {
@@ -117,8 +116,7 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
         }
       });
     });
-
-      }
+  }
 
   @override
   void dispose() {
@@ -141,16 +139,15 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
           SizedBox(
             height: h,
             width: w,
-            child:
-            _controller.value.isInitialized
+            child: _controller.value.isInitialized
                 ? FittedBox(
-              fit: BoxFit.cover,
-              child: SizedBox(
-                height: _controller.value.size.height,
-                width: _controller.value.size.width,
-                child: VideoPlayer(_controller),
-              ),
-            )
+                    fit: BoxFit.cover,
+                    child: SizedBox(
+                      height: _controller.value.size.height,
+                      width: _controller.value.size.width,
+                      child: VideoPlayer(_controller),
+                    ),
+                  )
                 : Container(),
           ),
           // Logo animation on top of the video
@@ -181,7 +178,7 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
             left: w * 0.2, // Adjust the left position as needed
             child: AnimatedBuilder(
               animation:
-              _logoController, // This will animate when logo finishes
+                  _logoController, // This will animate when logo finishes
               builder: (context, child) {
                 return Image.asset(
                   _showSecondImage

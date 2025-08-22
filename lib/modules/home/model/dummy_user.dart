@@ -12,12 +12,11 @@ class DummyUser {
   });
 }
 
-
 // ==== Mathed User Model ==== create by kk
 class MatchedUser {
   final String id;
   final String name;
-  final String profilePicture;
+  final String? profilePicture;
   final int age;
   final String zodiacSign;
   final String zodiacImage;
@@ -59,5 +58,3 @@ class MatchedUser {
     };
   }
 }
-
-
