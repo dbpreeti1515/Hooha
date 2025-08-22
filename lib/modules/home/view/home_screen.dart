@@ -28,7 +28,7 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
-            SizedBox(height: height * 0.02),
+            //SizedBox(height: height * 0.00),
             SizedBox(
               height: height * 0.7,
               child: Obx(
@@ -48,7 +48,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               itemBuilder: (context, index) {
                                 final user = homeController.profileModel[index];
 
-                                bool isZodiac = user.specialIcon ;
+                                bool isZodiac = user.specialIcon;
 
                                 return GestureDetector(
                                   onTap: () {
