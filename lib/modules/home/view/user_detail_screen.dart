@@ -96,8 +96,7 @@ class UserDetailScreen extends StatelessWidget {
                                       ? 40
                                       : 20,
                                   decoration: BoxDecoration(
-                                    color:
-                                        controller.currentIndex.value == index
+                                    color: controller.currentIndex.value == index
                                             ? Colors.white
                                             : Colors.white24,
                                     borderRadius: BorderRadius.circular(12),
