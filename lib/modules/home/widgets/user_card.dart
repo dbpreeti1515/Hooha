@@ -65,13 +65,14 @@ class UserCard extends StatelessWidget {
               ),
               child: Stack(
                 children: [
-                  Image.network(
-                    user.profilePicture ??
-                        'https://images.unsplash.com/photo-1754811344841-cc66b5a26eb1?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHwyfHx8ZW58MHx8fHx8',
-                    fit: BoxFit.cover,
-                    height: double.infinity,
-                    width: double.infinity,
-                  ),
+                  user.profilePicture != ""
+                      ? Image.network(
+                          user.profilePicture,
+                          fit: BoxFit.cover,
+                          height: double.infinity,
+                          width: double.infinity,
+                        )
+                      : Container(),
                   isLike == true
                       ? const SizedBox()
                       : Container(
