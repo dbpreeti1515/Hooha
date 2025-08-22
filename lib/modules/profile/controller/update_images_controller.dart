@@ -8,11 +8,13 @@ import 'package:image_picker/image_picker.dart';
 class UpdateImagesController extends GetxController {
   // --------------------- Variables -----------------------
   RxBool isLoading = false.obs;
+  var images = <File>[].obs;
+  var updateLoading = false.obs;
 
   //******************************************* New Data******************* */
 
   // ******************** variables ***********************
-  var images = <File>[].obs;
+  // var images = <File>[].obs;
   var userImageList = Rx<UserModel?>(null);
 
 //------------------------- Dependency Injection ----------------------
@@ -35,7 +37,7 @@ class UpdateImagesController extends GetxController {
     update();
   }
 
-  Future<void> updateUserImager() async {
+  Future<void> updateUserImages() async {
     try {
       isLoading.value = true;
       List<Map<String, dynamic>> imageFiles = images.map((file) {
@@ -77,5 +79,23 @@ class UpdateImagesController extends GetxController {
     update();
     print(
         "Deleted images list (filenames only)8888888888888888888888888888888888888888888888: $deleteImageslist");
+  }
+
+  ///-------------------------------------------------------Helper Function -----------------------------------
+  Future<void> pickImage() async {
+    final picker = ImagePicker();
+    final pickedFile = await picker.pickImage(source: ImageSource.gallery);
+    if (pickedFile != null) {
+      images.add(File(pickedFile.path));
+      images.refresh();
+      update();
+      print(
+          "images listtttttttttttttttttttttttttttttttttttttttttttttttttttttttt: $images");
+    }
+  }
+
+  void removeImage(int index) {
+    images.removeAt(index);
+    update();
   }
 }
