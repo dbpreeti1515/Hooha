@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:go_router/go_router.dart';
+import 'package:hooha/models/profile_model.dart';
 import 'package:hooha/modules/auth/view/screen/confirm_email_screen.dart';
 import 'package:hooha/modules/auth/view/screen/create_password_screen.dart';
 import 'package:hooha/modules/auth/view/screen/password_changed_screen.dart';
@@ -140,19 +141,17 @@ class AppGoRouter {
       //     _createRoute(AppRoutes.PROFILE_SCREEN, ProfileScreen()),
       //   ],
       // ),
+
       _createRoute(AppRoutes.CHAT_DETAIL_SCREEN, ChatDetailScreen()),
       GoRoute(
         path: AppRoutes.USER_DETAIL_SCREEN,
         builder: (context, state) {
           // Retrieve the user data from the `extra` parameter
-          final user = state.extra as Map<String, dynamic>;
-
-          // Convert the Map to MatchedUser
-          final matchedUser = MatchedUser.fromJson(user);
-
-          return UserDetailScreen(user: matchedUser); // Pass the user data
+          final user = state.extra as ProfileModel;
+          return UserDetailScreen(user: user);
         },
       ),
+
       _createRoute(AppRoutes.NOTIFICATION_SCREEN, NotificationScreen()),
     ],
   );

@@ -189,18 +189,7 @@ class RegController extends GetxController {
       if (othersSelected.value) partnerLookingFor.add("Others");
 
       // Validate required fields
-      if (selectedHobbies.isEmpty)
-      // (firstNameController.text.isEmpty ||
-      //     lastNameController.text.isEmpty ||
-      //     selectedNationality.value.isEmpty ||
-      //     bioController.text.isEmpty ||
-      //     selectedEducationLevel.value.isEmpty ||
-      //     jobController.text.isEmpty ||
-      //     partnerLookingFor.isEmpty ||
-      //     selectedHobbies.isEmpty ||
-      //     imageList.where((img) => img.value != null).isEmpty)
-
-      {
+      if (selectedHobbies.isEmpty) {
         AppSnackBar.showSnackbar(
           context: context,
           title: "Please select at least one hobby",
@@ -211,33 +200,31 @@ class RegController extends GetxController {
       }
 
       // Prepare request body
-      final body = <String, String>{
-        'firstName': firstNameController.text,
-        'lastName': lastNameController.text,
-        'gender': gender,
-        'nationality': selectedNationality.value,
-        'bio': bioController.text,
-        'educationLevel': selectedEducationLevel.value,
-        'job': jobController.text,
-        'partnerGender': partnerLookingFor.join(","),
-        'partnerAgeRange[min]': rangeValues.value.start.toInt().toString(),
-        'partnerAgeRange[max]': rangeValues.value.end.toInt().toString(),
-      };
-
       // final body = <String, String>{
-      //   'firstName': 'profile one',
-      //   'lastName': 'Bazzar',
-      //   'gender': 'Female',
-      //   'nationality': 'Indian',
-      //   'bio': 'I love coding',
-      //   'educationLevel': 'Bachelors',
-      //   'job': 'Software Developer',
-      //   'partnerGender': 'Male',
-      //   'partnerAgeRange[min]': '25',
-      //   'partnerAgeRange[max]': '30',
-      //   'hobbies[0]': 'Reading',
-      //   'hobbies[1]': 'Music'
+      //   'firstName': firstNameController.text,
+      //   'lastName': lastNameController.text,
+      //   'gender': gender,
+      //   'nationality': selectedNationality.value,
+      //   'bio': bioController.text,
+      //   'educationLevel': selectedEducationLevel.value,
+      //   'job': jobController.text,
+      //   'partnerGender': partnerLookingFor.join(","),
+      //   'partnerAgeRange[min]': rangeValues.value.start.toInt().toString(),
+      //   'partnerAgeRange[max]': rangeValues.value.end.toInt().toString(),
       // };
+
+      final body = <String, String>{
+        'firstName': 'Fourth',
+        'lastName': 'User',
+        'gender': 'Female',
+        'nationality': 'Indian',
+        'bio': 'Coding Vo-ding',
+        'educationLevel': 'Bachelors',
+        'job': 'Software Dev Eng',
+        'partnerGender': 'Male',
+        'partnerAgeRange[min]': '18',
+        'partnerAgeRange[max]': '45',
+      };
 
 
       for (int i = 0; i < selectedHobbies.length; i++) {
@@ -247,24 +234,10 @@ class RegController extends GetxController {
       // Add images as multiple files
       List<Map<String, String>> files = imageList.map((file) => {'images': file.path}).toList();
 
-
       // log("######### Images List: ");
       // for (int i = 0; i < imageList.length; i++) {
       //   log("images[$i] : ${imageList[i].path}");
       // }
-
-
-      // for (int i = 0; i < imageList.length; i++) {
-      //   ['images[$i]'] = imageList[i].path;
-      // }
-
-
-      // final files = <String, List<XFile>>{
-      //   'images': imageList
-      //       .where((img) => img.value != null)
-      //       .map((img) => img.value!)
-      //       .toList()
-      // };
 
       log("---- The Data user entered till now"
           " \n firstName : ${firstNameController.text}"

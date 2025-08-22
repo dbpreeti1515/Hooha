@@ -19,6 +19,7 @@ class AppUrls {
 
   // ---
   static Uri getUser = setUrls("/api/profile/get-profile");
+  static Uri getUserById = setUrls("/api/match/profile-details");
 
   /// Home Screen == kk //
   static Uri getmatchedProfile = setUrls("/api/match/matching-profiles");

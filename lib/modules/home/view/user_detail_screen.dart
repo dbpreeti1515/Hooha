@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import '../../../models/profile_model.dart';
 import '../../../utils/constants/app_colors.dart';
 import '../../../utils/constants/app_images.dart';
 import '../../../utils/customTexts/my_sf_text.dart';
@@ -10,10 +11,10 @@ import '../model/dummy_user.dart';
 import '../widgets/my_icon_button.dart';
 
 class UserDetailScreen extends StatelessWidget {
-  final MatchedUser user;
+  final ProfileModel user;
 
   final HomeController controller = Get.put(HomeController());
-  UserDetailScreen({super.key,required this.user});
+  UserDetailScreen({super.key, required this.user});
 
   @override
   Widget build(BuildContext context) {
@@ -59,17 +60,20 @@ class UserDetailScreen extends StatelessWidget {
                         children: [
                           // Back button
                           InkWell(
-                            onTap: () {
-                              context.pop();
-                            },
-                            child: Icon(Icons.arrow_back_ios_new,
-                                color: AppColors.white),
-                            // SvgPicture.asset(
-                            //   'assets/arrow_back.svg',
-                            //   width: width * 0.07,
-                            // ),
-
+                            onTap: () => context.pop(),
+                            child: Container(
+                              padding: const EdgeInsets.all(6),
+                              decoration: BoxDecoration(
+                                color: Colors.grey,
+                                shape: BoxShape.circle,
+                              ),
+                              child: Icon(
+                                Icons.arrow_back_ios_new,
+                                color: Colors.white,
+                              ),
+                            ),
                           ),
+
                           SizedBox(width: width * 0.28),
                           Obx(
                             () => Row(
@@ -129,29 +133,6 @@ class UserDetailScreen extends StatelessWidget {
                       ),
                     ),
                     SizedBox(height: height * 0.18),
-                    Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          MyIconButton(
-                            width: width,
-                            iconImg: AppImages.dislikeIcon,
-                            onTap: () {
-                              // cardController.swipe(CardSwiperDirection.left);
-                            },
-                          ),
-                          SizedBox(width: width * 0.09),
-                          MyIconButton(
-                            width: width,
-                            iconImg: AppImages.likeIcon,
-                            onTap: () {
-                              // cardController.swipe(CardSwiperDirection.right);
-                            },
-                          ),
-                        ],
-                      ),
-                    ),
                     Container(
                       width: width,
                       padding: EdgeInsets.symmetric(
@@ -174,9 +155,11 @@ class UserDetailScreen extends StatelessWidget {
                             runSpacing: height * 0.01,
                             children: [
                               TileWidget(
-                                  iconImg: AppImages.signAries, text: user.zodiacSign),
+                                  iconImg: AppImages.signAries,
+                                  text: user.zodiacSign),
                               TileWidget(
-                                  iconImg: AppImages.balloonIcon, text: user.age.toString()),
+                                  iconImg: AppImages.balloonIcon,
+                                  text: user.age.toString()),
                               TileWidget(
                                   iconImg: AppImages.femaleIcon,
                                   text: 'Female'),

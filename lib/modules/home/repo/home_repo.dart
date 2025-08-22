@@ -6,15 +6,30 @@ class HomeRepo {
   NetworkApiServices services = NetworkApiServices();
 
   // Get Matched Profile
-  Future<MapSD> matchedProfiles() async {
+  Future<MapSD> matchedProfiles({MapSD? queryParams}) async {
     try {
-      return await services.sendHttpRequest(
-        url: AppUrls.getmatchedProfile,
-        method: HttpMethod.get,
-        includeHeaders: true,
-      );
+      return await services.sendHttpRequest11(
+          url: AppUrls.getmatchedProfile,
+          method: HttpMethod.get,
+          useToken: true,
+          queryParams: queryParams);
     } catch (e) {
       rethrow;
     }
   }
+
+  // Get User By ID
+  Future<MapSD> getUserById(Map<String, dynamic>? body) async {
+    try {
+      return await services.sendHttpRequest11(
+          url: AppUrls.getUserById,
+          method: HttpMethod.get,
+          body: body,
+          useToken: true,
+          );
+    } catch (e) {
+      rethrow;
+    }
+  }
+
 }

@@ -2,13 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:hooha/utils/constants/app_images.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
+import '../../../models/profile_model.dart';
 import '../model/dummy_user.dart';
 
 class UserCard extends StatelessWidget {
   final double height;
   final double width;
-  final MatchedUser user;
+  final ProfileModel user;
   final bool? isLike;
+  final bool? isZodiac;
 
   const UserCard({
     super.key,
@@ -16,6 +18,7 @@ class UserCard extends StatelessWidget {
     required this.width,
     required this.user,
     this.isLike = false,
+    this.isZodiac = false,
   });
 
   @override
@@ -132,7 +135,7 @@ class UserCard extends StatelessWidget {
                         ],
                       ),
                     ),
-                  if (isLike != true)
+                  if (isLike != true && isZodiac == true)
                     Positioned(
                       top: height * 0.02,
                       right: width * 0.03,

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:hooha/modules/home/controller/current_user_controller.dart';
 import 'package:hooha/utils/constants/app_images.dart';
 import 'package:swipe_cards/swipe_cards.dart';
 
+import '../../../models/profile_model.dart';
 import '../model/dummy_user.dart';
 import '../repo/home_repo.dart';
 
@@ -11,8 +13,10 @@ class HomeController extends GetxController {
   final PageController imageController = PageController();
   late MatchEngine matchEngine;
 
+  final CurrentUserController currentUserController = Get.find();
+
   Rx<int> currentIndex = 0.obs;
-  RxList<MatchedUser> matchedUsers = <MatchedUser>[].obs;
+  RxList<ProfileModel> profileModel = <ProfileModel>[].obs;
   RxBool isLoading = true.obs; // Observable loading state
 
   /// Update the current page index
@@ -40,60 +44,97 @@ class HomeController extends GetxController {
 // Fetch matched profiles from the API
   Future<void> fetchMatchedProfiles() async {
     try {
-      // Set isLoading to true when starting to fetch data
       isLoading.value = true;
+      var user = currentUserController.userModel.value;
 
-      // Call the matchedProfile function from HomeRepo to get the matched profiles
-      final response = await homeRepo.matchedProfiles();
+      // User's own birth year
+      int currentYear = DateTime.now().year;
 
-      // Assuming the response contains a "data" field with the matched users
+      // Convert partner's age preference (18–30) to years
+      int? minAge = user?.data?.partnerPreferences?.ageRange?.min;
+      int? maxAge = user?.data?.partnerPreferences?.ageRange?.max;
+
+      int? fromYear = maxAge != null ? currentYear - maxAge : null;
+      int? toYear = minAge != null ? currentYear - minAge : null;
+
+      print( "fromYear: $fromYear, toYear: $toYear --- DOB : ${user?.data?.dob}");
+
+      final queryParameters = {
+        'gender': user?.data?.partnerPreferences?.gender,
+        'fromYear': fromYear?.toString(),
+        'toYear': toYear?.toString(),
+      };
+
+      final response =
+          await homeRepo.matchedProfiles(queryParams: queryParameters);
+
       if (response['status'] == true) {
-        // Parse the matched users
-        List<dynamic> data = response['data'];
+        List<dynamic> data = response['data'] ?? [];
         if (data.isEmpty) {
           print("No matched profiles found.");
-          return; // Exit if no matched profiles are found
-        }
-        if (data != null) {
-          print("Matched profiles fetched successfully. Data: $data");
-          // Convert the raw data into MatchedUser objects
-          matchedUsers.value = data
-              .map((userJson) => MatchedUser.fromJson(userJson))
-              .toList();
-
-          // Populate the swipeItems list with MatchedUser data
-          // swipeItems.clear(); // Clear any old swipe items if necessary
-          // swipeItems.addAll(
-          //   matchedUsers.map((user) => SwipeItem(
-          //     content: user,
-          //     likeAction: () => print("Liked ${user.name}"),
-          //     nopeAction: () => print("Nope ${user.name}"),
-          //   )),
-          // );
-          //
-          // // Initialize the matchEngine after swipeItems is populated
-          // matchEngine = MatchEngine(swipeItems: swipeItems);
-          // update(); // Trigger UI update
-          initializeSwipeItems();
-        } else {
-          print("No matched profiles found in the response.");
-          return; // Exit if no matched profiles are found
+          return;
         }
 
+        profileModel.value =
+            data.map((userJson) => ProfileModel.fromJson(userJson)).toList();
 
+        initializeSwipeItems();
       } else {
         print("No matched profiles found.");
-        // You can handle the case where no matched profiles were found
       }
     } catch (e) {
       print("Error fetching matched profiles: $e");
-      // Handle the error (show a message or retry)
     } finally {
-      // Set isLoading to false when the data is fetched
       isLoading.value = false;
     }
   }
   // final users= MatchedUser.fromJson(userJson).obs;
+
+  // Fetch matched profiles from the API
+  Future<void> fetchUserById(String id) async {
+    try {
+      isLoading.value = true;
+      var user = currentUserController.userModel.value;
+
+      // User's own birth year
+      int currentYear = DateTime.now().year;
+
+      // Convert partner's age preference (18–30) to years
+      int? minAge = user?.data?.partnerPreferences?.ageRange?.min;
+      int? maxAge = user?.data?.partnerPreferences?.ageRange?.max;
+
+      int? fromYear = maxAge != null ? currentYear - maxAge : null;
+      int? toYear = minAge != null ? currentYear - minAge : null;
+
+      print( "fromYear: $fromYear, toYear: $toYear --- DOB : ${user?.data?.dob}");
+
+      final body = {
+        'targetUserId': id
+      };
+
+      final response =  await homeRepo.getUserById(body);
+
+      if (response['status'] == true) {
+        List<dynamic> data = response['data'] ?? [];
+        if (data.isEmpty) {
+          print("No matched profiles found.");
+          return;
+        }
+
+        profileModel.value =
+            data.map((userJson) => ProfileModel.fromJson(userJson)).toList();
+
+      } else {
+        print("No matched profiles found.");
+      }
+    } catch (e) {
+      print("Error fetching matched profiles: $e");
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+
 
   final users = <DummyUser>[
     DummyUser(
@@ -117,7 +158,7 @@ class HomeController extends GetxController {
 
   void initializeSwipeItems() {
     swipeItems.clear();
-    for (var user in matchedUsers) {
+    for (var user in profileModel) {
       //for (var user in preferenceFilteredUsers)
       // print('-=-=-=-=-=FILTERED USERS VALUE-=--=-==-= ${filteredUsers.isEmpty}');
       swipeItems.add(
