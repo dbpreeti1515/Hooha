@@ -52,6 +52,10 @@ class UserDetailScreen extends StatelessWidget {
                       fit: BoxFit.cover,
                       width: width,
                       height: height * 0.7,
+                      errorBuilder: (context, error, stackTrace) => Image.asset(
+                        AppImages.appLogo,
+                        fit: BoxFit.fitWidth,
+                      ),
                     );
                   },
                 ),
@@ -172,15 +176,27 @@ class UserDetailScreen extends StatelessWidget {
                               TileWidget(
                                   iconImg: AppImages.balloonIcon,
                                   text: userDetailController
-                                          .userModel.value?.data?.dob ??
+                                          .userModel.value?.data?.age
+                                          .toString() ??
                                       ''),
                               TileWidget(
                                   iconImg: AppImages.femaleIcon,
-                                  text: 'Female'),
+                                  text: userDetailController
+                                          .userModel
+                                          .value
+                                          ?.data
+                                          ?.partnerPreferences
+                                          ?.gender
+                                          ?.first
+                                          .toString() ??
+                                      ''),
                               TileWidget(
                                   iconImg: AppImages.zodiacLogo, text: '25%'),
                               TileWidget(
-                                  iconImg: AppImages.japanIcon, text: 'JPN'),
+                                  iconImg: AppImages.japanIcon,
+                                  text: userDetailController
+                                          .userModel.value?.data?.location ??
+                                      ''),
                             ],
                           ),
                           SizedBox(height: height * 0.02),
@@ -193,8 +209,9 @@ class UserDetailScreen extends StatelessWidget {
                           SizedBox(height: height * 0.01),
 
                           MySFText(
-                            text:
-                                'Adventure-seeker, foodie, & gym-goer. Love nature hikes, DIY projects & good conversations. Let’s chat!',
+                            text: userDetailController
+                                    .userModel.value?.data?.bio ??
+                                '',
                             color: AppColors.white,
                           ),
 
@@ -208,8 +225,12 @@ class UserDetailScreen extends StatelessWidget {
                             color: AppColors.pink,
                           ),
                           SizedBox(height: height * 0.01),
+
                           MySFText(
-                            text: 'Male, 26',
+                            text: (userDetailController.userModel.value?.data
+                                        ?.partnerPreferences?.gender ??
+                                    [])
+                                .join(', '),
                             fontSize: width * 0.04,
                             fontWeight: FontWeight.w500,
                             color: AppColors.white,
@@ -226,8 +247,9 @@ class UserDetailScreen extends StatelessWidget {
                           SizedBox(height: height * 0.01),
 
                           MySFText(
-                            text:
-                                'Marketing Specialist at a tech startup. I work on campaigns and love exploring new strategies to reach people.',
+                            text: userDetailController
+                                    .userModel.value?.data?.job ??
+                                '',
                             color: AppColors.white,
                           ),
 
@@ -243,11 +265,11 @@ class UserDetailScreen extends StatelessWidget {
                           Wrap(
                             spacing: width * 0.025,
                             runSpacing: height * 0.01,
-                            children: [
-                              CommonSelectWidget(text: "Card Games"),
-                              CommonSelectWidget(text: "Drawing"),
-                              CommonSelectWidget(text: "Yoga"),
-                            ],
+                            children: (userDetailController
+                                        .userModel.value?.data?.commonHobbies ??
+                                    [])
+                                .map((hobby) => CommonSelectWidget(text: hobby))
+                                .toList(),
                           ),
 
                           SizedBox(height: height * 0.01),
@@ -258,9 +280,14 @@ class UserDetailScreen extends StatelessWidget {
                             fontWeight: FontWeight.w500,
                           ),
                           SizedBox(height: height * 0.01),
-                          CommonSelectWidget(
-                            text: "Yoga",
-                            isStatic: true,
+                          Wrap(
+                            spacing: width * 0.025,
+                            runSpacing: height * 0.01,
+                            children: (userDetailController
+                                        .userModel.value?.data?.hobbies ??
+                                    [])
+                                .map((hobby) => CommonSelectWidget(text: hobby))
+                                .toList(),
                           ),
 
                           SizedBox(

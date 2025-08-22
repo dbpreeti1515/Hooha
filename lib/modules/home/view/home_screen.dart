@@ -54,19 +54,18 @@ class _HomeScreenState extends State<HomeScreen> {
                                   onTap: () {
                                     context.push(
                                       AppRoutes.USER_DETAIL_SCREEN,
-                                      extra: user,
+                                      extra: user.id,
                                     );
                                   },
                                   child: UserCard(
-                                    height: height,
-                                    width: width,
-                                    name: user.name,
-                                    age: user.age.toString(),
-                                    image: user.profilePicture,
-                                    zodiacImage: user.zodiacImage,
-                                    zodiacSign: user.zodiacSign,
-                                    isZodiac : isZodiac
-                                  ),
+                                      height: height,
+                                      width: width,
+                                      name: user.name,
+                                      age: user.age.toString(),
+                                      image: user.profilePicture,
+                                      zodiacImage: user.zodiacImage,
+                                      zodiacSign: user.zodiacSign,
+                                      isZodiac: isZodiac),
                                 );
                               },
                               onStackFinished: () {
@@ -86,13 +85,17 @@ class _HomeScreenState extends State<HomeScreen> {
                                   MyIconButton(
                                     width: width,
                                     iconImg: AppImages.dislikeIcon,
-                                    onTap: () {},
+                                    onTap: () {
+                                      
+                                    },
                                   ),
                                   SizedBox(width: width * 0.065),
                                   MyIconButton(
                                     width: width,
                                     iconImg: AppImages.likeIcon,
-                                    onTap: () {},
+                                    onTap: () {
+
+                                    },
                                   ),
                                 ],
                               ),

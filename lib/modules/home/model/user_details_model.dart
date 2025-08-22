@@ -1,179 +1,155 @@
-class UserDetailsModelModel {
-  bool? status;
-  String? message;
-  UserData? data;
+class UserDetailsModel {
+  final bool? status;
+  final String? message;
+  final UserDataModel? data;
 
-  UserDetailsModelModel({this.status, this.message, this.data});
+  UserDetailsModel({
+    this.status,
+    this.message,
+    this.data,
+  });
 
-  UserDetailsModelModel.fromJson(Map<String, dynamic> json) {
-    status = json['status'];
-    message = json['message'];
-    data = json['data'] != null ? UserData.fromJson(json['data']) : null;
+  factory UserDetailsModel.fromJson(Map<String, dynamic> json) {
+    return UserDetailsModel(
+      status: json['status'],
+      message: json['message'],
+      data: json['data'] != null ? UserDataModel.fromJson(json['data']) : null,
+    );
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> map = {};
-    map['status'] = status;
-    map['message'] = message;
-    if (data != null) {
-      map['data'] = data!.toJson();
-    }
-    return map;
+    return {
+      'status': status,
+      'message': message,
+      'data': data?.toJson(),
+    };
   }
 }
 
-class UserData {
-  String? userId;
-  String? firstname;
-  String? lastname;
-  String? name;
-  String? email;
-  String? job;
-  String? profilePicture;
-  PartnerPreferences? partnerPreferences;
-  List<String>? images;
-  String? educationLevel;
-  String? zodiacSign;
-  String? zodiacImage;
-  String? dob;
-  String? gender;
-  String? bio;
-  List<String>? hobbies;
-  int? likedProfilesCount;
-  String? planName;
-  int? credits;
+class UserDataModel {
+  final String? id;
+  final String? firstName;
+  final String? lastName;
+  final String? name;
+  final List<String>? images;
+  final String? profilePicture;
+  final String? bio;
+  final String? zodiacSign;
+  final String? zodiacImage;
+  final int? age;
+  final PartnerPreferences? partnerPreferences;
+  final String? job;
+  final List<String>? hobbies;
+  final List<String>? commonHobbies;
+  final String? location;
 
-  UserData({
-    this.userId,
-    this.firstname,
-    this.lastname,
+  UserDataModel({
+    this.id,
+    this.firstName,
+    this.lastName,
     this.name,
-    this.email,
-    this.job,
-    this.profilePicture,
-    this.partnerPreferences,
     this.images,
-    this.educationLevel,
+    this.profilePicture,
+    this.bio,
     this.zodiacSign,
     this.zodiacImage,
-    this.dob,
-    this.gender,
-    this.bio,
+    this.age,
+    this.partnerPreferences,
+    this.job,
     this.hobbies,
-    this.likedProfilesCount,
-    this.planName,
-    this.credits,
+    this.commonHobbies,
+    this.location,
   });
 
-  UserData.fromJson(Map<String, dynamic> json) {
-    userId = json['userId'];
-    firstname = json['firstname'];
-    lastname = json['lastname'];
-    name = json['name'];
-    email = json['email'];
-    job = json['job'];
-    profilePicture = json['profilePicture'];
-
-    partnerPreferences = json['partnerPreferences'] != null
-        ? PartnerPreferences.fromJson(json['partnerPreferences'])
-        : null;
-
-    images = json['images'] != null ? List<String>.from(json['images']) : [];
-    educationLevel = json['educationLevel'];
-    zodiacSign = json['zodiacSign'];
-    zodiacImage = json['zodiacImage'];
-    dob = json['dob'];
-    gender = json['gender'];
-    bio = json['bio'];
-    hobbies = json['hobbies'] != null ? List<String>.from(json['hobbies']) : [];
-
-    // Handle likedProfilesCount safely (int or string or empty)
-    if (json['likedProfilesCount'] is int) {
-      likedProfilesCount = json['likedProfilesCount'];
-    } else if (json['likedProfilesCount'] is String &&
-        json['likedProfilesCount'].toString().isNotEmpty) {
-      likedProfilesCount = int.tryParse(json['likedProfilesCount']);
-    } else {
-      likedProfilesCount = 0;
-    }
-
-    planName = json['planName'];
-
-    // Handle credits safely (int or string or empty)
-    if (json['credits'] is int) {
-      credits = json['credits'];
-    } else if (json['credits'] is String &&
-        json['credits'].toString().isNotEmpty) {
-      credits = int.tryParse(json['credits']);
-    } else {
-      credits = 0;
-    }
+  factory UserDataModel.fromJson(Map<String, dynamic> json) {
+    return UserDataModel(
+      id: json['id'],
+      firstName: json['firstName'],
+      lastName: json['lastName'],
+      name: json['name'],
+      images: (json['images'] as List?)?.map((e) => e.toString()).toList(),
+      profilePicture: json['profilePicture'],
+      bio: json['bio'],
+      zodiacSign: json['zodiacSign'],
+      zodiacImage: json['zodiacImage'],
+      age: json['age'],
+      partnerPreferences: json['partnerPreferences'] != null
+          ? PartnerPreferences.fromJson(json['partnerPreferences'])
+          : null,
+      job: json['job'],
+      hobbies: (json['hobbies'] as List?)?.map((e) => e.toString()).toList(),
+      commonHobbies:
+          (json['commonHobbies'] as List?)?.map((e) => e.toString()).toList(),
+      location: json['location'],
+    );
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> map = {};
-    map['userId'] = userId;
-    map['firstname'] = firstname;
-    map['lastname'] = lastname;
-    map['name'] = name;
-    map['email'] = email;
-    map['job'] = job;
-    map['profilePicture'] = profilePicture;
-    if (partnerPreferences != null) {
-      map['partnerPreferences'] = partnerPreferences!.toJson();
-    }
-    map['images'] = images;
-    map['educationLevel'] = educationLevel;
-    map['zodiacSign'] = zodiacSign;
-    map['zodiacImage'] = zodiacImage;
-    map['dob'] = dob;
-    map['gender'] = gender;
-    map['bio'] = bio;
-    map['hobbies'] = hobbies;
-    map['likedProfilesCount'] = likedProfilesCount;
-    map['planName'] = planName;
-    map['credits'] = credits;
-    return map;
+    return {
+      'id': id,
+      'firstName': firstName,
+      'lastName': lastName,
+      'name': name,
+      'images': images,
+      'profilePicture': profilePicture,
+      'bio': bio,
+      'zodiacSign': zodiacSign,
+      'zodiacImage': zodiacImage,
+      'age': age,
+      'partnerPreferences': partnerPreferences?.toJson(),
+      'job': job,
+      'hobbies': hobbies,
+      'commonHobbies': commonHobbies,
+      'location': location,
+    };
   }
 }
 
 class PartnerPreferences {
-  AgeRange? ageRange;
-  List<String>? gender;
+  final AgeRange? ageRange;
+  final List<String>? gender;
 
-  PartnerPreferences({this.ageRange, this.gender});
+  PartnerPreferences({
+    this.ageRange,
+    this.gender,
+  });
 
-  PartnerPreferences.fromJson(Map<String, dynamic> json) {
-    ageRange =
-    json['ageRange'] != null ? AgeRange.fromJson(json['ageRange']) : null;
-    gender = json['gender'] != null ? List<String>.from(json['gender']) : [];
+  factory PartnerPreferences.fromJson(Map<String, dynamic> json) {
+    return PartnerPreferences(
+      ageRange:
+          json['ageRange'] != null ? AgeRange.fromJson(json['ageRange']) : null,
+      gender: (json['gender'] as List?)?.map((e) => e.toString()).toList(),
+    );
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> map = {};
-    if (ageRange != null) {
-      map['ageRange'] = ageRange!.toJson();
-    }
-    map['gender'] = gender;
-    return map;
+    return {
+      'ageRange': ageRange?.toJson(),
+      'gender': gender,
+    };
   }
 }
 
 class AgeRange {
-  int? min;
-  int? max;
+  final int? min;
+  final int? max;
 
-  AgeRange({this.min, this.max});
+  AgeRange({
+    this.min,
+    this.max,
+  });
 
-  AgeRange.fromJson(Map<String, dynamic> json) {
-    min = json['min'];
-    max = json['max'];
+  factory AgeRange.fromJson(Map<String, dynamic> json) {
+    return AgeRange(
+      min: json['min'],
+      max: json['max'],
+    );
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> map = {};
-    map['min'] = min;
-    map['max'] = max;
-    return map;
+    return {
+      'min': min,
+      'max': max,
+    };
   }
 }

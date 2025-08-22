@@ -13,7 +13,7 @@ class UserDtailsRepository {
     };
     try {
       return await services.sendHttpRequest(
-        url: AppUrls.getUser,
+        url: AppUrls.getUserById,
         method: HttpMethod.get,
         includeHeaders: true,
         body: body,

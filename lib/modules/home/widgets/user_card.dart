@@ -79,6 +79,12 @@ class UserCard extends StatelessWidget {
                     fit: BoxFit.cover,
                     height: double.infinity,
                     width: double.infinity,
+                    errorBuilder: (context, error, stackTrace) => Image.asset(
+                      AppImages.appLogo,
+                      fit: BoxFit.fitWidth,
+                      height: double.infinity,
+                      width: double.infinity,
+                    ),
                   ),
                   isLike == true
                       ? const SizedBox()
