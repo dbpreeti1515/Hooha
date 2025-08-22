@@ -165,7 +165,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:video_player/video_player.dart';  // Import video player package
+import 'package:video_player/video_player.dart'; // Import video player package
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 import '../../../../utils/common/custom_elevated_button.dart';
 import '../../../../utils/common/my_text_field.dart';
@@ -174,10 +174,9 @@ import '../../../../utils/constants/app_text.dart';
 import '../../../../utils/customTexts/my_text.dart';
 import '../../../../validator/validator.dart';
 import '../../controller/signin_controller.dart';
-import '../../../../utils/constants/app_sizer.dart';  // Import AppSizer
+import '../../../../utils/constants/app_sizer.dart'; // Import AppSizer
 import 'package:go_router/go_router.dart';
 import '../../../../routes/app_pages.dart';
-
 
 class SignInScreen extends StatefulWidget {
   const SignInScreen({super.key});
@@ -193,12 +192,13 @@ class _SignInScreenState extends State<SignInScreen> {
   void initState() {
     super.initState();
 
-    _controller = VideoPlayerController.asset('assets/video/cosmos.mp4')  // Video path
-      ..initialize().then((_) {
-        setState(() {});
-        _controller.play();
-        _controller.setLooping(true);
-      });
+    _controller =
+        VideoPlayerController.asset('assets/video/cosmos.mp4') // Video path
+          ..initialize().then((_) {
+            setState(() {});
+            _controller.play();
+            _controller.setLooping(true);
+          });
   }
 
   @override
@@ -230,13 +230,13 @@ class _SignInScreenState extends State<SignInScreen> {
                 height: height * 0.25, // Adjust the height for the video
                 child: _controller.value.isInitialized
                     ? FittedBox(
-                  fit: BoxFit.cover,
-                  child: SizedBox(
-                    height: _controller.value.size.height,
-                    width: _controller.value.size.width,
-                    child: VideoPlayer(_controller),
-                  ),
-                )
+                        fit: BoxFit.cover,
+                        child: SizedBox(
+                          height: _controller.value.size.height,
+                          width: _controller.value.size.width,
+                          child: VideoPlayer(_controller),
+                        ),
+                      )
                     : Container(),
               ),
             ),
@@ -249,15 +249,20 @@ class _SignInScreenState extends State<SignInScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      SizedBox(height: AppSizer.vertical20), // Use AppSizer for spacing
+                      SizedBox(
+                          height:
+                              AppSizer.vertical20), // Use AppSizer for spacing
 
                       // App logo
-                      Image.asset('assets/images/logo.png', width: width * 0.4),  // Update with your provided image path
+                      Image.asset('assets/images/logo.png',
+                          width: width *
+                              0.4), // Update with your provided image path
 
                       SizedBox(height: AppSizer.vertical10),
 
                       MySFText(
-                        fontSize: AppSizer.fontSize20,  // Use AppSizer for font size
+                        fontSize:
+                            AppSizer.fontSize20, // Use AppSizer for font size
                         text: AppText.signIn,
                         color: AppColors.white,
                       ),
@@ -284,15 +289,18 @@ class _SignInScreenState extends State<SignInScreen> {
                                 Padding(
                                   padding: const EdgeInsets.only(left: 5),
                                   child: MySFText(
-                                    fontSize: AppSizer.fontSize14,  // Use AppSizer for font size
+                                    fontSize: AppSizer
+                                        .fontSize14, // Use AppSizer for font size
                                     text: AppText.password,
                                     color: AppColors.white,
                                   ),
                                 ),
                                 InkWell(
-                                  onTap: ()=> context.push(AppRoutes.FORGET_PASSWORD_SCREEN),
+                                  onTap: () => context
+                                      .push(AppRoutes.FORGET_PASSWORD_SCREEN),
                                   child: MySFText(
-                                    fontSize: AppSizer.fontSize14,  // Use AppSizer for font size
+                                    fontSize: AppSizer
+                                        .fontSize14, // Use AppSizer for font size
                                     text: AppText.forgotPassword,
                                     color: AppColors.primary,
                                   ),
@@ -317,14 +325,13 @@ class _SignInScreenState extends State<SignInScreen> {
                       SizedBox(height: AppSizer.vertical20),
                       // Sign In button
                       Obx(
-                            () => CustomElevatedButton(
+                        () => CustomElevatedButton(
                           isLoading: signInController.isLoading.value,
                           text: AppText.signIn,
                           onPressed: () {
                             if (formKey.currentState!.validate()) {
                               signInController.login(context);
                             }
-
                           },
                         ),
                       ),
@@ -334,7 +341,8 @@ class _SignInScreenState extends State<SignInScreen> {
                         children: [
                           MySubheadingText(
                             text: AppText.newHere,
-                            fontSize: AppSizer.fontSize14,  // Use AppSizer for font size
+                            fontSize: AppSizer
+                                .fontSize14, // Use AppSizer for font size
                             color: AppColors.white,
                           ),
                           InkWell(
@@ -343,7 +351,8 @@ class _SignInScreenState extends State<SignInScreen> {
                             },
                             child: MySFText(
                               text: AppText.signUp,
-                              fontSize: AppSizer.fontSize14,  // Use AppSizer for font size
+                              fontSize: AppSizer
+                                  .fontSize14, // Use AppSizer for font size
                               color: AppColors.pink,
                             ),
                           ),
@@ -353,7 +362,8 @@ class _SignInScreenState extends State<SignInScreen> {
 
                       MySFText(
                         text: AppText.continueWith,
-                        fontSize: AppSizer.fontSize13,  // Use AppSizer for font size
+                        fontSize:
+                            AppSizer.fontSize13, // Use AppSizer for font size
                         color: AppColors.white,
                       ),
                       SizedBox(height: AppSizer.vertical5),
@@ -385,7 +395,9 @@ class _SignInScreenState extends State<SignInScreen> {
                           ),
                         ],
                       ),
-                      SizedBox(height: height*0.1,)
+                      SizedBox(
+                        height: height * 0.1,
+                      )
                     ],
                   ),
                 ),
@@ -397,7 +409,3 @@ class _SignInScreenState extends State<SignInScreen> {
     );
   }
 }
-
-
-
-
