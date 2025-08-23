@@ -13,7 +13,6 @@ import 'package:hooha/utils/customTexts/my_text.dart';
 class UpdateImagesScreen extends StatelessWidget {
   UpdateImagesScreen({super.key});
 
-  final UpdateImagesController controller = Get.put(UpdateImagesController());
   final CurrentUserController currentUserController =
       Get.put(CurrentUserController());
 
@@ -21,6 +20,7 @@ class UpdateImagesScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     var height = MediaQuery.sizeOf(context).height;
     var width = MediaQuery.sizeOf(context).width;
+    final UpdateImagesController controller = Get.put(UpdateImagesController());
 
     return Scaffold(
       appBar: CustomAppBar(
@@ -82,125 +82,84 @@ class UpdateImagesScreen extends StatelessWidget {
               SizedBox(height: height * 0.01),
 
               // GridView for images
-              Obx(() {
-                final apiImages =
-                    currentUserController.userModel.value?.data?.images ?? [];
+              GetBuilder<UpdateImagesController>(
+                builder: (controller) {
+                  final apiImages =
+                      currentUserController.userModel.value?.data?.images ?? [];
 
-                return GridView.builder(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    childAspectRatio: width * 0.002,
-                    crossAxisSpacing: width * 0.05,
-                    mainAxisSpacing: width * 0.05,
-                    crossAxisCount: 3,
-                  ),
-                  itemCount: 9,
-                  itemBuilder: (context, index) {
-                    // Case 1: API Images
-                    if (index < apiImages.length) {
-                      String url = apiImages[index];
-                      return Stack(
-                        children: [
-                          customePhotoContainerWithImage(
-                            height,
-                            width,
-                            url,
-                            isNetwork: true,
-                          ),
-                          Positioned(
-                            top: 2,
-                            right: 1,
-                            child: GestureDetector(
-                              onTap: () {
-                                controller.deleteImage(url);
-                              },
-                              child: Container(
-                                width: width * 0.06,
-                                height: width * 0.06,
-                                decoration: BoxDecoration(
-                                  color: AppColors.primary, // Background color
-                                  shape:
-                                      BoxShape.circle, // Shape of the container
-                                ),
-                                child: Center(
-                                  child: Icon(
-                                    Icons.close,
-                                    color: Colors.white,
-                                    size: width * 0.045,
-                                  ),
-                                ),
+                  return GridView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      childAspectRatio: width * 0.002,
+                      crossAxisSpacing: width * 0.05,
+                      mainAxisSpacing: width * 0.05,
+                      crossAxisCount: 3,
+                    ),
+                    itemCount: 9,
+                    itemBuilder: (context, index) {
+                      // Case 1: API Images
+                      if (index < apiImages.length) {
+                        String url = apiImages[index];
+                        return Stack(
+                          children: [
+                            customePhotoContainerWithImage(height, width, url,
+                                isNetwork: true),
+                            Positioned(
+                              top: 2,
+                              right: 1,
+                              child: GestureDetector(
+                                onTap: () => controller.deleteImage(url),
+                                child: closeBtn(width),
                               ),
                             ),
-                          ),
-                        ],
-                      );
-                    }
+                          ],
+                        );
+                      }
 
-                    // Case 2: Local Images
-                    else if (index <
-                        apiImages.length + controller.images.length) {
-                      int localIndex = index - apiImages.length;
-                      File file = controller.images[localIndex];
-                      return Stack(
-                        children: [
-                          customePhotoContainerWithImage(
-                            height,
-                            width,
-                            file.path,
-                            isNetwork: false,
-                          ),
-                          Positioned(
-                            top: 2,
-                            right: 1,
-                            child: GestureDetector(
-                              onTap: () => controller.removeImage(localIndex),
-                              child: Container(
-                                width: width * 0.06,
-                                height: width * 0.06,
-                                decoration: BoxDecoration(
-                                  color: AppColors.primary, // Background color
-                                  shape:
-                                      BoxShape.circle, // Shape of the container
-                                ),
-                                child: Center(
-                                  child: Icon(
-                                    Icons.close,
-                                    color: Colors.white,
-                                    size: width * 0.045,
-                                  ),
-                                ),
+                      // Case 2: Local Images
+                      else if (index <
+                          apiImages.length + controller.images.length) {
+                        int localIndex = index - apiImages.length;
+                        File file = controller.images[localIndex];
+                        return Stack(
+                          children: [
+                            customePhotoContainerWithImage(
+                                height, width, file.path,
+                                isNetwork: false),
+                            Positioned(
+                              top: 2,
+                              right: 1,
+                              child: GestureDetector(
+                                onTap: () => controller.removeImage(localIndex),
+                                child: closeBtn(width),
                               ),
                             ),
-                          ),
-                        ],
-                      );
-                    }
+                          ],
+                        );
+                      }
 
-                    // Case 3: Add Button
-                    else {
-                      return GestureDetector(
-                        onTap: () {
-                          controller.pickImage();
-                        },
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: Colors.grey.shade300,
-                            borderRadius: BorderRadius.circular(width * 0.04),
-                          ),
-                          child: Center(
-                            child: Icon(
-                              Icons.add,
-                              size: width * 0.07,
-                              color: Colors.grey.shade700,
+                      // Case 3: Add Button
+                      else {
+                        return GestureDetector(
+                          onTap: () => controller.pickMultipleImage(),
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: Colors.grey.shade300,
+                              borderRadius: BorderRadius.circular(width * 0.04),
+                            ),
+                            child: Center(
+                              child: Icon(Icons.add,
+                                  size: width * 0.07,
+                                  color: Colors.grey.shade700),
                             ),
                           ),
-                        ),
-                      );
-                    }
-                  },
-                );
-              }),
+                        );
+                      }
+                    },
+                  );
+                },
+              )
             ],
           ),
         ),
@@ -247,6 +206,18 @@ class UpdateImagesScreen extends StatelessWidget {
                 width: width * 0.3,
               ),
       ),
+    );
+  }
+
+  Widget closeBtn(double width) {
+    return Container(
+      width: width * 0.06,
+      height: width * 0.06,
+      decoration: BoxDecoration(
+        color: AppColors.primary,
+        shape: BoxShape.circle,
+      ),
+      child: Icon(Icons.close, color: Colors.white, size: width * 0.045),
     );
   }
 }
