@@ -4,9 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooha/utils/components/snackbar/app_snackbar.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import '../../../data/datasources/local/user_prefrence.dart';
 import '../../../routes/app_pages.dart';
+import '../../../utils/constants/enum.dart';
 import '../../../utils/handler/error_handler.dart';
 import '../model/user_model.dart';
 import '../repo/auth_repo.dart';
@@ -53,7 +55,7 @@ class SignUpController extends GetxController {
     // Show loader
     context.loaderOverlay.show();
 
-    final token ="token@123";
+    final token = "token@123";
 
     try {
       context.loaderOverlay.show();
@@ -67,7 +69,7 @@ class SignUpController extends GetxController {
 
       final response = await authRepo.signup(body);
 
-      if(response != null && response['status']==true){
+      if (response != null && response['status'] == true) {
         // setUser(newUser: User.fromJson(response['data'])); //
         // Set User Data
         print("***********  Signup Api response ${response}");
@@ -78,11 +80,16 @@ class SignUpController extends GetxController {
           emailController.clear();
           passwordController.clear();
           confirmPasswordController.clear();
-          context.go(AppRoutes.DOB_SCREEN);
 
+          AppSnackBar.showSnackbar(
+              context: context,
+              type: SnackbarType.success,
+              title: "Signup Successfully",
+              message: "Now complete your profile");
+
+          context.go(AppRoutes.DOB_SCREEN);
         }
       }
-
     } catch (error, stackTrace) {
       if (context.mounted) {
         log(".....error: ${error.toString()}");
@@ -117,6 +124,4 @@ class SignUpController extends GetxController {
   //   }
   //   _user.refresh(); // Ensure UI updates
   // }
-
-
 }

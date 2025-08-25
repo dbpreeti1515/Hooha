@@ -177,6 +177,7 @@ class HomeController extends GetxController {
     }
   }
 
+  // Dislike user
   Future<void> dislikeApi(String userId) async {
     try {
       final body = {
@@ -216,5 +217,4 @@ class HomeController extends GetxController {
         image: AppImages.dummyUserTwo,
         zodiacIcon: AppImages.leoIcon),
   ];
-
 }

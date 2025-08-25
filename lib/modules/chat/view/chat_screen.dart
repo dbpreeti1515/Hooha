@@ -20,6 +20,8 @@ class ChatScreen extends StatelessWidget {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
 
+    var matches = chatController.matchedProfiles.value?.matches ?? [];
+
     return Scaffold(
       backgroundColor: const Color(0xFF0E0828),
       body: Padding(
@@ -44,8 +46,7 @@ class ChatScreen extends StatelessWidget {
               fontWeight: FontWeight.w500,
             ),
             SizedBox(height: height * 0.015),
-            YourMatchesList(
-                controller: controller, height: height, width: width),
+            YourMatchesList(controller: chatController, height: height, width: width),
             SizedBox(height: height * 0.025),
             MySFText(
               text: "Chats",

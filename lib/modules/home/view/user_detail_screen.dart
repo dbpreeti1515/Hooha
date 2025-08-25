@@ -6,6 +6,7 @@ import '../../../models/profile_model.dart';
 import '../../../utils/constants/app_colors.dart';
 import '../../../utils/constants/app_images.dart';
 import '../../../utils/customTexts/my_sf_text.dart';
+import '../../liked_by/controller/liked_by_controller.dart';
 import '../controller/home_controller.dart';
 import '../controller/user_detail_controller.dart';
 import '../model/dummy_user.dart';
@@ -13,16 +14,19 @@ import '../widgets/my_icon_button.dart';
 
 class UserDetailScreen extends StatelessWidget {
   final String userId;
+  final String origin;
+
+  UserDetailScreen({super.key, required this.userId, required this.origin});
 
   final HomeController controller = Get.put(HomeController());
-  UserDetailScreen({super.key, required this.userId});
+
   final UserDetailController userDetailController =
       Get.put(UserDetailController());
+  final LikedByController likedByController = Get.put(LikedByController());
 
   @override
   Widget build(BuildContext context) {
     userDetailController.getUserDetails(userId);
-    // final MatchedUser user = state.extra as MatchedUser;
     var height = MediaQuery.sizeOf(context).height;
     var width = MediaQuery.sizeOf(context).width;
 
@@ -120,30 +124,52 @@ class UserDetailScreen extends StatelessWidget {
                         children: [
                           InkWell(
                             onTap: () {
-                              // context.pop();
                               controller.previousPage();
                             },
                             child: Icon(Icons.arrow_back_ios_new,
                                 color: AppColors.white),
-                            // SvgPicture.asset(
-                            //   'assets/arrow_back.svg',
-                            // ),
                           ),
                           InkWell(
                             onTap: () {
-                              // context.pop();
                               controller.nextPage();
                             },
                             child: Icon(Icons.arrow_forward_ios,
                                 color: AppColors.white),
-                            // SvgPicture.asset(
-                            //   'assets/arrow_forward.svg',
-                            // ),
                           ),
                         ],
                       ),
                     ),
                     SizedBox(height: height * 0.18),
+                    if (origin.trim() == 'likedBy') ...[
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            SizedBox(width: width * 0.03),
+                            MyIconButton(
+                              color: AppColors.white,
+                              width: width,
+                              iconImg: AppImages.dislikeIcon,
+                              onTap: () async {
+                                await likedByController.dislikeApi(
+                                    context, userId);
+                              },
+                            ),
+                            SizedBox(width: width * 0.03),
+                            MyIconButton(
+                              color: AppColors.white,
+                              width: width,
+                              iconImg: AppImages.likeIcon,
+                              onTap: () async {
+                                await likedByController.likeUser(
+                                    context, userId);
+                              },
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                     Container(
                       width: width,
                       padding: EdgeInsets.symmetric(

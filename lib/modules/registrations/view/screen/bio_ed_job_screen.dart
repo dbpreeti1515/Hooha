@@ -110,16 +110,12 @@ class BioEdJobScreen extends StatelessWidget {
           ),
         ),
       ),
-      floatingActionButton: Padding(
-        padding: EdgeInsets.symmetric(
-            vertical: height * 0.061, horizontal: width * 0.05),
-        child: CustomFloatingActionButton(
+      floatingActionButton:  CustomFloatingActionButton(
           onPressed: () {
             controller.checkBioJobEdAndNavigate(context);
           },
           context: context,
-        ),
-      ),
+        )
     );
   }
 }

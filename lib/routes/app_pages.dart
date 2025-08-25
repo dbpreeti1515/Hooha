@@ -44,16 +44,10 @@ class AppGoRouter {
     // navigatorKey: navigatorKey,
     routes: [
       _createRoute('/', SplashScreen()),
-      // _createRoute('/', DashboardView()),
-      // _createRoute('/', DateOfBirthScreen()),
-      // _createRoute('/', UploadPhotosScreen()),
-
-      // _createRoute('/', SubscriptionScreen()),
 
       _createRoute(AppRoutes.ONBOARDING_SCREEN, OnboardingScreen()),
       _createRoute(AppRoutes.SIGNIN_SCREEN, SignInScreen()),
       _createRoute(AppRoutes.SIGNUP_SCREEN, SignUpScreen()),
-
       _createRoute(AppRoutes.CREATE_PASSWORD_SCREEN, CreatePasswordScreen()),
       _createRoute(AppRoutes.FORGET_PASSWORD_SCREEN, ForgetPasswordScreen()),
       _createRoute(AppRoutes.RESET_PASSWORD_SCREEN, ResetPasswordScreen()),
@@ -73,79 +67,37 @@ class AppGoRouter {
       _createRoute(AppRoutes.UPLOAD_PHOTOS_SCREEN, UploadPhotosScreen()),
       _createRoute(AppRoutes.HOBBIES_SCREEN, HobbiesScreen()),
       _createRoute(AppRoutes.SUBSCRIPTION_SCREEN, SubscriptionScreen()),
-      _createRoute(AppRoutes.PROFILE_DETAILS_SCREEN, ProfileSettingScreen()),
-      _createRoute(AppRoutes.UPDATE_HOBBIES_SCREEN, HobbiesUpdateScreen()),
-      _createRoute(AppRoutes.UPDATE_BIO_SCREEN, UpdateBioScreen()),
-      _createRoute(AppRoutes.UPDATE__GENDER_SCREEN, UpdateGenderScreen()),
-      _createRoute(AppRoutes.UPDATE_EDUCATION_SCREEN, UpdateEducationScreen()),
-      _createRoute(AppRoutes.UPDATE_PROFILE_DETAILS_SCREEN,
-          UpdatePersonalDetailScreen()),
 
-      // _createRoute(AppRoutes.PROFILE_DETAILS_SCREEN, ProfileSettingScreen()),
-      // GoRoute(
-      //   path: AppRoutes.PROFILE_DETAILS_SCREEN,
-      //   builder: (context, state) {
-      //     return ProfileSettingScreen();
-      //   },
-      // ),
-      _createRoute(AppRoutes.UPDATE_JOB_SCREEN, UpdateJobScreen()),
-      _createRoute(AppRoutes.UPDATE_DOB_SCREEN, UpdateDobScreen()),
-      _createRoute(
-          AppRoutes.NOTIFICATION_SETTTING_SCREEN, NotificationSettingScreen()),
-      _createRoute(AppRoutes.SETTING_SCREEN, SettingsScreen()),
-      _createRoute(AppRoutes.TESTING_SCREEN, TestingScreen()),
-      _createRoute(AppRoutes.PRIVACY_POLICY_SCREEN, PrivacyPolicyScreen()),
-      _createRoute(AppRoutes.updateImagesScreen, UpdateImagesScreen()),
-      _createRoute(
-          AppRoutes.updatePersonalDetail, UpdatePersonalDetailScreen()),
-
-      // _createRoute(AppRoutes., SignInScreen()),
-
-      //  GoRoute(
-      //   path: AppRoutes.MAINTENANCE_DETAIL_SCREEN,
-      //   builder: (context, state) {
-      //     final extra =
-      //         state.extra as Map<String, dynamic>?; // Cast and check for null
-      //
-      //     final maintenanceId = extra?['isApproved'] as String? ?? 'Unknown Maintenance';
-      //     final notes = extra?['notes'] as String? ?? 'Unknown Notes';
-      //     final date = extra?['date'] as String? ?? 'Unknown Date';
-      //     final location = extra?['location'] as String? ?? 'Unknown Location';
-      //     final technician = extra?['technician'] as String? ?? 'Unknown Technician';
-      //     final status = extra?['status'] as String? ?? 'Pending Request';
-      //
-      //     return MaintenanceDetailScreen(maintenanceId: maintenanceId, notes: notes, date: date, location: location, technician: technician, status : status);
-      //   },
-      // ),
-
-      /// # Tushar
-      // _createRoute(AppRoutes.DASHBOARD_VIEW, DashboardView()),
       GoRoute(
         path: AppRoutes.DASHBOARD_VIEW,
         builder: (context, state) {
           return DashboardView();
         },
       ),
-      // ShellRoute(
-      //   builder: (context, state, child) {
-      //     return DashboardView(child: child); // includes AppBar, BottomNav
-      //   },
-      //   routes: [
-      //     _createRoute(AppRoutes.HOME_SCREEN, HomeScreen()),
-      //     _createRoute(AppRoutes.LIKED_BY_SCREEN, LikedByScreen()),
-      //     _createRoute(AppRoutes.HOROSCOPE_SCREEN, HoroscopeScreen()),
-      //     _createRoute(AppRoutes.CHAT_SCREEN, ChatScreen()),
-      //     _createRoute(AppRoutes.PROFILE_SCREEN, ProfileScreen()),
-      //   ],
-      // ),
+
+      _createRoute(AppRoutes.PROFILE_DETAILS_SCREEN, ProfileSettingScreen()),
+      _createRoute(AppRoutes.UPDATE_HOBBIES_SCREEN, HobbiesUpdateScreen()),
+      _createRoute(AppRoutes.UPDATE_BIO_SCREEN, UpdateBioScreen()),
+      _createRoute(AppRoutes.UPDATE__GENDER_SCREEN, UpdateGenderScreen()),
+      _createRoute(AppRoutes.UPDATE_EDUCATION_SCREEN, UpdateEducationScreen()),
+      _createRoute(AppRoutes.UPDATE_PROFILE_DETAILS_SCREEN, UpdatePersonalDetailScreen()),
+      _createRoute(AppRoutes.UPDATE_JOB_SCREEN, UpdateJobScreen()),
+      _createRoute(AppRoutes.UPDATE_DOB_SCREEN, UpdateDobScreen()),
+      _createRoute(AppRoutes.NOTIFICATION_SETTTING_SCREEN, NotificationSettingScreen()),
+      _createRoute(AppRoutes.SETTING_SCREEN, SettingsScreen()),
+      _createRoute(AppRoutes.TESTING_SCREEN, TestingScreen()),
+      _createRoute(AppRoutes.PRIVACY_POLICY_SCREEN, PrivacyPolicyScreen()),
+      _createRoute(AppRoutes.updateImagesScreen, UpdateImagesScreen()),
+      _createRoute(AppRoutes.updatePersonalDetail, UpdatePersonalDetailScreen()),
 
       _createRoute(AppRoutes.CHAT_DETAIL_SCREEN, ChatDetailScreen()),
       GoRoute(
         path: AppRoutes.USER_DETAIL_SCREEN,
         builder: (context, state) {
-          // Retrieve the user data from the `extra` parameter
-          final userId = state.extra as String;
-          return UserDetailScreen(userId: userId);
+          final extra = state.extra as Map<String, dynamic>;
+          final userId = extra['userId'] as String;
+          final origin = extra['origin'] as String;
+          return UserDetailScreen(userId: userId, origin: origin,);
         },
       ),
 

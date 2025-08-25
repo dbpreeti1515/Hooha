@@ -146,19 +146,17 @@ class PersonalDetailsScreen extends StatelessWidget {
               }),
 
               // Next Button
-              SizedBox(height: AppSizer.vertical20),
+              // SizedBox(height: AppSizer.vertical20),
             ],
           ),
         ),
       ),
       floatingActionButton: CustomFloatingActionButton(
-        padding: EdgeInsets.symmetric(
-            vertical: height * 0.061, horizontal: width * 0.05),
-        onPressed: () {
+         onPressed: () {
           regController.checkProfileAndNavigate(context);
           print("--------------NEXT");
         },
-        size: 40, context: context, // Optional icon size
+        context: context, // Optional icon size
       ),
     );
   }

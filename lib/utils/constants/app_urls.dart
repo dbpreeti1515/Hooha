@@ -35,6 +35,9 @@ class AppUrls {
   // Like flow
   static Uri getLikedByProfiles = setUrls("/api/likes/user-likes");
 
+  // -- Chat --
+  static Uri getMatches = setUrls("/api/chat/");
+
   // horoscope screen
   static Uri getHoroScopes = setUrls("/api/horoscope");
 

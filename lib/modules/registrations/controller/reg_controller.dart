@@ -2,12 +2,14 @@ import 'dart:developer';
 import 'dart:io';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/registrations/auth/registration_repo.dart';
 import 'package:hooha/utils/components/snackbar/app_snackbar.dart';
 import 'package:hooha/utils/constants/enum.dart';
 import 'package:loader_overlay/loader_overlay.dart';
+import '../../../data/datasources/local/user_prefrence.dart';
 import '../../../data/datasources/remote/network_api_service.dart';
 import '../../../routes/app_pages.dart';
 
@@ -98,10 +100,7 @@ class RegController extends GetxController {
       context.push(AppRoutes.BIO_ED_JOB_SCREEN);
     } else {
       // Show an error message if any of the fields are empty
-      AppSnackBar.showSnackbar(
-          context: context,
-          title: "Please fill all the fields.",
-          type: SnackbarType.error);
+      Fluttertoast.showToast(msg: "Please fill all the fields.");
     }
   }
 
@@ -124,10 +123,7 @@ class RegController extends GetxController {
       context.push(AppRoutes
           .LOOKING_FOR_PARTNER); // Replace '/nextScreen' with your desired route
     } else {
-      AppSnackBar.showSnackbar(
-          context: context,
-          title: "Please fill all the fields",
-          type: SnackbarType.error);
+      Fluttertoast.showToast(msg: "Please fill all the fields");
     }
   }
 
@@ -161,10 +157,7 @@ class RegController extends GetxController {
       context.push(AppRoutes
           .UPLOAD_PHOTOS_SCREEN); // Replace '/nextScreen' with your desired route
     } else {
-      AppSnackBar.showSnackbar(
-          context: context,
-          title: "Please select atleast one gender",
-          type: SnackbarType.error);
+      Fluttertoast.showToast(msg: "Please select at least one gender");
     }
   }
 
@@ -175,6 +168,7 @@ class RegController extends GetxController {
     context.loaderOverlay.show();
     try {
       log("Function in try");
+      final prefs = UserPreferences();
       // Gender string
       String gender = isMale.value
           ? "Male"
@@ -226,7 +220,6 @@ class RegController extends GetxController {
       //   'partnerAgeRange[max]': '45',
       // };
 
-
       for (int i = 0; i < selectedHobbies.length; i++) {
         body['hobbies[$i]'] = selectedHobbies[i];
       }
@@ -274,6 +267,7 @@ class RegController extends GetxController {
           title: "Profile created successfully!",
           type: SnackbarType.success,
         );
+        await prefs.setIsLoggedIn(true);
         // context.push(AppRoutes.SUBSCRIPTION_SCREEN);
         context.go(AppRoutes.DASHBOARD_VIEW);
       } else {
