@@ -116,11 +116,10 @@ class LookingForPartner extends StatelessWidget {
         ),
       ),
         floatingActionButton: CustomFloatingActionButton(
+          context: context,
           onPressed: () {
             regController.checkPartenerPrefAndNavigate(context);
           },
-          padding:  EdgeInsets.symmetric(vertical: height*0.061, horizontal: width*0.05),
-          size: 40, context: context, // Optional icon size
         )
     );
   }

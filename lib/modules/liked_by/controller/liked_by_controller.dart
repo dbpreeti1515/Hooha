@@ -1,14 +1,24 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/liked_by/model/liked_by_model.dart';
 import 'package:hooha/modules/liked_by/repository/liked_by_repository.dart';
+import 'package:hooha/utils/components/snackbar/app_snackbar.dart';
+import 'package:loader_overlay/loader_overlay.dart';
+import 'package:hooha/modules/home/repo/home_repo.dart';
+import '../../../utils/constants/enum.dart';
+import '../../home/controller/home_controller.dart';
+
 
 class LikedByController extends GetxController {
-  RxBool isLoading = false.obs;
-
   final LikedByRepository _repository = LikedByRepository();
+  final homeRepo = HomeRepo();
+  final HomeController homeController = Get.find();
 
   // Reactive user object
   var likedByUsers = Rxn<LikedByModel>();
+
+  RxBool isLoading = false.obs;
 
   @override
   void onInit() {
@@ -16,7 +26,7 @@ class LikedByController extends GetxController {
     getLikedByUsers();
   }
 
-  // Fetch current user profile
+  // Fetching profile who liked current user
   Future<void> getLikedByUsers() async {
     try {
       isLoading.value = true;
@@ -31,6 +41,49 @@ class LikedByController extends GetxController {
       print('Error fetching user data: $e');
     } finally {
       isLoading.value = false;
+    }
+  }
+
+
+  // Like user
+  Future<void> likeUser(BuildContext context, String userId) async {
+    try {
+      context.loaderOverlay.show();
+      final body = {
+        'likedUserId': userId
+      };
+      await homeRepo.likeApiCall(body);
+      await getLikedByUsers();
+      await homeController.fetchMatchedProfiles();
+
+      AppSnackBar.showSnackbar(context: context, title: "Liked", message: "It's a match", type: SnackbarType.success);
+
+      context.pop();
+
+
+    } catch (e) {
+      print("Error liking user: $e");
+    } finally{
+      context.loaderOverlay.hide();
+    }
+  }
+
+  Future<void> dislikeApi(BuildContext context, String userId) async {
+    try {
+      context.loaderOverlay.show();
+      final body = {
+        'dislikedUserId': userId
+      };
+      await homeRepo.dislikeApiCall(body);
+      await getLikedByUsers();
+      await homeController.fetchMatchedProfiles();
+
+      context.pop();
+
+    } catch (e) {
+      print("Error liking user: $e");
+    }finally{
+      context.loaderOverlay.hide();
     }
   }
 }

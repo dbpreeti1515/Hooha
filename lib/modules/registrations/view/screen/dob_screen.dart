@@ -11,7 +11,8 @@ import 'package:hooha/utils/common/custom_dropdown.dart'; // Custom dropdown wid
 import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/customTexts/my_text.dart';
 import '../../../../routes/app_pages.dart';
-import '../../../../utils/common/custom_elevated_button.dart'; // Import AppSizer
+import '../../../../utils/common/custom_elevated_button.dart';
+import '../widget/custom_floating_action_button.dart'; // Import AppSizer
 
 class DateOfBirthScreen extends StatelessWidget {
    DateOfBirthScreen({super.key});
@@ -191,21 +192,11 @@ class DateOfBirthScreen extends StatelessWidget {
           ],
         ),
       ),
-      floatingActionButton: Padding(
-        padding: EdgeInsets.symmetric(
-            vertical: height * 0.061, horizontal: width * 0.05),
-        child: FloatingActionButton(
+      floatingActionButton: CustomFloatingActionButton(
+          context : context,
           onPressed: () {
             dobController.addDob(context);
           },
-          backgroundColor: AppColors.primary,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
-          child: Icon(
-            Icons.navigate_next_sharp,
-            color: AppColors.white,
-            size: width * 0.08,
-          ),
-        ),
       ),
     );
   }

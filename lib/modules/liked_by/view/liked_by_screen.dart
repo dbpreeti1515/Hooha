@@ -64,8 +64,13 @@ class LikedByScreen extends StatelessWidget {
                           var user = users[index];
                           return GestureDetector(
                             onTap: () {
-                              context.push(AppRoutes.USER_DETAIL_SCREEN,
-                                  extra: user.id);
+                              context.push(
+                                  AppRoutes.USER_DETAIL_SCREEN,
+                                  extra: {
+                                    "userId": user.id,
+                                    "origin" : "likedBy"
+                                  }
+                              );
                             },
                             child: UserCard(
                               height: height,

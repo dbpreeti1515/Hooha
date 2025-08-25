@@ -40,6 +40,7 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
       toolbarHeight: mq.height * .09,
       automaticallyImplyLeading: automaticallyImplyLeading ?? false,
       centerTitle: centerTitle ?? false,
+      // actionsPadding: EdgeInsets.only(right: mq.width * .05),
       title: Row(
         children: [
           leadingIcon != null
@@ -80,7 +81,6 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
               )
             : SizedBox.shrink(),
       ],
-      actionsPadding: EdgeInsets.only(right: mq.width * .05),
     );
   }
 

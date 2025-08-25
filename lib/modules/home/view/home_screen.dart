@@ -56,7 +56,10 @@ class _HomeScreenState extends State<HomeScreen> {
                                   onTap: () {
                                     context.push(
                                       AppRoutes.USER_DETAIL_SCREEN,
-                                      extra: user.id,
+                                      extra: {
+                                        "userId": user.id,
+                                        "origin" : "home"
+                                      }
                                     );
                                   },
                                   child: UserCard(

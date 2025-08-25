@@ -28,7 +28,7 @@ class DobController extends GetxController {
 
   Future<void> addDob(BuildContext context) async {
     if( !(month.value != '' &&  date.value != '' &&  year.value != '') ) {
-      Fluttertoast.showToast(msg: 'Please select date of birth.');
+      Fluttertoast.showToast(msg: 'Please select your date of birth.');
       return ;
     }
 

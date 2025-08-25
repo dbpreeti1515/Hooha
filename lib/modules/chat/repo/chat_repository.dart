@@ -1,0 +1,23 @@
+import 'package:hooha/data/datasources/remote/network_api_service.dart';
+
+import '../../../utils/constants/app_urls.dart';
+import '../../../utils/constants/enum.dart';
+
+class ChatRepository {
+  final NetworkApiServices services = NetworkApiServices();
+
+  // Getting Matched profiles
+  Future<MapSD> getMatchedProfiles() async {
+    try {
+      return await services.sendHttpRequest(
+        url: AppUrls.getMatches,
+        method: HttpMethod.get,
+        includeHeaders: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+
+}
