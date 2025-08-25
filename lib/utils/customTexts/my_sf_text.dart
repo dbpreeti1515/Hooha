@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../constants/app_colors.dart';
 
@@ -13,7 +12,7 @@ class MySFText extends StatelessWidget {
   final int? maxLines;
   final FontStyle? fontStyle;
 
-  MySFText({
+  const MySFText({
     super.key,
     required this.text,
     this.fontSize,
@@ -32,10 +31,10 @@ class MySFText extends StatelessWidget {
     return Text(
       text,
       style: TextStyle(
-        fontFamily : 'SFPro',
+        fontFamily: 'SFPro',
         fontSize: fontSize ?? width * 0.038,
         fontWeight: fontWeight ?? FontWeight.w500,
-        fontStyle:  fontStyle ?? FontStyle.normal,
+        fontStyle: fontStyle ?? FontStyle.normal,
         color: color ?? AppColors.subheading,
         decoration: textDecoration ?? TextDecoration.none,
         // height: height ?? (_height > 650 ? _height / 600 : _height / 600),

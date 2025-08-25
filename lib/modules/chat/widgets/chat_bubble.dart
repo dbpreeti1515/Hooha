@@ -54,7 +54,7 @@ class ChatBubble extends StatelessWidget {
                   borderRadius: BorderRadius.only(
                       topLeft: Radius.circular(width * 0.03),
                       bottomLeft: Radius.circular(width * 0.03),
-                      bottomRight: Radius.circular(width * 0.03),
+                      bottomRight: Radius.circular(width * 0.005),
                       topRight: Radius.circular(width * 0.03)),
                 ),
                 child: Column(
