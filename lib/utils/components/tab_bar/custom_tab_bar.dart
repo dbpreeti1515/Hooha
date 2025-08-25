@@ -1,55 +1,7 @@
-// import 'package:flutter/material.dart';
-// import 'package:get/get.dart';
-// import 'package:hooha/utils/constants/app_colors.dart';
-
-// class CustomTabBar extends StatelessWidget {
-//   final controller = Get.put(TabBarController());
-//   final List<Tab> tabs;
-//   final List<Widget> tabViews;
-
-//   CustomTabBar({super.key, required this.tabs, required this.tabViews});
-
-//   @override
-//   Widget build(BuildContext context) {
-//     var mq = MediaQuery.of(context).size;
-//     return Column(
-//       children: [
-//         TabBar(
-//           controller: controller.tabController,
-//           onTap: controller.changeTab,
-//           indicatorColor: Colors.black,
-//           labelColor: AppColors.chatPink,
-//           unselectedLabelColor: AppColors.background,
-//           labelStyle: TextStyle(
-//             fontSize: mq.width * .04,
-//             fontWeight: FontWeight.w500,
-//           ),
-//           unselectedLabelStyle: TextStyle(
-//             fontSize: mq.width * .04,
-//             fontWeight: FontWeight.w500,
-//           ),
-//           indicatorWeight: 1,
-//           indicatorSize: TabBarIndicatorSize.tab,
-//           dividerColor: AppColors.lightgrey.withAlpha((.5 * 255).round()),
-//           dividerHeight: 2.0,
-//           tabs: tabs,
-//         ),
-//         Expanded(
-//           child: TabBarView(
-//             controller: controller.tabController,
-//             children: tabViews,
-//           ),
-//         ),
-//       ],
-//     );
-//   }
-// }
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
-import 'package:hooha/utils/customTexts/my_text.dart';
 
 class CustomTabBar extends StatelessWidget {
   final List<String> tabs;
@@ -71,15 +23,15 @@ class CustomTabBar extends StatelessWidget {
       () => Column(
         children: [
           Container(
-            height: mq.width * .12,
+            height: mq.width * .09,
             margin: EdgeInsets.symmetric(
-              horizontal: mq.width * 0.012,
+              horizontal: mq.width * 0.005,
             ),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(mq.width * .013),
             ),
             child: Row(
-              spacing: mq.width * .02,
+              spacing: mq.width * .05,
               children: List.generate(tabs.length, (index) {
                 final isSelected = controller.selectedIndex.value == index;
                 return Expanded(
