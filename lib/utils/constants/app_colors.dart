@@ -6,6 +6,7 @@ class AppColors {
   // Colors
   static const Color primary = Color(0xff04B2F8);
   static const Color secondary = Color(0xFF121212);
+  static const Color chatBackground = Color(0xFF140B33);
   static const Color background = Color(0xFF0B022C);
   static const Color white = Color(0xFFFFFFFF);
   static const Color offWhite = Color(0xFFF5F5F5);

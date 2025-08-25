@@ -51,6 +51,7 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
                   child: leadingIcon,
                 )
               : SizedBox.shrink(),
+          SizedBox(width: mq.width * .02),
           profileIcon != null
               ? Container(
                   width: mq.width * .09,
@@ -61,11 +62,14 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
                 )
               : SizedBox.shrink(),
           SizedBox(width: mq.width * .02),
-          MySFText(
-            text: title.toString(),
-            color: AppColors.white,
-            fontSize: mq.width * .046,
-            fontWeight: FontWeight.w600,
+          Expanded(
+            child: MySFText(
+              text: title.toString(),
+              color: AppColors.white,
+              fontSize: mq.width * .046,
+              fontWeight: FontWeight.w600,
+              maxLines: 1,
+            ),
           ),
         ],
       ),

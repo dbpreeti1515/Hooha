@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hooha/modules/chat/widgets/chat_bubble.dart';
+import 'package:hooha/modules/chat/widgets/gift_bottomsheet.dart';
 import 'package:hooha/utils/common/simple_app_bar.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_images.dart';
@@ -15,7 +16,7 @@ class ChatDetailScreen extends StatelessWidget {
     var height = MediaQuery.of(context).size.height;
     var width = MediaQuery.of(context).size.width;
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: AppColors.chatBackground,
       resizeToAvoidBottomInset: true,
       appBar: SimpleAppbar(
         title: 'Cameron Williamson',
@@ -101,34 +102,41 @@ class ChatDetailScreen extends StatelessWidget {
                         padding: EdgeInsets.symmetric(horizontal: width * 0.04),
                         decoration: BoxDecoration(
                           color: AppColors.white,
-                          borderRadius: BorderRadius.circular(width * 0.03),
+                          borderRadius: BorderRadius.circular(width * 0.09),
                           border: Border.all(
                             width: width * .0002,
                             color: AppColors.secondary,
                           ),
                         ),
                         child: TextField(
-                          // controller: textController,
                           style: TextStyle(
                             fontSize: width * 0.035,
                             color: AppColors.secondary,
                           ),
                           decoration: InputDecoration(
-                            hintText: 'Write your message here...',
+                            hintText: 'Start typing...',
                             border: InputBorder.none,
+                            suffixIcon: SvgPicture.asset(
+                              AppSvg.sendMessageIcon,
+                              fit: BoxFit.scaleDown,
+                            ),
+                            suffixIconConstraints: BoxConstraints(
+                              minHeight: width * 0.035,
+                              minWidth: width * 0.035,
+                            ),
                             hintStyle: TextStyle(
                               color: AppColors.secondary,
                               fontSize: width * 0.035,
                             ),
                           ),
-                          cursorColor: AppColors.white,
+                          cursorColor: AppColors.darkgrey,
                         ),
                       ),
                     ),
                     SizedBox(width: width * 0.03),
                     GestureDetector(
                       onTap: () {
-                        // textController.clear();
+                        showGiftBottomSheet(context);
                       },
                       child: CircleAvatar(
                         backgroundColor: AppColors.background,
