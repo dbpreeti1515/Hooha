@@ -170,7 +170,7 @@ class HomeController extends GetxController {
       };
       await homeRepo.likeApiCall(body);
 
-      await fetchMatchedProfiles();
+      // await fetchMatchedProfiles();
 
     } catch (e) {
       print("Error liking user: $e");
@@ -185,7 +185,7 @@ class HomeController extends GetxController {
       };
       await homeRepo.dislikeApiCall(body);
 
-      await fetchMatchedProfiles();
+      // await fetchMatchedProfiles();
 
     } catch (e) {
       print("Error liking user: $e");
