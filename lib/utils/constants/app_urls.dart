@@ -21,7 +21,6 @@ class AppUrls {
   static Uri getUser = setUrls("/api/profile/get-profile");
   static Uri getUserById = setUrls("/api/match/profile-details");
 
-
   static Uri getmatchedProfile = setUrls("/api/match/matching-profiles");
   // like api
   static Uri likeApi = setUrls("/api/match/like-button");
@@ -37,6 +36,7 @@ class AppUrls {
 
   // -- Chat --
   static Uri getMatches = setUrls("/api/chat/");
+  static Uri getAllGift = setUrls("/api/gift/all-gifts");
 
   // horoscope screen
   static Uri getHoroScopes = setUrls("/api/horoscope");

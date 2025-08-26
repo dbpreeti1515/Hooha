@@ -13,7 +13,7 @@ class MySubheadingText extends StatelessWidget {
   final int? maxLines;
   final FontStyle? fontStyle;
 
-  MySubheadingText({
+  const MySubheadingText({
     super.key,
     required this.text,
     this.fontSize,
@@ -27,18 +27,18 @@ class MySubheadingText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var height = MediaQuery.sizeOf(context).height;
+    // var height = MediaQuery.sizeOf(context).height;
     var width = MediaQuery.sizeOf(context).width;
     return Text(
       text,
       style: GoogleFonts.lato(
-          fontSize: fontSize ?? width * 0.038,
-          fontWeight: fontWeight ?? FontWeight.w500,
-          fontStyle:  fontStyle ?? FontStyle.normal,
-          color: color ?? AppColors.subheading,
-          decoration: textDecoration ?? TextDecoration.none,
-          // height: height ?? (_height > 650 ? _height / 600 : _height / 600),
-          // decorationColor: decorationColor
+        fontSize: fontSize ?? width * 0.038,
+        fontWeight: fontWeight ?? FontWeight.w500,
+        fontStyle: fontStyle ?? FontStyle.normal,
+        color: color ?? AppColors.subheading,
+        decoration: textDecoration ?? TextDecoration.none,
+        // height: height ?? (_height > 650 ? _height / 600 : _height / 600),
+        // decorationColor: decorationColor
       ),
       textAlign: textAlign ?? TextAlign.start,
       maxLines: maxLines ?? 5,
@@ -71,20 +71,20 @@ class MyHeadingText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var height = MediaQuery.sizeOf(context).height;
+    // var height = MediaQuery.sizeOf(context).height;
     var width = MediaQuery.sizeOf(context).width;
     return Text(
       text,
       style: GoogleFonts.merriweather(
-          fontSize: fontSize ?? width * 0.064,
-          fontWeight: fontWeight ?? FontWeight.w700,
-          fontStyle: fontStyle ?? FontStyle.normal,
-          color: color ?? AppColors.white,
-          decoration: textDecoration ?? TextDecoration.none,
-          // height: height ?? (_height > 650 ? _height / 600 : _height / 600),
-          // decorationColor: decorationColor
+        fontSize: fontSize ?? width * 0.064,
+        fontWeight: fontWeight ?? FontWeight.w700,
+        fontStyle: fontStyle ?? FontStyle.normal,
+        color: color ?? AppColors.white,
+        decoration: textDecoration ?? TextDecoration.none,
+        // height: height ?? (_height > 650 ? _height / 600 : _height / 600),
+        // decorationColor: decorationColor
       ),
-      textAlign: textAlign??TextAlign.start,
+      textAlign: textAlign ?? TextAlign.start,
       maxLines: maxLines ?? 2,
       overflow: TextOverflow.ellipsis,
     );
@@ -115,7 +115,7 @@ class MyMarkoOneText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var height = MediaQuery.sizeOf(context).height;
+    // var height = MediaQuery.sizeOf(context).height;
     var width = MediaQuery.sizeOf(context).width;
     return Text(
       text,
@@ -128,7 +128,7 @@ class MyMarkoOneText extends StatelessWidget {
         // height: height ?? (_height > 650 ? _height / 600 : _height / 600),
         // decorationColor: decorationColor
       ),
-      textAlign: textAlign??TextAlign.start,
+      textAlign: textAlign ?? TextAlign.start,
       maxLines: maxLines ?? 2,
       overflow: TextOverflow.ellipsis,
     );

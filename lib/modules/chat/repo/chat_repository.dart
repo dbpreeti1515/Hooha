@@ -19,5 +19,15 @@ class ChatRepository {
     }
   }
 
-
+  Future<MapSD> getAllGift() async {
+    try {
+      return await services.sendHttpRequest(
+        url: AppUrls.getAllGift,
+        method: HttpMethod.get,
+        includeHeaders: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
 }
