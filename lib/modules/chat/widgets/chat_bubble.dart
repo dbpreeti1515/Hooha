@@ -27,67 +27,73 @@ class ChatBubble extends StatelessWidget {
 
     if (isSender) {
       return Padding(
-        padding: EdgeInsets.symmetric(vertical: height * 0.01),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.end,
+        padding: EdgeInsets.symmetric(
+          vertical: height * 0.01,
+          horizontal: width * 0.04,
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.end,
           children: [
-            // Padding(
-            //   padding: EdgeInsets.only(right: width * 0.04),
-            //   child: MySFText(
-            //     text: 'You',
-            //     fontSize: width * 0.035,
-            //     fontWeight: FontWeight.w500,
-            //     color: AppColors.white,
-            //   ),
-            // ),
-            Align(
-              alignment: Alignment.centerRight,
-              child: Container(
-                padding: EdgeInsets.symmetric(
-                  horizontal: width * 0.04,
-                  vertical: height * 0.01,
-                ),
-                margin: EdgeInsets.symmetric(horizontal: width * 0.04),
-                constraints: BoxConstraints(maxWidth: width * 0.75),
-                decoration: BoxDecoration(
-                  color: AppColors.chatPink,
-                  borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(width * 0.03),
-                      bottomLeft: Radius.circular(width * 0.03),
-                      bottomRight: Radius.circular(width * 0.005),
-                      topRight: Radius.circular(width * 0.03)),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    MySFText(
-                      text: message,
-                      fontSize: width * 0.037,
-                      fontWeight: FontWeight.w500,
-                      color: Colors.white,
-                      maxLines: 100,
+            SizedBox(width: width * 0.02),
+            Flexible(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: width * 0.04,
+                      vertical: height * 0.01,
                     ),
-                    SizedBox(height: width * .01),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      mainAxisAlignment: MainAxisAlignment.end,
+                    margin: EdgeInsets.only(top: height * 0.005),
+                    constraints: BoxConstraints(maxWidth: width * 0.75),
+                    decoration: BoxDecoration(
+                      color: AppColors.chatPink,
+                      borderRadius: BorderRadius.only(
+                        topLeft: Radius.circular(width * 0.03),
+                        bottomLeft: Radius.circular(width * 0.03),
+                        bottomRight: Radius.circular(width * 0.005),
+                        topRight: Radius.circular(width * 0.03),
+                      ),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
                         MySFText(
-                          text: time,
-                          fontSize: width * 0.03,
+                          text: message,
+                          fontSize: width * 0.037,
                           fontWeight: FontWeight.w500,
                           color: AppColors.white,
+                          maxLines: 100,
                         ),
-                        SvgPicture.asset(
-                          AppSvg.markAll,
-                          width: width * 0.04,
-                          height: width * 0.04,
-                          fit: BoxFit.scaleDown,
+                        SizedBox(height: width * .02),
+                        SizedBox(
+                          width: width * 0.24,
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: [
+                              MySFText(
+                                text: time,
+                                fontSize: width * 0.03,
+                                fontWeight: FontWeight.w500,
+                                color: AppColors.white,
+                              ),
+                              SizedBox(
+                                  width: width *
+                                      0.01), // Space between time and icon
+                              SvgPicture.asset(
+                                AppSvg.markAll,
+                                width: width * 0.04,
+                                height: width * 0.04,
+                                fit: BoxFit.scaleDown,
+                              ),
+                            ],
+                          ),
                         ),
                       ],
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
           ],
@@ -102,29 +108,11 @@ class ChatBubble extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // CircleAvatar(
-            //   backgroundColor: Colors.transparent,
-            //   child: profileImage != null
-            //       ? ClipOval(
-            //           child: Image.asset(profileImage!, fit: BoxFit.cover),
-            //         )
-            //       : SvgPicture.asset(
-            //           AppImages.dummyProfile,
-            //           width: width * 0.1,
-            //           height: width * 0.1,
-            //         ),
-            // ),
             SizedBox(width: width * 0.02),
             Flexible(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // MySFText(
-                  //   text: senderName ?? 'Unknown',
-                  //   fontSize: width * 0.035,
-                  //   fontWeight: FontWeight.w500,
-                  //   color: AppColors.white,
-                  // ),
                   Container(
                     padding: EdgeInsets.symmetric(
                       horizontal: width * 0.04,

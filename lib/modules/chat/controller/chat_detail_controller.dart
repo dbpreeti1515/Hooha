@@ -1,13 +1,16 @@
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:hooha/modules/chat/models/gift_model.dart';
+import 'package:hooha/modules/chat/models/message_response.dart';
 import 'package:hooha/modules/chat/repo/chat_repository.dart';
 
 class ChatDetailController extends GetxController {
   // ----------------Variables-----------------
   var isLoading = false.obs;
   var normalGifts = <NormalGifts>[].obs;
+
   var surpriseGifts = <SurpriseGifts>[].obs;
+
   RxList<String> selectedGifts = <String>[].obs;
   var isBuyGift = false.obs;
 

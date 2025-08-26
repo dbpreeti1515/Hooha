@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:socket_io_client/socket_io_client.dart' as IO;
 
 class ChatService {
@@ -5,6 +7,9 @@ class ChatService {
   bool isConnected = false;
   String? _userId;
   String? _partnerId;
+
+  final _messageController = StreamController<Map<String, dynamic>>.broadcast();
+  Stream<Map<String, dynamic>> get messagesStream => _messageController.stream;
 
   // Initialize socket with logged-in userId
   void initializeSocket(String userId) {
@@ -42,6 +47,8 @@ class ChatService {
     socket.on('receiveMessage', (data) {
       print("📥 Message received: $data");
       // TODO: pass to controller or state manager
+      final msg = Map<String, dynamic>.from(data);
+      _messageController.add(msg); // push to stream
     });
 
     socket.on('messageStatusUpdated', (data) {

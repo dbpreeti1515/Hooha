@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/home/controller/home_controller.dart';
+import 'package:hooha/utils/constants/app_images.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 
+import '../../../routes/app_pages.dart';
 import '../../home/model/dummy_user.dart';
 import '../controller/chat_controller.dart';
 
@@ -22,7 +25,6 @@ class ChatList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return ListView.separated(
       itemCount: controller.matchedProfiles.value!.chats!.length,
       separatorBuilder: (_, __) => const Divider(color: Colors.white12),
@@ -38,7 +40,19 @@ class ChatList extends StatelessWidget {
               padding: const EdgeInsets.all(1.0),
               child: CircleAvatar(
                 radius: width * 0.068,
-                backgroundImage: NetworkImage(userData?.image ?? ''),
+                backgroundColor: Color(0xFF04B2F8),
+                child: ClipOval(
+                  child: Image.network(
+                    userData?.image ?? '',
+                    fit: BoxFit.cover,
+                    width: double.infinity,
+                    height: double.infinity,
+                    errorBuilder: (context, error, stackTrace) => Image.asset(
+                      AppImages.dummyProfile,
+                      fit: BoxFit.fitWidth,
+                    ),
+                  ),
+                ),
               ),
             ),
           ),
@@ -50,54 +64,10 @@ class ChatList extends StatelessWidget {
               fontWeight: FontWeight.w500,
             ),
           ),
-          // subtitle: Row(
-          //   children: [
-          //     if (isCallLog)
-          //       Icon(iconData, color: iconColor, size: width * 0.04),
-          //     if (isCallLog) const SizedBox(width: 6),
-          //     SizedBox(
-          //       width: width * 0.47,
-          //       child: MySFText(
-          //         text: item['message'],
-          //         color: Colors.white70,
-          //         fontSize: width * 0.03,
-          //       ),
-          //     ),
-          //   ],
-          // ),
-
-          // trailing: Column(
-          //   mainAxisAlignment: MainAxisAlignment.center,
-          //   children: [
-          //     Text(
-          //       item['time'],
-          //       style: TextStyle(
-          //         color: Colors.white54,
-          //         fontSize: width * 0.028,
-          //       ),
-          //     ),
-          //     if (index == 0)
-          //       Container(
-          //         margin: const EdgeInsets.only(top: 4),
-          //         height: 18,
-          //         width: 18,
-          //         decoration: BoxDecoration(
-          //           color: const Color(0xFF04B2F8),
-          //           shape: BoxShape.circle,
-          //         ),
-          //         child: Center(
-          //           child: Text(
-          //             "2",
-          //             style: TextStyle(
-          //               color: Colors.white,
-          //               fontSize: 10,
-          //               fontWeight: FontWeight.bold,
-          //             ),
-          //           ),
-          //         ),
-          //       ),
-          //   ],
-          // ),
+          onTap: () {
+            var json = userData as Object;
+            context.pushNamed(AppRoutes.CHAT_DETAIL_SCREEN, extra: json);
+          },
         );
       },
     );
