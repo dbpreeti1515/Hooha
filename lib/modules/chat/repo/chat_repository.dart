@@ -30,4 +30,16 @@ class ChatRepository {
       rethrow;
     }
   }
+
+  Future<MapSD> buyGift(MapSD body) async {
+    try {
+      return await services.sendHttpRequest1(
+          url: AppUrls.buyGift,
+          method: HttpMethod.post,
+          useToken: true,
+          body: body);
+    } catch (e) {
+      rethrow;
+    }
+  }
 }

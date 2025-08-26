@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:hooha/utils/constants/app_images.dart';
 import 'package:hooha/utils/constants/app_svg.dart';
 
 class Utils {
@@ -20,8 +21,7 @@ class Utils {
 
   /// Returns an [SvgPicture] widget for the given zodiac sign
   static Widget getZodiacIcon(String zodiac, {double? height, double? width}) {
-    final path =
-        _zodiacIcons[zodiac.trim()] ?? AppSvg.zodiac;
+    final path = _zodiacIcons[zodiac.trim()] ?? AppSvg.zodiac;
     return SvgPicture.asset(
       path,
       height: height,
@@ -49,5 +49,25 @@ class Utils {
       'fromYear': currentYear - maxAge,
       'toYear': currentYear - minAge,
     };
+  }
+}
+
+// for show membership logo
+class MembershipUtils {
+  static final Map<String, String> memberShipPlans = {
+    'Basic': AppImages.basicPlanIcon,
+    'Gold': AppImages.goldPlanIcon,
+    'Plus': AppImages.plusPlanIcon,
+    'Platinum': AppImages.platinumPlanIcon,
+  };
+
+  static Widget getMembershipIcon(String plan,
+      {double? height, double? width}) {
+    final path = memberShipPlans[plan.trim()] ?? AppImages.basicPlanIcon;
+    return SvgPicture.asset(
+      path,
+      height: height,
+      width: width,
+    );
   }
 }

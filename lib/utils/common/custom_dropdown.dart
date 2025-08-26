@@ -1,6 +1,4 @@
-
 import 'package:flutter/material.dart';
-import 'package:hooha/utils/constants/app_sizer.dart';
 
 import '../constants/app_colors.dart';
 import '../customTexts/my_sf_text.dart';
@@ -24,11 +22,11 @@ class CustomeDropDownWidget extends StatefulWidget {
 
   CustomeDropDownWidget(
       {super.key,
-        this.downIcon,
-        required this.list,
-        required this.onSelected,
-        this.isGrey = false,
-        required this.hint});
+      this.downIcon,
+      required this.list,
+      required this.onSelected,
+      this.isGrey = false,
+      required this.hint});
 
   @override
   State<CustomeDropDownWidget> createState() => _CustomeDropDownWidgetState();
@@ -46,7 +44,7 @@ class _CustomeDropDownWidgetState extends State<CustomeDropDownWidget> {
     initData();
   }
 
-  void initData(){
+  void initData() {
     selectedOption = widget.hint;
     isGrey = widget.isGrey;
     if (selectedOption == 'Gender' ||
@@ -56,11 +54,11 @@ class _CustomeDropDownWidgetState extends State<CustomeDropDownWidget> {
         selectedOption == 'Alcohol...' ||
         selectedOption == 'Exercise...' ||
         selectedOption == 'Select your disability type' ||
-        selectedOption == 'Connect with...' || selectedOption == 'Disability...') {
+        selectedOption == 'Connect with...' ||
+        selectedOption == 'Disability...') {
       isGrey = false;
     }
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -84,23 +82,24 @@ class _CustomeDropDownWidgetState extends State<CustomeDropDownWidget> {
             width: width,
             height: 50,
             decoration: BoxDecoration(
-              color: widget.hint == selectedOption ? AppColors.background : Colors.white,
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.grey.withOpacity(0.5),
-                  spreadRadius: 0,
-                  blurRadius: 1,
-                  offset: const Offset(0, 3), // changes position of shadow
-                ),
-              ],
-              borderRadius:   BorderRadius.circular(width * 0.03),
-
-              border: Border.all(
-                width: 1,
-                color: widget.hint == selectedOption ? Colors.white : Colors.transparent,
-
-              )
-            ),
+                color: widget.hint == selectedOption
+                    ? AppColors.background
+                    : Colors.white,
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.grey.withOpacity(0.5),
+                    spreadRadius: 0,
+                    blurRadius: 1,
+                    offset: const Offset(0, 3), // changes position of shadow
+                  ),
+                ],
+                borderRadius: BorderRadius.circular(width * 0.03),
+                border: Border.all(
+                  width: 1,
+                  color: widget.hint == selectedOption
+                      ? Colors.white
+                      : Colors.transparent,
+                )),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -116,7 +115,9 @@ class _CustomeDropDownWidgetState extends State<CustomeDropDownWidget> {
                       ),
                     MySFText(
                       text: selectedOption,
-                      color:  widget.hint == selectedOption ? Colors.white : Colors.black,
+                      color: widget.hint == selectedOption
+                          ? Colors.white
+                          : Colors.black,
                       fontSize: width * 0.035,
                     ),
                   ],
@@ -125,7 +126,9 @@ class _CustomeDropDownWidgetState extends State<CustomeDropDownWidget> {
                   widget.downIcon == null
                       ? Icons.keyboard_arrow_down_outlined
                       : widget.downIcon!,
-                  color: widget.hint == selectedOption ? Colors.white : Colors.black,
+                  color: widget.hint == selectedOption
+                      ? Colors.white
+                      : Colors.black,
                   size: width * 0.06,
                 ),
               ],
@@ -492,5 +495,3 @@ class _CustomeDropDownWidgetState extends State<CustomeDropDownWidget> {
 //     );
 //   }
 // }
-
-

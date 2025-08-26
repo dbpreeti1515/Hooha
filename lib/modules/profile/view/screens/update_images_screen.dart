@@ -169,7 +169,9 @@ class UpdateImagesScreen extends StatelessWidget {
           text: "Upload Photos",
           onPressed: () {
             // Navigator.pop(context);
-            print("************************************${controller.images}");
+            controller.updateUserImages(context);
+            print(
+                "************************************${controller.images.length}");
           }),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
     );

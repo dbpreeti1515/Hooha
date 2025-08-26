@@ -6,7 +6,6 @@ import 'package:lottie/lottie.dart';
 import 'package:swipe_cards/swipe_cards.dart';
 import '../../../utils/constants/app_images.dart';
 import '../controller/home_controller.dart';
-import '../model/user_model.dart';
 import '../widgets/my_icon_button.dart';
 import '../widgets/user_card.dart';
 
@@ -54,13 +53,11 @@ class _HomeScreenState extends State<HomeScreen> {
 
                                 return GestureDetector(
                                   onTap: () {
-                                    context.push(
-                                      AppRoutes.USER_DETAIL_SCREEN,
-                                      extra: {
-                                        "userId": user.id,
-                                        "origin" : "home"
-                                      }
-                                    );
+                                    context.push(AppRoutes.USER_DETAIL_SCREEN,
+                                        extra: {
+                                          "userId": user.id,
+                                          "origin": "home"
+                                        });
                                   },
                                   child: UserCard(
                                       height: height,
@@ -70,8 +67,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                       image: user.profilePicture,
                                       zodiacImage: user.zodiacImage,
                                       zodiacSign: user.zodiacSign,
-                                      isZodiac: isZodiac
-                                  ),
+                                      isZodiac: isZodiac),
                                 );
                               },
                               onStackFinished: () {
@@ -79,8 +75,9 @@ class _HomeScreenState extends State<HomeScreen> {
                               },
                               itemChanged: (SwipeItem item, int index) {
                                 homeController.currentIndex.value = index;
-                                final user = item.content as UserModel;
-                                print( '🌀 Swiped to user: ${user.data?.name} (${user.data?.userId})');
+                                // final user = item.content;
+                                // print(
+                                //     '🌀 Swiped to user: ${user.name} (${user.userId})');
                               },
                               upSwipeAllowed: false,
                               fillSpace: false,
@@ -94,7 +91,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                     width: width,
                                     iconImg: AppImages.dislikeIcon,
                                     onTap: () {
-                                      homeController.matchEngine.currentItem?.nope();
+                                      homeController.matchEngine.currentItem
+                                          ?.nope();
                                     },
                                   ),
                                   SizedBox(width: width * 0.065),
@@ -102,7 +100,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                     width: width,
                                     iconImg: AppImages.likeIcon,
                                     onTap: () {
-                                      homeController.matchEngine.currentItem?.like();
+                                      homeController.matchEngine.currentItem
+                                          ?.like();
                                       homeController.showHearts();
                                     },
                                   ),
@@ -131,17 +130,16 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-
   Widget _buildHeartsAnimation(double height, double width) {
     return Obx(
-          () => homeController.showingHearts.value
+      () => homeController.showingHearts.value
           ? Align(
-          alignment: Alignment.bottomCenter,
-          child: Lottie.asset(
-            'assets/lottie/heart_animation.json',
-            width: width * 0.9,
-            height: height * 0.9,
-          ))
+              alignment: Alignment.bottomCenter,
+              child: Lottie.asset(
+                'assets/lottie/heart_animation.json',
+                width: width * 0.9,
+                height: height * 0.9,
+              ))
           : const SizedBox(),
     );
   }
