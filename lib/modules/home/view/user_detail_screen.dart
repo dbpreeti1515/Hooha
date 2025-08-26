@@ -251,10 +251,7 @@ class UserDetailScreen extends StatelessWidget {
                           // SizedBox(height: height * 0.01),
 
                           MySFText(
-                            text: (userDetailController.userModel.value?.data
-                                        ?.partnerPreferences?.gender ??
-                                    [])
-                                .join(', '),
+                            text: (userDetailController.userModel.value?.data?.partnerPreferences?.gender ?? []).join(', '),
                             fontSize: width * 0.04,
                             fontWeight: FontWeight.w500,
                             color: AppColors.white,

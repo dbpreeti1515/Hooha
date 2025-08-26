@@ -1,0 +1,87 @@
+import 'package:socket_io_client/socket_io_client.dart' as IO;
+
+class ChatService {
+  late IO.Socket socket;
+  bool isConnected = false;
+  String? _userId;
+  String? _partnerId;
+
+  // Initialize socket with logged-in userId
+  void initializeSocket(String userId) {
+    _userId = userId;
+
+    socket = IO.io(
+      "https://hooha-dating-app-x93ea.ondigitalocean.app",
+      IO.OptionBuilder()
+          .setTransports(['websocket'])
+          .setAuth({'userId': userId})
+          .enableReconnection()
+          .setReconnectionDelay(2000)
+          .build(),
+    );
+
+    _setupListeners();
+    socket.connect();
+  }
+
+  void _setupListeners() {
+    socket.onConnect((_) {
+      isConnected = true;
+      print("✅ Connected with userId: $_userId");
+    });
+
+    socket.onDisconnect((reason) {
+      isConnected = false;
+      print("❌ Disconnected: $reason");
+    });
+
+    socket.onConnectError((err) {
+      print("🚫 Connection error: $err");
+    });
+
+    socket.on('receiveMessage', (data) {
+      print("📥 Message received: $data");
+      // TODO: pass to controller or state manager
+    });
+
+    socket.on('messageStatusUpdated', (data) {
+      print("📦 Message status updated: $data");
+    });
+
+    socket.on('messageRead', (data) {
+      print("👀 Message read: $data");
+    });
+  }
+
+  // Join a chat room with another user
+  void joinChat(String partnerId) {
+    _partnerId = partnerId;
+    if (_userId != null) {
+      socket.emit('joinChat', {
+        'userId': _userId,
+        'partnerId': partnerId,
+      });
+      print("📡 Joined chat with $_partnerId");
+    }
+  }
+
+  // Send a message
+  void sendMessage(String text) {
+    if (_userId != null && _partnerId != null && isConnected) {
+      socket.emit("sendMessage", {
+        "senderId": _userId,
+        "receiverId": _partnerId,
+        "text": text,
+      });
+      print("📤 Sent: $text");
+    } else {
+      print("⚠️ Cannot send, socket not ready");
+    }
+  }
+
+  // Dispose socket
+  void dispose() {
+    socket.disconnect();
+    socket.dispose();
+  }
+}

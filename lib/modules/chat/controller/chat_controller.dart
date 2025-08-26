@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:get/get.dart';
 import 'package:hooha/modules/chat/models/matched_user_model.dart';
 import 'package:hooha/modules/chat/repo/chat_repository.dart';
@@ -30,6 +32,7 @@ class ChatController extends GetxController {
       final response = await repository.getMatchedProfiles();
 
       if (response['status'] == true && response['data'] != null) {
+        log("---->>> MatchedUserModel ${response['data']}");
         matchedProfiles.value = MatchedUserModel.fromJson(response['data']);
       } else {
         throw Exception(response['message'] ?? 'Failed to load user data');

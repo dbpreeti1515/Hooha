@@ -13,7 +13,6 @@ import '../widgets/your_matches_list.dart';
 class ChatScreen extends StatelessWidget {
   ChatScreen({super.key});
 
-  final HomeController controller = Get.put(HomeController());
   final ChatController chatController = Get.put(ChatController());
   final ChatDetailController chatDetailController =
       Get.put(ChatDetailController());
@@ -22,8 +21,6 @@ class ChatScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-
-    // var matches = chatController.matchedProfiles.value?.matches ?? [];
 
     return Scaffold(
       backgroundColor: const Color(0xFF0E0828),
@@ -67,7 +64,7 @@ class ChatScreen extends StatelessWidget {
                     context.push(AppRoutes.CHAT_DETAIL_SCREEN);
                   },
                   child: ChatList(
-                    controller: controller,
+                    controller: chatController,
                     width: width,
                     height: height,
                     isCallLog: isCall,
