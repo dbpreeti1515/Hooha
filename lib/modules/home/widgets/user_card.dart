@@ -3,8 +3,6 @@ import 'package:flutter_svg/svg.dart';
 import 'package:hooha/utils/constants/app_images.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 import 'package:hooha/utils/utils.dart';
-import '../../../models/profile_model.dart';
-import '../model/dummy_user.dart';
 
 class UserCard extends StatelessWidget {
   final double height;
@@ -75,7 +73,8 @@ class UserCard extends StatelessWidget {
               child: Stack(
                 children: [
                   Image.network(
-                    image ?? 'https://images.unsplash.com/photo-1754811344841-cc66b5a26eb1?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHwyfHx8ZW58MHx8fHx8',
+                    image ??
+                        'https://images.unsplash.com/photo-1754811344841-cc66b5a26eb1?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHwyfHx8ZW58MHx8fHx8',
                     fit: BoxFit.cover,
                     height: double.infinity,
                     width: double.infinity,
@@ -137,7 +136,10 @@ class UserCard extends StatelessWidget {
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  Utils.getZodiacIcon(zodiacSign ?? '', height: height * 0.02,),
+                                  Utils.getZodiacIcon(
+                                    zodiacSign ?? '',
+                                    height: height * 0.02,
+                                  ),
                                   SizedBox(width: width * 0.02),
                                   MySFText(
                                     text: zodiacSign ?? '',
