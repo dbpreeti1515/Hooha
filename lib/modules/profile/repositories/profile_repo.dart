@@ -139,4 +139,16 @@ class ProfileRepo {
       rethrow;
     }
   }
+
+  Future<MapSD> deleteImages(MapSS body) async {
+    try {
+      return await services.sendHttpRequest(
+          url: AppUrls.deleteImages,
+          method: HttpMethod.delete,
+          includeHeaders: true,
+          body: body);
+    } catch (e) {
+      rethrow;
+    }
+  }
 }

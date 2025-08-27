@@ -176,12 +176,15 @@ class ProfileScreen extends StatelessWidget {
 
             // Hobbies
             if ((user.data?.hobbies ?? []).isNotEmpty)
-              Wrap(
-                spacing: width * .015,
-                runSpacing: width * .025,
-                children: user.data!.hobbies!
-                    .map((hobby) => HobbiesContainer(text: hobby))
-                    .toList(),
+              Align(
+                alignment: Alignment.topLeft,
+                child: Wrap(
+                  spacing: width * .015,
+                  runSpacing: width * .025,
+                  children: user.data!.hobbies!
+                      .map((hobby) => HobbiesContainer(text: hobby))
+                      .toList(),
+                ),
               ),
 
             SizedBox(height: width * .05),
@@ -191,7 +194,7 @@ class ProfileScreen extends StatelessWidget {
               Align(
                 alignment: Alignment.topLeft,
                 child: Wrap(
-                  spacing: width * .03,
+                  spacing: width * .025,
                   runSpacing: width * .025,
                   children: user.data!.images!
                       .map(
@@ -199,13 +202,13 @@ class ProfileScreen extends StatelessWidget {
                           borderRadius: BorderRadius.circular(12),
                           child: Image.network(
                             img,
-                            width: width * .25,
-                            height: width * .25,
+                            width: width * .21,
+                            height: width * .21,
                             fit: BoxFit.cover,
                             errorBuilder: (context, error, stackTrace) {
                               return Container(
-                                width: width * .25,
-                                height: width * .25,
+                                width: width * .21,
+                                height: width * .21,
                                 color: Colors.grey[300],
                                 child: Icon(Icons.broken_image,
                                     size: width * 0.08, color: Colors.grey),
