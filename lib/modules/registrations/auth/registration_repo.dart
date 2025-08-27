@@ -1,6 +1,4 @@
 import 'dart:developer';
-
-import 'package:image_picker/image_picker.dart';
 import '../../../data/datasources/remote/network_api_service.dart';
 import '../../../utils/constants/app_urls.dart';
 import '../../../utils/constants/enum.dart';
@@ -37,13 +35,10 @@ class RegistrationRepo {
         files: files,
         useToken: true,
       );
-    } catch (e,s) {
+    } catch (e, s) {
       print("🚨 Repository error: $e");
       // print("🚨 Repository stack Trace: $s");
       rethrow;
     }
   }
 }
-
-
-

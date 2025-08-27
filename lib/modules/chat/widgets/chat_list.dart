@@ -1,9 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:hooha/modules/home/controller/home_controller.dart';
-import 'package:hooha/utils/customTexts/my_sf_text.dart';
 
-import '../../home/model/dummy_user.dart';
 import '../controller/chat_controller.dart';
 
 class ChatList extends StatelessWidget {
@@ -22,7 +18,6 @@ class ChatList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return ListView.separated(
       itemCount: controller.matchedProfiles.value!.chats!.length,
       separatorBuilder: (_, __) => const Divider(color: Colors.white12),

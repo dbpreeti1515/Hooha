@@ -10,6 +10,7 @@ class GiftCard extends StatelessWidget {
   final String? giftPrice;
   final double? width;
   final double? height;
+  final String? giftPackOf;
 
   const GiftCard({
     super.key,
@@ -18,6 +19,7 @@ class GiftCard extends StatelessWidget {
     this.giftPrice,
     this.width,
     this.height,
+    this.giftPackOf,
   });
 
   @override
@@ -33,6 +35,20 @@ class GiftCard extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
+          giftPackOf != null
+              ? Padding(
+                  padding: const EdgeInsets.only(right: 5.0),
+                  child: Align(
+                    alignment: Alignment.topRight,
+                    child: MySFText(
+                      text: 'x$giftPackOf',
+                      color: AppColors.white,
+                      fontSize: AppSizer.fontSize12,
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                )
+              : SizedBox.shrink(),
           Image.network(
             imageUrl ?? AppSvg.aquarius,
             width: (width ?? mq.width * .3) * 0.5,

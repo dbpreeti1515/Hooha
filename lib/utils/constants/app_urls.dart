@@ -37,6 +37,7 @@ class AppUrls {
   // -- Chat --
   static Uri getMatches = setUrls("/api/chat/");
   static Uri getAllGift = setUrls("/api/gift/all-gifts");
+  static Uri buyGift = setUrls("/api/gift/purchase-gift");
 
   // horoscope screen
   static Uri getHoroScopes = setUrls("/api/horoscope");
