@@ -66,29 +66,26 @@ class ChatBubble extends StatelessWidget {
                           maxLines: 100,
                         ),
                         SizedBox(height: width * .02),
-                        SizedBox(
-                          width: width * 0.24,
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.end,
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            children: [
-                              MySFText(
-                                text: time,
-                                fontSize: width * 0.03,
-                                fontWeight: FontWeight.w500,
-                                color: AppColors.white,
-                              ),
-                              SizedBox(
-                                  width: width *
-                                      0.01), // Space between time and icon
-                              SvgPicture.asset(
-                                AppSvg.markAll,
-                                width: width * 0.04,
-                                height: width * 0.04,
-                                fit: BoxFit.scaleDown,
-                              ),
-                            ],
-                          ),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            MySFText(
+                              text: time,
+                              fontSize: width * 0.03,
+                              fontWeight: FontWeight.w500,
+                              color: AppColors.white,
+                            ),
+                            SizedBox(
+                                width: width *
+                                    0.01), // Space between time and icon
+                            SvgPicture.asset(
+                              AppSvg.markAll,
+                              width: width * 0.02,
+                              height: width * 0.02,
+                              fit: BoxFit.scaleDown,
+                            ),
+                          ],
                         ),
                       ],
                     ),
