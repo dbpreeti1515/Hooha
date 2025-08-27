@@ -39,6 +39,7 @@ class AppSvg {
   static const String likes = "assets/svgs/likes.svg";
   static const String zodiac = "assets/svgs/zodiac.svg";
   static const String planSign = "assets/svgs/plan_sign.svg";
+  static const String giftBox = "assets/svgs/gift_box.svg";
 
   // all homoscope signs
 

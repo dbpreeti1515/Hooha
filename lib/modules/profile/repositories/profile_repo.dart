@@ -89,15 +89,15 @@ class ProfileRepo {
     }
   }
 
-  Future<MapSD> updateProfileImages(files, MapSD body) async {
+  Future<MapSD> updateProfileImages(
+      {required List<Map<String, String>> files}) async {
     try {
-      return await services.sendHttpRequest1(
-          url: AppUrls.updateProfileImages,
-          method: HttpMethod.put,
-          useToken: true,
-          useFormData: true,
-          files: files,
-          body: body);
+      return await services.sendHttpRequest11(
+        url: AppUrls.updateProfileImages,
+        method: HttpMethod.put,
+        useToken: true,
+        files: files,
+      );
     } catch (e) {
       rethrow;
     }
