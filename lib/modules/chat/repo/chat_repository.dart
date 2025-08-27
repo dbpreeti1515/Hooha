@@ -43,6 +43,7 @@ class ChatRepository {
     } catch (e) {
       rethrow;
     }
+  }
  
   Future<MapSD> buyGift(MapSD body) async {
     try {
