@@ -1,11 +1,17 @@
 import 'dart:io';
+import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:hooha/modules/home/controller/current_user_controller.dart';
 import 'package:hooha/modules/home/model/user_model.dart';
 import 'package:hooha/modules/profile/repositories/profile_repo.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:loader_overlay/loader_overlay.dart';
 
 class UpdateImagesController extends GetxController {
+  final CurrentUserController currentUserController =
+      Get.find<CurrentUserController>();
   // --------------------- Variables -----------------------
   RxBool isLoading = false.obs;
   var images = <File>[].obs;
@@ -46,39 +52,95 @@ class UpdateImagesController extends GetxController {
   }
 
   /// ✅ Upload API call
-  Future<void> updateUserImages() async {
+
+  Future<void> updateUserImages(BuildContext context) async {
     try {
-      isLoading.value = true;
+      if (!context.mounted) return; // check if widget is still active
+      context.loaderOverlay.show();
 
-      List<Map<String, dynamic>> imageFiles = images.map((file) {
-        return {"images": file.path};
-      }).toList();
+      final imageFiles = images.map((file) => {"images": file.path}).toList();
+      final response = await profileRepo.updateProfileImages(files: imageFiles);
 
-      Map<String, dynamic> body = {
-        for (int i = 0; i < deleteImageslist.length; i++)
-          'deletedImages[$i]': deleteImageslist[i],
-      };
+      if (response['status'] == true) {
+        Fluttertoast.showToast(
+          msg: response['message'] ?? "Images updated",
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
+          timeInSecForIosWeb: 1,
+        );
 
-      final response = await profileRepo.updateProfileImages(
-        imageFiles,
-        body,
-      );
+        // ✅ Extract new images from API
+        final newImages = List<String>.from(response['data'] ?? []);
 
-      Fluttertoast.showToast(
-        msg: response['message'],
-        toastLength: Toast.LENGTH_SHORT,
-        gravity: ToastGravity.BOTTOM,
-        timeInSecForIosWeb: 1,
-      );
+        if (userImageList.value != null) {
+          final updatedUser = userImageList.value!;
+          updatedUser.data?.images = newImages;
+          userImageList.value = updatedUser;
+          userImageList.refresh();
+        } else {
+          userImageList.value = UserModel.fromJson({
+            "status": true,
+            "message": response['message'],
+            "data": {
+              "images": newImages,
+            }
+          });
+        }
 
-      images.clear();
-      update();
+        images.clear();
+        update();
+        await currentUserController.getCurrentUser();
+
+        // ✅ Hide loader before navigating
+        if (context.mounted) context.loaderOverlay.hide();
+
+        // ✅ Pop only after hiding loader
+        if (context.mounted) context.pop();
+      } else {
+        if (context.mounted) {
+          Fluttertoast.showToast(
+            msg: response['message'] ?? "Upload failed",
+            toastLength: Toast.LENGTH_SHORT,
+          );
+          context.loaderOverlay.hide();
+        }
+      }
     } catch (e) {
-      print(e.toString());
-    } finally {
-      isLoading.value = false;
+      print("⚠️ updateUserImages error: $e");
+      if (context.mounted) {
+        Fluttertoast.showToast(msg: "Error: ${e.toString()}");
+        context.loaderOverlay.hide();
+      }
     }
   }
+
+  // Future<void> updateUserImages() async {
+  //   try {
+  //     isLoading.value = true;
+
+  //     List<Map<String, String>> imageFiles = images.map((file) {
+  //       return {"images": file.path};
+  //     }).toList();
+
+  //     final response = await profileRepo.updateProfileImages(
+  //       files: imageFiles,
+  //     );
+
+  //     Fluttertoast.showToast(
+  //       msg: response['message'],
+  //       toastLength: Toast.LENGTH_SHORT,
+  //       gravity: ToastGravity.BOTTOM,
+  //       timeInSecForIosWeb: 1,
+  //     );
+
+  //     images.clear();
+  //     update();
+  //   } catch (e) {
+  //     print(e.toString());
+  //   } finally {
+  //     isLoading.value = false;
+  //   }
+  // }
 
   var deleteImageslist = <String>[].obs;
 

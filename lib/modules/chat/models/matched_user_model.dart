@@ -1,7 +1,7 @@
 class MatchedUserModel {
   MatchedUserModel({
-    List<Matches>? matches,
-    List<Chats>? chats,
+    List<UserInfoModel>? matches,
+    List<UserInfoModel>? chats,
   }) {
     _matches = matches;
     _chats = chats;
@@ -11,28 +11,28 @@ class MatchedUserModel {
     if (json['matches'] != null) {
       _matches = [];
       json['matches'].forEach((v) {
-        _matches?.add(Matches.fromJson(v));
+        _matches?.add(UserInfoModel.fromJson(v));
       });
     }
     if (json['chats'] != null) {
       _chats = [];
       json['chats'].forEach((v) {
-        _chats?.add(Chats.fromJson(v));
+        _chats?.add(UserInfoModel.fromJson(v));
       });
     }
   }
-  List<Matches>? _matches;
-  List<Chats>? _chats;
+  List<UserInfoModel>? _matches;
+  List<UserInfoModel>? _chats;
   MatchedUserModel copyWith({
-    List<Matches>? matches,
-    List<Chats>? chats,
+    List<UserInfoModel>? matches,
+    List<UserInfoModel>? chats,
   }) =>
       MatchedUserModel(
         matches: matches ?? _matches,
         chats: chats ?? _chats,
       );
-  List<Matches>? get matches => _matches;
-  List<Chats>? get chats => _chats;
+  List<UserInfoModel>? get matches => _matches;
+  List<UserInfoModel>? get chats => _chats;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
@@ -46,8 +46,8 @@ class MatchedUserModel {
   }
 }
 
-class Chats {
-  Chats({
+class UserInfoModel {
+  UserInfoModel({
     String? id,
     String? name,
     String? image,
@@ -57,7 +57,7 @@ class Chats {
     _image = image;
   }
 
-  Chats.fromJson(dynamic json) {
+  UserInfoModel.fromJson(dynamic json) {
     _id = json['_id'];
     _name = json['name'];
     _image = json['image'];
@@ -65,54 +65,12 @@ class Chats {
   String? _id;
   String? _name;
   String? _image;
-  Chats copyWith({
+  UserInfoModel copyWith({
     String? id,
     String? name,
     String? image,
   }) =>
-      Chats(
-        id: id ?? _id,
-        name: name ?? _name,
-        image: image ?? _image,
-      );
-  String? get id => _id;
-  String? get name => _name;
-  String? get image => _image;
-
-  Map<String, dynamic> toJson() {
-    final map = <String, dynamic>{};
-    map['_id'] = _id;
-    map['name'] = _name;
-    map['image'] = _image;
-    return map;
-  }
-}
-
-class Matches {
-  Matches({
-    String? id,
-    String? name,
-    String? image,
-  }) {
-    _id = id;
-    _name = name;
-    _image = image;
-  }
-
-  Matches.fromJson(dynamic json) {
-    _id = json['_id'];
-    _name = json['name'];
-    _image = json['image'];
-  }
-  String? _id;
-  String? _name;
-  String? _image;
-  Matches copyWith({
-    String? id,
-    String? name,
-    String? image,
-  }) =>
-      Matches(
+      UserInfoModel(
         id: id ?? _id,
         name: name ?? _name,
         image: image ?? _image,

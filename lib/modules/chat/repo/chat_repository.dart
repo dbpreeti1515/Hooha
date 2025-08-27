@@ -30,4 +30,29 @@ class ChatRepository {
       rethrow;
     }
   }
+
+  Future<MapSD> getAllMessages(String roomId) async {
+    var url = AppUrls.getAllMessages.toString() + roomId;
+    print("---->>> getAllMessages URL: $url");
+    try {
+      return await services.sendHttpRequest(
+        url: Uri.parse(url),
+        method: HttpMethod.get,
+        includeHeaders: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+ 
+  Future<MapSD> buyGift(MapSD body) async {
+    try {
+      return await services.sendHttpRequest1(
+          url: AppUrls.buyGift,
+          method: HttpMethod.post,
+          useToken: true,
+          body: body);
+    } catch (e) {
+      rethrow;
+    }
+  }
 }
