@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/routes/app_pages.dart';
 import 'package:video_player/video_player.dart';
@@ -133,83 +134,89 @@ class _SplashScreenState extends State<SplashScreen>
     final w = MediaQuery.of(context).size.width;
 
     return Scaffold(
-      body: Stack(
-        children: [
-          // Video background
-          SizedBox(
-            height: h,
-            width: w,
-            child: _controller.value.isInitialized
-                ? FittedBox(
-                    fit: BoxFit.cover,
-                    child: SizedBox(
-                      height: _controller.value.size.height,
-                      width: _controller.value.size.width,
-                      child: VideoPlayer(_controller),
-                    ),
-                  )
-                : Container(),
-          ),
-          // Logo animation on top of the video
-          Positioned(
-            top: h * 0.3, // Adjust the top position as needed
-            left: w * 0.33, // Adjust the left position as needed
-            child: AnimatedBuilder(
-              animation: _logoController,
-              builder: (context, child) {
-                return Transform.rotate(
-                  angle: _logoRotation.value * 2 * 3.14159, // Rotate the logo
-                  child: Opacity(
-                    opacity: _logoOpacity.value, // Fade in the logo
-                    child: child,
+      body: Obx(
+        () {
+          return Stack(
+            children: [
+              // Video background
+              SizedBox(
+                height: h,
+                width: w,
+                child: _controller.value.isInitialized
+                    ? FittedBox(
+                        fit: BoxFit.cover,
+                        child: SizedBox(
+                          height: _controller.value.size.height,
+                          width: _controller.value.size.width,
+                          child: VideoPlayer(_controller),
+                        ),
+                      )
+                    : Container(),
+              ),
+              // Logo animation on top of the video
+              Positioned(
+                top: h * 0.3, // Adjust the top position as needed
+                left: w * 0.33, // Adjust the left position as needed
+                child: AnimatedBuilder(
+                  animation: _logoController,
+                  builder: (context, child) {
+                    return Transform.rotate(
+                      angle:
+                          _logoRotation.value * 2 * 3.14159, // Rotate the logo
+                      child: Opacity(
+                        opacity: _logoOpacity.value, // Fade in the logo
+                        child: child,
+                      ),
+                    );
+                  },
+                  child: Image.asset(
+                    'assets/images/logo.png', // Your logo path
+                    width: 150, // Adjust the size
+                    height: 150, // Adjust the size
                   ),
-                );
-              },
-              child: Image.asset(
-                'assets/images/logo.png', // Your logo path
-                width: 150, // Adjust the size
-                height: 150, // Adjust the size
+                ),
               ),
-            ),
-          ),
-          // Second large text image (replaces the first one after 2 seconds)
-          Positioned(
-            top: h * 0.5, // Adjust the top position as needed
-            left: w * 0.2, // Adjust the left position as needed
-            child: AnimatedBuilder(
-              animation:
-                  _logoController, // This will animate when logo finishes
-              builder: (context, child) {
-                return Image.asset(
-                  _showSecondImage
-                      ? 'assets/images/hoohatext.png' // Second image after 2 seconds
-                      : 'assets/images/hoohatextnormal.png', // First image
-                  width: 250, // Adjust size
-                  height: 50, // Adjust size
-                );
-              },
-            ),
-          ),
-          // Small text animation (appears at the same time as the logo)
-          Positioned(
-            top: h * 0.57, // Adjust the top position as needed
-            left: w * 0.26, // Adjust the left position as needed
-            child: AnimatedBuilder(
-              animation: _smallTextController,
-              builder: (context, child) {
-                return Opacity(
-                  opacity: _smallTextOpacity.value, // Fade in the small text
-                  child: child,
-                );
-              },
-              child: Image.asset(
-                'assets/images/text.png', // Your small text image path
-                width: 200, // Adjust size
-                height: 30, // Adjust size
+              // Second large text image (replaces the first one after 2 seconds)
+              Positioned(
+                top: h * 0.5, // Adjust the top position as needed
+                left: w * 0.2, // Adjust the left position as needed
+                child: AnimatedBuilder(
+                  animation:
+                      _logoController, // This will animate when logo finishes
+                  builder: (context, child) {
+                    return Image.asset(
+                      _showSecondImage
+                          ? 'assets/images/hoohatext.png' // Second image after 2 seconds
+                          : 'assets/images/hoohatextnormal.png', // First image
+                      width: 250, // Adjust size
+                      height: 50, // Adjust size
+                    );
+                  },
+                ),
               ),
-            ),
-          ),
-        ],
+              // Small text animation (appears at the same time as the logo)
+              Positioned(
+                top: h * 0.57, // Adjust the top position as needed
+                left: w * 0.26, // Adjust the left position as needed
+                child: AnimatedBuilder(
+                  animation: _smallTextController,
+                  builder: (context, child) {
+                    return Opacity(
+                      opacity:
+                          _smallTextOpacity.value, // Fade in the small text
+                      child: child,
+                    );
+                  },
+                  child: Image.asset(
+                    'assets/images/text.png', // Your small text image path
+                    width: 200, // Adjust size
+                    height: 30, // Adjust size
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }

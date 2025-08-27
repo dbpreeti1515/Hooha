@@ -32,297 +32,317 @@ class UserDetailScreen extends StatelessWidget {
 
     return SafeArea(
       child: Scaffold(
-        body: SizedBox(
-          height: height,
-          width: width,
-          child: Stack(
-            alignment: Alignment.topCenter,
-            children: [
-              // Image Section
-              SizedBox(
-                width: width,
-                height: height * 0.7,
-                child: PageView.builder(
-                  controller: controller.imageController,
-                  itemCount: userDetailController
-                          .userModel.value?.data?.images?.length ??
-                      0,
-                  onPageChanged: controller.updatePage,
-                  itemBuilder: (_, index) {
-                    return Image.network(
-                      userDetailController
-                              .userModel.value?.data?.images?[index] ??
-                          '',
-                      fit: BoxFit.cover,
-                      width: width,
-                      height: height * 0.7,
-                      errorBuilder: (context, error, stackTrace) => Image.asset(
-                        AppImages.appLogo,
-                        fit: BoxFit.fitWidth,
-                      ),
-                    );
-                  },
+        body: Obx(() {
+          if (userDetailController.isLoading.value) {
+            return const Center(
+              child: CircularProgressIndicator(),
+            );
+          }
+          final user = userDetailController.userModel.value?.data;
+          if (user == null) {
+            return const Center(
+              child: Text('User not found'),
+            );
+          }
+          return SizedBox(
+            height: height,
+            width: width,
+            child: Stack(
+              alignment: Alignment.topCenter,
+              children: [
+                // Image Section
+                SizedBox(
+                  width: width,
+                  height: height * 0.7,
+                  child: PageView.builder(
+                    controller: controller.imageController,
+                    itemCount: userDetailController
+                            .userModel.value?.data?.images?.length ??
+                        0,
+                    onPageChanged: controller.updatePage,
+                    itemBuilder: (_, index) {
+                      return Image.network(
+                        userDetailController
+                                .userModel.value?.data?.images?[index] ??
+                            '',
+                        fit: BoxFit.cover,
+                        width: width,
+                        height: height * 0.7,
+                        errorBuilder: (context, error, stackTrace) =>
+                            Image.asset(
+                          AppImages.appLogo,
+                          fit: BoxFit.fitWidth,
+                        ),
+                      );
+                    },
+                  ),
                 ),
-              ),
 
-              SingleChildScrollView(
-                child: Column(
-                  children: [
-                    SizedBox(height: height * 0.02),
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: width * 0.05),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: [
-                          // Back button
-                          InkWell(
-                            onTap: () => context.pop(),
-                            child: Container(
-                              padding: EdgeInsets.all(8),
-                              decoration: BoxDecoration(
-                                color: AppColors.black.withOpacity(0.4),
-                                shape: BoxShape.circle,
-                              ),
-                              child: Icon(
-                                Icons.arrow_back_ios_new,
-                                color: Colors.white,
+                SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      SizedBox(height: height * 0.02),
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            // Back button
+                            InkWell(
+                              onTap: () => context.pop(),
+                              child: Container(
+                                padding: EdgeInsets.all(8),
+                                decoration: BoxDecoration(
+                                  color: AppColors.black.withOpacity(0.4),
+                                  shape: BoxShape.circle,
+                                ),
+                                child: Icon(
+                                  Icons.arrow_back_ios_new,
+                                  color: Colors.white,
+                                ),
                               ),
                             ),
-                          ),
-                          SizedBox(width: width * 0.28),
-                          Obx(
-                            () => Row(
-                              children: List.generate(
-                                controller.users.length,
-                                (index) => AnimatedContainer(
-                                  duration: const Duration(milliseconds: 300),
-                                  margin:
-                                      const EdgeInsets.symmetric(horizontal: 4),
-                                  height: 6,
-                                  width: controller.currentIndex.value == index
-                                      ? 40
-                                      : 20,
-                                  decoration: BoxDecoration(
-                                    color:
+                            SizedBox(width: width * 0.28),
+                            Obx(
+                              () => Row(
+                                children: List.generate(
+                                  controller.users.length,
+                                  (index) => AnimatedContainer(
+                                    duration: const Duration(milliseconds: 300),
+                                    margin: const EdgeInsets.symmetric(
+                                        horizontal: 4),
+                                    height: 6,
+                                    width:
                                         controller.currentIndex.value == index
-                                            ? Colors.white
-                                            : Colors.white24,
-                                    borderRadius: BorderRadius.circular(12),
+                                            ? 40
+                                            : 20,
+                                    decoration: BoxDecoration(
+                                      color:
+                                          controller.currentIndex.value == index
+                                              ? Colors.white
+                                              : Colors.white24,
+                                      borderRadius: BorderRadius.circular(12),
+                                    ),
                                   ),
                                 ),
                               ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
-                    ),
-                    SizedBox(height: height * 0.28),
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: width * 0.05),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          InkWell(
-                            onTap: () {
-                              controller.previousPage();
-                            },
-                            child: Icon(Icons.arrow_back_ios_new,
-                                color: AppColors.white),
-                          ),
-                          InkWell(
-                            onTap: () {
-                              controller.nextPage();
-                            },
-                            child: Icon(Icons.arrow_forward_ios,
-                                color: AppColors.white),
-                          ),
-                        ],
-                      ),
-                    ),
-                    SizedBox(height: height * 0.18),
-                    if (origin.trim() == 'likedBy') ...[
+                      SizedBox(height: height * 0.28),
                       Padding(
-                        padding: const EdgeInsets.all(8.0),
+                        padding: EdgeInsets.symmetric(horizontal: width * 0.05),
                         child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            SizedBox(width: width * 0.03),
-                            MyIconButton(
-                              color: AppColors.white,
-                              width: width,
-                              iconImg: AppImages.dislikeIcon,
-                              onTap: () async {
-                                await likedByController.dislikeApi(
-                                    context, userId);
+                            InkWell(
+                              onTap: () {
+                                controller.previousPage();
                               },
+                              child: Icon(Icons.arrow_back_ios_new,
+                                  color: AppColors.white),
                             ),
-                            SizedBox(width: width * 0.03),
-                            MyIconButton(
-                              color: AppColors.white,
-                              width: width,
-                              iconImg: AppImages.likeIcon,
-                              onTap: () async {
-                                await likedByController.likeUser(
-                                    context, userId);
+                            InkWell(
+                              onTap: () {
+                                controller.nextPage();
                               },
+                              child: Icon(Icons.arrow_forward_ios,
+                                  color: AppColors.white),
+                            ),
+                          ],
+                        ),
+                      ),
+                      SizedBox(height: height * 0.18),
+                      if (origin.trim() == 'likedBy') ...[
+                        Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              SizedBox(width: width * 0.03),
+                              MyIconButton(
+                                color: AppColors.white,
+                                width: width,
+                                iconImg: AppImages.dislikeIcon,
+                                onTap: () async {
+                                  await likedByController.dislikeApi(
+                                      context, userId);
+                                },
+                              ),
+                              SizedBox(width: width * 0.03),
+                              MyIconButton(
+                                color: AppColors.white,
+                                width: width,
+                                iconImg: AppImages.likeIcon,
+                                onTap: () async {
+                                  await likedByController.likeUser(
+                                      context, userId);
+                                },
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                      Container(
+                        width: width,
+                        padding: EdgeInsets.symmetric(
+                            horizontal: width * 0.05, vertical: height * 0.03),
+                        decoration: BoxDecoration(
+                            color: AppColors.background.withOpacity(0.9),
+                            borderRadius: BorderRadius.circular(width * 0.06)),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            MySFText(
+                              text: userDetailController
+                                      .userModel.value?.data?.name ??
+                                  '',
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.white,
+                              fontSize: width * 0.062,
+                            ),
+                            SizedBox(height: height * 0.01),
+                            Wrap(
+                              spacing: width * 0.03,
+                              runSpacing: height * 0.01,
+                              children: [
+                                TileWidget(
+                                    iconImg: AppImages.signAries,
+                                    text: userDetailController.userModel.value
+                                            ?.data?.zodiacSign ??
+                                        ''),
+                                TileWidget(
+                                    iconImg: AppImages.balloonIcon,
+                                    text: userDetailController
+                                            .userModel.value?.data?.age
+                                            .toString() ??
+                                        ''),
+                                TileWidget(
+                                    iconImg: AppImages.femaleIcon,
+                                    text: userDetailController
+                                            .userModel
+                                            .value
+                                            ?.data
+                                            ?.partnerPreferences
+                                            ?.gender
+                                            ?.first
+                                            .toString() ??
+                                        ''),
+                                TileWidget(
+                                    iconImg: AppImages.zodiacLogo, text: '25%'),
+                                TileWidget(
+                                    iconImg: AppImages.japanIcon,
+                                    text: userDetailController
+                                            .userModel.value?.data?.location ??
+                                        ''),
+                              ],
+                            ),
+                            SizedBox(height: height * 0.02),
+                            MySFText(
+                              text: 'Bio',
+                              fontSize: width * 0.04,
+                              fontWeight: FontWeight.w500,
+                              color: AppColors.pink,
+                            ),
+                            // SizedBox(height: height * 0.01),
+                            MySFText(
+                              text: userDetailController
+                                      .userModel.value?.data?.bio ??
+                                  '',
+                              color: AppColors.white,
+                            ),
+
+                            SizedBox(height: height * 0.01),
+
+                            // Interests
+                            MySFText(
+                              text: 'Preferences',
+                              fontSize: width * 0.04,
+                              fontWeight: FontWeight.w500,
+                              color: AppColors.pink,
+                            ),
+                            // SizedBox(height: height * 0.01),
+
+                            MySFText(
+                              text: (userDetailController.userModel.value?.data
+                                          ?.partnerPreferences?.gender ??
+                                      [])
+                                  .join(', '),
+                              fontSize: width * 0.04,
+                              fontWeight: FontWeight.w500,
+                              color: AppColors.white,
+                            ),
+
+                            SizedBox(height: height * 0.01),
+
+                            MySFText(
+                              text: 'Job',
+                              color: AppColors.pink,
+                              fontSize: width * 0.04,
+                              fontWeight: FontWeight.w500,
+                            ),
+                            // SizedBox(height: height * 0.01),
+
+                            MySFText(
+                              text: userDetailController
+                                      .userModel.value?.data?.job ??
+                                  '',
+                              color: AppColors.white,
+                            ),
+
+                            SizedBox(height: height * 0.01),
+
+                            MySFText(
+                              text: 'Common Hobbies',
+                              color: AppColors.pink,
+                              fontSize: width * 0.04,
+                              fontWeight: FontWeight.w500,
+                            ),
+                            SizedBox(height: height * 0.01),
+                            Wrap(
+                              spacing: width * 0.025,
+                              runSpacing: height * 0.01,
+                              children: (userDetailController.userModel.value
+                                          ?.data?.commonHobbies ??
+                                      [])
+                                  .map((hobby) =>
+                                      CommonSelectWidget(text: hobby))
+                                  .toList(),
+                            ),
+
+                            SizedBox(height: height * 0.01),
+                            MySFText(
+                              text: 'Hobbies',
+                              color: AppColors.pink,
+                              fontSize: width * 0.04,
+                              fontWeight: FontWeight.w500,
+                            ),
+                            SizedBox(height: height * 0.01),
+                            Wrap(
+                              spacing: width * 0.025,
+                              runSpacing: height * 0.01,
+                              children: (userDetailController
+                                          .userModel.value?.data?.hobbies ??
+                                      [])
+                                  .map((hobby) =>
+                                      CommonSelectWidget(text: hobby))
+                                  .toList(),
+                            ),
+
+                            SizedBox(
+                              height: height * 0.1,
                             ),
                           ],
                         ),
                       ),
                     ],
-                    Container(
-                      width: width,
-                      padding: EdgeInsets.symmetric(
-                          horizontal: width * 0.05, vertical: height * 0.03),
-                      decoration: BoxDecoration(
-                          color: AppColors.background.withOpacity(0.9),
-                          borderRadius: BorderRadius.circular(width * 0.06)),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          MySFText(
-                            text: userDetailController
-                                    .userModel.value?.data?.name ??
-                                '',
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.white,
-                            fontSize: width * 0.062,
-                          ),
-                          SizedBox(height: height * 0.01),
-                          Wrap(
-                            spacing: width * 0.03,
-                            runSpacing: height * 0.01,
-                            children: [
-                              TileWidget(
-                                  iconImg: AppImages.signAries,
-                                  text: userDetailController
-                                          .userModel.value?.data?.zodiacSign ??
-                                      ''),
-                              TileWidget(
-                                  iconImg: AppImages.balloonIcon,
-                                  text: userDetailController
-                                          .userModel.value?.data?.age
-                                          .toString() ??
-                                      ''),
-                              TileWidget(
-                                  iconImg: AppImages.femaleIcon,
-                                  text: userDetailController
-                                          .userModel
-                                          .value
-                                          ?.data
-                                          ?.partnerPreferences
-                                          ?.gender
-                                          ?.first
-                                          .toString() ??
-                                      ''),
-                              TileWidget(
-                                  iconImg: AppImages.zodiacLogo, text: '25%'),
-                              TileWidget(
-                                  iconImg: AppImages.japanIcon,
-                                  text: userDetailController
-                                          .userModel.value?.data?.location ??
-                                      ''),
-                            ],
-                          ),
-                          SizedBox(height: height * 0.02),
-                          MySFText(
-                            text: 'Bio',
-                            fontSize: width * 0.04,
-                            fontWeight: FontWeight.w500,
-                            color: AppColors.pink,
-                          ),
-                          // SizedBox(height: height * 0.01),
-                          MySFText(
-                            text: userDetailController
-                                    .userModel.value?.data?.bio ??
-                                '',
-                            color: AppColors.white,
-                          ),
-
-                          SizedBox(height: height * 0.01),
-
-                          // Interests
-                          MySFText(
-                            text: 'Preferences',
-                            fontSize: width * 0.04,
-                            fontWeight: FontWeight.w500,
-                            color: AppColors.pink,
-                          ),
-                          // SizedBox(height: height * 0.01),
-
-                          MySFText(
-                            text: (userDetailController.userModel.value?.data?.partnerPreferences?.gender ?? []).join(', '),
-                            fontSize: width * 0.04,
-                            fontWeight: FontWeight.w500,
-                            color: AppColors.white,
-                          ),
-
-                          SizedBox(height: height * 0.01),
-
-                          MySFText(
-                            text: 'Job',
-                            color: AppColors.pink,
-                            fontSize: width * 0.04,
-                            fontWeight: FontWeight.w500,
-                          ),
-                          // SizedBox(height: height * 0.01),
-
-                          MySFText(
-                            text: userDetailController
-                                    .userModel.value?.data?.job ??
-                                '',
-                            color: AppColors.white,
-                          ),
-
-                          SizedBox(height: height * 0.01),
-
-                          MySFText(
-                            text: 'Common Hobbies',
-                            color: AppColors.pink,
-                            fontSize: width * 0.04,
-                            fontWeight: FontWeight.w500,
-                          ),
-                          SizedBox(height: height * 0.01),
-                          Wrap(
-                            spacing: width * 0.025,
-                            runSpacing: height * 0.01,
-                            children: (userDetailController
-                                        .userModel.value?.data?.commonHobbies ??
-                                    [])
-                                .map((hobby) => CommonSelectWidget(text: hobby))
-                                .toList(),
-                          ),
-
-                          SizedBox(height: height * 0.01),
-                          MySFText(
-                            text: 'Hobbies',
-                            color: AppColors.pink,
-                            fontSize: width * 0.04,
-                            fontWeight: FontWeight.w500,
-                          ),
-                          SizedBox(height: height * 0.01),
-                          Wrap(
-                            spacing: width * 0.025,
-                            runSpacing: height * 0.01,
-                            children: (userDetailController
-                                        .userModel.value?.data?.hobbies ??
-                                    [])
-                                .map((hobby) => CommonSelectWidget(text: hobby))
-                                .toList(),
-                          ),
-
-                          SizedBox(
-                            height: height * 0.1,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              )
-            ],
-          ),
-        ),
+                  ),
+                )
+              ],
+            ),
+          );
+        }),
       ),
     );
   }

@@ -58,16 +58,11 @@ class ChatScreen extends StatelessWidget {
             Obx(() {
               final isCall = chatController.selectedTab.value == 1;
               return Expanded(
-                child: GestureDetector(
-                  onTap: () {
-                    context.push(AppRoutes.CHAT_DETAIL_SCREEN);
-                  },
-                  child: ChatList(
-                    controller: chatController,
-                    width: width,
-                    height: height,
-                    isCallLog: isCall,
-                  ),
+                child: ChatList(
+                  controller: chatController,
+                  width: width,
+                  height: height,
+                  isCallLog: isCall,
                 ),
               );
             })
