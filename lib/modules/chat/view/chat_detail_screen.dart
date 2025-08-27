@@ -139,10 +139,54 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
                           currentUserController.userModel.value?.data?.userId ??
                               '';
                       bool isSender = message.sender == currentId;
-                      return ChatBubble(
-                        message: message.message,
-                        isSender: isSender,
-                        time: formatChatTime(DateTime.parse(message.sentAt)),
+                      // Parse message date
+                      DateTime messageDate =
+                          DateTime.tryParse(message.sentAt) ?? DateTime.now();
+
+                      // Check if need to show date divider
+                      bool showDateDivider = false;
+                      if (index == 0) {
+                        showDateDivider = true;
+                      } else {
+                        var prevMessage =
+                            chatController.messageResponse[index - 1];
+                        DateTime prevDate =
+                            DateTime.tryParse(prevMessage.sentAt) ??
+                                DateTime.now();
+                        if (messageDate.day != prevDate.day ||
+                            messageDate.month != prevDate.month ||
+                            messageDate.year != prevDate.year) {
+                          showDateDivider = true;
+                        }
+                      }
+
+                      return Column(
+                        children: [
+                          if (showDateDivider)
+                            Padding(
+                              padding:
+                                  EdgeInsets.symmetric(vertical: height * 0.01),
+                              child: Container(
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 12, vertical: 6),
+                                decoration: BoxDecoration(
+                                  color: Colors.grey.shade300,
+                                  borderRadius: BorderRadius.circular(20),
+                                ),
+                                child: Text(
+                                  _formatDateDivider(messageDate),
+                                  style: TextStyle(
+                                      color: Colors.black87, fontSize: 12),
+                                ),
+                              ),
+                            ),
+                          ChatBubble(
+                            message: message.message,
+                            isSender: isSender,
+                            time:
+                                formatChatTime(DateTime.parse(message.sentAt)),
+                          ),
+                        ],
                       );
                     }),
                 Align(
@@ -240,5 +284,20 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
             );
           },
         ));
+  }
+
+  String _formatDateDivider(DateTime date) {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final yesterday = today.subtract(const Duration(days: 1));
+    final msgDate = DateTime(date.year, date.month, date.day);
+
+    if (msgDate == today) {
+      return "Today";
+    } else if (msgDate == yesterday) {
+      return "Yesterday";
+    } else {
+      return "${date.day}-${date.month}-${date.year}"; // Or use intl for better format
+    }
   }
 }
