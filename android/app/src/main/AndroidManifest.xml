@@ -1,6 +1,28 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Needed to communicate with Zego Cloud servers -->
+
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Needed for microphone access during audio & video calls -->
+
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Required for video calls -->
+
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+    <!-- For audio routing with Bluetooth devices (headphones, speakers, etc.) -->
+
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <!-- To control audio (like speakerphone, mute/unmute) -->
+
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- wake lock screen permission -->
+
     <application
-        android:label="hooha"
+        android:label="Hooha"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

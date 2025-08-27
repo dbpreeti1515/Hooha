@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooha/models/profile_model.dart';
 import 'package:hooha/routes/app_pages.dart';
 import 'package:lottie/lottie.dart';
 import 'package:swipe_cards/swipe_cards.dart';
@@ -75,9 +76,9 @@ class _HomeScreenState extends State<HomeScreen> {
                               },
                               itemChanged: (SwipeItem item, int index) {
                                 homeController.currentIndex.value = index;
-                                // final user = item.content;
-                                // print(
-                                //     '🌀 Swiped to user: ${user.name} (${user.userId})');
+                                
+                                final user = item.content as ProfileModel;
+                                print( '🌀 Swiped to user: ${user.name} (${user.id})');
                               },
                               upSwipeAllowed: false,
                               fillSpace: false,

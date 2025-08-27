@@ -177,6 +177,7 @@ class HomeController extends GetxController {
     try {
       final body = {'dislikedUserId': userId};
       await homeRepo.dislikeApiCall(body);
+      
       // await fetchMatchedProfiles();
     } catch (e) {
       print("Error liking user: $e");
