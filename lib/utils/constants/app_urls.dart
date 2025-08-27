@@ -35,9 +35,11 @@ class AppUrls {
   static Uri getLikedByProfiles = setUrls("/api/likes/user-likes");
 
   // -- Chat --
+  static Uri getAllMessages = setUrls("/api/chat/all-messages/");
   static Uri getMatches = setUrls("/api/chat/");
   static Uri getAllGift = setUrls("/api/gift/all-gifts");
-  static Uri getAllMessages = setUrls("/api/chat/all-messages/");
+  static Uri buyGift = setUrls("/api/gift/purchase-gift");
+
 
   // horoscope screen
   static Uri getHoroScopes = setUrls("/api/horoscope");

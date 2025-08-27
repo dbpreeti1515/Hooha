@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/chat/controller/chat_detail_controller.dart';
 import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
-import '../../home/controller/home_controller.dart';
 import '../controller/chat_controller.dart';
 import '../widgets/chat_list.dart';
 import '../widgets/chat_tabs.dart';
