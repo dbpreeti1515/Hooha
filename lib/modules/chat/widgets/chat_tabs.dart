@@ -24,16 +24,14 @@ class ChatTabs extends StatelessWidget {
               child: Container(
                 height: height * 0.05,
                 decoration: BoxDecoration(
-                  color:  selected == 0 ? Color(0xFF04B2F8) : Colors.transparent,
+                  color: selected == 0 ? Color(0xFF04B2F8) : Colors.transparent,
                   borderRadius: BorderRadius.circular(24),
                   border: Border.all(color: const Color(0xFF04B2F8)),
                 ),
                 child: Center(
                   child: MySFText(
                     text: 'Messages',
-                    color: selected == 0
-                        ? Colors.white
-                        : Color(0xFF04B2F8),
+                    color: selected == 0 ? Colors.white : Color(0xFF04B2F8),
                     fontSize: width * 0.035,
                     fontWeight: FontWeight.w600,
                   ),

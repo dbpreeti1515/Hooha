@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/chat/controller/chat_detail_controller.dart';
 import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
-import '../../home/controller/home_controller.dart';
 import '../controller/chat_controller.dart';
 import '../widgets/chat_list.dart';
 import '../widgets/chat_tabs.dart';
@@ -59,16 +58,11 @@ class ChatScreen extends StatelessWidget {
             Obx(() {
               final isCall = chatController.selectedTab.value == 1;
               return Expanded(
-                child: GestureDetector(
-                  onTap: () {
-                    context.push(AppRoutes.CHAT_DETAIL_SCREEN);
-                  },
-                  child: ChatList(
-                    controller: chatController,
-                    width: width,
-                    height: height,
-                    isCallLog: isCall,
-                  ),
+                child: ChatList(
+                  controller: chatController,
+                  width: width,
+                  height: height,
+                  isCallLog: isCall,
                 ),
               );
             })

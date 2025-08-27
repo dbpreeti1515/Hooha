@@ -28,7 +28,6 @@ class HomeController extends GetxController {
   // match engine for swiping
   late MatchEngine matchEngine;
 
-
   // onInit()
   @override
   void onInit() {
@@ -99,7 +98,8 @@ class HomeController extends GetxController {
       int? fromYear = maxAge != null ? currentYear - maxAge : null;
       int? toYear = minAge != null ? currentYear - minAge : null;
 
-      print( "fromYear: $fromYear, toYear: $toYear --- DOB : ${user?.data?.dob}");
+      print(
+          "fromYear: $fromYear, toYear: $toYear --- DOB : ${user?.data?.dob}");
 
       final queryParameters = {
         'gender': user?.data?.partnerPreferences?.gender,
@@ -136,11 +136,9 @@ class HomeController extends GetxController {
     try {
       isLoading.value = true;
 
-      final body = {
-        'targetUserId': id
-      };
+      final body = {'targetUserId': id};
 
-      final response =  await homeRepo.getUserById(body);
+      final response = await homeRepo.getUserById(body);
 
       if (response['status'] == true) {
         List<dynamic> data = response['data'] ?? [];
@@ -151,7 +149,6 @@ class HomeController extends GetxController {
 
         profileModel.value =
             data.map((userJson) => ProfileModel.fromJson(userJson)).toList();
-
       } else {
         print("No matched profiles found.");
       }
@@ -165,9 +162,7 @@ class HomeController extends GetxController {
   // Like user
   Future<void> likeUser(String userId) async {
     try {
-      final body = {
-        'likedUserId': userId
-      };
+      final body = {'likedUserId': userId};
       await homeRepo.likeApiCall(body);
 
       // await fetchMatchedProfiles();
@@ -180,13 +175,10 @@ class HomeController extends GetxController {
   // Dislike user
   Future<void> dislikeApi(String userId) async {
     try {
-      final body = {
-        'dislikedUserId': userId
-      };
+      final body = {'dislikedUserId': userId};
       await homeRepo.dislikeApiCall(body);
-
+      
       // await fetchMatchedProfiles();
-
     } catch (e) {
       print("Error liking user: $e");
     }

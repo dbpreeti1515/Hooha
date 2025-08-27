@@ -26,6 +26,7 @@ import 'package:hooha/modules/registrations/view/screen/upload_photos_screen.dar
 import 'package:hooha/modules/testing_screen.dart';
 
 import '../modules/auth/view/screen/forget_password_screen.dart';
+import '../modules/chat/models/matched_user_model.dart';
 import '../modules/home/model/dummy_user.dart';
 import '../modules/notification/view/notification_screen.dart';
 import '../modules/profile/view/screens/notification_setting_screen.dart';
@@ -80,24 +81,39 @@ class AppGoRouter {
       _createRoute(AppRoutes.UPDATE_BIO_SCREEN, UpdateBioScreen()),
       _createRoute(AppRoutes.UPDATE__GENDER_SCREEN, UpdateGenderScreen()),
       _createRoute(AppRoutes.UPDATE_EDUCATION_SCREEN, UpdateEducationScreen()),
-      _createRoute(AppRoutes.UPDATE_PROFILE_DETAILS_SCREEN, UpdatePersonalDetailScreen()),
+      _createRoute(AppRoutes.UPDATE_PROFILE_DETAILS_SCREEN,
+          UpdatePersonalDetailScreen()),
       _createRoute(AppRoutes.UPDATE_JOB_SCREEN, UpdateJobScreen()),
       _createRoute(AppRoutes.UPDATE_DOB_SCREEN, UpdateDobScreen()),
-      _createRoute(AppRoutes.NOTIFICATION_SETTTING_SCREEN, NotificationSettingScreen()),
+      _createRoute(
+          AppRoutes.NOTIFICATION_SETTTING_SCREEN, NotificationSettingScreen()),
       _createRoute(AppRoutes.SETTING_SCREEN, SettingsScreen()),
       _createRoute(AppRoutes.TESTING_SCREEN, TestingScreen()),
       _createRoute(AppRoutes.PRIVACY_POLICY_SCREEN, PrivacyPolicyScreen()),
       _createRoute(AppRoutes.updateImagesScreen, UpdateImagesScreen()),
-      _createRoute(AppRoutes.updatePersonalDetail, UpdatePersonalDetailScreen()),
+      _createRoute(
+          AppRoutes.updatePersonalDetail, UpdatePersonalDetailScreen()),
 
-      _createRoute(AppRoutes.CHAT_DETAIL_SCREEN, ChatDetailScreen()),
+      //_createRoute(AppRoutes.CHAT_DETAIL_SCREEN, ChatDetailScreen()),
+      GoRoute(
+        name: AppRoutes.CHAT_DETAIL_SCREEN, // 👈 add this
+        path: '/chat_detail_screen', // 👈 keep path with slash
+        builder: (context, state) {
+          final userInfo = state.extra as UserInfoModel;
+          return ChatDetailScreen(userInfo: userInfo);
+        },
+      ),
+
       GoRoute(
         path: AppRoutes.USER_DETAIL_SCREEN,
         builder: (context, state) {
           final extra = state.extra as Map<String, dynamic>;
           final userId = extra['userId'] as String;
           final origin = extra['origin'] as String;
-          return UserDetailScreen(userId: userId, origin: origin,);
+          return UserDetailScreen(
+            userId: userId,
+            origin: origin,
+          );
         },
       ),
 

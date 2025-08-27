@@ -64,18 +64,8 @@ class ProfileScreen extends StatelessWidget {
                         borderRadius: BorderRadius.circular(4),
                         color: AppColors.white,
                       ),
-                      child: Row(
-                        children: [
-                          SvgPicture.asset(
-                            AppSvg.basic,
-                            fit: BoxFit.scaleDown,
-                            width: width * .037,
-                            height: width * .06,
-                          ),
-                          SizedBox(width: width * .01),
-                          MySFText(text: user.data?.planName?.toString() ?? ''),
-                        ],
-                      ),
+                      child: MembershipUtils.getMembershipIcon(
+                          user.data?.planName?.toString() ?? ''),
                     ),
                   ),
                 ],

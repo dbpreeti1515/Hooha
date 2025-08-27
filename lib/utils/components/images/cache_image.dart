@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_images.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -47,14 +48,14 @@ class CacheImage extends StatelessWidget {
                 filterQuality: FilterQuality.high,
                 progressIndicatorBuilder: progressIndicatorBuilder ??
                     (context, url, progress) => Shimmer.fromColors(
-                          baseColor: Colors.grey[300]!,
-                          highlightColor: Colors.grey[400]!,
+                          baseColor: AppColors.chatBlueGrey,
+                          highlightColor: AppColors.chatBlueGrey,
                           child: Container(
                             width: width,
                             height: height,
                             decoration: BoxDecoration(
-                              color: Colors.white,
-                              // borderRadius: BorderRadius.circular(100),
+                              color: AppColors.chatBlueGrey,
+                              borderRadius: BorderRadius.circular(100),
                             ),
                           ),
                         ),
