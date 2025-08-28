@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-
 import 'package:go_router/go_router.dart';
-import 'package:hooha/models/profile_model.dart';
 import 'package:hooha/modules/auth/view/screen/confirm_email_screen.dart';
 import 'package:hooha/modules/auth/view/screen/create_password_screen.dart';
 import 'package:hooha/modules/auth/view/screen/password_changed_screen.dart';
@@ -24,10 +22,8 @@ import 'package:hooha/modules/registrations/view/screen/subscription_screen.dart
 import 'package:hooha/modules/profile/view/screens/update_gender_screen.dart';
 import 'package:hooha/modules/registrations/view/screen/upload_photos_screen.dart';
 import 'package:hooha/modules/testing_screen.dart';
-
 import '../modules/auth/view/screen/forget_password_screen.dart';
 import '../modules/chat/models/matched_user_model.dart';
-import '../modules/home/model/dummy_user.dart';
 import '../modules/notification/view/notification_screen.dart';
 import '../modules/profile/view/screens/notification_setting_screen.dart';
 import '../modules/profile/view/screens/profile_settings_screen.dart';
@@ -37,7 +33,7 @@ import '../modules/profile/view/screens/update_hobbies_screen.dart';
 import '../modules/registrations/view/screen/dob_screen.dart';
 import '../modules/registrations/view/screen/looking_for_partner.dart';
 import '../modules/static/onboarding/view/screen/onboarding.dart';
-import '../modules/static/onboarding/view/screen/splash_screen.dart';
+import '../modules/static/splash/view/screen/splash_screen.dart';
 part 'app_routes.dart';
 
 class AppGoRouter {

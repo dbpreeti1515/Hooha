@@ -3,6 +3,9 @@ import 'package:get/get.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
 import 'package:hooha/utils/constants/app_images.dart';
 import 'package:swipe_cards/swipe_cards.dart';
+import 'package:zego_uikit_prebuilt_call/zego_uikit_prebuilt_call.dart';
+import 'package:zego_uikit_signaling_plugin/zego_uikit_signaling_plugin.dart';
+import '../../../kits/constants/zego_constant.dart';
 import '../../../models/profile_model.dart';
 import '../model/dummy_user.dart';
 import '../repo/home_repo.dart';
@@ -32,8 +35,35 @@ class HomeController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    // initializeSwipeItems();
     fetchMatchedProfiles();
+    _initZegoCallInvitationService();
+  }
+
+  ///  Initialize Zego Call Invitation Service
+  void _initZegoCallInvitationService() {
+    var currentUser = currentUserController.userModel.value?.data;
+
+    ZegoUIKitPrebuiltCallInvitationService().init(
+      appID: ZegoConfig.appId,
+      appSign: ZegoConfig.appSign,
+      userID: currentUser?.userId ?? '',
+      userName: currentUser?.name ?? '',
+      plugins: [ZegoUIKitSignalingPlugin()],
+      requireConfig: (ZegoCallInvitationData data) {
+        final isVideo = data.type == ZegoCallInvitationType.videoCall;
+        final isGroup = data.invitees.length > 1;
+
+        if (isGroup) {
+          return isVideo
+              ? ZegoUIKitPrebuiltCallConfig.groupVideoCall()
+              : ZegoUIKitPrebuiltCallConfig.groupVoiceCall();
+        } else {
+          return isVideo
+              ? ZegoUIKitPrebuiltCallConfig.oneOnOneVideoCall()
+              : ZegoUIKitPrebuiltCallConfig.oneOnOneVoiceCall();
+        }
+      },
+    );
   }
 
   // -- FOR Image swiping logic
@@ -166,7 +196,6 @@ class HomeController extends GetxController {
       await homeRepo.likeApiCall(body);
 
       // await fetchMatchedProfiles();
-
     } catch (e) {
       print("Error liking user: $e");
     }
@@ -177,7 +206,7 @@ class HomeController extends GetxController {
     try {
       final body = {'dislikedUserId': userId};
       await homeRepo.dislikeApiCall(body);
-      
+
       // await fetchMatchedProfiles();
     } catch (e) {
       print("Error liking user: $e");
