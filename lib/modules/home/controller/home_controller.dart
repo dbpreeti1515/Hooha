@@ -1,8 +1,13 @@
+import 'dart:collection';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
 import 'package:hooha/utils/constants/app_images.dart';
 import 'package:swipe_cards/swipe_cards.dart';
+import 'package:zego_uikit_prebuilt_call/zego_uikit_prebuilt_call.dart';
+import 'package:zego_uikit_signaling_plugin/zego_uikit_signaling_plugin.dart';
+import '../../../kits/constants/zego_constant.dart';
 import '../../../models/profile_model.dart';
 import '../model/dummy_user.dart';
 import '../repo/home_repo.dart';
@@ -19,6 +24,11 @@ class HomeController extends GetxController {
   var isUserFetched = false.obs;
   var isFilterApplied = false.obs;
   final RxBool showingHearts = false.obs;
+  final RxList<String>? filterGenderList = <String>[].obs;
+  final RxInt? filterMaxFrom = RxInt(0);
+  final RxInt? filterMinTo = RxInt(0);
+  final RxBool isApplyFilter = false.obs;
+
   final RxBool isStackFinished = false.obs;
   RxBool isLoading = true.obs;
 
@@ -32,8 +42,35 @@ class HomeController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    // initializeSwipeItems();
     fetchMatchedProfiles();
+    _initZegoCallInvitationService();
+  }
+
+  ///  Initialize Zego Call Invitation Service
+  void _initZegoCallInvitationService() {
+    var currentUser = currentUserController.userModel.value?.data;
+
+    ZegoUIKitPrebuiltCallInvitationService().init(
+      appID: ZegoConfig.appId,
+      appSign: ZegoConfig.appSign,
+      userID: currentUser?.userId ?? '',
+      userName: currentUser?.name ?? '',
+      plugins: [ZegoUIKitSignalingPlugin()],
+      requireConfig: (ZegoCallInvitationData data) {
+        final isVideo = data.type == ZegoCallInvitationType.videoCall;
+        final isGroup = data.invitees.length > 1;
+
+        if (isGroup) {
+          return isVideo
+              ? ZegoUIKitPrebuiltCallConfig.groupVideoCall()
+              : ZegoUIKitPrebuiltCallConfig.groupVoiceCall();
+        } else {
+          return isVideo
+              ? ZegoUIKitPrebuiltCallConfig.oneOnOneVideoCall()
+              : ZegoUIKitPrebuiltCallConfig.oneOnOneVoiceCall();
+        }
+      },
+    );
   }
 
   // -- FOR Image swiping logic
@@ -86,26 +123,50 @@ class HomeController extends GetxController {
   Future<void> fetchMatchedProfiles() async {
     try {
       isLoading.value = true;
-      var user = currentUserController.userModel.value;
+      Map<String, dynamic> queryParameters = {};
 
-      // User's own birth year
-      int currentYear = DateTime.now().year;
+      if (isApplyFilter.value) {
+        // Assign default or filtered values to queryParameters here if needed
+        int currentYear = DateTime.now().year;
 
-      // Convert partner's age preference (18–30) to years
-      int? minAge = user?.data?.partnerPreferences?.ageRange?.min;
-      int? maxAge = user?.data?.partnerPreferences?.ageRange?.max;
+        int? fromYear = filterMaxFrom?.value != null
+            ? currentYear - filterMaxFrom!.value
+            : null;
 
-      int? fromYear = maxAge != null ? currentYear - maxAge : null;
-      int? toYear = minAge != null ? currentYear - minAge : null;
+        int? toYear = filterMinTo?.value != null
+            ? currentYear - filterMinTo!.value
+            : null;
+        queryParameters = {
+          'gender': filterGenderList?.value,
+          'fromYear': fromYear?.toString(),
+          'toYear': toYear?.toString(),
+        };
+      } else {
+        isApplyFilter.value = false;
+        int? fromYear;
+        int? toYear;
 
-      print(
-          "fromYear: $fromYear, toYear: $toYear --- DOB : ${user?.data?.dob}");
+        var user = currentUserController.userModel.value;
 
-      final queryParameters = {
-        'gender': user?.data?.partnerPreferences?.gender,
-        'fromYear': fromYear?.toString(),
-        'toYear': toYear?.toString(),
-      };
+        // User's own birth year
+        int currentYear = DateTime.now().year;
+
+        // Convert partner's age preference (18–30) to years
+        int? minAge = user?.data?.partnerPreferences?.ageRange?.min;
+        int? maxAge = user?.data?.partnerPreferences?.ageRange?.max;
+
+        fromYear = maxAge != null ? currentYear - maxAge : null;
+        toYear = minAge != null ? currentYear - minAge : null;
+
+        print(
+            "fromYear: $fromYear, toYear: $toYear --- DOB : ${user?.data?.dob}");
+
+        queryParameters = {
+          'gender': user?.data?.partnerPreferences?.gender,
+          'fromYear': fromYear?.toString(),
+          'toYear': toYear?.toString(),
+        };
+      }
 
       final response =
           await homeRepo.matchedProfiles(queryParams: queryParameters);
@@ -166,7 +227,6 @@ class HomeController extends GetxController {
       await homeRepo.likeApiCall(body);
 
       // await fetchMatchedProfiles();
-
     } catch (e) {
       print("Error liking user: $e");
     }
@@ -177,7 +237,7 @@ class HomeController extends GetxController {
     try {
       final body = {'dislikedUserId': userId};
       await homeRepo.dislikeApiCall(body);
-      
+
       // await fetchMatchedProfiles();
     } catch (e) {
       print("Error liking user: $e");

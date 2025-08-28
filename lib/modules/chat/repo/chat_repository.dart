@@ -44,7 +44,7 @@ class ChatRepository {
       rethrow;
     }
   }
- 
+
   Future<MapSD> buyGift(MapSD body) async {
     try {
       return await services.sendHttpRequest1(

@@ -13,7 +13,7 @@ import '../../../../utils/constants/app_text.dart';
 import '../../../../utils/customTexts/my_text.dart';
 import '../../../../validator/validator.dart';
 import '../../controller/signin_controller.dart';
-import '../../../../utils/constants/app_sizer.dart';  // Import AppSizer
+import '../../../../utils/constants/app_sizer.dart'; // Import AppSizer
 
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
@@ -24,17 +24,18 @@ class SignUpScreen extends StatefulWidget {
 
 class _SignUpScreenState extends State<SignUpScreen> {
   late VideoPlayerController _controller;
-
+  final SignInController signInController = Get.put(SignInController());
   @override
   void initState() {
     super.initState();
 
-    _controller = VideoPlayerController.asset('assets/video/cosmos.mp4')  // Video path
-      ..initialize().then((_) {
-        setState(() {});
-        _controller.play();
-        _controller.setLooping(true);  // Loop the video
-      });
+    _controller =
+        VideoPlayerController.asset('assets/video/cosmos.mp4') // Video path
+          ..initialize().then((_) {
+            setState(() {});
+            _controller.play();
+            _controller.setLooping(true); // Loop the video
+          });
   }
 
   @override
@@ -65,13 +66,13 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 height: height * 0.25, // Adjust the height for the video
                 child: _controller.value.isInitialized
                     ? FittedBox(
-                  fit: BoxFit.cover,
-                  child: SizedBox(
-                    height: _controller.value.size.height,
-                    width: _controller.value.size.width,
-                    child: VideoPlayer(_controller),
-                  ),
-                )
+                        fit: BoxFit.cover,
+                        child: SizedBox(
+                          height: _controller.value.size.height,
+                          width: _controller.value.size.width,
+                          child: VideoPlayer(_controller),
+                        ),
+                      )
                     : Container(),
               ),
             ),
@@ -84,15 +85,20 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      SizedBox(height: AppSizer.vertical20), // Use AppSizer for spacing
+                      SizedBox(
+                          height:
+                              AppSizer.vertical20), // Use AppSizer for spacing
 
                       // App logo
-                      Image.asset('assets/images/logo.png', width: width * 0.4),  // Update with your provided image path
+                      Image.asset('assets/images/logo.png',
+                          width: width *
+                              0.4), // Update with your provided image path
 
                       SizedBox(height: AppSizer.vertical10),
 
                       MySFText(
-                        fontSize: AppSizer.fontSize20,  // Use AppSizer for font size
+                        fontSize:
+                            AppSizer.fontSize20, // Use AppSizer for font size
                         text: AppText.signUp,
                         color: AppColors.white,
                       ),
@@ -113,7 +119,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               },
                             ),
                             SizedBox(height: AppSizer.vertical15),
-
                             MyTextFiled(
                               controller: signupController.passwordController,
                               hintText: AppText.password,
@@ -128,7 +133,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
                             ),
                             SizedBox(height: AppSizer.vertical15),
                             MyTextFiled(
-                              controller: signupController.confirmPasswordController,
+                              controller:
+                                  signupController.confirmPasswordController,
                               hintText: AppText.confirmPassword,
                               isPassword: true,
                               title: "Confirm Password",
@@ -136,7 +142,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                 signupController.showPasswordField.value = true;
                               },
                               validator: (value) {
-                                return Validator.isConfirmPasswordValid(value: value, password: signupController.passwordController.text);
+                                return Validator.isConfirmPasswordValid(
+                                    value: value,
+                                    password: signupController
+                                        .passwordController.text);
                               },
                             ),
                           ],
@@ -145,7 +154,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       SizedBox(height: AppSizer.vertical20),
                       // Sign In button
                       Obx(
-                            () => CustomElevatedButton(
+                        () => CustomElevatedButton(
                           isLoading: signupController.isLoading.value,
                           text: "Sign up",
                           onPressed: () {
@@ -163,7 +172,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         children: [
                           MySubheadingText(
                             text: AppText.alreadyMember,
-                            fontSize: AppSizer.fontSize14,  // Use AppSizer for font size
+                            fontSize: AppSizer
+                                .fontSize14, // Use AppSizer for font size
                             color: AppColors.white,
                           ),
                           InkWell(
@@ -172,7 +182,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
                             },
                             child: MySFText(
                               text: AppText.signIn,
-                              fontSize: AppSizer.fontSize14,  // Use AppSizer for font size
+                              fontSize: AppSizer
+                                  .fontSize14, // Use AppSizer for font size
                               color: AppColors.pink,
                             ),
                           ),
@@ -181,7 +192,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       SizedBox(height: AppSizer.vertical10),
                       MySFText(
                         text: AppText.continueWith,
-                        fontSize: AppSizer.fontSize13,  // Use AppSizer for font size
+                        fontSize:
+                            AppSizer.fontSize13, // Use AppSizer for font size
                         color: AppColors.white,
                       ),
                       SizedBox(height: AppSizer.vertical5),
@@ -189,9 +201,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          GestureDetector         (
+                          GestureDetector(
                             onTap: () {
                               // Handle Google sign-in
+                              // log("************ Google sign-in clicked");
+                              signInController.googleSignInRequest(context);
                             },
                             child: SvgPicture.asset(
                               'assets/svgs/ic_google.svg', // Google icon path
@@ -203,6 +217,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           GestureDetector(
                             onTap: () {
                               // Handle Apple sign-in
+                              // log("************ Apple sign-in clicked");
+
+                              signInController.appleSignInRequrest(context);
                             },
                             child: SvgPicture.asset(
                               'assets/svgs/ic_apple.svg', // Apple icon path
@@ -212,7 +229,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           ),
                         ],
                       ),
-                      SizedBox(height: height*0.021,)
+                      SizedBox(
+                        height: height * 0.021,
+                      )
                     ],
                   ),
                 ),
@@ -224,7 +243,3 @@ class _SignUpScreenState extends State<SignUpScreen> {
     );
   }
 }
-
-
-
-

@@ -10,6 +10,7 @@ class ChatBubble extends StatelessWidget {
   final String time;
   final String? senderName;
   final String? profileImage;
+  final String? status; 
 
   const ChatBubble({
     required this.message,
@@ -17,6 +18,7 @@ class ChatBubble extends StatelessWidget {
     required this.time,
     this.senderName,
     this.profileImage,
+    this.status,
     super.key,
   });
 
@@ -79,13 +81,13 @@ class ChatBubble extends StatelessWidget {
                             SizedBox(
                                 width: width *
                                     0.01), // Space between time and icon
-                            SvgPicture.asset(
-                              AppSvg.markAll,
-                              width: width * 0.02,
-                              height: width * 0.02,
-                              fit: BoxFit.scaleDown,
-                            ),
-                          ],
+                            if (status == "sent")
+                              Icon(Icons.check, size: 14, color: Colors.grey),
+                            if (status == "delivered")
+                              Icon(Icons.done_all, size: 14, color: Colors.grey),
+                            if (status == "seen")
+                              Icon(Icons.done_all, size: 14, color: Colors.blue),
+                            ],
                         ),
                       ],
                     ),

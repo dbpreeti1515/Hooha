@@ -3,7 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:hooha/modules/dashboard/widgets/dasboard_app_bar.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
-import 'package:hooha/modules/home/controller/home_controller.dart';
+import '../../home/controller/home_controller.dart';
 import '../controllers/bottomNavigationBarController.dart';
 
 class DashboardView extends StatelessWidget {
@@ -23,6 +23,8 @@ class DashboardView extends StatelessWidget {
     final controller = Get.put(NavigationMenuController());
 
     return SafeArea(
+      bottom: false,
+      top: false,
       child: Scaffold(
         appBar: DashboardAppBar(height: height, width: width),
         // body: child,
@@ -32,6 +34,7 @@ class DashboardView extends StatelessWidget {
           onPageChanged: controller.onPageChanged,
           children: controller.pages,
         ),
+
         bottomNavigationBar: BottomAppBar(
           padding: EdgeInsets.only(top: 6),
           height: height * 0.09,

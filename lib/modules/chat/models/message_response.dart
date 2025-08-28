@@ -37,6 +37,7 @@ class MessageModel {
   final String receiver;
   final String message;
   final String sentAt;
+  final String status;
 
   MessageModel({
     required this.messageId,
@@ -45,6 +46,7 @@ class MessageModel {
     required this.receiver,
     required this.message,
     required this.sentAt,
+    required this.status,
   });
 
   factory MessageModel.fromJson(Map<String, dynamic> json) {
@@ -55,6 +57,7 @@ class MessageModel {
       receiver: json['receiver'] ?? '',
       message: json['message'] ?? '',
       sentAt: json['sentAt'] ?? '',
+      status: json['status'] ?? '',
     );
   }
 
@@ -66,6 +69,7 @@ class MessageModel {
       "receiver": receiver,
       "message": message,
       "sentAt": sentAt,
+      "status": status,
     };
   }
 }
