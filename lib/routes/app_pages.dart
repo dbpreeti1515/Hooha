@@ -11,7 +11,6 @@ import 'package:hooha/modules/dashboard/views/dashboard_view.dart';
 import 'package:hooha/modules/home/view/user_detail_screen.dart';
 import 'package:hooha/modules/profile/view/screens/privacy_policy_screen.dart';
 import 'package:hooha/modules/profile/view/screens/setting_screen.dart';
-import 'package:hooha/modules/profile/view/screens/update_dob_screen.dart';
 import 'package:hooha/modules/profile/view/screens/update_images_screen.dart';
 import 'package:hooha/modules/profile/view/screens/update_job_screen.dart';
 import 'package:hooha/modules/profile/view/screens/update_personal_details_screen.dart';
@@ -80,7 +79,7 @@ class AppGoRouter {
       _createRoute(AppRoutes.UPDATE_PROFILE_DETAILS_SCREEN,
           UpdatePersonalDetailScreen()),
       _createRoute(AppRoutes.UPDATE_JOB_SCREEN, UpdateJobScreen()),
-      _createRoute(AppRoutes.UPDATE_DOB_SCREEN, UpdateDobScreen()),
+      // _createRoute(AppRoutes.UPDATE_DOB_SCREEN, UpdateDobScreen()),
       _createRoute(
           AppRoutes.NOTIFICATION_SETTTING_SCREEN, NotificationSettingScreen()),
       _createRoute(AppRoutes.SETTING_SCREEN, SettingsScreen()),

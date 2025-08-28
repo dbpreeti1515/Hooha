@@ -14,7 +14,7 @@ class UpdateImagesController extends GetxController {
       Get.find<CurrentUserController>();
   // --------------------- Variables -----------------------
   RxBool isLoading = false.obs;
-  var images = <File>[].obs;
+  final images = <File>[].obs;
   var updateLoading = false.obs;
 
   var userImageList = Rx<UserModel?>(null);
@@ -90,11 +90,7 @@ class UpdateImagesController extends GetxController {
         images.clear();
         update();
         await currentUserController.getCurrentUser();
-
-        // ✅ Hide loader before navigating
         if (context.mounted) context.loaderOverlay.hide();
-
-        // ✅ Pop only after hiding loader
         if (context.mounted) context.pop();
       } else {
         if (context.mounted) {
@@ -116,7 +112,6 @@ class UpdateImagesController extends GetxController {
 
   Future<void> deleteUserImages(BuildContext context, String imageUrl) async {
     try {
-      // Loader dikhana optional hai
       if (context.mounted) context.loaderOverlay.show();
 
       final body = {
@@ -124,32 +119,23 @@ class UpdateImagesController extends GetxController {
       };
 
       final response = await profileRepo.deleteImages(body);
+      final images = userImageList.value?.data?.images ?? [];
 
       if (response['status'] == true) {
-        // ✅ Local list se remove karo
-        userImageList.value?.data?.images?.remove(imageUrl);
+        final updatedUser = userImageList.value!;
+        updatedUser.data?.images = images;
         userImageList.refresh();
         Fluttertoast.showToast(msg: response['message'] ?? "Image deleted");
-        await currentUserController.getCurrentUser();
       }
+      images.clear();
+      await currentUserController.getCurrentUser();
+      update();
     } catch (e) {
       return print(e.toString());
     } finally {
       context.loaderOverlay.hide();
     }
   }
-
-  var deleteImageslist = <String>[].obs;
-
-  // void deleteImage(String imageUrl) {
-  //   String filename = imageUrl.split('/').last;
-  //   if (!deleteImageslist.contains(filename)) {
-  //     deleteImageslist.add(filename);
-  //     update();
-  //   }
-  //   userImageList.value?.data?.images?.remove(imageUrl);
-  //   print("Deleted images list: $deleteImageslist");
-  // }
 
   void removeImage(int index) {
     images.removeAt(index);

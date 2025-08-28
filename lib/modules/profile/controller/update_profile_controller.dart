@@ -113,7 +113,7 @@ class UpdateProfileController extends GetxController {
 
 // ----------------------------Api Functions ---------------------------
 
-//********Update Bio */
+//********Update Personal Details */
   Future<void> updatePersonalDetail(BuildContext context) async {
     try {
       // show loader
