@@ -1502,7 +1502,7 @@ packages:
     source: hosted
     version: "2.13.10"
   zego_uikit:
-    dependency: "direct overridden"
+    dependency: "direct main"
     description:
       name: zego_uikit
       sha256: bbbfa1edde34cb508d294c3fa394f4442f5b9534b543c5e3c942f62d6b5bf457
@@ -1518,7 +1518,7 @@ packages:
     source: hosted
     version: "4.18.0"
   zego_uikit_signaling_plugin:
-    dependency: "direct overridden"
+    dependency: "direct main"
     description:
       name: zego_uikit_signaling_plugin
       sha256: ed2ab0818086cbe6c88fe610c5069fa5290182bb217cd08043f5d24c18b85796

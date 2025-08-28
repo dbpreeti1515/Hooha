@@ -15,6 +15,7 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
   final bool? automaticallyImplyLeading;
   final Function()? videoTap;
   final Function()? callTap;
+  // final List<Widget>? actions;
 
   const SimpleAppbar({
     super.key,
@@ -28,6 +29,7 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
     this.actionWidget2,
     this.callTap,
     this.profileIcon,
+    // this.actions,
   });
 
   @override
@@ -74,6 +76,7 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
         ],
       ),
       elevation: 1,
+      // actions: actions
       actions: [
         actionWidget1 != null
             ? InkWell(onTap: videoTap, child: actionWidget1)
@@ -84,7 +87,7 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
                 child: InkWell(onTap: callTap, child: actionWidget2),
               )
             : SizedBox.shrink(),
-      ],
+     ],
     );
   }
 

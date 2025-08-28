@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:hooha/kits/call/call_page.dart';
 import 'package:hooha/modules/chat/widgets/chat_bubble.dart';
 import 'package:hooha/modules/chat/widgets/gift_bottomsheet.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
@@ -10,8 +11,8 @@ import 'package:hooha/utils/constants/app_images.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/constants/app_svg.dart';
 import '../../../data/services/chat_services.dart';
+import '../../../kits/controller/call_controller.dart';
 import '../controller/chat_controller.dart';
-import '../controller/chat_detail_controller.dart';
 import '../models/matched_user_model.dart';
 import '../models/message_response.dart';
 
@@ -30,6 +31,9 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
   final TextEditingController messageController = TextEditingController();
   final FocusNode _focusNode = FocusNode();
   final ChatController chatController = Get.put(ChatController());
+
+
+  final CallController callCtrl = Get.put(CallController());
 
   @override
   void initState() {
@@ -94,13 +98,53 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
   Widget build(BuildContext context) {
     var height = MediaQuery.of(context).size.height;
     var width = MediaQuery.of(context).size.width;
+
+
     return Scaffold(
         backgroundColor: AppColors.chatBackground,
         resizeToAvoidBottomInset: true,
         appBar: SimpleAppbar(
           title: widget.userInfo.name ?? '',
-          videoTap: () {},
-          callTap: () {},
+          videoTap: () {
+            callCtrl.callUser(
+              targetUserId: widget.userInfo.id.toString(),
+              isVideo: true,
+            );
+          },
+          callTap: () {
+            callCtrl.callUser(
+              targetUserId: widget.userInfo.id.toString(),
+              isVideo: false,
+            );
+          },
+
+          // videoTap: () {
+          //   Navigator.push(
+          //     context,
+          //     MaterialPageRoute(
+          //       builder: (context) => CallPage(
+          //         callID: "vc_${currentUser?.userId}_${widget.userInfo.id}",
+          //         userID: currentUser?.userId ?? '',
+          //         userName: currentUser?.name ?? '',
+          //         isVideo: true,
+          //       ),
+          //     ),
+          //   );
+          // },
+          // callTap: () {
+          //   Navigator.push(
+          //     context,
+          //     MaterialPageRoute(
+          //       builder: (context) => CallPage(
+          //         callID: "call_${currentUser?.userId}_${widget.userInfo.id}",
+          //         userID: currentUser?.userId ?? '',
+          //         userName: currentUser?.name ?? '',
+          //         isVideo: false,
+          //       ),
+          //     ),
+          //   );
+          // },
+
           leadingIcon: Icon(
             Icons.arrow_back_ios,
             color: Colors.white,

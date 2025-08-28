@@ -101,14 +101,13 @@ class _SplashScreenState extends State<SplashScreen>
           bool isFirstTime = await prefs.getIsFirstTime();
 
           print('---------------isFirstTime---$isFirstTime');
-          print('---------------isLoggedin---${prefs.getIsLoggedIn()}');
 
           if (isFirstTime) {
             context.go(AppRoutes.ONBOARDING_SCREEN);
             await prefs.setIsFirstTimeFalse();
           } else {
             bool isLoggedIn = await prefs.getIsLoggedIn();
-            if (!isLoggedIn) {
+            if (isLoggedIn) {
               context.go(AppRoutes.DASHBOARD_VIEW);
             } else {
               context.go(AppRoutes.SIGNIN_SCREEN);
@@ -134,9 +133,11 @@ class _SplashScreenState extends State<SplashScreen>
     final w = MediaQuery.of(context).size.width;
 
     return Scaffold(
-      body: Obx(
-        () {
-          return Stack(
+      body:
+      // Obx(
+      //   () {
+      //     return
+            Stack(
             children: [
               // Video background
               SizedBox(
@@ -215,9 +216,9 @@ class _SplashScreenState extends State<SplashScreen>
                 ),
               ),
             ],
-          );
-        },
-      ),
-    );
+          ),
+        // },
+      );
+    // );
   }
 }
