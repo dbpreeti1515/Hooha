@@ -43,34 +43,6 @@ class HomeController extends GetxController {
   void onInit() {
     super.onInit();
     fetchMatchedProfiles();
-    _initZegoCallInvitationService();
-  }
-
-  ///  Initialize Zego Call Invitation Service
-  void _initZegoCallInvitationService() {
-    var currentUser = currentUserController.userModel.value?.data;
-
-    ZegoUIKitPrebuiltCallInvitationService().init(
-      appID: ZegoConfig.appId,
-      appSign: ZegoConfig.appSign,
-      userID: currentUser?.userId ?? '',
-      userName: currentUser?.name ?? '',
-      plugins: [ZegoUIKitSignalingPlugin()],
-      requireConfig: (ZegoCallInvitationData data) {
-        final isVideo = data.type == ZegoCallInvitationType.videoCall;
-        final isGroup = data.invitees.length > 1;
-
-        if (isGroup) {
-          return isVideo
-              ? ZegoUIKitPrebuiltCallConfig.groupVideoCall()
-              : ZegoUIKitPrebuiltCallConfig.groupVoiceCall();
-        } else {
-          return isVideo
-              ? ZegoUIKitPrebuiltCallConfig.oneOnOneVideoCall()
-              : ZegoUIKitPrebuiltCallConfig.oneOnOneVoiceCall();
-        }
-      },
-    );
   }
 
   // -- FOR Image swiping logic

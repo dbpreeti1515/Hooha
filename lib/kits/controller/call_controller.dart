@@ -1,28 +1,36 @@
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
 import 'package:zego_uikit_prebuilt_call/zego_uikit_prebuilt_call.dart';
 import 'package:zego_uikit_signaling_plugin/zego_uikit_signaling_plugin.dart';
 
+import '../../main.dart';
 import '../constants/zego_constant.dart';
 
 class CallController extends GetxController {
-
   final CurrentUserController currentUserController = Get.find();
 
   String currentUserId = "";
   String currentUserName = "";
+  RxBool isInitialized = false.obs;
 
   @override
   void onInit() {
     super.onInit();
-    _initZegoCallInvitationService();
+    initZegoCallInvitationService();
   }
 
   /// Initialize Zego Call Invitation Service
-  void _initZegoCallInvitationService() {
-
+  void initZegoCallInvitationService() {
     currentUserId = currentUserController.userModel.value?.data?.userId ?? '';
     currentUserName = currentUserController.userModel.value?.data?.name ?? '';
+
+    if (currentUserId.isEmpty) {
+      print("❌ CALL CONTROLLER Cannot init Zego: userId is empty");
+      return;
+    }
+
+    ZegoUIKitPrebuiltCallInvitationService().setNavigatorKey(navigatorKey);
 
     ZegoUIKitPrebuiltCallInvitationService().init(
       appID: ZegoConfig.appId,
@@ -32,37 +40,39 @@ class CallController extends GetxController {
       plugins: [ZegoUIKitSignalingPlugin()],
       requireConfig: (ZegoCallInvitationData data) {
         final isVideo = data.type == ZegoCallInvitationType.videoCall;
-        final isGroup = data.invitees.length > 1;
+        // final isGroup = data.invitees.length > 1;
 
-        if (isGroup) {
-          return isVideo
-              ? ZegoUIKitPrebuiltCallConfig.groupVideoCall()
-              : ZegoUIKitPrebuiltCallConfig.groupVoiceCall();
-        } else {
-          return isVideo
-              ? ZegoUIKitPrebuiltCallConfig.oneOnOneVideoCall()
-              : ZegoUIKitPrebuiltCallConfig.oneOnOneVoiceCall();
-        }
+        return isVideo
+            ? ZegoUIKitPrebuiltCallConfig.oneOnOneVideoCall()
+            : ZegoUIKitPrebuiltCallConfig.oneOnOneVoiceCall();
       },
     );
+
+    isInitialized.value = true; // ✅ mark init complete
+    print("✅ CALL CONTROLLER Zego Call Invitation Service initialized");
   }
 
-  /// Send a call invitation to another user
   Future<void> callUser({
     required String targetUserId,
     required bool isVideo,
   }) async {
+    if (!isInitialized.value) {
+      print("⏳ Call service not ready yet");
+      Fluttertoast.showToast(msg: "Please wait, initializing call service...");
+      return;
+    } else {
+      print("✅ Call service ready");
+      Fluttertoast.showToast(msg: "!!!!!!!");
+    }
+
     await ZegoUIKitPrebuiltCallInvitationService().send(
-      invitees: [
-        ZegoCallUser(
-          targetUserId,
-          'User_$targetUserId',
-        ),
-      ],
+      invitees: [ZegoCallUser(targetUserId, 'User_$targetUserId')],
       isVideoCall: isVideo,
       callID: "call_${currentUserId}_$targetUserId",
       notificationTitle: isVideo ? "Video Call" : "Voice Call",
       notificationMessage: "$currentUserName is calling you",
     );
+
+    Fluttertoast.showToast(msg: "Call sent successfully");
   }
 }

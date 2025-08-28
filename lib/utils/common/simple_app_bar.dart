@@ -7,7 +7,6 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
   final Widget? leadingIcon;
   final Widget? profileIcon;
-
   final Widget? actionWidget1;
   final Widget? actionWidget2;
   final double? leadingWidth;
