@@ -109,7 +109,11 @@ class UpdateImagesScreen extends StatelessWidget {
                               top: 2,
                               right: 1,
                               child: GestureDetector(
-                                onTap: () => controller.deleteImage(url),
+                                onTap: () {
+                                  controller.deleteUserImages(context, url);
+                                  print(
+                                      '*************************************$url');
+                                },
                                 child: closeBtn(width),
                               ),
                             ),

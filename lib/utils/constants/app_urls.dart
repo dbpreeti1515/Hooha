@@ -40,7 +40,6 @@ class AppUrls {
   static Uri getAllGift = setUrls("/api/gift/all-gifts");
   static Uri buyGift = setUrls("/api/gift/purchase-gift");
 
-
   // horoscope screen
   static Uri getHoroScopes = setUrls("/api/horoscope");
 
@@ -53,6 +52,7 @@ class AppUrls {
   static Uri updateHobbies = setUrls("/api/profile/update-hobbies");
   static Uri updatePreferences = setUrls("/api/profile/update-preferences");
   static Uri updateProfileImages = setUrls("/api/profile/update-images");
+  static Uri deleteImages = setUrls("/api/profile/delete-image");
 
   static Uri logout = setUrls("/api/profile/logout");
 
