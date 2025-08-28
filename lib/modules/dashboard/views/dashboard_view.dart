@@ -23,15 +23,18 @@ class DashboardView extends StatelessWidget {
     final controller = Get.put(NavigationMenuController());
 
     return SafeArea(
+      bottom: false,
+      top: false,
       child: Scaffold(
-        appBar: DashboardAppBar(height: height, width: width ),
+        appBar: DashboardAppBar(height: height, width: width),
         // body: child,
-        body :PageView(
+        body: PageView(
           physics: const NeverScrollableScrollPhysics(),
           controller: controller.pageController,
           onPageChanged: controller.onPageChanged,
           children: controller.pages,
         ),
+
         bottomNavigationBar: BottomAppBar(
           padding: EdgeInsets.only(top: 6),
           height: height * 0.09,

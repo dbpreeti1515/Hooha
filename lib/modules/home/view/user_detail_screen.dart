@@ -30,9 +30,10 @@ class UserDetailScreen extends StatelessWidget {
     var height = MediaQuery.sizeOf(context).height;
     var width = MediaQuery.sizeOf(context).width;
 
-    return SafeArea(
-      child: Scaffold(
-        body: Obx(() {
+    return Scaffold(
+      // backgroundColor: AppColors.background,
+      body: SafeArea(
+        child: Obx(() {
           if (userDetailController.isLoading.value) {
             return const Center(
               child: CircularProgressIndicator(),
@@ -50,7 +51,6 @@ class UserDetailScreen extends StatelessWidget {
             child: Stack(
               alignment: Alignment.topCenter,
               children: [
-                // Image Section
                 SizedBox(
                   width: width,
                   height: height * 0.7,
@@ -77,7 +77,6 @@ class UserDetailScreen extends StatelessWidget {
                     },
                   ),
                 ),
-
                 SingleChildScrollView(
                   child: Column(
                     children: [

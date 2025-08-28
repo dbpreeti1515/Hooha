@@ -6,6 +6,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 import '../../../data/datasources/local/user_prefrence.dart';
 import '../../../routes/app_pages.dart';
@@ -82,6 +83,85 @@ class SignInController extends GetxController {
     }
   }
 
+  Future<void> appleSignInRequrest(BuildContext context) async {
+    try {
+       final credential = await SignInWithApple.getAppleIDCredential(
+                scopes: [
+                  AppleIDAuthorizationScopes.email,
+                  AppleIDAuthorizationScopes.fullName,
+                ],
+              );
+       log("********** apple credential: ${credential}");
+       log("********** apple userIdentifier: ${credential.userIdentifier}");
+       log("********** apple email: ${credential.email}");  
+        log("********** apple givenName: ${credential.givenName}"); 
+        log("********** apple familyName: ${credential.familyName}"); 
+        log("********** apple authorizationCode: ${credential.authorizationCode}"); 
+        log("********** apple identityToken: ${credential.identityToken}"); 
+        log("********** apple state: ${credential.state}"); 
+        // log("********** apple realUserStatus: ${credential.realUserStatus}"); 
+
+         // final String token = await FirebaseMessaging.instance.getToken() ?? '';
+         // log("********** device token  is: ${token}");     
+         // log("---------------------------------------------"); 
+         // final firebase_auth.OAuthCredential oauthCredential = firebase_auth.OAuthProvider("apple.com").credential(
+         //   idToken: credential.identityToken,
+         //   accessToken: credential.authorizationCode,
+         // );
+         // final firebase_auth.UserCredential userCredential = await firebase_auth.FirebaseAuth.instance.signInWithCredential(oauthCredential);
+         // final firebase_auth.User? user = userCredential.user;   
+         // log("********** firebase user displayName: ${user?.displayName}"); 
+         // log("********** firebase user email: ${user?.email}"); 
+         // log("********** firebase user uid: ${user?.uid}"); 
+         // log("---------------------------------------------");     
+         // Use the credential to sign in to your backend
+         // with your backend and get user details    
+         // final firebase_auth.User? currentUser = firebase_auth.FirebaseAuth.instance.currentUser;
+         // log("********** currentUser displayName: ${currentUser?.displayName}"); 
+         // log("********** currentUser email: ${currentUser?.email}"); 
+         // log("********** currentUser uid: ${currentUser?.uid}"); 
+         // log("---------------------------------------------");  
+         try {         
+        final body = <String, String>{
+            "firstName": credential.givenName ?? 'Apple User',
+            "lastName": credential.familyName ?? '',
+            "email": credential.email ?? '',
+            "socialId": credential.userIdentifier ?? '',
+            "socialType": "apple",
+        };
+
+        final response = await authRepo.socialLogin(body);
+        // print("***********    $response");
+        if (response['status'] == true) {
+          print("***********     response ${response}");  
+          // setUser(newUser: User.fromJson(response['data'])); //  Set User Data 
+          await prefs.setToken(response['data']['token']); // Save Token  
+          await prefs.setUserId(response['data']['id']); //  Store User ID
+          await prefs.setIsLoggedIn(true);  
+          final bool hasHobbies = response['data']['hasHobbies'] ?? false;
+          if (context.mounted) {
+            if (hasHobbies) {
+              context.pushReplacement(AppRoutes.DASHBOARD_VIEW);
+            } else {
+              context.pushReplacement(AppRoutes.DOB_SCREEN);
+            }
+            clearControllers();
+          }
+        }
+         } catch (error, stackTrace) {
+          if (context.mounted) {
+            log(".....error: ${error.toString()}");
+            Fluttertoast.showToast(msg: error.toString());
+          }
+          ErrorHandler().onErrorHandler(error, stackTrace);
+      }
+
+    } catch (e) {
+      log("********** Apple Sign-In Error: $e");
+    }
+ 
+  }
+
   // Updated googleSignInRequest method
   Future<void> googleSignInRequest(BuildContext context) async {
     try {
@@ -107,13 +187,13 @@ class SignInController extends GetxController {
       if (googleAuth.idToken == null) {
         return null; // ID Token is required for Firebase authentication
       }
-      final String token = await FirebaseMessaging.instance.getToken() ?? '';
+      // final String token = await FirebaseMessaging.instance.getToken() ?? '';
       log("---------------------------------------------");
       log("********** googleAuth.name is: ${googleUser!.displayName}");
       log("********** googleAuth.email is: ${googleUser.email}");
       log("********** googleAuth.id is: ${googleUser.id}");
       log("---------------------------------------------");
-      log("********** device token  is: ${token}");
+      //log("********** device token  is: ${token}");
       log("---------------------------------------------");
 
       try {
@@ -123,7 +203,7 @@ class SignInController extends GetxController {
           "email": googleUser.email,
           "socialId": googleUser.id,
           "socialType": "google",
-          "deviceToken": token,
+          "deviceToken": "1234567890",
         };
 
         final response = await authRepo.socialLogin(body);

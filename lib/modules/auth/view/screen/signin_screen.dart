@@ -386,6 +386,8 @@ class _SignInScreenState extends State<SignInScreen> {
                           GestureDetector(
                             onTap: () {
                               // Handle Apple sign-in
+                              log("************ Apple sign-in clicked");
+                              signInController.appleSignInRequrest(context);
                             },
                             child: SvgPicture.asset(
                               'assets/svgs/ic_apple.svg', // Apple icon path

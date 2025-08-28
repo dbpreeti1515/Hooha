@@ -35,32 +35,35 @@ class NotificationScreen extends StatelessWidget {
           text: 'Notifications',
           fontSize: width * 0.025,
           color: AppColors.white,
-          fontWeight: FontWeight.w500,
+          fontWeight: FontWeight.w600,
         ),
         centerTitle: true,
-        toolbarHeight: height * 0.1,
+        // toolbarHeight: height * 0.1,
       ),
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16.0),
-        child: Obx(() {
-          final list = controller.notificationList;
-
-          if (list.isEmpty) {
-            return Center(child: MySFText(text: "No notifications available."));
-          }
-          return ListView.separated(
-            itemCount: list.length,
-            separatorBuilder: (_, __) => const SizedBox(height: 12),
-            itemBuilder: (context, index) {
-              final item = list[index];
-              return NotificationItem(
-                title: item.title ?? 'No Title',
-                message: item.message ?? 'No Message',
-                time: item.createdAt ?? '',
-              );
-            },
-          );
-        }),
+      body: SafeArea(
+        bottom: true,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+          child: Obx(() {
+            final list = controller.notificationList;
+            if (list.isEmpty) {
+              return Center(
+                  child: MySFText(text: "No notifications available."));
+            }
+            return ListView.builder(
+              itemCount: list.length,
+              //  physics: BouncingScrollPhysics(),
+              itemBuilder: (context, index) {
+                final item = list[index];
+                return NotificationItem(
+                  title: item.title ?? 'No Title',
+                  message: item.message ?? 'No Message',
+                  time: item.createdAt ?? '',
+                );
+              },
+            );
+          }),
+        ),
       ),
     );
   }
@@ -83,61 +86,46 @@ class NotificationItem extends StatelessWidget {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
 
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: width * 0.04),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.end,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Container(
-                height: height * 0.06,
-                width: height * 0.06,
-                padding: EdgeInsets.all(width * 0.02),
-                decoration: BoxDecoration(
-                  // color: AppColors.white,
-                  borderRadius: BorderRadius.circular(50),
-                  border: Border.all(color: AppColors.border, width: 1),
-                ),
-                child: SvgPicture.asset(
-                  AppImages.notificationIcon,
-                  height: height * 0.05,
-                  width: height * 0.05,
-                  fit: BoxFit.scaleDown,
-                ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Container(
+              height: height * 0.06,
+              width: height * 0.06,
+              padding: EdgeInsets.all(width * 0.02),
+              decoration: BoxDecoration(
+                // color: AppColors.white,
+                borderRadius: BorderRadius.circular(50),
+                border: Border.all(color: AppColors.border, width: 1),
               ),
-              SizedBox(width: width * 0.03),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    MySFText(
-                      text: title,
-                      fontSize: width * 0.038,
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.white,
-                    ),
-                    SizedBox(height: height * 0.005),
-                    MySFText(
-                      text: message,
-                      fontSize: width * 0.035,
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.white,
-                    ),
-                  ],
-                ),
+              child: SvgPicture.asset(
+                AppImages.notificationIcon,
+                height: height * 0.05,
+                width: height * 0.05,
+                fit: BoxFit.scaleDown,
               ),
-            ],
-          ),
-          MySFText(
-            text: TFormatter.getFormattedTime(time),
-            fontSize: width * 0.030,
-            color: Colors.grey.shade600,
-          ),
-        ],
-      ),
+            ),
+            SizedBox(width: width * 0.03),
+            Expanded(
+              child: MySFText(
+                text: message,
+                fontSize: width * 0.035,
+                fontWeight: FontWeight.w500,
+                color: AppColors.white,
+              ),
+            ),
+          ],
+        ),
+        MySFText(
+          text: TFormatter.getFormattedTime(time),
+          fontSize: width * 0.030,
+          color: Colors.grey.shade600,
+        ),
+      ],
     );
   }
 }
