@@ -25,7 +25,8 @@ class DashboardAppBar extends StatelessWidget implements PreferredSizeWidget {
       final index = controller.selectedIndex.value;
 
       /// Hide AppBar completely for Chat Screen (index == 3)
-      if (index == 3) return const PreferredSize(preferredSize: Size.zero, child: SizedBox());
+      if (index == 3)
+        return const PreferredSize(preferredSize: Size.zero, child: SizedBox());
 
       return AppBar(
         backgroundColor: const Color(0xFF0B022C),
@@ -39,8 +40,7 @@ class DashboardAppBar extends StatelessWidget implements PreferredSizeWidget {
               height: height * 0.03,
             ),
             SizedBox(width: width * 0.02),
-            if (index != 4)
-              SvgPicture.asset(AppImages.basicPlanIcon),
+            if (index != 4) SvgPicture.asset(AppImages.basicPlanIcon),
           ],
         ),
         actions: [
@@ -77,8 +77,7 @@ class DashboardAppBar extends StatelessWidget implements PreferredSizeWidget {
                   ),
                 ),
 
-              if (index == 4)
-                SizedBox(width: width * 0.025),
+              if (index == 4) SizedBox(width: width * 0.025),
 
               /// Membership Icon (Only Profile screen)
               if (index == 4)
@@ -108,8 +107,7 @@ class DashboardAppBar extends StatelessWidget implements PreferredSizeWidget {
                   ),
                 ),
 
-              if (index == 4)
-                SizedBox(width: width * 0.03),
+              if (index == 4) SizedBox(width: width * 0.03),
             ],
           ),
         ],
@@ -120,4 +118,3 @@ class DashboardAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Size get preferredSize => Size.fromHeight(height * 0.1);
 }
-

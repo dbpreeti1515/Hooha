@@ -1,4 +1,7 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:hooha/modules/chat/widgets/chat_bubble.dart';
@@ -30,6 +33,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
   final TextEditingController messageController = TextEditingController();
   final FocusNode _focusNode = FocusNode();
   final ChatController chatController = Get.put(ChatController());
+  TextInputType _keyboardLockMode = TextInputType.text;
 
   @override
   void initState() {
@@ -56,6 +60,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
       var receiver = msg['receiverId'] ?? '';
       var message = msg['message'] ?? '';
       var sentAt = msg['sentAt'] ?? '';
+      var status = msg['status'] ?? '';
       var messageModel = MessageModel(
         messageId: messageId,
         roomId: roomId,
@@ -63,8 +68,25 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
         receiver: receiver,
         message: message,
         sentAt: sentAt,
+        status: status,
       );
+      // update message in list
+      // int index = chatController.messageResponse
+      //     .indexWhere((m) => m.messageId == messageId);
+      // if (index != -1) {
+      //   final oldMessage = chatController.messageResponse[index];
+      //   chatController.messageResponse[index] = MessageModel(
+      //     messageId: oldMessage.messageId,
+      //     roomId: oldMessage.roomId,
+      //     sender: oldMessage.sender,
+      //     receiver: oldMessage.receiver,
+      //     message: oldMessage.message,
+      //     sentAt: oldMessage.sentAt,
+      //     status: status,
+      //   );
       chatController.messageResponse.add(messageModel);
+      chatController.messageResponse.refresh(); // trigger UI update
+      // }
 
       scrollToBottom();
       // UI ko update karo (Provider, GetX, Riverpod, etc)
@@ -119,170 +141,194 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
             ),
           ),
         ),
-        body: Obx(
-          () {
-            if (chatController.isLoading.value) {
-              return const Center(
-                child: CircularProgressIndicator(),
-              );
-            }
-            return Stack(
-              children: [
-                ListView.builder(
-                    controller: chatController.scrollController,
-                    itemCount: chatController.messageResponse.length ?? 0,
-                    padding: EdgeInsets.only(
-                        top: height * 0.01, bottom: height * 0.12),
-                    itemBuilder: (context, index) {
-                      var message = chatController.messageResponse[index];
-                      var currentId =
-                          currentUserController.userModel.value?.data?.userId ??
-                              '';
-                      bool isSender = message.sender == currentId;
-                      // Parse message date
-                      DateTime messageDate =
-                          DateTime.tryParse(message.sentAt) ?? DateTime.now();
+        body: SafeArea(
+          bottom: true,
+          child: Obx(
+            () {
+              if (chatController.isLoading.value) {
+                return const Center(
+                  child: CircularProgressIndicator(),
+                );
+              }
+              return Stack(
+                children: [
+                  ListView.builder(
+                      controller: chatController.scrollController,
+                      itemCount: chatController.messageResponse.length ?? 0,
+                      padding: EdgeInsets.only(
+                          top: height * 0.01, bottom: height * 0.12),
+                      itemBuilder: (context, index) {
+                        var message = chatController.messageResponse[index];
+                        var currentId = currentUserController
+                                .userModel.value?.data?.userId ??
+                            '';
+                        bool isSender = message.sender == currentId;
+                        // Parse message date
+                        DateTime messageDate =
+                            DateTime.tryParse(message.sentAt) ?? DateTime.now();
 
-                      // Check if need to show date divider
-                      bool showDateDivider = false;
-                      if (index == 0) {
-                        showDateDivider = true;
-                      } else {
-                        var prevMessage =
-                            chatController.messageResponse[index - 1];
-                        DateTime prevDate =
-                            DateTime.tryParse(prevMessage.sentAt) ??
-                                DateTime.now();
-                        if (messageDate.day != prevDate.day ||
-                            messageDate.month != prevDate.month ||
-                            messageDate.year != prevDate.year) {
+                        // Check if need to show date divider
+                        bool showDateDivider = false;
+                        if (index == 0) {
                           showDateDivider = true;
+                        } else {
+                          var prevMessage =
+                              chatController.messageResponse[index - 1];
+                          DateTime prevDate =
+                              DateTime.tryParse(prevMessage.sentAt) ??
+                                  DateTime.now();
+                          if (messageDate.day != prevDate.day ||
+                              messageDate.month != prevDate.month ||
+                              messageDate.year != prevDate.year) {
+                            showDateDivider = true;
+                          }
                         }
-                      }
 
-                      return Column(
-                        children: [
-                          if (showDateDivider)
-                            Padding(
-                              padding:
-                                  EdgeInsets.symmetric(vertical: height * 0.01),
-                              child: Container(
+                        return Column(
+                          children: [
+                            if (showDateDivider)
+                              Padding(
                                 padding: EdgeInsets.symmetric(
-                                    horizontal: 12, vertical: 6),
-                                decoration: BoxDecoration(
-                                  color: Colors.grey.shade300,
-                                  borderRadius: BorderRadius.circular(20),
-                                ),
-                                child: Text(
-                                  _formatDateDivider(messageDate),
-                                  style: TextStyle(
-                                      color: Colors.black87, fontSize: 12),
+                                    vertical: height * 0.01),
+                                child: Container(
+                                  padding: EdgeInsets.symmetric(
+                                      horizontal: 12, vertical: 6),
+                                  decoration: BoxDecoration(
+                                    color: Colors.grey.shade300,
+                                    borderRadius: BorderRadius.circular(20),
+                                  ),
+                                  child: Text(
+                                    _formatDateDivider(messageDate),
+                                    style: TextStyle(
+                                        color: Colors.black87, fontSize: 12),
+                                  ),
                                 ),
                               ),
+                            ChatBubble(
+                              message: message.message,
+                              isSender: isSender,
+                              time: formatChatTime(
+                                  DateTime.parse(message.sentAt)),
+                              status: message.status,
                             ),
-                          ChatBubble(
-                            message: message.message,
-                            isSender: isSender,
-                            time:
-                                formatChatTime(DateTime.parse(message.sentAt)),
+                          ],
+                        );
+                      }),
+                  Align(
+                    alignment: Alignment.bottomCenter,
+                    child: ClipRRect(
+                      //borderRadius: BorderRadius.circular(40),
+                      child: BackdropFilter(
+                        filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
+                        child: Container(
+                          height: width * .20,
+                          decoration: BoxDecoration(
+                            color:
+                                Colors.white.withOpacity(0.2), // glass effect
                           ),
-                        ],
-                      );
-                    }),
-                Align(
-                  alignment: Alignment.bottomCenter,
-                  child: Container(
-                    height: _focusNode.hasFocus ? width * .2 : width * .25,
-                    decoration: BoxDecoration(
-                      color: AppColors.whiteBlur.withAlpha((.3 * 255).round()),
-                      borderRadius: BorderRadius.only(
-                        topLeft: Radius.circular(width * 0.03),
-                        topRight: Radius.circular(width * 0.03),
-                      ),
-                    ),
-                    padding: EdgeInsets.symmetric(
-                      horizontal: width * 0.04,
-                      vertical: height * 0.01,
-                    ),
-                    child: Column(
-                      children: [
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Container(
-                                padding: EdgeInsets.symmetric(
-                                    horizontal: width * 0.04),
-                                decoration: BoxDecoration(
-                                  color: AppColors.white,
-                                  borderRadius:
-                                      BorderRadius.circular(width * 0.09),
-                                  border: Border.all(
-                                    width: width * .0002,
-                                    color: AppColors.secondary,
+                          padding: EdgeInsets.symmetric(
+                            horizontal: width * 0.04,
+                            vertical: height * 0.011,
+                          ),
+                          child: Column(
+                            children: [
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: Container(
+                                      padding: EdgeInsets.symmetric(
+                                          horizontal: width * 0.04),
+                                      decoration: BoxDecoration(
+                                        color: AppColors.white,
+                                        borderRadius:
+                                            BorderRadius.circular(width * 0.09),
+                                        border: Border.all(
+                                          width: width * .0002,
+                                          color: AppColors.secondary,
+                                        ),
+                                      ),
+                                      child: TextField(
+                                        controller:
+                                            messageController, // 👈 added
+                                        focusNode:
+                                            _focusNode, // 👈 attach focus node
+                                        // textInputAction:
+                                        // TextInputAction.newline,
+                                        style: TextStyle(
+                                          fontSize: width * 0.035,
+                                          color: AppColors.secondary,
+                                        ),
+                                        decoration: InputDecoration(
+                                          hintText: 'Start typing...',
+                                          border: InputBorder.none,
+                                          // prefixIcon: GestureDetector(
+                                          //   child: Icon(
+                                          //       Icons.emoji_emotions_outlined,
+                                          //       color: Colors.grey),
+                                          //   onTap: () {
+                                          //     print("Emoji icon tapped");
+                                          //   _keyboardLockMode = TextInputType.emoji;
+                                          //   },
+                                          // ),
+                                          // prefixIconConstraints: BoxConstraints(
+                                          //   minHeight: width * 0.035,
+                                          //   minWidth: width * 0.035,
+                                          // ),
+                                          suffixIcon: GestureDetector(
+                                            onTap: () {
+                                              final text =
+                                                  messageController.text.trim();
+                                              if (text.isNotEmpty) {
+                                                chatService.sendMessage(text);
+                                                messageController
+                                                    .clear(); // 👈 clear after sending
+                                              }
+                                            },
+                                            child: SvgPicture.asset(
+                                              AppSvg.sendMessageIcon,
+                                              fit: BoxFit.scaleDown,
+                                            ),
+                                          ),
+                                          suffixIconConstraints: BoxConstraints(
+                                            minHeight: width * 0.035,
+                                            minWidth: width * 0.035,
+                                          ),
+                                          hintStyle: TextStyle(
+                                            color: AppColors.secondary,
+                                            fontSize: width * 0.035,
+                                          ),
+                                        ),
+                                        cursorColor: AppColors.darkgrey,
+                                      ),
+                                    ),
                                   ),
-                                ),
-                                child: TextField(
-                                  controller: messageController, // 👈 added
-                                  focusNode: _focusNode, // 👈 attach focus node
-                                  style: TextStyle(
-                                    fontSize: width * 0.035,
-                                    color: AppColors.secondary,
-                                  ),
-                                  decoration: InputDecoration(
-                                    hintText: 'Start typing...',
-                                    border: InputBorder.none,
-                                    suffixIcon: GestureDetector(
-                                      onTap: () {
-                                        final text =
-                                            messageController.text.trim();
-                                        if (text.isNotEmpty) {
-                                          chatService.sendMessage(text);
-                                          messageController
-                                              .clear(); // 👈 clear after sending
-                                        }
-                                      },
+                                  SizedBox(width: width * 0.03),
+                                  GestureDetector(
+                                    onTap: () {
+                                      showGiftBottomSheet(context);
+                                    },
+                                    child: CircleAvatar(
+                                      backgroundColor: AppColors.background,
+                                      radius: width * 0.07,
                                       child: SvgPicture.asset(
-                                        AppSvg.sendMessageIcon,
+                                        AppSvg.gift,
                                         fit: BoxFit.scaleDown,
                                       ),
                                     ),
-                                    suffixIconConstraints: BoxConstraints(
-                                      minHeight: width * 0.035,
-                                      minWidth: width * 0.035,
-                                    ),
-                                    hintStyle: TextStyle(
-                                      color: AppColors.secondary,
-                                      fontSize: width * 0.035,
-                                    ),
                                   ),
-                                  cursorColor: AppColors.darkgrey,
-                                ),
+                                ],
                               ),
-                            ),
-                            SizedBox(width: width * 0.03),
-                            GestureDetector(
-                              onTap: () {
-                                showGiftBottomSheet(context);
-                              },
-                              child: CircleAvatar(
-                                backgroundColor: AppColors.background,
-                                radius: width * 0.07,
-                                child: SvgPicture.asset(
-                                  AppSvg.gift,
-                                  fit: BoxFit.scaleDown,
-                                ),
-                              ),
-                            ),
-                          ],
+                              SizedBox(height: height * 0.005),
+                            ],
+                          ),
                         ),
-                        SizedBox(height: height * 0.005),
-                      ],
+                      ),
                     ),
                   ),
-                ),
-              ],
-            );
-          },
+                ],
+              );
+            },
+          ),
         ));
   }
 
