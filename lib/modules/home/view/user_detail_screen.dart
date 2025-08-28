@@ -33,7 +33,6 @@ class UserDetailScreen extends StatelessWidget {
     return Scaffold(
       // backgroundColor: AppColors.background,
       body: SafeArea(
-        bottom: false,
         child: Obx(() {
           if (userDetailController.isLoading.value) {
             return const Center(
