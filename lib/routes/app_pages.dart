@@ -137,10 +137,10 @@ class AppGoRouter {
         path: AppRoutes.UPDATE_JOB_SCREEN,
         builder: (context, state) => UpdateJobScreen(),
       ),
-      GoRoute(
-        path: AppRoutes.UPDATE_DOB_SCREEN,
-        builder: (context, state) => UpdateDobScreen(),
-      ),
+      // GoRoute(
+      //   path: AppRoutes.UPDATE_DOB_SCREEN,
+      //   builder: (context, state) => UpdateDobScreen(),
+      // ),
       GoRoute(
         path: AppRoutes.NOTIFICATION_SETTTING_SCREEN,
         builder: (context, state) => NotificationSettingScreen(),
@@ -166,8 +166,7 @@ class AppGoRouter {
         builder: (context, state) => UpdatePersonalDetailScreen(),
       ),
       GoRoute(
-        path: AppRoutes.CHAT_DETAIL_SCREEN, 
-        
+        path: AppRoutes.CHAT_DETAIL_SCREEN,
         builder: (context, state) {
           final userInfo = state.extra as UserInfoModel;
           return ChatDetailScreen(userInfo: userInfo);
