@@ -1,8 +1,5 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/utils/common/custom_elevated_button.dart';
@@ -17,17 +14,17 @@ void maxPhotoBottomSheet(BuildContext context) {
   final height = MediaQuery.of(context).size.height;
   final width = MediaQuery.of(context).size.width;
 
-  final gradient = LinearGradient(
-    begin: Alignment.centerLeft,
-    end: Alignment.centerRight,
-    stops: const [0.0, 0.29, 0.63, 1.0],
-    colors: const [
-      Color(0xFF5F3AFF),
-      Color(0xFFFC5E9B),
-      Color(0xFF5F3AFF),
-      Color(0xFFFC5E9B),
-    ],
-  );
+  // final gradient = LinearGradient(
+  //   begin: Alignment.centerLeft,
+  //   end: Alignment.centerRight,
+  //   stops: const [0.0, 0.29, 0.63, 1.0],
+  //   colors: const [
+  //     Color(0xFF5F3AFF),
+  //     Color(0xFFFC5E9B),
+  //     Color(0xFF5F3AFF),
+  //     Color(0xFFFC5E9B),
+  //   ],
+  // );
 
   showModalBottomSheet(
     context: context,
@@ -118,7 +115,6 @@ void maxPhotoBottomSheet(BuildContext context) {
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(width * 0.03),
                   ),
-
                 ),
                 child: MySFText(
                   text: "Tap to Upgrade and glow up your Profile",
@@ -129,12 +125,11 @@ void maxPhotoBottomSheet(BuildContext context) {
               ),
             ),
             SizedBox(height: 15),
-
             CustomElevatedButton(
                 text: "Not now, may be later!",
                 onPressed: () {},
                 borderColor: AppColors.primary,
-                buttonColor : Colors.transparent,
+                buttonColor: Colors.transparent,
                 textColor: AppColors.white,
                 buttonWidth: width * 0.9),
             SizedBox(height: 10),

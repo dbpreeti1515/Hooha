@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 import '../../../../utils/common/custom_elevated_button.dart';
@@ -7,14 +6,13 @@ import '../../../../utils/common/my_text_field.dart';
 import '../../../../utils/constants/app_colors.dart';
 import '../../../../utils/constants/app_images.dart';
 import '../../../../utils/constants/app_sizer.dart'; // Import AppSizer
-import '../../../../utils/constants/app_svg.dart';
 import '../../../../utils/customTexts/my_text.dart'; // Import AppSvg for lock icon
 
 class CreatePasswordScreen extends StatefulWidget {
   const CreatePasswordScreen({super.key});
 
   @override
-  _CreatePasswordScreenState createState() => _CreatePasswordScreenState();
+  State<CreatePasswordScreen> createState() => _CreatePasswordScreenState();
 }
 
 class _CreatePasswordScreenState extends State<CreatePasswordScreen> {
@@ -41,7 +39,7 @@ class _CreatePasswordScreenState extends State<CreatePasswordScreen> {
   @override
   Widget build(BuildContext context) {
     // Get height and width from AppSizer
-    var height = AppSizer.height;
+    // var height = AppSizer.height;
     var width = AppSizer.width;
 
     return Scaffold(
@@ -66,7 +64,7 @@ class _CreatePasswordScreenState extends State<CreatePasswordScreen> {
                           text: "Create password ",
                           fontSize: AppSizer.fontSize20,
                           color: AppColors.white,
-                        )   ,
+                        ),
                         Image.asset(AppImages.key_lock, width: width * 0.08),
                       ],
                     ),
@@ -76,7 +74,7 @@ class _CreatePasswordScreenState extends State<CreatePasswordScreen> {
                     // Time to set password
                     MySFText(
                       text:
-                      "Time to set up your password — something strong, something you won’t forget!",
+                          "Time to set up your password — something strong, something you won’t forget!",
                       fontSize: AppSizer.fontSize14,
                       color: AppColors.white,
                     ),
@@ -107,13 +105,12 @@ class _CreatePasswordScreenState extends State<CreatePasswordScreen> {
                       onTap: () {
                         setState(() {
                           obscureConfirmPassword.value =
-                          !obscureConfirmPassword.value;
+                              !obscureConfirmPassword.value;
                         });
                       },
                     ),
 
                     SizedBox(height: AppSizer.vertical30),
-
                   ],
                 ),
               ),
@@ -124,7 +121,10 @@ class _CreatePasswordScreenState extends State<CreatePasswordScreen> {
           Align(
             alignment: Alignment.bottomCenter,
             child: Padding(
-              padding: EdgeInsets.only(bottom: AppSizer.vertical30, left: AppSizer.horizontal15, right: AppSizer.horizontal15),
+              padding: EdgeInsets.only(
+                  bottom: AppSizer.vertical30,
+                  left: AppSizer.horizontal15,
+                  right: AppSizer.horizontal15),
               child: CustomElevatedButton(
                 text: "Set Password",
                 onPressed: () {
@@ -133,7 +133,6 @@ class _CreatePasswordScreenState extends State<CreatePasswordScreen> {
               ),
             ),
           ),
-         
         ],
       ),
     );

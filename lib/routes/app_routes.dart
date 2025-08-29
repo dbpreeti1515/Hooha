@@ -4,7 +4,7 @@ part of 'app_pages.dart';
 abstract class AppRoutes {
   AppRoutes._();
   static const HOME = '/home';
-  static const SPLASH_SCREEN = '/splash_screen';
+  // static const SPLASH_SCREEN = '/splash_screen';
   static const ONBOARDING_SCREEN = '/onboarding-screen';
   static const SIGNIN_SCREEN = '/signin_screen';
   static const SIGNUP_SCREEN = '/signup_screen';

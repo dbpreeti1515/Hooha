@@ -1,13 +1,8 @@
-import 'dart:collection';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
 import 'package:hooha/utils/constants/app_images.dart';
 import 'package:swipe_cards/swipe_cards.dart';
-import 'package:zego_uikit_prebuilt_call/zego_uikit_prebuilt_call.dart';
-import 'package:zego_uikit_signaling_plugin/zego_uikit_signaling_plugin.dart';
-import '../../../kits/constants/zego_constant.dart';
 import '../../../models/profile_model.dart';
 import '../model/dummy_user.dart';
 import '../repo/home_repo.dart';
@@ -31,7 +26,7 @@ class HomeController extends GetxController {
 
   final RxBool isStackFinished = false.obs;
   RxBool isLoading = true.obs;
-   RxBool isOneTimeLoaderShow = true.obs;
+  RxBool isOneTimeLoaderShow = true.obs;
 
   // Swipe and users
   final List<SwipeItem> swipeItems = [];

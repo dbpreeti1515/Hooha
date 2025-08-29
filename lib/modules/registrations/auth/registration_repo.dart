@@ -35,7 +35,7 @@ class RegistrationRepo {
         files: files,
         useToken: true,
       );
-    } catch (e, s) {
+    } catch (e) {
       print("🚨 Repository error: $e");
       // print("🚨 Repository stack Trace: $s");
       rethrow;

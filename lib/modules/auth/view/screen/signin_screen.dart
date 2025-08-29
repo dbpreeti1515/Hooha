@@ -296,8 +296,15 @@ class _SignInScreenState extends State<SignInScreen> {
                                   ),
                                 ),
                                 InkWell(
-                                  onTap: () => context
-                                      .push(AppRoutes.FORGET_PASSWORD_SCREEN),
+                                  onTap: () {
+                                    final email = signInController
+                                        .emailController.text
+                                        .trim();
+
+                                    context.push(
+                                        AppRoutes.FORGET_PASSWORD_SCREEN,
+                                        extra: {"email": email});
+                                  },
                                   child: MySFText(
                                     fontSize: AppSizer
                                         .fontSize14, // Use AppSizer for font size
