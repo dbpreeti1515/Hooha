@@ -31,7 +31,7 @@ class YourMatchesList extends StatelessWidget {
           return GestureDetector(
             onTap: () {
               var json = user as Object;
-              context.pushNamed(AppRoutes.CHAT_DETAIL_SCREEN, extra: json);
+              context.push(AppRoutes.CHAT_DETAIL_SCREEN, extra: json);
             },
             child: Column(
               children: [

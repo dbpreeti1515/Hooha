@@ -58,11 +58,7 @@ class NavigationMenuController extends GetxController {
     HoroscopeScreen(),
     ChatScreen(),
     ProfileScreen(),
-    // AppRoutes.getScreenByRoute(AppRoutes.HOME_SCREEN),
-    // AppRoutes.getScreenByRoute(AppRoutes.LIKED_BY_SCREEN),
-    // AppRoutes.getScreenByRoute(AppRoutes.HOROSCOPE_SCREEN),
-    // AppRoutes.getScreenByRoute(AppRoutes.CHAT_DETAIL_SCREEN),
-    // AppRoutes.getScreenByRoute(AppRoutes.PROFILE_SCREEN),
+
   ];
 
   @override
@@ -76,19 +72,6 @@ class NavigationMenuController extends GetxController {
     pageController.jumpToPage(index);
   }
 
-  // void onItemTapped(int index) {
-  //   selectedIndex.value = index;
-  //
-  //   final path = [
-  //     AppRoutes.HOME_SCREEN,
-  //     AppRoutes.LIKED_BY_SCREEN,
-  //     AppRoutes.HOROSCOPE_SCREEN,
-  //     AppRoutes.CHAT_SCREEN,
-  //     AppRoutes.PROFILE_SCREEN,
-  //   ][index];
-  //
-  //   GoRouter.of(AppRes.appContext).go(path);
-  // }
 
   void onPageChanged(int index) {
     selectedIndex.value = index;

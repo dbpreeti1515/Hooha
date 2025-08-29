@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 
 import '../constants/app_colors.dart';
@@ -71,6 +73,10 @@ class _CustomeDropDownWidgetState extends State<CustomeDropDownWidget> {
     return Column(
       children: [
         InkWell(
+          focusColor: Colors.transparent,
+          highlightColor: Colors.transparent,
+          splashColor: Colors.transparent,
+          hoverColor: Colors.transparent,
           onTap: () {
             print('+++');
             setState(() {
@@ -137,62 +143,67 @@ class _CustomeDropDownWidgetState extends State<CustomeDropDownWidget> {
         ),
         // SizedBox(height: height * 0.005),
         if (isDropDownOpen)
-          Container(
-            padding: EdgeInsets.symmetric(horizontal: width * 0.02),
-            decoration: BoxDecoration(
-              color: Colors.transparent,
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.grey.withOpacity(0.2),
-                  spreadRadius: 1,
-                  blurRadius: 1,
-                  offset: const Offset(0, 6),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(width * 0.032),
+            child: BackdropFilter(
+              filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
+              child: Container(
+                padding: EdgeInsets.symmetric(horizontal: width * 0.02),
+                height: widget.list.length > 4 ? height * 0.4 : null,
+                decoration: BoxDecoration(
+                  color: Colors.white
+                      .withOpacity(0.1), // semi-transparent background
+                  borderRadius: BorderRadius.circular(12),
                 ),
-              ],
-            ),
-            child: ListView.separated(
-              padding: EdgeInsets.only(top: 6),
-              itemCount: widget.list.length,
-              separatorBuilder: (context, index) => Divider(
-                color: Colors.white,
-                height: 0.5,
-              ),
-              shrinkWrap: true,
-              physics: ClampingScrollPhysics(),
-              itemBuilder: (context, index) {
-                final e = widget.list[index];
-                return GestureDetector(
-                  onTap: () {
-                    setState(() {
-                      selectedOption = e.text;
-                      selectedIcon = e.icon;
-                      isDropDownOpen = false;
-                      isGrey = true;
-                    });
-                    widget.onSelected(e.text, e.icon);
-                  },
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 6.0),
-                    child: Row(
-                      children: [
-                        if (e.icon != null)
-                          Padding(
-                            padding: EdgeInsets.only(right: width * 0.025),
-                            child: Icon(
-                              e.icon!,
-                              size: width * 0.055,
-                              color: Colors.white,
-                            ),
-                          ),
-                        MySFText(
-                          text: e.text,
-                          color: Colors.white,
-                        ),
-                      ],
-                    ),
+                child: ListView.separated(
+                  padding: EdgeInsets.only(top: 6),
+                  itemCount: widget.list.length,
+                  separatorBuilder: (context, index) => Divider(
+                    color: Colors.white,
+                    height: 0.5,
                   ),
-                );
-              },
+                  shrinkWrap: true,
+                  physics: ClampingScrollPhysics(),
+                  itemBuilder: (context, index) {
+                    final e = widget.list[index];
+                    return GestureDetector(
+                      onTap: () {
+                        setState(() {
+                          selectedOption = e.text;
+                          selectedIcon = e.icon;
+                          isDropDownOpen = false;
+                          isGrey = true;
+                        });
+                        widget.onSelected(e.text, e.icon);
+                      },
+                      child: Container(
+                        color: Colors.transparent,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 6.0),
+                          child: Row(
+                            children: [
+                              if (e.icon != null)
+                                Padding(
+                                  padding:
+                                      EdgeInsets.only(right: width * 0.025),
+                                  child: Icon(
+                                    e.icon!,
+                                    size: width * 0.055,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                              MySFText(
+                                text: e.text,
+                                color: Colors.white,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
             ),
           )
       ],

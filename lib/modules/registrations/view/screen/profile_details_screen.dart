@@ -3,6 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/utils/common/custom_dropdown.dart';
+import 'package:hooha/utils/components/AppBar/common_app_bar.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_svg.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
@@ -24,18 +25,21 @@ class PersonalDetailsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = AppSizer.height;
     final width = AppSizer.width;
-    final RegController regController = Get.put(RegController());
+    final RegController regController = Get.find();
 
     return Scaffold(
       backgroundColor: Color(0xFF0B022C),
+      appBar: CommonAppBar(title: " ", showBack: true),
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.only(
-              left: width * 0.05, right: width * 0.05, top: height * 0.06),
+            left: width * 0.05,
+            right: width * 0.05,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: AppSizer.vertical20),
+              //    SizedBox(height: AppSizer.vertical20),
 
               // Title and Description
               Row(
@@ -70,20 +74,32 @@ class PersonalDetailsScreen extends StatelessWidget {
               ),
 
               // First Name TextField
-              SizedBox(height: AppSizer.vertical10),
-              MyTextFiled(
-                controller: regController.firstNameController,
-                hintText: "Your first name",
-                title: "First name",
-              ),
+              if (regController.firstNameController.text.isEmpty) ...[
+                SizedBox(height: AppSizer.vertical10),
+                MyTextFiled(
+                  controller: regController.firstNameController,
+                  hintText: "Your first name",
+                  title: "First name",
+                  onChanged: (value) {
+                    print("first name value $value");
+                    regController.firstNameController.text = value;
+                  },
+                ),
+              ],
 
-              // Last Name TextField
-              SizedBox(height: AppSizer.vertical10),
-              MyTextFiled(
-                controller: regController.lastNameController,
-                hintText: "Your last name",
-                title: "Last name",
-              ),
+              if (regController.lastNameController.text.isEmpty) ...[
+                // Last Name TextField
+                SizedBox(height: AppSizer.vertical10),
+                MyTextFiled(
+                  controller: regController.lastNameController,
+                  hintText: "Your last name",
+                  title: "Last name",
+                  onChanged: (value) {
+                    print("last name value $value");
+                    regController.lastNameController.text = value;
+                  },
+                ),
+              ],
 
               // Gender Selection using GetX Checkbox
               SizedBox(height: AppSizer.vertical10),
@@ -152,7 +168,7 @@ class PersonalDetailsScreen extends StatelessWidget {
         ),
       ),
       floatingActionButton: CustomFloatingActionButton(
-         onPressed: () {
+        onPressed: () {
           regController.checkProfileAndNavigate(context);
           print("--------------NEXT");
         },

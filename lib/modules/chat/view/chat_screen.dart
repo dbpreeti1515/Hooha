@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/chat/controller/chat_detail_controller.dart';
 import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
+import '../../../utils/constants/app_images.dart';
 import '../controller/chat_controller.dart';
 import '../widgets/chat_list.dart';
 import '../widgets/chat_tabs.dart';
@@ -45,9 +46,56 @@ class ChatScreen extends StatelessWidget {
               fontWeight: FontWeight.w500,
             ),
             SizedBox(height: height * 0.015),
-            YourMatchesList(
-                controller: chatController, height: height, width: width),
-            SizedBox(height: height * 0.025),
+            if (chatController.matchedProfiles.value?.matches == null ||
+                chatController.matchedProfiles.value!.matches!.isEmpty) ...{
+              Container(
+                height: height * 0.15,
+                width: double.infinity,
+                child: Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      // Improved animated sad face: bounce + fade
+                      TweenAnimationBuilder<double>(
+                        tween: Tween(begin: 0, end: 1),
+                        duration: const Duration(seconds: 1),
+                        curve: Curves.easeInOut,
+                        builder: (context, value, child) {
+                          return Opacity(
+                            opacity: value,
+                            child: Transform.translate(
+                              offset: Offset(0, -10 * value),
+                              child: Transform.scale(
+                                scale: 1 + 0.1 * value,
+                                child: Text(
+                                  "😔",
+                                  style: TextStyle(fontSize: width * 0.13),
+                                ),
+                              ),
+                            ),
+                          );
+                        },
+                        onEnd: () {},
+                      ),
+                      SizedBox(height: height * 0.01),
+                      MySFText(
+                        text:
+                            "No matches found!\nTry exploring and connecting.",
+                        color: Colors.white,
+                        fontSize: width * 0.04,
+                        fontWeight: FontWeight.w400,
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
+                  ),
+                ),
+              )
+            } else ...{
+              // Show the list of matches
+              YourMatchesList(
+                  controller: chatController, height: height, width: width),
+              SizedBox(height: height * 0.025),
+            },
             MySFText(
               text: "Chats",
               color: Colors.white,
@@ -55,17 +103,64 @@ class ChatScreen extends StatelessWidget {
               fontWeight: FontWeight.w500,
             ),
             SizedBox(height: height * 0.01),
-            Obx(() {
-              final isCall = chatController.selectedTab.value == 1;
-              return Expanded(
-                child: ChatList(
-                  controller: chatController,
-                  width: width,
-                  height: height,
-                  isCallLog: isCall,
+            if (chatController.matchedProfiles.value?.chats == null ||
+                chatController.matchedProfiles.value!.chats!.isEmpty) ...{
+              Container(
+                height: height * 0.4,
+                width: double.infinity,
+                child: Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      // Improved animated chat bubble: bounce + color fade
+                      TweenAnimationBuilder<double>(
+                        tween: Tween(begin: 0, end: 1),
+                        duration: const Duration(seconds: 1),
+                        curve: Curves.easeInOut,
+                        builder: (context, value, child) {
+                          return Opacity(
+                            opacity: value,
+                            child: Transform.translate(
+                              offset: Offset(0, -10 * value),
+                              child: Transform.scale(
+                                scale: 1 + 0.1 * value,
+                                child: Icon(
+                                  Icons.chat_bubble_outline,
+                                  color: Color.lerp(
+                                      Colors.white, Colors.blueAccent, value),
+                                  size: width * 0.15,
+                                ),
+                              ),
+                            ),
+                          );
+                        },
+                        onEnd: () {},
+                      ),
+                      SizedBox(height: height * 0.02),
+                      MySFText(
+                        text: "No chats found!\nSay hi and make new friends!",
+                        color: Colors.white,
+                        fontSize: width * 0.04,
+                        fontWeight: FontWeight.w400,
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
+                  ),
                 ),
-              );
-            })
+              )
+            } else ...{
+              Obx(() {
+                final isCall = chatController.selectedTab.value == 1;
+                return Expanded(
+                  child: ChatList(
+                    controller: chatController,
+                    width: width,
+                    height: height,
+                    isCallLog: isCall,
+                  ),
+                );
+              })
+            },
           ],
         ),
       ),

@@ -65,7 +65,7 @@ class ChatList extends StatelessWidget {
           ),
           onTap: () {
             var json = userData as Object;
-            context.pushNamed(AppRoutes.CHAT_DETAIL_SCREEN, extra: json);
+            context.push(AppRoutes.CHAT_DETAIL_SCREEN, extra: json);
           },
         );
       },

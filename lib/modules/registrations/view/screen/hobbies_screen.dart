@@ -8,6 +8,7 @@ import 'package:hooha/utils/constants/app_list.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart'; // Assuming MySFText is defined
 import '../../../../routes/app_pages.dart';
+import '../../../../utils/components/AppBar/common_app_bar.dart';
 import '../../../../utils/constants/app_svg.dart';
 import '../../../../utils/customTexts/my_text.dart';
 import '../../controller/hobbies_controller.dart';
@@ -18,89 +19,87 @@ import '../widget/custom_wrap_clips.dart'; // Assuming AppSizer is defined
 class HobbiesScreen extends StatelessWidget {
   final RegController controller = Get.find();
 
-
   @override
   Widget build(BuildContext context) {
     var height = MediaQuery.of(context).size.height;
     var width = MediaQuery.of(context).size.width;
     return Scaffold(
-      backgroundColor: AppColors.background,
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: EdgeInsets.symmetric(
-              horizontal: width * 0.05, vertical: height * 0.09),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  MyMarkoOneText(
-                    text: "Flex Your Faves",
-                    fontSize: AppSizer.fontSize22,
-                    color: AppColors.white,
-                  ),
-                  SizedBox(width: AppSizer.horizontal10),
-                  SvgPicture.asset(AppSvg.ic_video_games)
-                ],
-              ),
-              SizedBox(height: AppSizer.vertical5),
-              MySFText(
-                text: "Pick your top hobbies – we’ll match the vibe!",
-                fontSize: AppSizer.fontSize14,
-                color: AppColors.white,
-              ),
-              SizedBox(height: AppSizer.vertical20),
-
-              HobbiesTitle(icon: AppImages.ic_adventures, text: "Adventure & Sports"),
-              SizedBox(height: AppSizer.vertical5),
-              CustomWrapClipHobbies(
-                items: AppList.hobbies, // Adventure & Sports section
-                controller: controller,
-              ),
-
-              SizedBox(height: AppSizer.vertical20),
-
-              HobbiesTitle(icon: AppImages.ic_creatives, text: "Creative arts & Performance"),
-              SizedBox(height: AppSizer.vertical5),
-              CustomWrapClipHobbies(
-                items: AppList.learningAndIntellectualActivities, // Creative Arts section
-                controller: controller,
-              ),
-
-              SizedBox(height: AppSizer.vertical20),
-
-              HobbiesTitle(icon: AppImages.ic_social_culture, text: "Social & Cultural Activities"),
-              SizedBox(height: AppSizer.vertical5),
-              CustomWrapClipHobbies(
-                items: AppList.socialAndCulturalActivities, // Learning & Intellectual section
-                controller: controller,
-              ),
-
-              SizedBox(height: AppSizer.vertical30),
-
-              HobbiesTitle(icon: AppImages.ic_learning_intelluctual, text: "Learning & Intellectual Activities"),
-              SizedBox(height: AppSizer.vertical5),
-              CustomWrapClipHobbies(
-                items: AppList.craftHealthAndWellness, // Learning & Intellectual section
-                controller: controller,
-              ),
-
-              SizedBox(height: AppSizer.vertical30),
-            ],
+        backgroundColor: AppColors.background,
+        appBar: CommonAppBar(title: " ", showBack: true),
+        body: SingleChildScrollView(
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    MyMarkoOneText(
+                      text: "Flex Your Faves",
+                      fontSize: AppSizer.fontSize22,
+                      color: AppColors.white,
+                    ),
+                    SizedBox(width: AppSizer.horizontal10),
+                    SvgPicture.asset(AppSvg.ic_video_games)
+                  ],
+                ),
+                SizedBox(height: AppSizer.vertical5),
+                MySFText(
+                  text: "Pick your top hobbies – we’ll match the vibe!",
+                  fontSize: AppSizer.fontSize14,
+                  color: AppColors.white,
+                ),
+                SizedBox(height: AppSizer.vertical10),
+                HobbiesTitle(
+                    icon: AppImages.ic_adventures, text: "Adventure & Sports"),
+                SizedBox(height: AppSizer.vertical5),
+                CustomWrapClipHobbies(
+                  items: AppList.hobbies, // Adventure & Sports section
+                  controller: controller,
+                ),
+                SizedBox(height: AppSizer.vertical20),
+                HobbiesTitle(
+                    icon: AppImages.ic_creatives,
+                    text: "Creative arts & Performance"),
+                SizedBox(height: AppSizer.vertical5),
+                CustomWrapClipHobbies(
+                  items: AppList
+                      .learningAndIntellectualActivities, // Creative Arts section
+                  controller: controller,
+                ),
+                SizedBox(height: AppSizer.vertical20),
+                HobbiesTitle(
+                    icon: AppImages.ic_social_culture,
+                    text: "Social & Cultural Activities"),
+                SizedBox(height: AppSizer.vertical5),
+                CustomWrapClipHobbies(
+                  items: AppList
+                      .socialAndCulturalActivities, // Learning & Intellectual section
+                  controller: controller,
+                ),
+                SizedBox(height: AppSizer.vertical30),
+                HobbiesTitle(
+                    icon: AppImages.ic_learning_intelluctual,
+                    text: "Learning & Intellectual Activities"),
+                SizedBox(height: AppSizer.vertical5),
+                CustomWrapClipHobbies(
+                  items: AppList
+                      .craftHealthAndWellness, // Learning & Intellectual section
+                  controller: controller,
+                ),
+                SizedBox(height: AppSizer.vertical30),
+              ],
+            ),
           ),
         ),
-      ),
         floatingActionButton: CustomFloatingActionButton(
           context: context,
           onPressed: () async {
             await controller.submitProfile(context);
           },
-        )
-    );
+        ));
   }
 }
-
-
 
 Widget HobbiesTitle({
   required String icon,

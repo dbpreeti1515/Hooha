@@ -31,6 +31,7 @@ class HomeController extends GetxController {
 
   final RxBool isStackFinished = false.obs;
   RxBool isLoading = true.obs;
+   RxBool isOneTimeLoaderShow = true.obs;
 
   // Swipe and users
   final List<SwipeItem> swipeItems = [];
@@ -43,6 +44,8 @@ class HomeController extends GetxController {
   void onInit() {
     super.onInit();
     fetchMatchedProfiles();
+    isOneTimeLoaderShow.value = false;
+    // Initialize Zego Call Invitation Service    
     _initZegoCallInvitationService();
   }
 
