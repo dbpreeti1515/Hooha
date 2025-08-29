@@ -37,68 +37,142 @@ part 'app_routes.dart';
 
 class AppGoRouter {
   static GoRouter router = GoRouter(
-    // navigatorKey: navigatorKey,
     routes: [
-      _createRoute('/', SplashScreen()),
-
-      _createRoute(AppRoutes.ONBOARDING_SCREEN, OnboardingScreen()),
-      _createRoute(AppRoutes.SIGNIN_SCREEN, SignInScreen()),
-      _createRoute(AppRoutes.SIGNUP_SCREEN, SignUpScreen()),
-      _createRoute(AppRoutes.CREATE_PASSWORD_SCREEN, CreatePasswordScreen()),
-      _createRoute(AppRoutes.FORGET_PASSWORD_SCREEN, ForgetPasswordScreen()),
-      _createRoute(AppRoutes.RESET_PASSWORD_SCREEN, ResetPasswordScreen()),
-      _createRoute(AppRoutes.PASSWORD_CHANGED_SCREEN, PasswordChangedScreen()),
-      _createRoute(AppRoutes.DOB_SCREEN, DateOfBirthScreen()),
-      _createRoute(AppRoutes.BIO_ED_JOB_SCREEN, BioEdJobScreen()),
+      GoRoute(
+        path: '/',
+        builder: (context, state) => SplashScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.ONBOARDING_SCREEN,
+        builder: (context, state) => OnboardingScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.SIGNIN_SCREEN,
+        builder: (context, state) => SignInScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.SIGNUP_SCREEN,
+        builder: (context, state) => SignUpScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.CREATE_PASSWORD_SCREEN,
+        builder: (context, state) => CreatePasswordScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.FORGET_PASSWORD_SCREEN,
+        builder: (context, state) => ForgetPasswordScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.RESET_PASSWORD_SCREEN,
+        builder: (context, state) => ResetPasswordScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.PASSWORD_CHANGED_SCREEN,
+        builder: (context, state) => PasswordChangedScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.DOB_SCREEN,
+        builder: (context, state) => DateOfBirthScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.PERSONAL_DETAIL_SCREEN,
+        builder: (context, state) => PersonalDetailsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.BIO_ED_JOB_SCREEN,
+        builder: (context, state) => BioEdJobScreen(),
+      ),
       GoRoute(
         path: AppRoutes.CONFIRM_EMAIL_SCREEN,
         builder: (context, state) {
-          // Retrieve the user data from the `extra` parameter
           final email = state.extra as String;
           return ConfirmEmailScreen(email: email);
         },
       ),
-      _createRoute(AppRoutes.PERSONAL_DETAIL_SCREEN, PersonalDetailsScreen()),
-      _createRoute(AppRoutes.LOOKING_FOR_PARTNER, LookingForPartner()),
-      _createRoute(AppRoutes.UPLOAD_PHOTOS_SCREEN, UploadPhotosScreen()),
-      _createRoute(AppRoutes.HOBBIES_SCREEN, HobbiesScreen()),
-      _createRoute(AppRoutes.SUBSCRIPTION_SCREEN, SubscriptionScreen()),
-
+      GoRoute(
+        path: AppRoutes.LOOKING_FOR_PARTNER,
+        builder: (context, state) => LookingForPartner(),
+      ),
+      GoRoute(
+        path: AppRoutes.UPLOAD_PHOTOS_SCREEN,
+        builder: (context, state) => UploadPhotosScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.HOBBIES_SCREEN,
+        builder: (context, state) => HobbiesScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.SUBSCRIPTION_SCREEN,
+        builder: (context, state) => SubscriptionScreen(),
+      ),
       GoRoute(
         path: AppRoutes.DASHBOARD_VIEW,
-        builder: (context, state) {
-          return DashboardView();
-        },
+        builder: (context, state) => DashboardView(),
       ),
-
-      _createRoute(AppRoutes.PROFILE_DETAILS_SCREEN, ProfileSettingScreen()),
-      _createRoute(AppRoutes.UPDATE_HOBBIES_SCREEN, HobbiesUpdateScreen()),
-      _createRoute(AppRoutes.UPDATE_BIO_SCREEN, UpdateBioScreen()),
-      _createRoute(AppRoutes.UPDATE__GENDER_SCREEN, UpdateGenderScreen()),
-      _createRoute(AppRoutes.UPDATE_EDUCATION_SCREEN, UpdateEducationScreen()),
-      _createRoute(AppRoutes.UPDATE_PROFILE_DETAILS_SCREEN,
-          UpdatePersonalDetailScreen()),
-      _createRoute(AppRoutes.UPDATE_JOB_SCREEN, UpdateJobScreen()),
-      // _createRoute(AppRoutes.UPDATE_DOB_SCREEN, UpdateDobScreen()),
-      _createRoute(
-          AppRoutes.NOTIFICATION_SETTTING_SCREEN, NotificationSettingScreen()),
-      _createRoute(AppRoutes.SETTING_SCREEN, SettingsScreen()),
-      _createRoute(AppRoutes.TESTING_SCREEN, TestingScreen()),
-      _createRoute(AppRoutes.PRIVACY_POLICY_SCREEN, PrivacyPolicyScreen()),
-      _createRoute(AppRoutes.updateImagesScreen, UpdateImagesScreen()),
-      _createRoute(
-          AppRoutes.updatePersonalDetail, UpdatePersonalDetailScreen()),
-
-      //_createRoute(AppRoutes.CHAT_DETAIL_SCREEN, ChatDetailScreen()),
       GoRoute(
-        name: AppRoutes.CHAT_DETAIL_SCREEN, // 👈 add this
-        path: '/chat_detail_screen', // 👈 keep path with slash
+        path: AppRoutes.PROFILE_DETAILS_SCREEN,
+        builder: (context, state) => ProfileSettingScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.UPDATE_HOBBIES_SCREEN,
+        builder: (context, state) => HobbiesUpdateScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.UPDATE_BIO_SCREEN,
+        builder: (context, state) => UpdateBioScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.UPDATE__GENDER_SCREEN,
+        builder: (context, state) => UpdateGenderScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.UPDATE_EDUCATION_SCREEN,
+        builder: (context, state) => UpdateEducationScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.UPDATE_PROFILE_DETAILS_SCREEN,
+        builder: (context, state) => UpdatePersonalDetailScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.UPDATE_JOB_SCREEN,
+        builder: (context, state) => UpdateJobScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.UPDATE_DOB_SCREEN,
+        builder: (context, state) => UpdateDobScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.NOTIFICATION_SETTTING_SCREEN,
+        builder: (context, state) => NotificationSettingScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.SETTING_SCREEN,
+        builder: (context, state) => SettingsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.TESTING_SCREEN,
+        builder: (context, state) => TestingScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.PRIVACY_POLICY_SCREEN,
+        builder: (context, state) => PrivacyPolicyScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.updateImagesScreen,
+        builder: (context, state) => UpdateImagesScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.updatePersonalDetail,
+        builder: (context, state) => UpdatePersonalDetailScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.CHAT_DETAIL_SCREEN, 
+        
         builder: (context, state) {
           final userInfo = state.extra as UserInfoModel;
           return ChatDetailScreen(userInfo: userInfo);
         },
       ),
-
       GoRoute(
         path: AppRoutes.USER_DETAIL_SCREEN,
         builder: (context, state) {
@@ -111,10 +185,93 @@ class AppGoRouter {
           );
         },
       ),
-
-      _createRoute(AppRoutes.NOTIFICATION_SCREEN, NotificationScreen()),
+      GoRoute(
+        path: AppRoutes.NOTIFICATION_SCREEN,
+        builder: (context, state) => NotificationScreen(),
+      ),
     ],
   );
+
+// class AppGoRouter {
+//   static GoRouter router = GoRouter(
+//     // navigatorKey: navigatorKey,
+//     routes: [
+//       _createRoute('/', SplashScreen()),
+
+//       _createRoute(AppRoutes.ONBOARDING_SCREEN, OnboardingScreen()),
+//       _createRoute(AppRoutes.SIGNIN_SCREEN, SignInScreen()),
+//       _createRoute(AppRoutes.SIGNUP_SCREEN, SignUpScreen()),
+//       _createRoute(AppRoutes.CREATE_PASSWORD_SCREEN, CreatePasswordScreen()),
+//       _createRoute(AppRoutes.FORGET_PASSWORD_SCREEN, ForgetPasswordScreen()),
+//       _createRoute(AppRoutes.RESET_PASSWORD_SCREEN, ResetPasswordScreen()),
+//       _createRoute(AppRoutes.PASSWORD_CHANGED_SCREEN, PasswordChangedScreen()),
+//       _createRoute(AppRoutes.DOB_SCREEN, DateOfBirthScreen()),
+//       _createRoute(AppRoutes.PERSONAL_DETAIL_SCREEN, PersonalDetailsScreen()),
+//       GoRoute(
+//         path: AppRoutes.CONFIRM_EMAIL_SCREEN,
+//         builder: (context, state) {
+//           // Retrieve the user data from the `extra` parameter
+//           final email = state.extra as String;
+//           return ConfirmEmailScreen(email: email);
+//         },
+//       ),
+//       _createRoute(AppRoutes.PERSONAL_DETAIL_SCREEN, PersonalDetailsScreen()),
+//       _createRoute(AppRoutes.LOOKING_FOR_PARTNER, LookingForPartner()),
+//       _createRoute(AppRoutes.UPLOAD_PHOTOS_SCREEN, UploadPhotosScreen()),
+//       _createRoute(AppRoutes.HOBBIES_SCREEN, HobbiesScreen()),
+//       _createRoute(AppRoutes.SUBSCRIPTION_SCREEN, SubscriptionScreen()),
+
+//       GoRoute(
+//         path: AppRoutes.DASHBOARD_VIEW,
+//         builder: (context, state) {
+//           return DashboardView();
+//         },
+//       ),
+
+//       _createRoute(AppRoutes.PROFILE_DETAILS_SCREEN, ProfileSettingScreen()),
+//       _createRoute(AppRoutes.UPDATE_HOBBIES_SCREEN, HobbiesUpdateScreen()),
+//       _createRoute(AppRoutes.UPDATE_BIO_SCREEN, UpdateBioScreen()),
+//       _createRoute(AppRoutes.UPDATE__GENDER_SCREEN, UpdateGenderScreen()),
+//       _createRoute(AppRoutes.UPDATE_EDUCATION_SCREEN, UpdateEducationScreen()),
+//       _createRoute(AppRoutes.UPDATE_PROFILE_DETAILS_SCREEN,
+//           UpdatePersonalDetailScreen()),
+//       _createRoute(AppRoutes.UPDATE_JOB_SCREEN, UpdateJobScreen()),
+//       _createRoute(AppRoutes.UPDATE_DOB_SCREEN, UpdateDobScreen()),
+//       _createRoute(
+//           AppRoutes.NOTIFICATION_SETTTING_SCREEN, NotificationSettingScreen()),
+//       _createRoute(AppRoutes.SETTING_SCREEN, SettingsScreen()),
+//       _createRoute(AppRoutes.TESTING_SCREEN, TestingScreen()),
+//       _createRoute(AppRoutes.PRIVACY_POLICY_SCREEN, PrivacyPolicyScreen()),
+//       _createRoute(AppRoutes.updateImagesScreen, UpdateImagesScreen()),
+//       _createRoute(
+//           AppRoutes.updatePersonalDetail, UpdatePersonalDetailScreen()),
+
+//       //_createRoute(AppRoutes.CHAT_DETAIL_SCREEN, ChatDetailScreen()),
+//       GoRoute(
+//         name: AppRoutes.CHAT_DETAIL_SCREEN, // 👈 add this
+//         path: '/chat_detail_screen', // 👈 keep path with slash
+//         builder: (context, state) {
+//           final userInfo = state.extra as UserInfoModel;
+//           return ChatDetailScreen(userInfo: userInfo);
+//         },
+//       ),
+
+//       GoRoute(
+//         path: AppRoutes.USER_DETAIL_SCREEN,
+//         builder: (context, state) {
+//           final extra = state.extra as Map<String, dynamic>;
+//           final userId = extra['userId'] as String;
+//           final origin = extra['origin'] as String;
+//           return UserDetailScreen(
+//             userId: userId,
+//             origin: origin,
+//           );
+//         },
+//       ),
+
+//       _createRoute(AppRoutes.NOTIFICATION_SCREEN, NotificationScreen()),
+//     ],
+//   );
   static GoRoute _createRoute(String path, Widget child) {
     return GoRoute(
       path: path,

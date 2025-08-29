@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/auth/repo/auth_repo.dart';
+import 'package:hooha/modules/registrations/controller/reg_controller.dart';
 import 'package:hooha/routes/app_pages.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
 class AuthController extends GetxController {
-
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
   TextEditingController confirmPasswordController = TextEditingController();
@@ -34,11 +34,11 @@ class AuthController extends GetxController {
       if (response != null && response['status'] == true) {
         // Navigate to reset password screen
         if (context.mounted) {
-          context.push(AppRoutes.CONFIRM_EMAIL_SCREEN, extra: emailController.text);
+          context.push(AppRoutes.CONFIRM_EMAIL_SCREEN,
+              extra: emailController.text);
           Fluttertoast.showToast(msg: response['message']);
         }
       }
-
     } catch (error) {
       if (context.mounted) {
         Fluttertoast.showToast(msg: error.toString());
@@ -47,7 +47,6 @@ class AuthController extends GetxController {
       if (context.mounted) context.loaderOverlay.hide();
     }
   }
-
 
   Future<void> otpVerification(BuildContext context) async {
     // Show loader
@@ -64,7 +63,7 @@ class AuthController extends GetxController {
       if (response != null && response['status'] == true) {
         // Navigate to reset password screen
         if (context.mounted) {
-            context.pushReplacement(AppRoutes.RESET_PASSWORD_SCREEN);
+          context.pushReplacement(AppRoutes.RESET_PASSWORD_SCREEN);
           Fluttertoast.showToast(msg: response['message']);
         }
       }
@@ -76,7 +75,6 @@ class AuthController extends GetxController {
       if (context.mounted) context.loaderOverlay.hide();
     }
   }
-
 
   Future<void> resetPassword(BuildContext context) async {
     // Show loader
@@ -98,7 +96,6 @@ class AuthController extends GetxController {
           // Fluttertoast.showToast(msg: response['message']);
         }
       }
-
     } catch (error) {
       if (context.mounted) {
         Fluttertoast.showToast(msg: error.toString());
@@ -107,7 +104,6 @@ class AuthController extends GetxController {
       if (context.mounted) context.loaderOverlay.hide();
     }
   }
-
 
 // Future<void> resetPassword(BuildContext context,) async {
   //   // Show loader
