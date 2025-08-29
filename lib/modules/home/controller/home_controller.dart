@@ -8,13 +8,15 @@ import 'package:swipe_cards/swipe_cards.dart';
 import 'package:zego_uikit_prebuilt_call/zego_uikit_prebuilt_call.dart';
 import 'package:zego_uikit_signaling_plugin/zego_uikit_signaling_plugin.dart';
 import '../../../kits/constants/zego_constant.dart';
+import '../../../kits/controller/call_controller.dart';
 import '../../../models/profile_model.dart';
 import '../model/dummy_user.dart';
 import '../repo/home_repo.dart';
 
 class HomeController extends GetxController {
   final HomeRepo homeRepo = HomeRepo();
-  final CurrentUserController currentUserController = Get.find();
+  final CurrentUserController currentUserController =
+      Get.put(CurrentUserController());
 
   // PageController for the Profile Images
   final PageController imageController = PageController();
@@ -31,7 +33,7 @@ class HomeController extends GetxController {
 
   final RxBool isStackFinished = false.obs;
   RxBool isLoading = true.obs;
-   RxBool isOneTimeLoaderShow = true.obs;
+  RxBool isOneTimeLoaderShow = true.obs;
 
   // Swipe and users
   final List<SwipeItem> swipeItems = [];
@@ -44,8 +46,10 @@ class HomeController extends GetxController {
   void onInit() {
     super.onInit();
     fetchMatchedProfiles();
-
     isOneTimeLoaderShow.value = false;
+
+    Get.put(CallController());
+    // callController.initZegoCallInvitationService();
   }
 
   // -- FOR Image swiping logic
@@ -136,6 +140,9 @@ class HomeController extends GetxController {
         print(
             "fromYear: $fromYear, toYear: $toYear --- DOB : ${user?.data?.dob}");
 
+        print(
+            " user's preferences: ${user?.data?.partnerPreferences?.gender} & min age: ${user?.data?.partnerPreferences?.ageRange?.min} & max age: ${user?.data?.partnerPreferences?.ageRange?.max}");
+
         queryParameters = {
           'gender': user?.data?.partnerPreferences?.gender,
           'fromYear': fromYear?.toString(),
@@ -155,6 +162,8 @@ class HomeController extends GetxController {
 
         profileModel.value =
             data.map((userJson) => ProfileModel.fromJson(userJson)).toList();
+
+        print("---=-------Matched profiles: ${profileModel.first.name}");
 
         initializeSwipeItems();
       } else {

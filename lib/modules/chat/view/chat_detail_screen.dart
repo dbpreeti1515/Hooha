@@ -98,7 +98,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
       // UI ko update karo (Provider, GetX, Riverpod, etc)
     });
 
-    callCtrl.initZegoCallInvitationService();
+    // callCtrl.initZegoCallInvitationService();
   }
 
   @override
