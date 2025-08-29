@@ -101,6 +101,11 @@ class UpdateImagesScreen extends StatelessWidget {
                       // Case 1: API Images
                       if (index < apiImages.length) {
                         String url = apiImages[index];
+                        final image = url
+                            .replaceAll(
+                                'https://hooha-dating-app-x93ea.ondigitalocean.app/',
+                                '')
+                            .trim();
                         return Stack(
                           children: [
                             customePhotoContainerWithImage(height, width, url,
@@ -110,9 +115,7 @@ class UpdateImagesScreen extends StatelessWidget {
                               right: 1,
                               child: GestureDetector(
                                 onTap: () {
-                                  controller.deleteUserImages(context, url);
-                                  print(
-                                      '*************************************$url');
+                                  controller.deleteUserImages(context, image);
                                 },
                                 child: closeBtn(width),
                               ),

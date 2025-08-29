@@ -11,7 +11,6 @@ import 'package:hooha/modules/dashboard/views/dashboard_view.dart';
 import 'package:hooha/modules/home/view/user_detail_screen.dart';
 import 'package:hooha/modules/profile/view/screens/privacy_policy_screen.dart';
 import 'package:hooha/modules/profile/view/screens/setting_screen.dart';
-import 'package:hooha/modules/profile/view/screens/update_dob_screen.dart';
 import 'package:hooha/modules/profile/view/screens/update_images_screen.dart';
 import 'package:hooha/modules/profile/view/screens/update_job_screen.dart';
 import 'package:hooha/modules/profile/view/screens/update_personal_details_screen.dart';
