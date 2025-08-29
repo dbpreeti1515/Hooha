@@ -36,8 +36,10 @@ class MessageModel {
   final String sender;
   final String receiver;
   final String message;
-  final String sentAt;
   final String status;
+  final String? readAt;
+  final String? deliveredAt;
+  final String createdAt;
 
   MessageModel({
     required this.messageId,
@@ -45,8 +47,10 @@ class MessageModel {
     required this.sender,
     required this.receiver,
     required this.message,
-    required this.sentAt,
     required this.status,
+    this.readAt,
+    this.deliveredAt,
+    required this.createdAt,
   });
 
   factory MessageModel.fromJson(Map<String, dynamic> json) {
@@ -56,24 +60,27 @@ class MessageModel {
       sender: json['sender'] ?? '',
       receiver: json['receiver'] ?? '',
       message: json['message'] ?? '',
-      sentAt: json['sentAt'] ?? '',
       status: json['status'] ?? '',
+      readAt: json['readAt']?.toString() ?? '',
+      deliveredAt: json['deliveredAt']?.toString() ?? '',
+      createdAt: json['createdAt'] ?? '',
     );
   }
 
   Map<String, dynamic> toJson() {
     return {
-      "messageId": messageId,
-      "roomId": roomId,
-      "sender": sender,
-      "receiver": receiver,
-      "message": message,
-      "sentAt": sentAt,
-      "status": status,
+      'messageId': messageId,
+      'roomId': roomId,
+      'sender': sender,
+      'receiver': receiver,
+      'message': message,
+      'status': status,
+      'readAt': readAt ?? '',
+      'deliveredAt': deliveredAt ?? '',
+      'createdAt': createdAt,
     };
   }
 }
-
 
 String formatChatTime(DateTime dateTime) {
   final now = DateTime.now();
@@ -89,10 +96,10 @@ String formatChatTime(DateTime dateTime) {
       dateTime.day == now.subtract(const Duration(days: 1)).day) {
     return "Yesterday ${DateFormat.jm().format(dateTime)}";
   } else if (diff.inDays < 7) {
-    return "${DateFormat.E().format(dateTime)} ${DateFormat.jm().format(dateTime)}"; 
+    return "${DateFormat.E().format(dateTime)} ${DateFormat.jm().format(dateTime)}";
     // "Fri 5:50 PM"
   } else {
-    return DateFormat('dd MMM, h:mm a').format(dateTime); 
+    return DateFormat('dd MMM, h:mm a').format(dateTime);
     // "26 Aug, 5:50 PM"
   }
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get_utils/src/extensions/export.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/chat/controller/chat_controller.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
@@ -61,7 +62,7 @@ class YourMatchesList extends StatelessWidget {
                 ),
                 SizedBox(height: height * 0.006),
                 MySFText(
-                  text: user.name ?? '',
+                  text: user.name?.capitalize ?? '',
                   color: Colors.white,
                   fontSize: width * 0.03,
                   fontWeight: FontWeight.w500,

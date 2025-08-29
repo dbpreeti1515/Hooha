@@ -19,8 +19,10 @@ import '../../../data/services/chat_services.dart';
 import '../../../kits/controller/call_controller.dart';
 import '../../../utils/customTexts/my_sf_text.dart';
 import '../controller/chat_controller.dart';
+import '../controller/chat_detail_controller.dart';
 import '../models/matched_user_model.dart';
 import '../models/message_response.dart';
+import 'package:visibility_detector/visibility_detector.dart';
 
 class ChatDetailScreen extends StatefulWidget {
   final UserInfoModel userInfo;
@@ -36,7 +38,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
   final CurrentUserController currentUserController = Get.find();
   final TextEditingController messageController = TextEditingController();
   final FocusNode _focusNode = FocusNode();
-  final ChatController chatController = Get.put(ChatController());
+  final ChatDetailController chatController = Get.put(ChatDetailController());
   TextInputType _keyboardLockMode = TextInputType.text;
 
   final CallController callCtrl = Get.put(CallController());
@@ -65,16 +67,21 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
       var sender = msg['senderId'] ?? '';
       var receiver = msg['receiverId'] ?? '';
       var message = msg['message'] ?? '';
-      var sentAt = msg['sentAt'] ?? '';
+      var createdAt = msg['createdAt'] ?? '';
       var status = msg['status'] ?? '';
+
+      var readAt = msg['readAt'] ?? '';
+      var deliveredAt = msg['deliveredAt'] ?? '';
       var messageModel = MessageModel(
         messageId: messageId,
         roomId: roomId,
         sender: sender,
         receiver: receiver,
         message: message,
-        sentAt: sentAt,
+        createdAt: createdAt,
         status: status,
+        readAt: readAt,
+        deliveredAt: deliveredAt,
       );
       // update message in list
       // int index = chatController.messageResponse
@@ -129,7 +136,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
         backgroundColor: AppColors.chatBackground,
         resizeToAvoidBottomInset: true,
         appBar: SimpleAppbar(
-          title: widget.userInfo.name ?? '',
+          title: widget.userInfo.name?.capitalize ?? '',
           videoTap: () async {
             print(
                 "TAPPED ON VIDEO CALL\nwidget.userInfo.id.toString() ---->> ${widget.userInfo.id.toString()}\n"
@@ -188,23 +195,14 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
               colorFilter: ColorFilter.mode(AppColors.white, BlendMode.srcIn)),
           actionWidget2: SvgPicture.asset(AppSvg.callIcon,
               colorFilter: ColorFilter.mode(AppColors.white, BlendMode.srcIn)),
-          profileIcon: Container(
-            decoration: BoxDecoration(
-              border: Border.all(
-                color: Colors.white, // Change to your desired color
-                width: 1, // Change to your desired border width
-              ),
-              borderRadius: BorderRadius.circular(width * 0.1),
-            ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(width * 0.1),
-              child: Image.network(
-                widget.userInfo.image ?? '',
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) => Image.asset(
-                  AppImages.dummyProfile,
-                  fit: BoxFit.fitWidth,
-                ),
+          profileIcon: ClipRRect(
+            borderRadius: BorderRadius.circular(width * 0.1),
+            child: Image.network(
+              widget.userInfo.image ?? '',
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) => Image.asset(
+                AppImages.dummyProfile,
+                fit: BoxFit.fitWidth,
               ),
             ),
           ),
@@ -239,18 +237,21 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
                         )
                       : ListView.builder(
                           controller: chatController.scrollController,
-                          itemCount: chatController.messageResponse.length ?? 0,
+                          itemCount: chatController.messageResponse.length,
                           padding: EdgeInsets.only(
-                              top: height * 0.01, bottom: height * 0.12),
+                            top: height * 0.01,
+                            bottom: height * 0.12,
+                          ),
                           itemBuilder: (context, index) {
                             var message = chatController.messageResponse[index];
                             var currentId = currentUserController
                                     .userModel.value?.data?.userId ??
                                 '';
                             bool isSender = message.sender == currentId;
+
                             // Parse message date
                             DateTime messageDate =
-                                DateTime.tryParse(message.sentAt) ??
+                                DateTime.tryParse(message.createdAt) ??
                                     DateTime.now();
 
                             // Check if need to show date divider
@@ -261,7 +262,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
                               var prevMessage =
                                   chatController.messageResponse[index - 1];
                               DateTime prevDate =
-                                  DateTime.tryParse(prevMessage.sentAt) ??
+                                  DateTime.tryParse(prevMessage.createdAt) ??
                                       DateTime.now();
                               if (messageDate.day != prevDate.day ||
                                   messageDate.month != prevDate.month ||
@@ -270,41 +271,61 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
                               }
                             }
 
-                            return Column(
-                              children: [
-                                if (showDateDivider)
-                                  Padding(
-                                    padding: EdgeInsets.symmetric(
-                                        vertical: height * 0.01),
-                                    child: Container(
+                            return VisibilityDetector(
+                              key: Key("chat_item_$index"),
+                              onVisibilityChanged: (visibilityInfo) {
+                                if (visibilityInfo.visibleFraction > 0) {
+                                  if (!isSender) {
+                                    debugPrint(
+                                        "Sender message visible → index: $index");
+                                    if (message.status == "delivered" ||
+                                        message.status == "sent") {
+                                      chatService.messageRead(
+                                          message.messageId, message.receiver);
+                                    }
+                                  } else {
+                                    debugPrint(
+                                        "Receiver message visible → index: $index");
+                                  }
+                                }
+                              },
+                              child: Column(
+                                children: [
+                                  if (showDateDivider)
+                                    Padding(
                                       padding: EdgeInsets.symmetric(
-                                          horizontal: 12, vertical: 6),
-                                      decoration: BoxDecoration(
-                                        color: Colors.grey.shade300,
-                                        borderRadius: BorderRadius.circular(20),
-                                      ),
-                                      child: Text(
-                                        _formatDateDivider(messageDate),
-                                        style: TextStyle(
-                                            color: Colors.black87,
-                                            fontSize: 12),
+                                          vertical: height * 0.01),
+                                      child: Container(
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 12, vertical: 6),
+                                        decoration: BoxDecoration(
+                                          color: Colors.grey.shade300,
+                                          borderRadius:
+                                              BorderRadius.circular(20),
+                                        ),
+                                        child: Text(
+                                          _formatDateDivider(messageDate),
+                                          style: const TextStyle(
+                                              color: Colors.black87,
+                                              fontSize: 12),
+                                        ),
                                       ),
                                     ),
+
+                                  // Your chat bubble
+                                  ChatBubble(
+                                    isSender: isSender,
+                                    chatData: message,
                                   ),
-                                ChatBubble(
-                                  message: message.message,
-                                  isSender: isSender,
-                                  time: formatChatTime(
-                                      DateTime.parse(message.sentAt)),
-                                  status: message.status,
-                                ),
-                              ],
+                                ],
+                              ),
                             );
-                          }),
+                          },
+                        ),
                   Align(
                     alignment: Alignment.bottomCenter,
                     child: ClipRRect(
-                      borderRadius: BorderRadius.circular(40),
+                      // borderRadius: BorderRadius.circular(40),
                       child: BackdropFilter(
                         filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
                         child: Container(
@@ -366,7 +387,8 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
                                               final text =
                                                   messageController.text.trim();
                                               if (text.isNotEmpty) {
-                                                chatService.sendMessage(text);
+                                                chatService.sendMessage(
+                                                    text, "text");
                                                 messageController
                                                     .clear(); // 👈 clear after sending
                                               }

@@ -21,6 +21,7 @@ class ChatScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
+    chatController.getMatchedProfiles();
 
     return Scaffold(
       backgroundColor: const Color(0xFF0E0828),

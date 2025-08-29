@@ -1,24 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
-import 'package:hooha/utils/constants/app_svg.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
+import '../models/message_response.dart';
 
 class ChatBubble extends StatelessWidget {
-  final String message;
   final bool isSender;
-  final String time;
-  final String? senderName;
-  final String? profileImage;
-  final String? status; 
+  final MessageModel? chatData;
 
   const ChatBubble({
-    required this.message,
     required this.isSender,
-    required this.time,
-    this.senderName,
-    this.profileImage,
-    this.status,
+    required this.chatData,
     super.key,
   });
 
@@ -26,7 +17,7 @@ class ChatBubble extends StatelessWidget {
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
-
+//formatChatTime( DateTime.parse(message.deliveredAt))
     if (isSender) {
       return Padding(
         padding: EdgeInsets.symmetric(
@@ -61,34 +52,55 @@ class ChatBubble extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
                         MySFText(
-                          text: message,
+                          text: chatData?.message ?? "",
                           fontSize: width * 0.037,
                           fontWeight: FontWeight.w500,
                           color: AppColors.white,
                           maxLines: 100,
                         ),
                         SizedBox(height: width * .02),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.end,
+                        Row(
                           mainAxisAlignment: MainAxisAlignment.end,
                           children: [
-                            MySFText(
-                              text: time,
-                              fontSize: width * 0.03,
-                              fontWeight: FontWeight.w500,
-                              color: AppColors.white,
-                            ),
-                            SizedBox(
-                                width: width *
-                                    0.01), // Space between time and icon
-                            if (status == "sent")
-                              Icon(Icons.check, size: 14, color: Colors.grey),
-                            if (status == "delivered")
-                              Icon(Icons.done_all, size: 14, color: Colors.grey),
-                            if (status == "seen")
-                              Icon(Icons.done_all, size: 14, color: Colors.blue),
+                            //  SizedBox.expand(),
+                            if (chatData?.status == "sent") ...[
+                              MySFText(
+                                text: formatChatTime(DateTime.parse(
+                                    chatData?.createdAt ??
+                                        "2025-08-29T10:40:09.139Z")),
+                                color: Colors.white,
+                                fontSize: width * 0.03,
+                                fontWeight: FontWeight.w400,
+                              ),
+                              const Icon(Icons.check,
+                                  size: 14, color: Colors.grey),
                             ],
-                        ),
+                            if (chatData?.status == "delivered") ...[
+                              MySFText(
+                                text: formatChatTime(DateTime.parse(
+                                    chatData?.deliveredAt ??
+                                        "2025-08-29T10:40:09.139Z")),
+                                color: Colors.white,
+                                fontSize: width * 0.03,
+                                fontWeight: FontWeight.w400,
+                              ),
+                              const Icon(Icons.done_all,
+                                  size: 14, color: Colors.grey),
+                            ],
+                            if (chatData?.status == "seen") ...[
+                              MySFText(
+                                text: formatChatTime(DateTime.parse(
+                                    chatData?.readAt ??
+                                        "2025-08-29T10:40:09.139Z")),
+                                color: Colors.white,
+                                fontSize: width * 0.03,
+                                fontWeight: FontWeight.w400,
+                              ),
+                              const Icon(Icons.done_all,
+                                  size: 14, color: AppColors.primary),
+                            ],
+                          ],
+                        )
                       ],
                     ),
                   ),
@@ -132,7 +144,7 @@ class ChatBubble extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
                         MySFText(
-                          text: message,
+                          text: chatData?.message ?? '',
                           fontSize: width * 0.037,
                           fontWeight: FontWeight.w500,
                           color: AppColors.white,
@@ -140,7 +152,9 @@ class ChatBubble extends StatelessWidget {
                         ),
                         SizedBox(height: width * .02),
                         MySFText(
-                          text: time,
+                          text: formatChatTime(DateTime.parse(
+                              chatData?.createdAt ??
+                                  "2025-08-29T10:40:09.139Z")),
                           fontSize: width * 0.03,
                           fontWeight: FontWeight.w500,
                           color: AppColors.white,

@@ -271,8 +271,8 @@ class RegController extends GetxController {
 
       if (response['status'] == true) {
         // setUser(newUser: User.fromJson(response['data'])); //  Set User Data
-        await prefs.setToken(response['data']['token']); // Save Token
-        await prefs.setUserId(response['data']['id']); //  Store User ID
+        // await prefs.setToken(response['data']['token']); // Save Token
+        // await prefs.setUserId(response['data']['id']); //  Store User ID
         //await prefs.setIsLoggedIn(true);
         AppSnackBar.showSnackbar(
           context: context,

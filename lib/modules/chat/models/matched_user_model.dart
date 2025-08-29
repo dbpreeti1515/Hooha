@@ -47,43 +47,57 @@ class MatchedUserModel {
 }
 
 class UserInfoModel {
-  UserInfoModel({
-    String? id,
-    String? name,
-    String? image,
-  }) {
-    _id = id;
-    _name = name;
-    _image = image;
-  }
+  final String? id;
+  final String? name;
+  final String? image;
+  final String? lastMessage;
+  final String? time;
+  final String? status;
+  final String? readAt;
+  final String? deliveredAt;
+  final String? createdAt;
+  final String? sentOrDeliveredCount;
 
-  UserInfoModel.fromJson(dynamic json) {
-    _id = json['_id'];
-    _name = json['name'];
-    _image = json['image'];
+  UserInfoModel({
+    this.id,
+    this.name,
+    this.image,
+    this.lastMessage,
+    this.time,
+    this.status,
+    this.readAt,
+    this.deliveredAt,
+    this.createdAt,
+    this.sentOrDeliveredCount,
+  });
+
+  factory UserInfoModel.fromJson(Map<String, dynamic> json) {
+    return UserInfoModel(
+      id: json['_id'] as String?,
+      name: json['name'] as String?,
+      image: json['image'] as String?,
+      lastMessage: json['lastMessage'] as String?,
+      time: json['time'] as String?,
+      status: json['status'] as String?,
+      readAt: json['readAt'] as String?,
+      deliveredAt: json['deliveredAt'] as String?,
+      createdAt: json['createdAt'] as String?,
+      sentOrDeliveredCount: json['sentOrDeliveredCount']?.toString(),
+    );
   }
-  String? _id;
-  String? _name;
-  String? _image;
-  UserInfoModel copyWith({
-    String? id,
-    String? name,
-    String? image,
-  }) =>
-      UserInfoModel(
-        id: id ?? _id,
-        name: name ?? _name,
-        image: image ?? _image,
-      );
-  String? get id => _id;
-  String? get name => _name;
-  String? get image => _image;
 
   Map<String, dynamic> toJson() {
-    final map = <String, dynamic>{};
-    map['_id'] = _id;
-    map['name'] = _name;
-    map['image'] = _image;
-    return map;
+    return {
+      '_id': id,
+      'name': name,
+      'image': image,
+      'lastMessage': lastMessage,
+      'time': time,
+      'status': status,
+      'readAt': readAt,
+      'deliveredAt': deliveredAt,
+      'createdAt': createdAt,
+      'sentOrDeliveredCount': sentOrDeliveredCount,
+    };
   }
 }

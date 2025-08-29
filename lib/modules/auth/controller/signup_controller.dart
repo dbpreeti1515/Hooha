@@ -73,8 +73,8 @@ class SignUpController extends GetxController {
         // setUser(newUser: User.fromJson(response['data'])); //
         // Set User Data
         print("***********  Signup Api response ${response}");
-        // await prefs.setToken(response['data']['token']); // Save Token
-        // await prefs.setUserId(response['data']['id']); //  Store User ID
+        await prefs.setToken(response['data']['token']); // Save Token
+        await prefs.setUserId(response['data']['id']); //  Store User ID
         // await prefs.setIsLoggedIn(true);
         if (context.mounted) {
           emailController.clear();
@@ -87,7 +87,7 @@ class SignUpController extends GetxController {
               title: "Signup Successfully",
               message: "Now complete your profile");
 
-          context.go(AppRoutes.DOB_SCREEN);
+          context.push(AppRoutes.DOB_SCREEN);
         }
       }
     } catch (error, stackTrace) {
