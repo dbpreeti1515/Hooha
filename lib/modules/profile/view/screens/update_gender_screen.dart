@@ -12,8 +12,7 @@ import 'package:hooha/utils/customTexts/my_sf_text.dart';
 class UpdateGenderScreen extends StatelessWidget {
   UpdateGenderScreen({super.key});
 
-  final UpdateProfileController controller =
-      Get.find<UpdateProfileController>();
+  final UpdateProfileController controller = Get.put(UpdateProfileController());
 
   @override
   Widget build(BuildContext context) {

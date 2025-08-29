@@ -17,8 +17,11 @@ class RegController extends GetxController {
   final regRepo = RegistrationRepo();
 
   /// profile screen variables
-  var firstNameController = TextEditingController();
-  var lastNameController = TextEditingController();
+  //var firstNameController = TextEditingController();
+  //var lastNameController = TextEditingController();
+  TextEditingController firstNameController = TextEditingController();
+
+  TextEditingController lastNameController = TextEditingController();
   var selectedNationality = "Select".obs;
   var isMale = false.obs;
   var isFemale = false.obs;
@@ -92,6 +95,11 @@ class RegController extends GetxController {
 
   // Function to check if all fields are filled and then navigate to another screen
   void checkProfileAndNavigate(BuildContext context) {
+    log("first name : ${firstNameController.text}");
+    log("last name : ${lastNameController.text}");
+    log("gender : ${isMale.value}, ${isFemale.value}, ${isOthers.value}");
+    log("nationality : ${selectedNationality.value}");
+    log("************************** logicsss ${firstNameController.text.isNotEmpty && lastNameController.text.isNotEmpty && (isMale.value || isFemale.value || isOthers.value) && selectedNationality.value != "Select"}");
     if (firstNameController.text.isNotEmpty &&
         lastNameController.text.isNotEmpty &&
         (isMale.value || isFemale.value || isOthers.value) &&
@@ -262,6 +270,10 @@ class RegController extends GetxController {
       log("----response : $response");
 
       if (response['status'] == true) {
+        // setUser(newUser: User.fromJson(response['data'])); //  Set User Data
+        await prefs.setToken(response['data']['token']); // Save Token
+        await prefs.setUserId(response['data']['id']); //  Store User ID
+        //await prefs.setIsLoggedIn(true);
         AppSnackBar.showSnackbar(
           context: context,
           title: "Profile created successfully!",
