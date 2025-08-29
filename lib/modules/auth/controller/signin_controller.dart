@@ -59,14 +59,12 @@ class SignInController extends GetxController {
 
         // -- checking boolean hasHobbies
         final bool hasHobbies = response['data']['hasHobbies'] ?? false;
-
+        await prefs.setToken(response['data']['token']); // Save Token
+        await prefs.setUserId(response['data']['id']); //  Store User ID
         log("--------------------HasHobbies $hasHobbies-------------------------");
         if (context.mounted) {
           if (hasHobbies) {
-            await prefs.setToken(response['data']['token']); // Save Token
-            await prefs.setUserId(response['data']['id']); //  Store User ID
             await prefs.setIsLoggedIn(true);
-
             context.pushReplacement(AppRoutes.DASHBOARD_VIEW);
           } else {
             context.push(AppRoutes.DOB_SCREEN);
@@ -143,11 +141,11 @@ class SignInController extends GetxController {
           // await prefs.setToken(response['data']['token']); // Save Token
           // await prefs.setUserId(response['data']['id']); //  Store User ID
           // await prefs.setIsLoggedIn(true);
+          await prefs.setToken(response['data']['token']); // Save Token
+          await prefs.setUserId(response['data']['id']); //  Store User ID
           final bool hasHobbies = response['data']['hasHobbies'] ?? false;
           if (context.mounted) {
             if (hasHobbies) {
-              await prefs.setToken(response['data']['token']); // Save Token
-              await prefs.setUserId(response['data']['id']); //  Store User ID
               await prefs.setIsLoggedIn(true);
               context.pushReplacement(AppRoutes.DASHBOARD_VIEW);
             } else {
@@ -222,11 +220,12 @@ class SignInController extends GetxController {
           print("***********     response ${response}");
 
           final bool hasHobbies = response['data']['hasHobbies'] ?? false;
-
+          await prefs.setToken(response['data']['token']);
+          await prefs.setUserId(response['data']['id']);
           if (context.mounted) {
             if (hasHobbies) {
-              await prefs.setToken(response['data']['token']); // Save Token
-              await prefs.setUserId(response['data']['id']); //  Store User ID
+              // Save Token
+              //  Store User ID
               await prefs.setIsLoggedIn(true);
               context.pushReplacement(AppRoutes.DASHBOARD_VIEW);
             } else {

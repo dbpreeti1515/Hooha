@@ -99,7 +99,6 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
     });
 
     callCtrl.initZegoCallInvitationService();
-
   }
 
   @override
@@ -131,8 +130,9 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
         resizeToAvoidBottomInset: true,
         appBar: SimpleAppbar(
           title: widget.userInfo.name ?? '',
-          videoTap: () async  {
-            print("TAPPED ON VIDEO CALL\nwidget.userInfo.id.toString() ---->> ${widget.userInfo.id.toString()}\n"
+          videoTap: () async {
+            print(
+                "TAPPED ON VIDEO CALL\nwidget.userInfo.id.toString() ---->> ${widget.userInfo.id.toString()}\n"
                 "user name ---->> ${widget.userInfo.name}");
             await callCtrl.callUser(
               targetUserId: widget.userInfo.id.toString(),
@@ -140,11 +140,11 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
             );
             // show toast based on ok
 
-              Fluttertoast.showToast(msg: "Video call started");
-
+            Fluttertoast.showToast(msg: "Video call started");
           },
           callTap: () async {
-            print("TAPPED ON AUDIO CALL\nwidget.userInfo.id.toString() ---->> ${widget.userInfo.id.toString()}\n"
+            print(
+                "TAPPED ON AUDIO CALL\nwidget.userInfo.id.toString() ---->> ${widget.userInfo.id.toString()}\n"
                 "user name ---->> ${widget.userInfo.name}");
             await callCtrl.callUser(
               targetUserId: widget.userInfo.id.toString(),
@@ -218,79 +218,89 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
                   child: CircularProgressIndicator(),
                 );
               }
-              if (chatController.messageResponse.isEmpty) {
-                return Center(
-                  child: _TypingUserAnimation(
-                    width: width,
-                    height: height,
-                    imageUrl: widget.userInfo.image ?? '',
-                  ),
-                );
-              }
+              // if (chatController.messageResponse.isEmpty) {
+              //   return Center(
+              //     child: _TypingUserAnimation(
+              //       width: width,
+              //       height: height,
+              //       imageUrl: widget.userInfo.image ?? '',
+              //     ),
+              //   );
+              // }
               return Stack(
                 children: [
-                  ListView.builder(
-                      controller: chatController.scrollController,
-                      itemCount: chatController.messageResponse.length ?? 0,
-                      padding: EdgeInsets.only(
-                          top: height * 0.01, bottom: height * 0.12),
-                      itemBuilder: (context, index) {
-                        var message = chatController.messageResponse[index];
-                        var currentId = currentUserController
-                                .userModel.value?.data?.userId ??
-                            '';
-                        bool isSender = message.sender == currentId;
-                        // Parse message date
-                        DateTime messageDate =
-                            DateTime.tryParse(message.sentAt) ?? DateTime.now();
+                  chatController.messageResponse.isEmpty
+                      ? Center(
+                          child: _TypingUserAnimation(
+                            width: width,
+                            height: height,
+                            imageUrl: widget.userInfo.image ?? '',
+                          ),
+                        )
+                      : ListView.builder(
+                          controller: chatController.scrollController,
+                          itemCount: chatController.messageResponse.length ?? 0,
+                          padding: EdgeInsets.only(
+                              top: height * 0.01, bottom: height * 0.12),
+                          itemBuilder: (context, index) {
+                            var message = chatController.messageResponse[index];
+                            var currentId = currentUserController
+                                    .userModel.value?.data?.userId ??
+                                '';
+                            bool isSender = message.sender == currentId;
+                            // Parse message date
+                            DateTime messageDate =
+                                DateTime.tryParse(message.sentAt) ??
+                                    DateTime.now();
 
-                        // Check if need to show date divider
-                        bool showDateDivider = false;
-                        if (index == 0) {
-                          showDateDivider = true;
-                        } else {
-                          var prevMessage =
-                              chatController.messageResponse[index - 1];
-                          DateTime prevDate =
-                              DateTime.tryParse(prevMessage.sentAt) ??
-                                  DateTime.now();
-                          if (messageDate.day != prevDate.day ||
-                              messageDate.month != prevDate.month ||
-                              messageDate.year != prevDate.year) {
-                            showDateDivider = true;
-                          }
-                        }
+                            // Check if need to show date divider
+                            bool showDateDivider = false;
+                            if (index == 0) {
+                              showDateDivider = true;
+                            } else {
+                              var prevMessage =
+                                  chatController.messageResponse[index - 1];
+                              DateTime prevDate =
+                                  DateTime.tryParse(prevMessage.sentAt) ??
+                                      DateTime.now();
+                              if (messageDate.day != prevDate.day ||
+                                  messageDate.month != prevDate.month ||
+                                  messageDate.year != prevDate.year) {
+                                showDateDivider = true;
+                              }
+                            }
 
-                        return Column(
-                          children: [
-                            if (showDateDivider)
-                              Padding(
-                                padding: EdgeInsets.symmetric(
-                                    vertical: height * 0.01),
-                                child: Container(
-                                  padding: EdgeInsets.symmetric(
-                                      horizontal: 12, vertical: 6),
-                                  decoration: BoxDecoration(
-                                    color: Colors.grey.shade300,
-                                    borderRadius: BorderRadius.circular(20),
+                            return Column(
+                              children: [
+                                if (showDateDivider)
+                                  Padding(
+                                    padding: EdgeInsets.symmetric(
+                                        vertical: height * 0.01),
+                                    child: Container(
+                                      padding: EdgeInsets.symmetric(
+                                          horizontal: 12, vertical: 6),
+                                      decoration: BoxDecoration(
+                                        color: Colors.grey.shade300,
+                                        borderRadius: BorderRadius.circular(20),
+                                      ),
+                                      child: Text(
+                                        _formatDateDivider(messageDate),
+                                        style: TextStyle(
+                                            color: Colors.black87,
+                                            fontSize: 12),
+                                      ),
+                                    ),
                                   ),
-                                  child: Text(
-                                    _formatDateDivider(messageDate),
-                                    style: TextStyle(
-                                        color: Colors.black87, fontSize: 12),
-                                  ),
+                                ChatBubble(
+                                  message: message.message,
+                                  isSender: isSender,
+                                  time: formatChatTime(
+                                      DateTime.parse(message.sentAt)),
+                                  status: message.status,
                                 ),
-                              ),
-                            ChatBubble(
-                              message: message.message,
-                              isSender: isSender,
-                              time: formatChatTime(
-                                  DateTime.parse(message.sentAt)),
-                              status: message.status,
-                            ),
-                          ],
-                        );
-                      }),
+                              ],
+                            );
+                          }),
                   Align(
                     alignment: Alignment.bottomCenter,
                     child: ClipRRect(
@@ -424,7 +434,6 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
     }
   }
 }
-
 
 class _AnimatedChatBubble extends StatefulWidget {
   final double width;
@@ -652,4 +661,3 @@ class _DotWidgetState extends State<DotWidget>
     );
   }
 }
-
