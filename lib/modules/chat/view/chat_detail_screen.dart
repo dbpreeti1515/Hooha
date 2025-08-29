@@ -4,6 +4,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:hooha/kits/call/call_page.dart';
 import 'package:hooha/modules/chat/widgets/chat_bubble.dart';
@@ -96,6 +97,9 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
       scrollToBottom();
       // UI ko update karo (Provider, GetX, Riverpod, etc)
     });
+
+    callCtrl.initZegoCallInvitationService();
+
   }
 
   @override
@@ -127,14 +131,22 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
         resizeToAvoidBottomInset: true,
         appBar: SimpleAppbar(
           title: widget.userInfo.name ?? '',
-          videoTap: () {
-            callCtrl.callUser(
+          videoTap: () async  {
+            print("TAPPED ON VIDEO CALL\nwidget.userInfo.id.toString() ---->> ${widget.userInfo.id.toString()}\n"
+                "user name ---->> ${widget.userInfo.name}");
+            await callCtrl.callUser(
               targetUserId: widget.userInfo.id.toString(),
               isVideo: true,
             );
+            // show toast based on ok
+
+              Fluttertoast.showToast(msg: "Video call started");
+
           },
-          callTap: () {
-            callCtrl.callUser(
+          callTap: () async {
+            print("TAPPED ON AUDIO CALL\nwidget.userInfo.id.toString() ---->> ${widget.userInfo.id.toString()}\n"
+                "user name ---->> ${widget.userInfo.name}");
+            await callCtrl.callUser(
               targetUserId: widget.userInfo.id.toString(),
               isVideo: false,
             );
@@ -413,6 +425,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
   }
 }
 
+
 class _AnimatedChatBubble extends StatefulWidget {
   final double width;
   final double height;
@@ -639,3 +652,4 @@ class _DotWidgetState extends State<DotWidget>
     );
   }
 }
+

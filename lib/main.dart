@@ -3,25 +3,34 @@ import 'package:flutter/material.dart';
 import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
+import 'package:zego_uikit_prebuilt_call/zego_uikit_prebuilt_call.dart';
+import 'package:zego_uikit_signaling_plugin/zego_uikit_signaling_plugin.dart';
 import 'data/datasources/local/storage_utility.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:flutter/services.dart';
 import 'firebase_options.dart';
 
+final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+
 Future<void> main() async {
   await AppLocalStorage.init("user_pref");
 
-  WidgetsFlutterBinding.ensureInitialized(); // Ensure that Flutter is initialized
+  WidgetsFlutterBinding.ensureInitialized();
 
   // Initialize Firebase
   await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform, // If using FlutterFire CLI for automatic configuration
+    options: DefaultFirebaseOptions.currentPlatform,
   );
 
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
   ]);
+
+  ZegoUIKitPrebuiltCallInvitationService().setNavigatorKey(navigatorKey);
+  await ZegoUIKitPrebuiltCallInvitationService().useSystemCallingUI(
+    [ZegoUIKitSignalingPlugin()],
+  );
 
   runApp(const MyApp());
 
@@ -62,7 +71,7 @@ class MyApp extends StatelessWidget {
                 onPrimary: Colors.white,
               )
           ), // Apply the app theme
-          // key: navigatorKey,
+          key: navigatorKey,
         ));
   }
 }
