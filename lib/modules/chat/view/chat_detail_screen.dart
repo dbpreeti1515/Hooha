@@ -1,3 +1,4 @@
+import 'dart:math' as Math;
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -16,6 +17,7 @@ import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/constants/app_svg.dart';
 import '../../../data/services/chat_services.dart';
 import '../../../kits/controller/call_controller.dart';
+import '../../../utils/customTexts/my_sf_text.dart';
 import '../controller/chat_controller.dart';
 import '../models/matched_user_model.dart';
 import '../models/message_response.dart';
@@ -36,7 +38,6 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
   final FocusNode _focusNode = FocusNode();
   final ChatController chatController = Get.put(ChatController());
   TextInputType _keyboardLockMode = TextInputType.text;
-
 
   final CallController callCtrl = Get.put(CallController());
 
@@ -187,12 +188,24 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
               colorFilter: ColorFilter.mode(AppColors.white, BlendMode.srcIn)),
           actionWidget2: SvgPicture.asset(AppSvg.callIcon,
               colorFilter: ColorFilter.mode(AppColors.white, BlendMode.srcIn)),
-          profileIcon: Image.network(
-            widget.userInfo.image ?? '',
-            fit: BoxFit.cover,
-            errorBuilder: (context, error, stackTrace) => Image.asset(
-              AppImages.dummyProfile,
-              fit: BoxFit.fitWidth,
+          profileIcon: Container(
+            decoration: BoxDecoration(
+              border: Border.all(
+                color: Colors.white, // Change to your desired color
+                width: 1, // Change to your desired border width
+              ),
+              borderRadius: BorderRadius.circular(width * 0.1),
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(width * 0.1),
+              child: Image.network(
+                widget.userInfo.image ?? '',
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) => Image.asset(
+                  AppImages.dummyProfile,
+                  fit: BoxFit.fitWidth,
+                ),
+              ),
             ),
           ),
         ),
@@ -203,6 +216,15 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
               if (chatController.isLoading.value) {
                 return const Center(
                   child: CircularProgressIndicator(),
+                );
+              }
+              if (chatController.messageResponse.isEmpty) {
+                return Center(
+                  child: _TypingUserAnimation(
+                    width: width,
+                    height: height,
+                    imageUrl: widget.userInfo.image ?? '',
+                  ),
                 );
               }
               return Stack(
@@ -272,7 +294,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
                   Align(
                     alignment: Alignment.bottomCenter,
                     child: ClipRRect(
-                      //borderRadius: BorderRadius.circular(40),
+                      borderRadius: BorderRadius.circular(40),
                       child: BackdropFilter(
                         filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
                         child: Container(
@@ -404,6 +426,230 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
 }
 
 
+class _AnimatedChatBubble extends StatefulWidget {
+  final double width;
+  final double height;
+  const _AnimatedChatBubble({required this.width, required this.height});
 
+  @override
+  State<_AnimatedChatBubble> createState() => _AnimatedChatBubbleState();
+}
 
+class _AnimatedChatBubbleState extends State<_AnimatedChatBubble>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 3),
+    )..repeat(reverse: true);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        AnimatedBuilder(
+          animation: _controller,
+          builder: (context, child) {
+            // Sine wave for smooth left-right movement
+            double offsetX = 30 * Math.sin(_controller.value * 2 * Math.pi);
+            return Transform.translate(
+              offset: Offset(offsetX, 0),
+              child: Transform.scale(
+                scale: 0.85 + 0.15 * Math.cos(_controller.value * 2 * Math.pi),
+                child: Text(
+                  "💬",
+                  style: TextStyle(fontSize: widget.width * 0.18),
+                ),
+              ),
+            );
+          },
+        ),
+        SizedBox(height: widget.height * 0.02),
+        TweenAnimationBuilder<double>(
+          tween: Tween(begin: 0, end: 1),
+          duration: const Duration(milliseconds: 900),
+          curve: Curves.easeInOut,
+          builder: (context, value, child) {
+            return Opacity(
+              opacity: value,
+              child: Transform.translate(
+                offset: Offset(0, 10 * (1 - value)),
+                child: MySFText(
+                  text: "No messages yet.\nStart the conversation!",
+                  color: Colors.white,
+                  fontSize: widget.width * 0.04,
+                  fontWeight: FontWeight.w400,
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            );
+          },
+        ),
+      ],
+    );
+  }
+}
+
+class _TypingUserAnimation extends StatefulWidget {
+  final double width;
+  final double height;
+  final String imageUrl;
+  const _TypingUserAnimation({
+    required this.width,
+    required this.height,
+    required this.imageUrl,
+  });
+
+  @override
+  State<_TypingUserAnimation> createState() => _TypingUserAnimationState();
+}
+
+class _TypingUserAnimationState extends State<_TypingUserAnimation>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 2),
+    )..repeat(reverse: true);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        AnimatedBuilder(
+          animation: _controller,
+          builder: (context, child) {
+            double offsetY = 10 * Math.sin(_controller.value * 2 * Math.pi);
+            return Transform.translate(
+              offset: Offset(0, offsetY),
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  Text(
+                    "💬",
+                    style: TextStyle(fontSize: widget.width * 0.18),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 9.0, left: 1.0),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 4),
+                      decoration: BoxDecoration(
+                        // color: Colors.white.withOpacity(0.85),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          DotWidget(),
+                          SizedBox(width: 4),
+                          DotWidget(delay: 0.2),
+                          SizedBox(width: 4),
+                          DotWidget(delay: 0.4),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
+        SizedBox(height: widget.height * 0.02),
+        TweenAnimationBuilder<double>(
+          tween: Tween(begin: 0, end: 1),
+          duration: const Duration(milliseconds: 900),
+          curve: Curves.easeInOut,
+          builder: (context, value, child) {
+            return Opacity(
+              opacity: value,
+              child: MySFText(
+                text: "No messages yet.\nStart the conversation!",
+                color: Colors.white,
+                fontSize: widget.width * 0.04,
+                fontWeight: FontWeight.w400,
+                textAlign: TextAlign.center,
+              ),
+            );
+          },
+        ),
+      ],
+    );
+  }
+}
+
+// Helper widget for animated typing dots
+class DotWidget extends StatefulWidget {
+  final double delay;
+  const DotWidget({this.delay = 0});
+
+  @override
+  State<DotWidget> createState() => _DotWidgetState();
+}
+
+class _DotWidgetState extends State<DotWidget>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _animation;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 900),
+    )..repeat();
+    _animation = Tween<double>(begin: 0.3, end: 1.0).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: Interval(widget.delay, 1.0, curve: Curves.easeInOut),
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FadeTransition(
+      opacity: _animation,
+      child: Container(
+        width: 7,
+        height: 7,
+        decoration: BoxDecoration(
+          color: Colors.grey[700],
+          shape: BoxShape.circle,
+        ),
+      ),
+    );
+  }
+}
 

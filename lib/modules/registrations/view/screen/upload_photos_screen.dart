@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -7,6 +8,7 @@ import 'package:hooha/utils/customTexts/my_sf_text.dart';
 
 import '../../../../routes/app_pages.dart';
 import '../../../../utils/common/custom_elevated_button.dart';
+import '../../../../utils/components/AppBar/common_app_bar.dart';
 import '../../../../utils/constants/app_colors.dart';
 import '../../../../utils/constants/app_sizer.dart';
 import '../../../../utils/constants/app_svg.dart';
@@ -27,12 +29,13 @@ class UploadPhotosScreen extends StatelessWidget {
     var height = MediaQuery.sizeOf(context).height;
     return Scaffold(
       backgroundColor: AppColors.background,
+      appBar: CommonAppBar(title: " ", showBack: true),
       body: Center(
         child: SizedBox(
           width: width * 0.9,
           child: Column(
             children: [
-              SizedBox(height: height * 0.071),
+              // SizedBox(height: height * 0.071),
               // Title and Icon
               Row(
                 children: [
@@ -99,12 +102,17 @@ class UploadPhotosScreen extends StatelessWidget {
                                   },
                                 ),
                               ),
-                              SizedBox(height: height * 0.04),
+                              // SizedBox(height: height * 0.02),
                               CustomElevatedButton(
                                 text: 'Upload Photos',
                                 onPressed: () {
                                   regController.imageList =
                                       controller.selectedImagesList;
+
+                                  log("first name : ${regController.firstNameController.text}");
+                                  log("last name : ${regController.lastNameController.text}");
+                                  log("gender : ${regController.isMale.value}, ${regController.isFemale.value}, ${regController.isOthers.value}");
+                                  log("nationality : ${regController.selectedNationality.value}");
 
                                   // log("----------------Image List: ${controller.selectedImagesList.length}");
                                   if (controller.imageList.isNotEmpty &&

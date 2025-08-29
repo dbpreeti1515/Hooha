@@ -16,6 +16,7 @@ class MyTextFiled extends StatefulWidget {
   final void Function()? onTap;
   final TextEditingController? controller;
   final bool readOnly;
+  final Function(String)? onChanged;
 
   MyTextFiled({
     super.key,
@@ -28,6 +29,7 @@ class MyTextFiled extends StatefulWidget {
     this.controller,
     this.suffixIconImg,
     this.readOnly = false,
+    this.onChanged,
   });
 
   @override
@@ -89,7 +91,7 @@ class _MyTextFiledState extends State<MyTextFiled> {
                     keyboardType: TextInputType.text,
                     controller: widget.controller,
                     obscureText: widget.isPassword ? obscure.value : false,
-
+                    onChanged: widget.onChanged,
                     decoration: InputDecoration(
                       isDense: true,
                       hintText: widget

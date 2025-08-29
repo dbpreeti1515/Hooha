@@ -10,6 +10,7 @@ import 'package:hooha/utils/constants/app_images.dart';
 import 'package:hooha/utils/customTexts/my_text.dart';
 
 import '../../../../routes/app_pages.dart';
+import '../../../../utils/components/AppBar/common_app_bar.dart';
 
 class SubscriptionScreen extends StatelessWidget {
   final RxDouble selectedSliderValue = 15.0.obs; // Observable for slider value
@@ -46,46 +47,47 @@ class SubscriptionScreen extends StatelessWidget {
     double width = MediaQuery.of(context).size.width;
 
     return Scaffold(
+        appBar: CommonAppBar(title: " ", showBack: true),
         body: Stack(children: [
-      Image.asset(
-        AppImages.bg_subscription_screen,
-        width: width,
-        height: height,
-        fit: BoxFit.cover,
-      ),
-      Padding(
-        padding: EdgeInsets.only(top: height * 0.05),
-        child: Center(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: width * 0.06),
-                child: Row(
-                  children: [
-                    GestureDetector(
-                      onTap: () => context.pop(),
-                      child: Icon(
-                        Icons.arrow_back_ios,
-                        color: AppColors.white,
-                        size: AppSizer.width * 0.06,
-                      ),
-                    ),
-                    SizedBox(width: AppSizer.horizontal10),
-                    MySFText(
-                      text: "Back",
-                      fontSize: AppSizer.fontSize17,
-                      color: AppColors.white,
-                    ),
-                  ],
-                ),
-              ),
-              SubscribeCard(width, height, context),
-            ],
+          Image.asset(
+            AppImages.bg_subscription_screen,
+            width: width,
+            height: height,
+            fit: BoxFit.cover,
           ),
-        ),
-      ),
-    ]));
+          Padding(
+            padding: EdgeInsets.only(top: height * 0.05),
+            child: Center(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: width * 0.06),
+                    child: Row(
+                      children: [
+                        GestureDetector(
+                          onTap: () => context.pop(),
+                          child: Icon(
+                            Icons.arrow_back_ios,
+                            color: AppColors.white,
+                            size: AppSizer.width * 0.06,
+                          ),
+                        ),
+                        SizedBox(width: AppSizer.horizontal10),
+                        MySFText(
+                          text: "Back",
+                          fontSize: AppSizer.fontSize17,
+                          color: AppColors.white,
+                        ),
+                      ],
+                    ),
+                  ),
+                  SubscribeCard(width, height, context),
+                ],
+              ),
+            ),
+          ),
+        ]));
   }
 
   Widget featureCard(String text, dynamic value, String iconPath) {
@@ -146,7 +148,8 @@ class SubscriptionScreen extends StatelessWidget {
               SizedBox(height: AppSizer.vertical5),
               GradientButton("Upgrade Now", context),
               SizedBox(height: AppSizer.vertical5),
-              featureCard("Daily Horoscope Matches", "Unlimited", AppImages.ic_horoscope),
+              featureCard("Daily Horoscope Matches", "Unlimited",
+                  AppImages.ic_horoscope),
               featureCard("Advanced Hobby Filters", "10", AppImages.ic_target),
               featureCard("Daily Messages", "750", AppImages.ic_msg),
               featureCard("Photo Uploads", "8", AppImages.ic_camera_card),

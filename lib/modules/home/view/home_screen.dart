@@ -18,13 +18,13 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-
   final HomeController homeController = Get.put(HomeController());
 
   @override
   Widget build(BuildContext context) {
     var height = MediaQuery.sizeOf(context).height;
     var width = MediaQuery.sizeOf(context).width;
+    homeController.fetchMatchedProfiles();
 
     return Scaffold(
       body: Center(
@@ -36,10 +36,12 @@ class _HomeScreenState extends State<HomeScreen> {
               height: height * 0.7,
               child: Obx(
                 () {
-                  if (homeController.isLoading.value) {
-                    return const Center(
-                      child: CircularProgressIndicator(),
-                    );
+                  if (homeController.isOneTimeLoaderShow.value) {
+                    if (homeController.isLoading.value) {
+                      return const Center(
+                        child: CircularProgressIndicator(),
+                      );
+                    }
                   }
 
                   return homeController.profileModel.isNotEmpty
@@ -77,9 +79,10 @@ class _HomeScreenState extends State<HomeScreen> {
                               },
                               itemChanged: (SwipeItem item, int index) {
                                 homeController.currentIndex.value = index;
-                                
+
                                 final user = item.content as ProfileModel;
-                                print( '🌀 Swiped to user: ${user.name} (${user.id})');
+                                print(
+                                    '🌀 Swiped to user: ${user.name} (${user.id})');
                               },
                               upSwipeAllowed: false,
                               fillSpace: false,

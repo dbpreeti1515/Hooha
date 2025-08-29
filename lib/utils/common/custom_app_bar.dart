@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 
@@ -19,16 +20,22 @@ PreferredSize CustomAppBar({
     preferredSize: Size.fromHeight(height * 0.08),
     child: Column(
       children: [
-        SizedBox(height: height * 0.01,),
+        SizedBox(
+          height: height * 0.01,
+        ),
         AppBar(
           surfaceTintColor: AppColors.background,
           leading: isBackIcon
               ? Padding(
-                padding: EdgeInsets.only(left: AppRes.width*0.05),
-                child: IconButton(
-                    onPressed: () => Navigator.pop(context),
-                    icon: Icon(Icons.arrow_back_ios, color: Colors.white, size: AppRes.width*0.049,)),
-              )
+                  padding: EdgeInsets.only(left: AppRes.width * 0.05),
+                  child: IconButton(
+                      onPressed: () => context.pop(),
+                      icon: Icon(
+                        Icons.arrow_back_ios,
+                        color: Colors.white,
+                        size: AppRes.width * 0.049,
+                      )),
+                )
               : leadingIcon ?? SizedBox(),
           title: MySFText(
             text: title,
@@ -39,7 +46,6 @@ PreferredSize CustomAppBar({
           actions: actions,
           backgroundColor: backgroundColor,
           elevation: 0,
-
         ),
       ],
     ),
