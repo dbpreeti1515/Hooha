@@ -12,14 +12,17 @@ import 'package:hooha/utils/customTexts/my_text.dart';
 import '../../../../routes/app_pages.dart';
 import '../../../../utils/components/AppBar/common_app_bar.dart';
 
+// ignore: must_be_immutable
 class SubscriptionScreen extends StatelessWidget {
+  SubscriptionScreen({super.key});
+
   final RxDouble selectedSliderValue = 15.0.obs; // Observable for slider value
   final RxString planType = "Free Plan - Try it Out!".obs;
-  final List<String> _carouselImages = [
-    'https://images.unsplash.com/photo-1520342868574-5fa3804e551c',
-    'https://images.unsplash.com/photo-1522205408450-add114ad53fe',
-    'https://images.unsplash.com/photo-1519125323398-675f0ddb6308',
-  ];
+  // final List<String> _carouselImages = [
+  //   'https://images.unsplash.com/photo-1520342868574-5fa3804e551c',
+  //   'https://images.unsplash.com/photo-1522205408450-add114ad53fe',
+  //   'https://images.unsplash.com/photo-1519125323398-675f0ddb6308',
+  // ];
 
   // Initial selected index
   RxInt selectedIndex = 1.obs;
@@ -239,17 +242,17 @@ class SubscriptionScreen extends StatelessWidget {
       },
     ];
 
-    final gradient = LinearGradient(
-      begin: Alignment.centerLeft,
-      end: Alignment.centerRight,
-      stops: const [0.0, 0.29, 0.63, 1.0],
-      colors: const [
-        Color(0xFF5F3AFF),
-        Color(0xFFFC5E9B),
-        Color(0xFF5F3AFF),
-        Color(0xFFFC5E9B),
-      ],
-    );
+    // final gradient = LinearGradient(
+    //   begin: Alignment.centerLeft,
+    //   end: Alignment.centerRight,
+    //   stops: const [0.0, 0.29, 0.63, 1.0],
+    //   colors: const [
+    //     Color(0xFF5F3AFF),
+    //     Color(0xFFFC5E9B),
+    //     Color(0xFF5F3AFF),
+    //     Color(0xFFFC5E9B),
+    //   ],
+    // );
 
     return Container(
       height: height * 0.25,

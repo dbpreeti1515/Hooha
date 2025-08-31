@@ -6,10 +6,11 @@ import 'package:hooha/utils/customTexts/my_text.dart';
 
 import '../../../../../routes/app_pages.dart';
 
-
 class OnboardingScreen extends StatefulWidget {
+  const OnboardingScreen({super.key});
+
   @override
-  _OnboardingScreenState createState() => _OnboardingScreenState();
+  State<OnboardingScreen> createState() => _OnboardingScreenState();
 }
 
 class _OnboardingScreenState extends State<OnboardingScreen> {
@@ -20,7 +21,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     {
       'image': 'assets/images/ob.png',
       'title': 'Discover Your Cosmic Match',
-      'description':  'Dive into a universe of astrology and connection. Your perfect match is written in the stars.'
+      'description':
+          'Dive into a universe of astrology and connection. Your perfect match is written in the stars.'
     },
     {
       'image': 'assets/images/ob2.png',

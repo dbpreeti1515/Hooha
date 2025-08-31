@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/auth/repo/auth_repo.dart';
-import 'package:hooha/modules/registrations/controller/reg_controller.dart';
 import 'package:hooha/routes/app_pages.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -31,7 +30,7 @@ class AuthController extends GetxController {
       final response = await authRepo.forgetPassword(body);
 
       print("-----------forget password response: $response");
-      if (response != null && response['status'] == true) {
+      if (response['status'] == true) {
         // Navigate to reset password screen
         if (context.mounted) {
           context.push(AppRoutes.CONFIRM_EMAIL_SCREEN,
@@ -60,7 +59,7 @@ class AuthController extends GetxController {
       final response = await authRepo.otpVerification(body);
 
       print("-----------forget password response: $response");
-      if (response != null && response['status'] == true) {
+      if (response['status'] == true) {
         // Navigate to reset password screen
         if (context.mounted) {
           context.pushReplacement(AppRoutes.RESET_PASSWORD_SCREEN);
@@ -89,7 +88,7 @@ class AuthController extends GetxController {
       final response = await authRepo.resetPassword(body);
 
       print("-----------forget password response: $response");
-      if (response != null && response['status'] == true) {
+      if (response['status'] == true) {
         // Navigate to reset password screen
         if (context.mounted) {
           context.pushReplacement(AppRoutes.PASSWORD_CHANGED_SCREEN);

@@ -1,17 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/registrations/controller/reg_controller.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 
-import '../../../../routes/app_pages.dart';
 import '../../../../utils/components/AppBar/common_app_bar.dart';
 import '../../../../utils/constants/app_svg.dart';
 import '../../../../utils/customTexts/my_text.dart';
-import '../../controller/looking_for_partner_controller.dart';
 import '../widget/age_range_slider.dart';
 import '../widget/custom_floating_action_button.dart';
 import '../widget/custom_gender_checkbox.dart'; // Assuming MySFText is defined
@@ -19,9 +16,11 @@ import '../widget/custom_gender_checkbox.dart'; // Assuming MySFText is defined
 class LookingForPartner extends StatelessWidget {
   final RegController regController = Get.find();
 
+  LookingForPartner({super.key});
+
   @override
   Widget build(BuildContext context) {
-    var height = MediaQuery.of(context).size.height;
+    // var height = MediaQuery.of(context).size.height;
     var width = MediaQuery.of(context).size.width;
     return Scaffold(
         backgroundColor: Color(0xFF0B022C),

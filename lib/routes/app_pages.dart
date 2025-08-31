@@ -60,7 +60,11 @@ class AppGoRouter {
       ),
       GoRoute(
         path: AppRoutes.FORGET_PASSWORD_SCREEN,
-        builder: (context, state) => ForgetPasswordScreen(),
+        builder: (context, state) {
+          final data = state.extra as Map<String, dynamic>?;
+          final email = data?["email"] ?? "";
+          return ForgetPasswordScreen(email: email); // 👈 pass into screen
+        },
       ),
       GoRoute(
         path: AppRoutes.RESET_PASSWORD_SCREEN,
