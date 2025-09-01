@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/models/profile_model.dart';
 import 'package:hooha/routes/app_pages.dart';
@@ -87,32 +88,49 @@ class _HomeScreenState extends State<HomeScreen> {
                               upSwipeAllowed: false,
                               fillSpace: false,
                             ),
-                            Positioned(
-                              top: height * 0.58,
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  MyIconButton(
-                                    width: width,
-                                    iconImg: AppImages.dislikeIcon,
-                                    onTap: () {
-                                      homeController.matchEngine.currentItem
-                                          ?.nope();
-                                    },
+                            homeController.matchEngine.currentItem != null
+                                ? Positioned(
+                                    top: height * 0.58,
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      children: [
+                                        MyIconButton(
+                                          width: width,
+                                          iconImg: AppImages.dislikeIcon,
+                                          onTap: () {
+                                            homeController
+                                                .matchEngine.currentItem
+                                                ?.nope();
+                                            setState(() {});
+                                          },
+                                        ),
+                                        SizedBox(width: width * 0.065),
+                                        MyIconButton(
+                                          width: width,
+                                          iconImg: AppImages.likeIcon,
+                                          onTap: () {
+                                            homeController
+                                                .matchEngine.currentItem
+                                                ?.like();
+                                            homeController.showHearts();
+
+                                            setState(() {});
+                                          },
+                                        ),
+                                      ],
+                                    ),
+                                  )
+                                : Center(
+                                    child: Text(
+                                      'No matched users',
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 20,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
                                   ),
-                                  SizedBox(width: width * 0.065),
-                                  MyIconButton(
-                                    width: width,
-                                    iconImg: AppImages.likeIcon,
-                                    onTap: () {
-                                      homeController.matchEngine.currentItem
-                                          ?.like();
-                                      homeController.showHearts();
-                                    },
-                                  ),
-                                ],
-                              ),
-                            ),
                             _buildHeartsAnimation(height, width)
                           ],
                         )

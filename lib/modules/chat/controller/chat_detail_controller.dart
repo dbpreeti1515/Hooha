@@ -1,3 +1,5 @@
+import 'dart:math';
+import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
@@ -13,11 +15,12 @@ class ChatDetailController extends GetxController {
   var normalGifts = <NormalGifts>[].obs;
 
   var surpriseGifts = <SurpriseGifts>[].obs;
-
+  final ScrollController scrollController = ScrollController();
   RxList<String> selectedGifts = <String>[].obs;
 
   RxString? selectedSuperGift = RxString('');
   RxString? selectedNormalGifts = RxString('');
+  var messageResponse = <MessageModel>[].obs;
 
   var isBuyGift = false.obs;
 
@@ -100,5 +103,40 @@ class ChatDetailController extends GetxController {
     } finally {
       context.loaderOverlay.hide();
     }
+  }
+
+  String generateRoomId(String userId1, String userId2) {
+    final sorted = [userId1, userId2]..sort();
+    return "${sorted[0]}_${sorted[1]}";
+  }
+
+  Future<void> fetchAllMessages(String userId, String partnerId) async {
+    var roomId = generateRoomId(userId, partnerId);
+    // log("---->>> Room ID: $roomId");
+
+    try {
+      isLoading.value = true;
+      final response = await chatRepo.getAllMessages(roomId);
+      final value = MessageResponse.fromJson(response);
+      if (value.status == true) {
+        messageResponse.value = value.data ?? [];
+        print("---->>> Messages: ${messageResponse.length}");
+        scrollWithoutAnimationBottom();
+      }
+    } catch (e) {
+      Fluttertoast.showToast(msg: e.toString());
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  void scrollWithoutAnimationBottom() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (scrollController.hasClients) {
+        scrollController.jumpTo(
+          scrollController.position.maxScrollExtent,
+        );
+      }
+    });
   }
 }

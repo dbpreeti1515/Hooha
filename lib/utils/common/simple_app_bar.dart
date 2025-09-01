@@ -54,12 +54,20 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
               : SizedBox.shrink(),
           SizedBox(width: mq.width * .02),
           profileIcon != null
-              ? Container(
-                  width: mq.width * .09,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
+              ? ClipRRect(
+                  borderRadius: BorderRadius.circular(mq.width * .09),
+                  child: Container(
+                    width: mq.width * .09,
+                    height: mq.width * .09,
+                    decoration: BoxDecoration(
+                      border: Border.all(
+                        color: Colors.white, // Change to your desired color
+                        width: 1, // Change to your desired border width
+                      ),
+                      borderRadius: BorderRadius.circular(mq.width * 0.1),
+                    ),
+                    child: profileIcon,
                   ),
-                  child: profileIcon,
                 )
               : SizedBox.shrink(),
           SizedBox(width: mq.width * .02),
@@ -86,7 +94,7 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
                 child: InkWell(onTap: callTap, child: actionWidget2),
               )
             : SizedBox.shrink(),
-     ],
+      ],
     );
   }
 

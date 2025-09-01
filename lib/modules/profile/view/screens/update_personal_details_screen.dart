@@ -15,7 +15,7 @@ class UpdatePersonalDetailScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final width = AppSizer.width;
     final UpdateProfileController controller =
-        Get.find<UpdateProfileController>();
+        Get.put(UpdateProfileController());
 
     return Scaffold(
       backgroundColor: Color(0xFF0B022C),

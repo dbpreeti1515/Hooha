@@ -73,14 +73,39 @@ class ChatService {
   }
 
   // Send a message
-  void sendMessage(String text) {
+  void sendMessage(String text, String type) {
     if (_userId != null && _partnerId != null && isConnected) {
       socket.emit("sendMessage", {
         "senderId": _userId,
         "receiverId": _partnerId,
         "text": text,
+        "type": type,
       });
       print("📤 Sent: $text");
+    } else {
+      print("⚠️ Cannot send, socket not ready");
+    }
+  }
+
+  void messageDelivered(String messageId, String receiverId) {
+    if (isConnected) {
+      socket.emit("messageDelivered", {
+        "messageId": messageId,
+        "receiverId": receiverId,
+      });
+      print("📤 Sent: $messageId");
+    } else {
+      print("⚠️ Cannot send, socket not ready");
+    }
+  }
+
+  void messageRead(String messageId, String receiverId) {
+    if (isConnected) {
+      socket.emit("messageRead", {
+        "messageId": messageId,
+        "receiverId": receiverId,
+      });
+      print("📤 Sent: $messageId");
     } else {
       print("⚠️ Cannot send, socket not ready");
     }

@@ -53,6 +53,9 @@ class GiftCard extends StatelessWidget {
             imageUrl ?? AppSvg.aquarius,
             width: (width ?? mq.width * .3) * 0.5,
             fit: BoxFit.contain,
+            errorBuilder: (context, error, stackTrace) {
+              return Image.asset(AppSvg.aquarius);
+            },
           ),
           const SizedBox(height: 6),
           MySFText(
