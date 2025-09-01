@@ -12,10 +12,11 @@ import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_images.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/constants/app_svg.dart';
+import 'package:zego_uikit_prebuilt_call/zego_uikit_prebuilt_call.dart';
 import '../../../data/services/chat_services.dart';
+import '../../../kits/call/call_page.dart';
 import '../../../kits/controller/call_controller.dart';
 import '../../../utils/customTexts/my_sf_text.dart';
-import '../controller/chat_controller.dart';
 import '../controller/chat_detail_controller.dart';
 import '../models/matched_user_model.dart';
 import '../models/message_response.dart';
@@ -102,8 +103,6 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
       scrollToBottom();
       // UI ko update karo (Provider, GetX, Riverpod, etc)
     });
-
-    callCtrl.initZegoCallInvitationService();
   }
 
   @override
@@ -147,15 +146,58 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
 
             Fluttertoast.showToast(msg: "Video call started");
           },
-          callTap: () async {
+
+          callTap: () {
             print(
                 "TAPPED ON AUDIO CALL\nwidget.userInfo.id.toString() ---->> ${widget.userInfo.id.toString()}\n"
                 "user name ---->> ${widget.userInfo.name}");
-            await callCtrl.callUser(
-              targetUserId: widget.userInfo.id.toString(),
-              isVideo: false,
+
+            String callID =
+                "call_${currentUserController.userModel.value?.data?.userId}_${widget.userInfo.id}";
+            String userID = widget.userInfo.id ?? '';
+            String userName = widget.userInfo.name ?? '';
+
+            print(
+                "////callID ---->> $callID <> userID ---->> $userID <> userName ---->> $userName");
+
+            // Send the call invitation for an audio call
+            final ok = ZegoUIKitPrebuiltCallInvitationService().send(
+              invitees: [ZegoCallUser(userID, userName)],
+              isVideoCall: false, // Audio call
+              callID: callID,
+            );
+
+            if (ok == true) {
+              print("////Call invitation sent");
+              Fluttertoast.showToast(msg: "Call invitation sent");
+            } else {
+              Fluttertoast.showToast(msg: "Failed to send call invitation");
+            }
+
+            // Navigate to the CallPage
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => CallPage(
+                  callID: callID,
+                  userID: userID,
+                  userName: userName,
+                  isVideo: false,
+                ),
+              ),
             );
           },
+
+          /// controller logic
+          // callTap: () async {
+          //   print(
+          //       "TAPPED ON AUDIO CALL\nwidget.userInfo.id.toString() ---->> ${widget.userInfo.id.toString()}\n"
+          //       "user name ---->> ${widget.userInfo.name}");
+          //   await callCtrl.callUser(
+          //     targetUserId: widget.userInfo.id.toString(),
+          //     isVideo: false,
+          //   );
+          // },
 
           // videoTap: () {
           //   Navigator.push(
@@ -170,14 +212,19 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
           //     ),
           //   );
           // },
+
+          // for call page
           // callTap: () {
+          //   print(
+          //       "TAPPED ON AUDIO CALL\nwidget.userInfo.id.toString() ---->> ${widget.userInfo.id.toString()}\n"
+          //       "user name ---->> ${widget.userInfo.name}");
           //   Navigator.push(
           //     context,
           //     MaterialPageRoute(
           //       builder: (context) => CallPage(
-          //         callID: "call_${currentUser?.userId}_${widget.userInfo.id}",
-          //         userID: currentUser?.userId ?? '',
-          //         userName: currentUser?.name ?? '',
+          //         callID: "call_${currentUserController.userModel.value?.data?.userId}_${widget.userInfo.id}",
+          //         userID: widget.userInfo.id ?? '',
+          //         userName: currentUserController.userModel.value?.data?.name ?? '',
           //         isVideo: false,
           //       ),
           //     ),
