@@ -1,19 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:hooha/utils/common/custom_dropdown.dart';
 import 'package:hooha/utils/components/AppBar/common_app_bar.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_svg.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
-import 'package:hooha/utils/common/custom_elevated_button.dart';
 import 'package:hooha/utils/common/my_text_field.dart';
 import 'package:hooha/utils/customTexts/my_text.dart';
 
-import '../../../../routes/app_pages.dart';
-import '../../../../utils/constants/app_images.dart';
 import '../../controller/reg_controller.dart';
 import '../widget/custom_dropdown_widget.dart';
 import '../widget/custom_floating_action_button.dart'; // Custom text field
@@ -23,7 +19,7 @@ class PersonalDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final height = AppSizer.height;
+    // final height = AppSizer.height;
     final width = AppSizer.width;
     final RegController regController = Get.find();
 
@@ -113,30 +109,29 @@ class PersonalDetailsScreen extends StatelessWidget {
               ),
               SizedBox(height: AppSizer.vertical5),
               Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  CustomDropdownRadioButton(
-                    value: regController.isMale,
-                    label: "Male",
-                    onTap: () {
-                      regController.updateGender('Male');
-                    },
+                  Flexible(
+                    child: CustomDropdownRadioButton(
+                      value: regController.isMale,
+                      label: "Male",
+                      onTap: () => regController.updateGender('Male'),
+                    ),
                   ),
-                  SizedBox(width: width * 0.05),
-                  CustomDropdownRadioButton(
-                    value: regController.isFemale,
-                    label: "Female",
-                    onTap: () {
-                      regController.updateGender('Female');
-                    },
+                  Flexible(
+                    child: CustomDropdownRadioButton(
+                      value: regController.isFemale,
+                      label: "Female",
+                      onTap: () => regController.updateGender('Female'),
+                    ),
                   ),
-                  SizedBox(width: width * 0.05),
-                  CustomDropdownRadioButton(
-                    value: regController.isOthers,
-                    label: "Others",
-                    onTap: () {
-                      regController.updateGender('Others');
-                    },
-                  )
+                  Flexible(
+                    child: CustomDropdownRadioButton(
+                      value: regController.isOthers,
+                      label: "Others",
+                      onTap: () => regController.updateGender('Others'),
+                    ),
+                  ),
                 ],
               ),
 

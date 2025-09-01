@@ -1,5 +1,4 @@
 import 'dart:developer';
-import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
@@ -69,7 +68,7 @@ class SignUpController extends GetxController {
 
       final response = await authRepo.signup(body);
 
-      if (response != null && response['status'] == true) {
+      if (response['status'] == true) {
         // setUser(newUser: User.fromJson(response['data'])); //
         // Set User Data
         print("***********  Signup Api response ${response}");

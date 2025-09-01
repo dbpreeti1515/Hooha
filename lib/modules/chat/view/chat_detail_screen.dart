@@ -1,12 +1,9 @@
-import 'dart:math' as Math;
+import 'dart:math' as math;
 import 'dart:ui';
-
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
-import 'package:hooha/kits/call/call_page.dart';
 import 'package:hooha/modules/chat/widgets/chat_bubble.dart';
 import 'package:hooha/modules/chat/widgets/gift_bottomsheet.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
@@ -27,7 +24,7 @@ import 'package:visibility_detector/visibility_detector.dart';
 class ChatDetailScreen extends StatefulWidget {
   final UserInfoModel userInfo;
 
-  ChatDetailScreen({super.key, required this.userInfo});
+  const ChatDetailScreen({super.key, required this.userInfo});
 
   @override
   State<ChatDetailScreen> createState() => _ChatDetailScreenState();
@@ -39,7 +36,10 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
   final TextEditingController messageController = TextEditingController();
   final FocusNode _focusNode = FocusNode();
   final ChatDetailController chatController = Get.put(ChatDetailController());
-  TextInputType _keyboardLockMode = TextInputType.text;
+  TextInputType _keyboardLockMode = TextInputType.text; 
+  final ChatController chatController = Get.put(ChatController());
+  // TextInputType _keyboardLockMode = TextInputType.text;
+ 
 
   final CallController callCtrl = Get.put(CallController());
 
@@ -427,7 +427,6 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
                                   ),
                                 ],
                               ),
-                              SizedBox(height: height * 0.005),
                             ],
                           ),
                         ),
@@ -494,11 +493,11 @@ class _AnimatedChatBubbleState extends State<_AnimatedChatBubble>
           animation: _controller,
           builder: (context, child) {
             // Sine wave for smooth left-right movement
-            double offsetX = 30 * Math.sin(_controller.value * 2 * Math.pi);
+            double offsetX = 30 * math.sin(_controller.value * 2 * math.pi);
             return Transform.translate(
               offset: Offset(offsetX, 0),
               child: Transform.scale(
-                scale: 0.85 + 0.15 * Math.cos(_controller.value * 2 * Math.pi),
+                scale: 0.85 + 0.15 * math.cos(_controller.value * 2 * math.pi),
                 child: Text(
                   "💬",
                   style: TextStyle(fontSize: widget.width * 0.18),
@@ -574,7 +573,7 @@ class _TypingUserAnimationState extends State<_TypingUserAnimation>
         AnimatedBuilder(
           animation: _controller,
           builder: (context, child) {
-            double offsetY = 10 * Math.sin(_controller.value * 2 * Math.pi);
+            double offsetY = 10 * math.sin(_controller.value * 2 * math.pi);
             return Transform.translate(
               offset: Offset(0, offsetY),
               child: Stack(
