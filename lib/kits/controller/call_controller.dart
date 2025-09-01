@@ -1,6 +1,7 @@
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
+import 'package:zego_uikit/zego_uikit.dart';
 import 'package:zego_uikit_prebuilt_call/zego_uikit_prebuilt_call.dart';
 import 'package:zego_uikit_signaling_plugin/zego_uikit_signaling_plugin.dart';
 
@@ -13,7 +14,7 @@ class CallController extends GetxController {
   String currentUserId = "";
   String currentUserName = "";
   RxBool isInitialized = false.obs;
-    Rx<ZegoSignalingPluginConnectionState> signalingState =
+  Rx<ZegoSignalingPluginConnectionState> signalingState =
       ZegoSignalingPluginConnectionState.disconnected.obs;
 
   @override
@@ -78,6 +79,3 @@ class CallController extends GetxController {
     Fluttertoast.showToast(msg: "Call sent successfully");
   }
 }
-
-
-
