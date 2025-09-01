@@ -13,6 +13,8 @@ class CallController extends GetxController {
   String currentUserId = "";
   String currentUserName = "";
   RxBool isInitialized = false.obs;
+    Rx<ZegoSignalingPluginConnectionState> signalingState =
+      ZegoSignalingPluginConnectionState.disconnected.obs;
 
   @override
   void onInit() {
@@ -76,3 +78,6 @@ class CallController extends GetxController {
     Fluttertoast.showToast(msg: "Call sent successfully");
   }
 }
+
+
+

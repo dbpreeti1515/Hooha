@@ -36,10 +36,8 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
   final TextEditingController messageController = TextEditingController();
   final FocusNode _focusNode = FocusNode();
   final ChatDetailController chatController = Get.put(ChatDetailController());
-  TextInputType _keyboardLockMode = TextInputType.text; 
-  final ChatController chatController = Get.put(ChatController());
+  TextInputType _keyboardLockMode = TextInputType.text;
   // TextInputType _keyboardLockMode = TextInputType.text;
- 
 
   final CallController callCtrl = Get.put(CallController());
 

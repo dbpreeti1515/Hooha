@@ -25,8 +25,7 @@ class CurrentUserController extends GetxController {
       if (response['data'] != null) {
         userModel.value = UserModel.fromJson(response);
 
-        print(
-            "........... Current user's id: ${userModel.value?.data?.userId}");
+        print("........... Current user's id: ${userModel.value?.data?.userId}");
       } else {
         throw Exception('Failed to load user data');
       }

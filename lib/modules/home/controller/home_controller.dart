@@ -9,7 +9,8 @@ import '../repo/home_repo.dart';
 
 class HomeController extends GetxController {
   final HomeRepo homeRepo = HomeRepo();
-  final CurrentUserController currentUserController = Get.find();
+  final CurrentUserController currentUserController =
+      Get.put(CurrentUserController());
 
   // PageController for the Profile Images
   final PageController imageController = PageController();

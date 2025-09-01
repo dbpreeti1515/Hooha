@@ -40,11 +40,6 @@ abstract class AppRoutes {
 
   // TUSHAR
   static const DASHBOARD_VIEW = '/dashboard_view';
-  // static const HOME_SCREEN = '/home_screen';
-  // static const LIKED_BY_SCREEN = '/liked_by_screen';
-  // static const HOROSCOPE_SCREEN = '/horoscope_screen';
-  // static const CHAT_SCREEN = '/chat_screen';
-  // static const PROFILE_SCREEN = '/profile_screen';
   static const CHAT_DETAIL_SCREEN = '/chat_detail_screen';
   static const USER_DETAIL_SCREEN = '/user_detail_screen';
   static const NOTIFICATION_SCREEN = '/notification_screen';
