@@ -11,11 +11,10 @@ import 'package:hooha/modules/home/repo/home_repo.dart';
 import '../../../utils/constants/enum.dart';
 import '../../home/controller/home_controller.dart';
 
-
 class LikedByController extends GetxController {
   final LikedByRepository _repository = LikedByRepository();
   final homeRepo = HomeRepo();
-  final HomeController homeController = Get.find();
+  final HomeController homeController = Get.put(HomeController());
 
   // Reactive user object
   var likedByUsers = Rxn<LikedByModel>();
@@ -46,26 +45,25 @@ class LikedByController extends GetxController {
     }
   }
 
-
   // Like user
   Future<void> likeUser(BuildContext context, String userId) async {
     try {
       context.loaderOverlay.show();
-      final body = {
-        'likedUserId': userId
-      };
+      final body = {'likedUserId': userId};
       await homeRepo.likeApiCall(body);
       await getLikedByUsers();
       await homeController.fetchMatchedProfiles();
 
-      AppSnackBar.showSnackbar(context: context, title: "Liked", message: "It's a match", type: SnackbarType.success);
+      AppSnackBar.showSnackbar(
+          context: context,
+          title: "Liked",
+          message: "It's a match",
+          type: SnackbarType.success);
 
       context.pop();
-
-
     } catch (e) {
       print("Error liking user: $e");
-    } finally{
+    } finally {
       context.loaderOverlay.hide();
     }
   }
@@ -73,18 +71,15 @@ class LikedByController extends GetxController {
   Future<void> dislikeApi(BuildContext context, String userId) async {
     try {
       context.loaderOverlay.show();
-      final body = {
-        'dislikedUserId': userId
-      };
+      final body = {'dislikedUserId': userId};
       await homeRepo.dislikeApiCall(body);
       await getLikedByUsers();
       await homeController.fetchMatchedProfiles();
 
       context.pop();
-
     } catch (e) {
       print("Error liking user: $e");
-    }finally{
+    } finally {
       context.loaderOverlay.hide();
     }
   }

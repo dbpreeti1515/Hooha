@@ -18,6 +18,7 @@ class DashboardView extends StatelessWidget {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     final controller = Get.put(NavigationMenuController());
+    final homeController = Get.put(HomeController());
 
     return SafeArea(
       bottom: false,

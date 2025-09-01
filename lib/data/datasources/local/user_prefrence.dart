@@ -75,6 +75,11 @@ class UserPreferences {
     await _storage.writeData("user_id", id);
   }
 
+  // -- Get user-id
+  Future<String?> getUserId() async {
+    return _storage.readData<String>('user_id');
+  }
+
   //------------------------------------ Device Token Management ------------------------------------//
 
   // -- set device token

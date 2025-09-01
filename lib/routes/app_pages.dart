@@ -20,6 +20,7 @@ import 'package:hooha/modules/registrations/view/screen/profile_details_screen.d
 import 'package:hooha/modules/registrations/view/screen/subscription_screen.dart';
 import 'package:hooha/modules/profile/view/screens/update_gender_screen.dart';
 import 'package:hooha/modules/registrations/view/screen/upload_photos_screen.dart';
+import 'package:hooha/modules/static/session/view/user_session_initializer.dart';
 import 'package:hooha/modules/testing_screen.dart';
 import '../modules/auth/view/screen/forget_password_screen.dart';
 import '../modules/chat/models/matched_user_model.dart';
@@ -109,9 +110,13 @@ class AppGoRouter {
         path: AppRoutes.SUBSCRIPTION_SCREEN,
         builder: (context, state) => SubscriptionScreen(),
       ),
+      // GoRoute(
+      //   path: AppRoutes.DASHBOARD_VIEW,
+      //   builder: (context, state) => DashboardView(),
+      // ),
       GoRoute(
         path: AppRoutes.DASHBOARD_VIEW,
-        builder: (context, state) => DashboardView(),
+        builder: (context, state) => UserSessionInitializer(),
       ),
       GoRoute(
         path: AppRoutes.PROFILE_DETAILS_SCREEN,
