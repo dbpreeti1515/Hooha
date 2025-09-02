@@ -55,6 +55,7 @@ class AppUrls {
   static Uri deleteImages = setUrls("/api/profile/delete-image");
 
   static Uri logout = setUrls("/api/profile/logout");
+  static Uri deleteAccount = setUrls("/api/auth/delete-account");
 
   static Uri getNotification = setUrls("/api/notification");
 

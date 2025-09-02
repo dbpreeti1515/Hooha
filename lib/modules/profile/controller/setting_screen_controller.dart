@@ -51,6 +51,35 @@ class SettingScreenController extends GetxController {
     }
   }
 
+  Future<void> deleteAccount(BuildContext context) async {
+    context.loaderOverlay.show();
+    try {
+      final response = await profileRepo.deleteAccount();
+
+      if (response['status'] == true) {
+        prefs.removeIsLoggedIn();
+        Get.deleteAll();
+        await prefs.setIsLoggedIn(false);
+        await prefs.clearAll();
+        Fluttertoast.showToast(
+          msg: response['message'] ?? 'Account deleted successfully!.',
+          backgroundColor: AppColors.chatBlueGrey,
+          textColor: AppColors.white,
+        );
+        context.go(AppRoutes.SIGNUP_SCREEN);
+      }
+    } catch (e, stackTrace) {
+      print('************************${stackTrace.toString()}');
+      Fluttertoast.showToast(
+        msg: e.toString().replaceAll("Error During Communication", '').trim(),
+        backgroundColor: AppColors.error,
+        textColor: Colors.white,
+      );
+    } finally {
+      context.loaderOverlay.hide();
+    }
+  }
+
 // ***************************** Gett Privacy Policy *****************************
   Future<void> fetchPrivacyPolicy() async {
     try {

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/models/profile_model.dart';
 import 'package:hooha/routes/app_pages.dart';
@@ -167,7 +166,3 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 }
-
-
-
- 

@@ -66,8 +66,8 @@ class CustomElevatedButton extends StatelessWidget {
 
 class ReusableButton extends StatelessWidget {
   final VoidCallback onTap; // Function to execute when tapped
-  final double height; // Button height
-  final double width; // Button width
+  final double? height; // Button height
+  final double? width; // Button width
   final String text; // Button text
   final Color backgroundColor; // Background color
   final Color textColor; // Text color
@@ -79,8 +79,8 @@ class ReusableButton extends StatelessWidget {
   const ReusableButton({
     super.key,
     required this.onTap,
-    required this.height,
-    required this.width,
+    this.height,
+    this.width,
     required this.text,
     required this.backgroundColor,
     required this.textColor,
@@ -112,7 +112,7 @@ class ReusableButton extends StatelessWidget {
                 ? Row(
                     children: [
                       Icon(iconData, color: textColor),
-                      SizedBox(width: width * .05),
+                      SizedBox(width: width! * .05),
                     ],
                   )
                 : const SizedBox.shrink(),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/profile/controller/setting_screen_controller.dart';
+import 'package:hooha/modules/profile/view/widgets/delete_account_dialogue.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
@@ -52,7 +53,20 @@ class SettingsScreen extends StatelessWidget {
                 // context.go(AppRoutes.SIGNIN_SCREEN);
               },
               backgroundColor: Color(0xff370B29),
-              borderColor: Color(0xfffE92D1F),
+              borderColor: Color(0xffE92D1F),
+            ),
+            SizedBox(height: AppSizer.vertical10),
+            SettingsItem(
+              icon: AppImages.logout,
+              title: "Delete Account",
+              onTap: () {
+                showDeleteAccountDialog(
+                  context,
+                  confirmTap: () => controller.deleteAccount(context),
+                );
+              },
+              backgroundColor: Color(0xff370B29),
+              borderColor: Color(0xffE92D1F),
             ),
           ],
         ),
@@ -69,13 +83,13 @@ class SettingsItem extends StatelessWidget {
   final Color borderColor;
 
   const SettingsItem({
-    Key? key,
+    super.key,
     required this.icon,
     required this.title,
     required this.onTap,
     this.backgroundColor = Colors.transparent,
     this.borderColor = const Color(0xffB3B3B3),
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -88,7 +102,7 @@ class SettingsItem extends StatelessWidget {
           color: backgroundColor,
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
-            color: borderColor.withOpacity(0.8),
+            color: borderColor.withAlpha((0.8 * 255).round()),
             width: 1,
           ),
         ),
@@ -111,7 +125,7 @@ class SettingsItem extends StatelessWidget {
                 ? SizedBox()
                 : Icon(
                     Icons.arrow_forward_ios,
-                    color: AppColors.white.withOpacity(0.7),
+                    color: AppColors.white.withAlpha((0.7 * 255).round()),
                     size: 16,
                   ),
             SizedBox(width: AppSizer.width * 0.03),

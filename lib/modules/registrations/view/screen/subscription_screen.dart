@@ -8,9 +8,7 @@ import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 import 'package:hooha/utils/constants/app_images.dart';
 import 'package:hooha/utils/customTexts/my_text.dart';
-
 import '../../../../routes/app_pages.dart';
-import '../../../../utils/components/AppBar/common_app_bar.dart';
 
 // ignore: must_be_immutable
 class SubscriptionScreen extends StatelessWidget {
@@ -18,11 +16,6 @@ class SubscriptionScreen extends StatelessWidget {
 
   final RxDouble selectedSliderValue = 15.0.obs; // Observable for slider value
   final RxString planType = "Free Plan - Try it Out!".obs;
-  // final List<String> _carouselImages = [
-  //   'https://images.unsplash.com/photo-1520342868574-5fa3804e551c',
-  //   'https://images.unsplash.com/photo-1522205408450-add114ad53fe',
-  //   'https://images.unsplash.com/photo-1519125323398-675f0ddb6308',
-  // ];
 
   // Initial selected index
   RxInt selectedIndex = 1.obs;
@@ -50,47 +43,50 @@ class SubscriptionScreen extends StatelessWidget {
     double width = MediaQuery.of(context).size.width;
 
     return Scaffold(
-        appBar: CommonAppBar(title: " ", showBack: true),
+        // appBar: CommonAppBar(title: " ", showBack: false),
         body: Stack(children: [
-          Image.asset(
-            AppImages.bg_subscription_screen,
-            width: width,
-            height: height,
-            fit: BoxFit.cover,
-          ),
-          Padding(
-            padding: EdgeInsets.only(top: height * 0.05),
-            child: Center(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: width * 0.06),
-                    child: Row(
-                      children: [
-                        GestureDetector(
-                          onTap: () => context.pop(),
-                          child: Icon(
-                            Icons.arrow_back_ios,
-                            color: AppColors.white,
-                            size: AppSizer.width * 0.06,
-                          ),
-                        ),
-                        SizedBox(width: AppSizer.horizontal10),
-                        MySFText(
-                          text: "Back",
-                          fontSize: AppSizer.fontSize17,
-                          color: AppColors.white,
-                        ),
-                      ],
-                    ),
-                  ),
-                  SubscribeCard(width, height, context),
-                ],
+      Image.asset(
+        AppImages.bg_subscription_screen,
+        width: width,
+        height: height,
+        fit: BoxFit.cover,
+      ),
+      Padding(
+        padding: EdgeInsets.only(top: height * 0.05),
+        child: Center(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(
+                height: width * .05,
               ),
-            ),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: width * 0.06),
+                child: Row(
+                  children: [
+                    GestureDetector(
+                      onTap: () => context.pop(),
+                      child: Icon(
+                        Icons.arrow_back_ios,
+                        color: AppColors.white,
+                        size: AppSizer.width * 0.06,
+                      ),
+                    ),
+                    SizedBox(width: AppSizer.horizontal10),
+                    MySFText(
+                      text: "Back",
+                      fontSize: AppSizer.fontSize17,
+                      color: AppColors.white,
+                    ),
+                  ],
+                ),
+              ),
+              SubscribeCard(width, height, context),
+            ],
           ),
-        ]));
+        ),
+      ),
+    ]));
   }
 
   Widget featureCard(String text, dynamic value, String iconPath) {
@@ -145,7 +141,6 @@ class SubscriptionScreen extends StatelessWidget {
               ),
 
               SizedBox(height: AppSizer.vertical5),
-
               // 2) CAROUSEL SLIDER (added here)
               CorosoulSlider(width, height),
               SizedBox(height: AppSizer.vertical5),
@@ -191,32 +186,6 @@ class SubscriptionScreen extends StatelessWidget {
     );
   }
 
-  // Widget CorosoulSlider(var width, var height) {
-  //   return  Container(
-  //     height: height * 0.3,
-  //     width: width * 0.78,
-  //     child: CarouselSlider(
-  //       options: CarouselOptions(
-  //         height:           height * 0.251,
-  //         viewportFraction: 0.76,
-  //         enlargeCenterPage: true,
-  //         autoPlay:         true,
-  //       ),
-  //       items: _carouselImages.map((url) {
-  //         return ClipRRect(
-  //           borderRadius: BorderRadius.circular(12),
-  //           child: Image.network(
-  //             url,
-  //             fit: BoxFit.cover,
-  //             width: width * 0.6,
-  //           ),
-  //         );
-  //       }).toList(),
-  //     ),
-  //   );
-  //
-  // }
-
   Widget CorosoulSlider(double width, double height) {
     // define your three plans inline
     final plans = [
@@ -242,19 +211,7 @@ class SubscriptionScreen extends StatelessWidget {
       },
     ];
 
-    // final gradient = LinearGradient(
-    //   begin: Alignment.centerLeft,
-    //   end: Alignment.centerRight,
-    //   stops: const [0.0, 0.29, 0.63, 1.0],
-    //   colors: const [
-    //     Color(0xFF5F3AFF),
-    //     Color(0xFFFC5E9B),
-    //     Color(0xFF5F3AFF),
-    //     Color(0xFFFC5E9B),
-    //   ],
-    // );
-
-    return Container(
+    return SizedBox(
       height: height * 0.25,
       width: width * 0.82,
       child: CarouselSlider(
@@ -277,7 +234,7 @@ class SubscriptionScreen extends StatelessWidget {
             width: width * 0.65,
             padding: EdgeInsets.all(width * 0.02),
             decoration: BoxDecoration(
-              color: Color(0xFF0B022C).withOpacity(0.5),
+              color: Color(0xFF0B022C).withAlpha((0.5 * 255).round()),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
                 color: AppColors.primary,
@@ -299,8 +256,6 @@ class SubscriptionScreen extends StatelessWidget {
                   fontSize: AppSizer.fontSize18,
                   fontWeight: FontWeight.w600,
                 ),
-
-                // subtitle
 
                 // Spacer(),
 

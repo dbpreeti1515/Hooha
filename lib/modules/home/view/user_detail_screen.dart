@@ -4,21 +4,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import '../../../models/profile_model.dart';
 import '../../../utils/constants/app_colors.dart';
 import '../../../utils/constants/app_images.dart';
 import '../../../utils/customTexts/my_sf_text.dart';
 import '../../liked_by/controller/liked_by_controller.dart';
 import '../controller/home_controller.dart';
 import '../controller/user_detail_controller.dart';
-import '../model/dummy_user.dart';
 import '../widgets/my_icon_button.dart';
 
 class UserDetailScreen extends StatefulWidget {
   final String userId;
   final String origin;
 
-  UserDetailScreen({super.key, required this.userId, required this.origin});
+  const UserDetailScreen(
+      {super.key, required this.userId, required this.origin});
 
   @override
   State<UserDetailScreen> createState() => _UserDetailScreenState();
@@ -42,9 +41,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
       if (_scrollController.offset > 50 && showMenu) {
         setState(() => showMenu = false); // hide dots when scrolled down
         blurValue =
-            (userDetailController.userModel.value?.data?.images?.length ??
-                    0 ??
-                    0) *
+            (userDetailController.userModel.value?.data?.images?.length ?? 0) *
                 5;
       } else if (_scrollController.offset <= 50 && !showMenu) {
         setState(() => showMenu = true); // show dots when back at top
@@ -59,8 +56,6 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
     var width = MediaQuery.sizeOf(context).width;
 
     return Scaffold(
-      // backgroundColor: AppColors.background,
-      // appBar: AppBar(),
       body: SafeArea(
         child: Obx(() {
           if (userDetailController.isLoading.value) {
@@ -125,7 +120,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                 child: Column(
                   children: [
                     SizedBox(height: height * 0.18),
-                    if (widget.origin.trim() == 'likedBy') ...[
+                    if (widget.origin.trim() == 'home') ...[
                       Padding(
                         padding: const EdgeInsets.all(8.0),
                         child: Row(
@@ -139,6 +134,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                               onTap: () async {
                                 await likedByController.dislikeApi(
                                     context, widget.userId);
+                                setState(() {});
                               },
                             ),
                             SizedBox(width: width * 0.03),
@@ -149,6 +145,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                               onTap: () async {
                                 await likedByController.likeUser(
                                     context, widget.userId);
+                                setState(() {});
                               },
                             ),
                           ],
