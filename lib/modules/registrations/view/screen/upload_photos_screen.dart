@@ -153,51 +153,6 @@ class UploadPhotosScreen extends StatelessWidget {
     );
   }
 
-  // Widget CustomePhotoContainerWithImage(double height, double width, index) {
-  //   return Container(
-  //     decoration: BoxDecoration(
-  //       color: Colors.grey.shade300,
-  //       borderRadius: BorderRadius.circular(width * 0.04),
-  //     ),
-  //     child: Stack(
-  //       children: [
-  //         ClipRRect(
-  //           borderRadius: BorderRadius.circular(width * 0.04),
-  //           child: Image.file(
-  //             File(controller.imageList[index].value!.path),
-  //             // width: width * 0.25,
-  //             fit: BoxFit.fill,
-  //             height: height * 0.2,
-  //             width: width * 0.3,
-  //           ),
-  //         ),
-  //         Align(
-  //           alignment: Alignment.topRight,
-  //           child: InkWell(
-  //             onTap: () {
-  //               controller.removeImage(index);
-  //             },
-  //             child: Container(
-  //                 width: width * 0.06,
-  //                 height: width * 0.06,
-  //                 decoration: BoxDecoration(
-  //                   color: AppColors.primary, // Background color
-  //                   shape: BoxShape.circle, // Shape of the container
-  //                 ),
-  //                 child: Center(
-  //                   child: Icon(
-  //                     Icons.close,
-  //                     color: Colors.white,
-  //                     size: width * 0.045,
-  //                   ),
-  //                 )),
-  //           ),
-  //         )
-  //       ],
-  //     ),
-  //   );
-  // }
-
   Widget CustomePhotoContainerWithImage(
       double height, double width, int index) {
     return Container(
@@ -211,7 +166,7 @@ class UploadPhotosScreen extends StatelessWidget {
             borderRadius: BorderRadius.circular(width * 0.04),
             child: Image.file(
               File(controller.imageList[index].path),
-              fit: BoxFit.fill,
+              fit: BoxFit.cover,
               height: height * 0.2,
               width: width * 0.3,
             ),

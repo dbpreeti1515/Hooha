@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:hooha/modules/dashboard/widgets/dasboard_app_bar.dart';
-import 'package:hooha/modules/home/controller/current_user_controller.dart';
-import 'package:hooha/modules/home/controller/home_controller.dart';
+// import 'package:hooha/modules/home/controller/current_user_controller.dart';
+// import 'package:hooha/modules/home/controller/home_controller.dart';
 
 import '../controllers/bottomNavigationBarController.dart';
 
@@ -18,7 +18,7 @@ class DashboardView extends StatelessWidget {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     final controller = Get.put(NavigationMenuController());
-    final homeController = Get.put(HomeController());
+    // final homeController = Get.put(HomeController());
 
     return SafeArea(
       bottom: false,

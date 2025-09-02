@@ -1,14 +1,12 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/liked_by/model/liked_by_model.dart';
 import 'package:hooha/modules/liked_by/repository/liked_by_repository.dart';
-import 'package:hooha/utils/components/snackbar/app_snackbar.dart';
+import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:hooha/modules/home/repo/home_repo.dart';
-import '../../../utils/constants/enum.dart';
 import '../../home/controller/home_controller.dart';
 
 class LikedByController extends GetxController {
@@ -35,6 +33,11 @@ class LikedByController extends GetxController {
 
       if (response['data'] != null) {
         likedByUsers.value = LikedByModel.fromJson(response);
+        Fluttertoast.showToast(
+            msg: response['message'] ?? "Liked Profile Fetched Successfully",
+            toastLength: Toast.LENGTH_SHORT,
+            backgroundColor: AppColors.chatBackground,
+            textColor: AppColors.white);
       } else {
         throw Exception('Failed to load user data');
       }
@@ -53,13 +56,7 @@ class LikedByController extends GetxController {
       await homeRepo.likeApiCall(body);
       await getLikedByUsers();
       await homeController.fetchMatchedProfiles();
-
-      AppSnackBar.showSnackbar(
-          context: context,
-          title: "Liked",
-          message: "It's a match",
-          type: SnackbarType.success);
-
+      homeController.showHearts();
       context.pop();
     } catch (e) {
       print("Error liking user: $e");

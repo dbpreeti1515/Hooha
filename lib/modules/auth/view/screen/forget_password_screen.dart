@@ -123,7 +123,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                 right: AppSizer.horizontal15,
               ),
               child: CustomElevatedButton(
-                text: "Set Password",
+                text: "Send Code",
                 onPressed: () {
                   if (formKey.currentState!.validate()) {
                     forgetPasswordController.forgetPassword(context);
