@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:hooha/utils/constants/app_colors.dart';
 
 class TestingScreen extends StatefulWidget {
   @override
@@ -12,15 +11,17 @@ class _SubscriptionScreenState extends State<TestingScreen> {
 
   // Define the gradient for the selected button
   final LinearGradient selectedGradient = LinearGradient(
-    colors: [Color(0xFF48ABFF),
-      Color(0xFFF44691)],
+    colors: [Color(0xFF48ABFF), Color(0xFFF44691)],
     begin: Alignment.centerLeft,
     end: Alignment.centerRight,
   );
 
   // Define the gradient for the unselected buttons
   final LinearGradient unselectedGradient = LinearGradient(
-    colors: [Colors.transparent, Colors.transparent,],
+    colors: [
+      Colors.transparent,
+      Colors.transparent,
+    ],
     begin: Alignment.centerLeft,
     end: Alignment.centerRight,
   );
@@ -31,7 +32,7 @@ class _SubscriptionScreenState extends State<TestingScreen> {
       backgroundColor: Color(0xFF0B022C),
       body: Padding(
         padding: const EdgeInsets.all(20.0),
-        child:  Container(
+        child: Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10),
             color: Color(0xff292143),
@@ -72,7 +73,8 @@ class _SubscriptionScreenState extends State<TestingScreen> {
         padding: EdgeInsets.symmetric(vertical: 12, horizontal: 12),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10),
-          gradient: selectedIndex == index ? selectedGradient : unselectedGradient,
+          gradient:
+              selectedIndex == index ? selectedGradient : unselectedGradient,
         ),
         child: Text(
           title,

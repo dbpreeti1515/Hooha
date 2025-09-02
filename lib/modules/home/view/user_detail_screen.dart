@@ -109,18 +109,18 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                       sigmaY: blurValue,
                     ),
                     child: Container(
-                        color:
-                            Colors.black.withOpacity(0)), // transparent overlay
+                        color: Colors.transparent), // transparent overlay
                   ),
                 ),
               ),
               SingleChildScrollView(
                 controller: _scrollController,
-                padding: EdgeInsets.only(top: height * 0.48),
+                padding: EdgeInsets.only(top: height * 0.4),
                 child: Column(
                   children: [
                     SizedBox(height: height * 0.18),
-                    if (widget.origin.trim() == 'home') ...[
+                    if (widget.origin.trim() == 'home' ||
+                        widget.origin.trim() == 'likedBy') ...[
                       Padding(
                         padding: const EdgeInsets.all(8.0),
                         child: Row(
@@ -132,8 +132,16 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                               width: width,
                               iconImg: AppImages.dislikeIcon,
                               onTap: () async {
-                                await likedByController.dislikeApi(
-                                    context, widget.userId);
+                                await Future.wait([
+                                  likedByController.dislikeApi(
+                                      context, widget.userId),
+                                  likedByController.getLikedByUsers(),
+                                  controller.fetchMatchedProfiles(),
+                                ]);
+                                // await likedByController.dislikeApi(
+                                //     context, widget.userId);
+                                // likedByController.getLikedByUsers();
+                                controller.matchEngine.currentItem?.nope();
                                 setState(() {});
                               },
                             ),
@@ -143,8 +151,13 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                               width: width,
                               iconImg: AppImages.likeIcon,
                               onTap: () async {
-                                await likedByController.likeUser(
-                                    context, widget.userId);
+                                await Future.wait([
+                                  likedByController.likeUser(
+                                      context, widget.userId),
+                                  likedByController.getLikedByUsers(),
+                                  controller.fetchMatchedProfiles(),
+                                ]);
+                                controller.matchEngine.currentItem?.like();
                                 setState(() {});
                               },
                             ),

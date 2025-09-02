@@ -53,10 +53,8 @@ class LikedByController extends GetxController {
     try {
       context.loaderOverlay.show();
       final body = {'likedUserId': userId};
-      await homeRepo.likeApiCall(body);
-      await getLikedByUsers();
-      await homeController.fetchMatchedProfiles();
-      homeController.showHearts();
+      homeRepo.likeApiCall(body);
+
       context.pop();
     } catch (e) {
       print("Error liking user: $e");
@@ -69,10 +67,7 @@ class LikedByController extends GetxController {
     try {
       context.loaderOverlay.show();
       final body = {'dislikedUserId': userId};
-      await homeRepo.dislikeApiCall(body);
-      await getLikedByUsers();
-      await homeController.fetchMatchedProfiles();
-
+      homeRepo.dislikeApiCall(body);
       context.pop();
     } catch (e) {
       print("Error liking user: $e");

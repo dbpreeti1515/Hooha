@@ -59,44 +59,6 @@ class DobController extends GetxController {
     }
   }
 
-  // Future<void> zodaicCheck(BuildContext context) async {
-  //   if( !(month.value != '') ) {
-  //      return ;
-  //   }
-  //   showZodiac.value = false;
-  //   context.loaderOverlay.show();
-  //   try {
-  //     log("***********     ${ "${getMonthNumber(month.value)}-${date.value}-${year.value}"}");
-  //     log("******~~~~ ${getMonthNumber(month.value)}-01-2000");
-  //     context.loaderOverlay.show();
-  //     final body = {
-  //       "dob": "${getMonthNumber(month.value)}-${date.value}-${year.value}",
-  //     };
-
-  //     final response = await regRepo.dobApi(body);
-  //     // print("***********    $response");
-  //     if(response['status']==true){
-
-  //       print("***********response ${response}");
-
-  //       zodiacImage = response['data']['zodiacImageUrl'];
-  //       zodiacSign = response['data']['zodiacSign'];
-  //       showZodiac.value = true;
-  //       if (context.mounted) {
-  //         // context.push(AppRoutes.PERSONAL_DETAIL_SCREEN);
-  //       }
-  //     }
-  //   } catch (error, stackTrace) {
-  //     if (context.mounted) {
-  //       log(".....error: ${error.toString()}");
-  //       Fluttertoast.showToast(msg: error.toString());
-  //     }
-  //     ErrorHandler().onErrorHandler(error, stackTrace);
-  //   } finally {
-  //     if (context.mounted) context.loaderOverlay.hide();
-  //   }
-  // }
-
   Future<void> zodaicCheck(BuildContext context) async {
     if (month.value.isEmpty || date.value.isEmpty || year.value.isEmpty) {
       return; // wait until all 3 are selected

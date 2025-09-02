@@ -1,3 +1,5 @@
+// ignore_for_file: invalid_use_of_protected_member
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
@@ -73,12 +75,12 @@ class HomeController extends GetxController {
         SwipeItem(
           content: user,
           likeAction: () async {
-            await likeUser(user.id ?? '');
+            await likeUser(user.id);
             showHearts();
             print("Liked ${user.name}");
           },
           nopeAction: () async {
-            await dislikeApi(user.id ?? '');
+            await dislikeApi(user.id);
             print("Nope ${user.name}");
           },
           // onSlideUpdate: (region) {
@@ -90,7 +92,7 @@ class HomeController extends GetxController {
     matchEngine = MatchEngine(swipeItems: swipeItems);
   }
 
-  // Fetch matched profiles from the API
+  // Fetch matched profiles from the API.
   Future<void> fetchMatchedProfiles() async {
     try {
       isLoading.value = true;

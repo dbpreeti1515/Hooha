@@ -224,7 +224,7 @@ class SignInController extends GetxController {
             if (hasHobbies) {
               // Save Token
               //  Store User ID
-
+              prefs.setIsLoggedIn(true);
               context.pushReplacement(AppRoutes.DASHBOARD_VIEW);
             } else {
               //  setUser(newUser: User.fromJson(response['data'])); //
