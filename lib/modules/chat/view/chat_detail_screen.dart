@@ -59,6 +59,36 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
       scrollToBottom();
     });
 
+    chatService.messagesStatusUpdateStream.listen((msg) {
+      var messageId = msg['messageId'] ?? '';
+      var status = msg['status'] ?? '';
+      var readAt = msg['readAt'] ?? "2025-08-29T10:40:09.139Z";
+      var deliveredAt = msg['deliveredAt'] ?? '2025-08-29T10:40:09.139Z';
+      // Find the message in the list
+      var index = chatController.messageResponse.indexWhere(
+        (m) => m.messageId == messageId,
+      );
+
+      if (index != -1) {
+        // Update status
+        var oldMessage = chatController.messageResponse[index];
+        var updatedMessage = MessageModel(
+          messageId: oldMessage.messageId,
+          roomId: oldMessage.roomId,
+          sender: oldMessage.sender,
+          receiver: oldMessage.receiver,
+          message: oldMessage.message,
+          createdAt: oldMessage.createdAt,
+          status: status, // ✅ updated status
+          readAt: readAt ?? oldMessage.readAt,
+          deliveredAt: deliveredAt ?? oldMessage.deliveredAt,
+        );
+        // Replace in the list
+        chatController.messageResponse[index] = updatedMessage;
+        chatController.messageResponse.refresh(); // ✅ trigger UI update
+      }
+    });
+
     chatService.messagesStream.listen((msg) {
       print("🔥 New message in Stream: $msg");
       var messageId = msg['messageId'] ?? '';
@@ -66,11 +96,10 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
       var sender = msg['senderId'] ?? '';
       var receiver = msg['receiverId'] ?? '';
       var message = msg['message'] ?? '';
-      var createdAt = msg['createdAt'] ?? '';
+      var createdAt = msg['createdAt'] ?? '2025-08-29T10:40:09.139Z';
       var status = msg['status'] ?? '';
-
-      var readAt = msg['readAt'] ?? '';
-      var deliveredAt = msg['deliveredAt'] ?? '';
+      var readAt = msg['readAt'] ?? '2025-08-29T10:40:09.139Z';
+      var deliveredAt = msg['deliveredAt'] ?? '2025-08-29T10:40:09.139Z';
       var messageModel = MessageModel(
         messageId: messageId,
         roomId: roomId,
@@ -82,20 +111,19 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
         readAt: readAt,
         deliveredAt: deliveredAt,
       );
-      // update message in list
-      // int index = chatController.messageResponse
-      //     .indexWhere((m) => m.messageId == messageId);
-      // if (index != -1) {
-      //   final oldMessage = chatController.messageResponse[index];
-      //   chatController.messageResponse[index] = MessageModel(
-      //     messageId: oldMessage.messageId,
-      //     roomId: oldMessage.roomId,
-      //     sender: oldMessage.sender,
-      //     receiver: oldMessage.receiver,
-      //     message: oldMessage.message,
-      //     sentAt: oldMessage.sentAt,
-      //     status: status,
-      //   );
+
+      var currentId = currentUserController.userModel.value?.data?.userId ?? '';
+      bool isSender = sender == currentId;
+
+      if (!isSender) {
+        // debugPrint(
+        ///  "Sender message visible → index: $index");
+        if (messageModel.status == "delivered" ||
+            messageModel.status == "sent") {
+          chatService.messageRead(message.messageId, message.receiver);
+          messageModel = messageModel.copyWith(status: "read");
+        }
+      }
       chatController.messageResponse.add(messageModel);
       chatController.messageResponse.refresh(); // trigger UI update
       // }

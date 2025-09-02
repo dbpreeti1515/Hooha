@@ -153,7 +153,7 @@ class ChatList extends StatelessWidget {
                                       const Icon(Icons.done_all,
                                           size: 14, color: Colors.grey),
                                     ],
-                                    if (userData?.status == "seen") ...[
+                                    if (userData?.status == "read") ...[
                                       MySFText(
                                         text: formatChatTime(DateTime.parse(
                                             userData?.readAt ??

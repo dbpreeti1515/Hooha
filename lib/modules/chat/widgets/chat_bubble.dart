@@ -87,7 +87,7 @@ class ChatBubble extends StatelessWidget {
                               const Icon(Icons.done_all,
                                   size: 14, color: Colors.grey),
                             ],
-                            if (chatData?.status == "seen") ...[
+                            if (chatData?.status == "read") ...[
                               MySFText(
                                 text: formatChatTime(DateTime.parse(
                                     chatData?.readAt ??
