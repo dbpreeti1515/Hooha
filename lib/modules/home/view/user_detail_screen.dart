@@ -132,17 +132,8 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                               width: width,
                               iconImg: AppImages.dislikeIcon,
                               onTap: () async {
-                                await Future.wait([
-                                  likedByController.dislikeApi(
-                                      context, widget.userId),
-                                  likedByController.getLikedByUsers(),
-                                  controller.fetchMatchedProfiles(),
-                                ]);
-                                // await likedByController.dislikeApi(
-                                //     context, widget.userId);
-                                // likedByController.getLikedByUsers();
-                                controller.matchEngine.currentItem?.nope();
-                                setState(() {});
+                                await likedByController.dislikeApi(
+                                    context, widget.userId);
                               },
                             ),
                             SizedBox(width: width * 0.03),
@@ -151,14 +142,8 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                               width: width,
                               iconImg: AppImages.likeIcon,
                               onTap: () async {
-                                await Future.wait([
-                                  likedByController.likeUser(
-                                      context, widget.userId),
-                                  likedByController.getLikedByUsers(),
-                                  controller.fetchMatchedProfiles(),
-                                ]);
-                                controller.matchEngine.currentItem?.like();
-                                setState(() {});
+                                await likedByController.likeUser(
+                                    context, widget.userId);
                               },
                             ),
                           ],

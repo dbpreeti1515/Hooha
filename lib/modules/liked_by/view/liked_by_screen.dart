@@ -95,19 +95,67 @@ class LikedByScreen extends StatelessWidget {
               )
             else
               // Grid
-              SliverPadding(
-                padding: EdgeInsets.symmetric(horizontal: width * 0.05),
-                sliver: SliverGrid(
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    childAspectRatio: width * 0.0018,
-                    crossAxisSpacing: width * 0.07,
-                    mainAxisSpacing: width * 0.06,
-                    crossAxisCount: 2,
-                  ),
-                  delegate: SliverChildBuilderDelegate(
-                    (context, index) {
-                      if (planName == "Basic" && users.length > 3) {
-                        if (index < 3) {
+              Obx(() {
+                var users = controller.likedByUsers.value?.data ?? [];
+
+                if (users.isEmpty) {
+                  return SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: Center(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text("🕵️‍♂️",
+                              style: TextStyle(fontSize: width * 0.18)),
+                          SizedBox(height: height * 0.02),
+                          MyHeadingText(
+                            text:
+                                'No users found!\nCheck back later for new likes.',
+                            color: Colors.white,
+                            fontSize: AppSizer.fontSize18,
+                            textAlign: TextAlign.center,
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                }
+
+                return SliverPadding(
+                  padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+                  sliver: SliverGrid(
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      childAspectRatio: width * 0.0018,
+                      crossAxisSpacing: width * 0.07,
+                      mainAxisSpacing: width * 0.06,
+                      crossAxisCount: 2,
+                    ),
+                    delegate: SliverChildBuilderDelegate(
+                      (context, index) {
+                        if (planName == "Basic" && users.length > 3) {
+                          if (index < 3) {
+                            var user = users[index];
+                            return GestureDetector(
+                              onTap: () {
+                                context.push(AppRoutes.USER_DETAIL_SCREEN,
+                                    extra: {
+                                      "userId": user.id,
+                                      "origin": "likedBy"
+                                    });
+                              },
+                              child: UserCard(
+                                height: height,
+                                width: width,
+                                isLike: true,
+                                name: user.name,
+                                age: user.age,
+                                image: user.profilePicture,
+                              ),
+                            );
+                          } else {
+                            return MysteryCard(height: height, width: width);
+                          }
+                        } else {
                           var user = users[index];
                           return GestureDetector(
                             onTap: () {
@@ -126,43 +174,23 @@ class LikedByScreen extends StatelessWidget {
                               image: user.profilePicture,
                             ),
                           );
-                        } else {
-                          return MysteryCard(height: height, width: width);
                         }
-                      } else {
-                        var user = users[index];
-                        return GestureDetector(
-                          onTap: () {
-                            context.push(AppRoutes.USER_DETAIL_SCREEN, extra: {
-                              "userId": user.id,
-                              "origin": "likedBy"
-                            });
-                          },
-                          child: UserCard(
-                            height: height,
-                            width: width,
-                            isLike: true,
-                            name: user.name,
-                            age: user.age,
-                            image: user.profilePicture,
-                          ),
-                        );
-                      }
-                    },
-                    childCount: () {
-                      if (planName == "Basic") {
-                        if (users.length <= 3) {
+                      },
+                      childCount: () {
+                        if (planName == "Basic") {
+                          if (users.length <= 3) {
+                            return users.length;
+                          } else {
+                            return 4; // 3 + 1 mystery
+                          }
+                        } else {
                           return users.length;
-                        } else {
-                          return 4; // 3 + 1 mystery
                         }
-                      } else {
-                        return users.length;
-                      }
-                    }(),
+                      }(),
+                    ),
                   ),
-                ),
-              ),
+                );
+              })
           ],
         ),
       ),

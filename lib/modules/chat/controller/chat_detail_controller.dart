@@ -1,5 +1,3 @@
-import 'dart:math';
-import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
@@ -119,7 +117,8 @@ class ChatDetailController extends GetxController {
       final response = await chatRepo.getAllMessages(roomId);
       final value = MessageResponse.fromJson(response);
       if (value.status == true) {
-        messageResponse.value = value.data ?? [];
+        // messageResponse.value = value.data ?? [];
+        messageResponse.value = value.data;
         print("---->>> Messages: ${messageResponse.length}");
         scrollWithoutAnimationBottom();
       }

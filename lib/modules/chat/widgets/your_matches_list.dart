@@ -5,7 +5,6 @@ import 'package:hooha/modules/chat/controller/chat_controller.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 import '../../../routes/app_pages.dart';
 import '../../../utils/constants/app_images.dart';
-import '../../home/controller/home_controller.dart';
 
 class YourMatchesList extends StatelessWidget {
   final ChatController controller;
