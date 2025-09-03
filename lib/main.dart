@@ -1,5 +1,6 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:hooha/main.dart';
 import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
@@ -9,13 +10,16 @@ import 'data/datasources/local/storage_utility.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:flutter/services.dart';
 import 'firebase_options.dart';
-
-final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+ 
 
 Future<void> main() async {
   await AppLocalStorage.init("user_pref");
 
   WidgetsFlutterBinding.ensureInitialized();
+
+  // print('~~~~~~~~~~~~~~~~ navigatorKey: $navigatorKey');
+
+  ZegoUIKitPrebuiltCallInvitationService().setNavigatorKey(AppGoRouter.navigatorKey);
 
   // Initialize Firebase
   await Firebase.initializeApp(
@@ -27,7 +31,7 @@ Future<void> main() async {
     DeviceOrientation.portraitDown,
   ]);
 
-  ZegoUIKitPrebuiltCallInvitationService().setNavigatorKey(navigatorKey);
+  // ZegoUIKitPrebuiltCallInvitationService().setNavigatorKey(navigatorKey);
   await ZegoUIKitPrebuiltCallInvitationService().useSystemCallingUI(
     [ZegoUIKitSignalingPlugin()],
   );
@@ -42,11 +46,6 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     AppRes.init(context);
-
-    SystemChrome.setPreferredOrientations([
-      DeviceOrientation.portraitUp,
-      DeviceOrientation.portraitDown,
-    ]);
 
     return GlobalLoaderOverlay(
         duration: Durations.medium4,
@@ -69,7 +68,7 @@ class MyApp extends StatelessWidget {
                 primary: AppColors.primary,
                 onPrimary: Colors.white,
               )), // Apply the app theme
-          key: navigatorKey,
+          key: AppGoRouter.navigatorKey,
         ));
   }
 }

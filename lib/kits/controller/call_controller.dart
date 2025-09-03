@@ -88,6 +88,7 @@ class CallController extends GetxController {
 
   Future<void> callUser({
     required String targetUserId,
+    required String targetUserName,
     required bool isVideo,
   }) async {
     if (currentUserId.isEmpty) {
@@ -117,7 +118,7 @@ class CallController extends GetxController {
 
     // Send the invitation now that signaling is connected
     final ok = await ZegoUIKitPrebuiltCallInvitationService().send(
-      invitees: [ZegoCallUser(targetUserId, 'User_$targetUserId')],
+      invitees: [ZegoCallUser(targetUserId, targetUserName)],
       isVideoCall: isVideo,
       callID: "call_${currentUserId}_$targetUserId",
       notificationTitle: isVideo ? "Video Call" : "Voice Call",
@@ -125,9 +126,11 @@ class CallController extends GetxController {
     );
 
     if (ok) {
+      print("....ok is ok......Value of isVideo: $isVideo....");
       Fluttertoast.showToast(msg: "Call invitation sent");
       print("📞 Call invitation sent → $targetUserId");
     } else {
+      print("....ok is not ok......Value of isVideo: $isVideo....");
       Fluttertoast.showToast(msg: "Failed to send call");
       print("❌ send() returned false");
     }
