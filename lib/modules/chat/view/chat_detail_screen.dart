@@ -162,17 +162,32 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
         resizeToAvoidBottomInset: true,
         appBar: SimpleAppbar(
           title: widget.userInfo.name?.capitalize ?? '',
+
           videoTap: () async {
             print(
                 "TAPPED ON VIDEO CALL\nwidget.userInfo.id.toString() ---->> ${widget.userInfo.id.toString()}\n"
                 "user name ---->> ${widget.userInfo.name}");
-            await callCtrl.callUser(
-              targetUserId: widget.userInfo.id.toString(),
-              isVideo: true,
+            // await callCtrl.callUser(
+            //   targetUserId: widget.userInfo.id.toString(),
+            //   targetUserName: widget.userInfo.name?.toString() ?? '',
+            //   isVideo: true,
+            // );
+
+            String callID =
+                "call_${currentUserController.userModel.value?.data?.userId}_${widget.userInfo.id}";
+            String userID = widget.userInfo.id ?? '';
+            String userName = widget.userInfo.name ?? '';
+
+              ZegoUIKitPrebuiltCallInvitationService().send(
+              notificationTitle: "Phone",
+              notificationMessage: "Phone Uthaa le re",
+              timeoutSeconds: 30,
+              invitees: [ZegoCallUser(userID, userName)],
+              resourceID: "hooha_resource",
+              isVideoCall: true,
+              callID: callID,
             );
             // show toast based on ok
-
-            Fluttertoast.showToast(msg: "Video call started");
           },
 
           callTap: () {
@@ -189,73 +204,34 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
                 "////callID ---->> $callID <> userID ---->> $userID <> userName ---->> $userName");
 
             // Send the call invitation for an audio call
-            final ok = ZegoUIKitPrebuiltCallInvitationService().send(
+            // final success =
+            ZegoUIKitPrebuiltCallInvitationService().send(
+              notificationTitle: "Phone",
+              notificationMessage: "Phone Uthaa le re",
+              timeoutSeconds: 30,
               invitees: [ZegoCallUser(userID, userName)],
-              isVideoCall: false, // Audio call
+              resourceID: "hooha_resource",
+              isVideoCall: false,
               callID: callID,
             );
 
-            if (ok == true) {
-              print("////Call invitation sent");
-              Fluttertoast.showToast(msg: "Call invitation sent");
-            } else {
-              Fluttertoast.showToast(msg: "Failed to send call invitation");
-            }
-
-            // Navigate to the CallPage
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => CallPage(
-                  callID: callID,
-                  userID: userID,
-                  userName: userName,
-                  isVideo: false,
-                ),
-              ),
-            );
+            // if (success == true) {
+            //   print("////Call invitation sent");
+            //   Fluttertoast.showToast(msg: "Call invitation sent");
+            // } else {
+            //   Fluttertoast.showToast(msg: "Failed to send call invitation");
+            // }
           },
 
           /// controller logic
           // callTap: () async {
           //   print(
           //       "TAPPED ON AUDIO CALL\nwidget.userInfo.id.toString() ---->> ${widget.userInfo.id.toString()}\n"
-          //       "user name ---->> ${widget.userInfo.name}");
+          //       "user name ---->> ${widget.userInfo.name.toString()}");
           //   await callCtrl.callUser(
           //     targetUserId: widget.userInfo.id.toString(),
+          //     targetUserName: widget.userInfo.name?.toString() ?? '',
           //     isVideo: false,
-          //   );
-          // },
-
-          // videoTap: () {
-          //   Navigator.push(
-          //     context,
-          //     MaterialPageRoute(
-          //       builder: (context) => CallPage(
-          //         callID: "vc_${currentUser?.userId}_${widget.userInfo.id}",
-          //         userID: currentUser?.userId ?? '',
-          //         userName: currentUser?.name ?? '',
-          //         isVideo: true,
-          //       ),
-          //     ),
-          //   );
-          // },
-
-          // for call page
-          // callTap: () {
-          //   print(
-          //       "TAPPED ON AUDIO CALL\nwidget.userInfo.id.toString() ---->> ${widget.userInfo.id.toString()}\n"
-          //       "user name ---->> ${widget.userInfo.name}");
-          //   Navigator.push(
-          //     context,
-          //     MaterialPageRoute(
-          //       builder: (context) => CallPage(
-          //         callID: "call_${currentUserController.userModel.value?.data?.userId}_${widget.userInfo.id}",
-          //         userID: widget.userInfo.id ?? '',
-          //         userName: currentUserController.userModel.value?.data?.name ?? '',
-          //         isVideo: false,
-          //       ),
-          //     ),
           //   );
           // },
 

@@ -36,8 +36,13 @@ import '../modules/static/onboarding/view/screen/onboarding.dart';
 import '../modules/static/splash/view/screen/splash_screen.dart';
 part 'app_routes.dart';
 
+
+final GlobalKey<NavigatorState> goRouterNavigatorKey = GlobalKey<NavigatorState>();
+
 class AppGoRouter {
+  static final GlobalKey<NavigatorState> navigatorKey = goRouterNavigatorKey;
   static GoRouter router = GoRouter(
+      navigatorKey: goRouterNavigatorKey,
     routes: [
       GoRoute(
         path: '/',
