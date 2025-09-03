@@ -14,11 +14,11 @@ class NotificationScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var height = MediaQuery.sizeOf(context).height;
+    // var height = MediaQuery.sizeOf(context).height;
     var width = MediaQuery.sizeOf(context).height;
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Color(0xFF0B022C),
+        backgroundColor: AppColors.background, //Color(0xFF0B022C),
         leading: Padding(
           padding: EdgeInsets.only(left: width * 0.02),
           child: InkWell(

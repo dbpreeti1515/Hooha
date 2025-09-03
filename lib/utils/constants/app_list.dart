@@ -70,7 +70,6 @@ class AppList {
 
 // creative and artistic activities
   static List<String> competitiveGamesMusicPerformingArts = [
-    "Competitive Games",
     "Music",
     "Performing Arts",
     "Fashion",

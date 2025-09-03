@@ -33,7 +33,6 @@ Future<void> main() async {
   );
 
   runApp(const MyApp());
-
 }
 
 class MyApp extends StatelessWidget {
@@ -69,10 +68,8 @@ class MyApp extends StatelessWidget {
               colorScheme: const ColorScheme.light(
                 primary: AppColors.primary,
                 onPrimary: Colors.white,
-              )
-          ), // Apply the app theme
+              )), // Apply the app theme
           key: navigatorKey,
         ));
   }
 }
-

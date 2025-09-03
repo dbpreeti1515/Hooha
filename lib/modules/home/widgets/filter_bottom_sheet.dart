@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
-
 import '../../../utils/common/custom_elevated_button.dart';
 import '../../../utils/constants/app_colors.dart';
 import '../../../utils/customTexts/my_sf_text.dart';
@@ -15,8 +13,8 @@ class FilterBottomSheet extends StatelessWidget {
   final RxBool femaleSelected = false.obs;
   final RxBool otherSelected = false.obs;
 
-  var minAgeController = TextEditingController(text: '18');
-  var maxAgeController = TextEditingController(text: '50');
+  final minAgeController = TextEditingController(text: '18');
+  final maxAgeController = TextEditingController(text: '50');
   final HomeController filterController = Get.put(HomeController());
 
   FilterBottomSheet({super.key});
@@ -178,6 +176,8 @@ class FilterBottomSheet extends StatelessWidget {
                     text: "Apply Filter",
                     buttonWidth: width / 2.4,
                     onPressed: () {
+                      print(
+                          "***********************************${minAgeController.text} ${maxAgeController.text} ${maleSelected.value} ${femaleSelected.value} ${otherSelected.value}");
                       // Logic for applying filter
                       filterController.profileModel.clear();
                       filterController.isApplyFilter.value = true;

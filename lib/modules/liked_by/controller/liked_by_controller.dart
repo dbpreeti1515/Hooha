@@ -48,14 +48,72 @@ class LikedByController extends GetxController {
     }
   }
 
-  // Like user
+  // Future<void> likeUser(BuildContext context, String userId) async {
+  //   try {
+  //     context.loaderOverlay.show();
+
+  //     // 🔹 Remove immediately from local profile list (optimistic update)
+  //     homeController.profileModel.removeWhere((user) => user.id == userId);
+  //     homeController.profileModel.refresh();
+
+  //     final body = {'likedUserId': userId};
+  //     await homeRepo.likeApiCall(body);
+
+  //     // 🔹 Refresh data after API success
+  //     await homeController.fetchMatchedProfiles();
+
+  //     homeController.showHearts();
+
+  //     // 🔹 Navigate back to HomeScreen
+  //     if (context.mounted) context.pop();
+  //   } catch (e) {
+  //     print("Error liking user: $e");
+  //   } finally {
+  //     context.loaderOverlay.hide();
+  //   }
+  // }
+
+  // Future<void> dislikeApi(BuildContext context, String userId) async {
+  //   try {
+  //     context.loaderOverlay.show();
+
+  //     // 🔹 Remove immediately from local profile list (optimistic update)
+  //     homeController.profileModel.removeWhere((user) => user.id == userId);
+  //     homeController.profileModel.refresh();
+
+  //     final body = {'dislikedUserId': userId};
+  //     await homeRepo.dislikeApiCall(body);
+
+  //     // 🔹 Refresh data after API success
+  //     await homeController.fetchMatchedProfiles();
+
+  //     // 🔹 Navigate back to HomeScreen
+  //     if (context.mounted) context.pop();
+  //   } catch (e) {
+  //     print("Error disliking user: $e");
+  //   } finally {
+  //     context.loaderOverlay.hide();
+  //   }
+  // }
+
   Future<void> likeUser(BuildContext context, String userId) async {
     try {
       context.loaderOverlay.show();
-      final body = {'likedUserId': userId};
-      homeRepo.likeApiCall(body);
 
-      context.pop();
+      // 🔹 Optimistic update: remove locally
+      likedByUsers.value?.data!.removeWhere((user) => user.id == userId);
+      likedByUsers.refresh();
+
+      final body = {'likedUserId': userId};
+      await homeRepo.likeApiCall(body);
+
+      // 🔹 Refresh list after API success
+      await getLikedByUsers();
+      await homeController.fetchMatchedProfiles();
+
+      homeController.showHearts();
+
+      if (context.mounted) context.pop();
     } catch (e) {
       print("Error liking user: $e");
     } finally {
@@ -66,11 +124,21 @@ class LikedByController extends GetxController {
   Future<void> dislikeApi(BuildContext context, String userId) async {
     try {
       context.loaderOverlay.show();
+
+      // 🔹 Optimistic update: remove locally
+      likedByUsers.value?.data!.removeWhere((user) => user.id == userId);
+      likedByUsers.refresh();
+
       final body = {'dislikedUserId': userId};
-      homeRepo.dislikeApiCall(body);
-      context.pop();
+      await homeRepo.dislikeApiCall(body);
+
+      // 🔹 Refresh list after API success
+      await getLikedByUsers();
+      await homeController.fetchMatchedProfiles();
+
+      if (context.mounted) context.pop();
     } catch (e) {
-      print("Error liking user: $e");
+      print("Error disliking user: $e");
     } finally {
       context.loaderOverlay.hide();
     }

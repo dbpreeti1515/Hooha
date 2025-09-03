@@ -1,14 +1,7 @@
 import 'dart:developer';
-
-import 'package:flutter/material.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:hooha/modules/chat/models/matched_user_model.dart';
 import 'package:hooha/modules/chat/repo/chat_repository.dart';
-
-import '../../../utils/constants/app_images.dart';
-import '../../home/model/dummy_user.dart';
-import '../models/message_response.dart';
 
 class ChatController extends GetxController {
   final repository = ChatRepository();

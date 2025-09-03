@@ -120,7 +120,7 @@ class SettingsItem extends StatelessWidget {
               color: AppColors.white,
             ),
             Spacer(),
-            title == "Logout"
+            title == "Logout" || title == "Delete Account"
                 ? SizedBox()
                 : Icon(
                     Icons.arrow_forward_ios,
