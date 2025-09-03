@@ -49,6 +49,7 @@ class CallPage extends StatelessWidget {
   void sendCallInvitation() {
     ZegoUIKitPrebuiltCallInvitationService().send(
       invitees: [ZegoCallUser(userID, userName)],
+      resourceID: "hooha_resource",
       isVideoCall: isVideo,
       callID: callID,
     );
@@ -56,7 +57,7 @@ class CallPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ZegoUIKitPrebuiltCall(
+    return ZegoUIKitPrebuiltCall(  
       appID: ZegoConfig.appId,
       appSign: ZegoConfig.appSign,
       userID: userID,
@@ -65,11 +66,6 @@ class CallPage extends StatelessWidget {
       config: isVideo
           ? ZegoUIKitPrebuiltCallConfig.oneOnOneVideoCall()
           : ZegoUIKitPrebuiltCallConfig.oneOnOneVoiceCall(),
-
-      // onJoinRoom: (ZegoUIKitPrebuiltCallController controller) {
-      //   // This is where you can handle what happens when the call starts
-      //   print('Joined call with call ID: $callID');
-      // },
     );
   }
 }

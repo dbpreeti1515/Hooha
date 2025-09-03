@@ -51,6 +51,7 @@ class _UserSessionInitializerState extends State<UserSessionInitializer> {
         appSign: ZegoConfig.appSign,
         userID: id,
         userName: name,
+        notificationConfig: ZegoCallInvitationNotificationConfig(),  
         plugins: [ZegoUIKitSignalingPlugin()],
         config: ZegoCallInvitationConfig(
           canInvitingInCalling: true,
