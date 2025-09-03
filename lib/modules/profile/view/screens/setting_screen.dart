@@ -47,10 +47,12 @@ class SettingsScreen extends StatelessWidget {
             SizedBox(height: AppSizer.vertical10),
             SettingsItem(
               icon: AppImages.logout,
-              title: "Logout",
+              title: "Delete Account",
               onTap: () {
-                controller.logOutAccount(context);
-                // context.go(AppRoutes.SIGNIN_SCREEN);
+                showDeleteAccountDialog(
+                  context,
+                  confirmTap: () => controller.deleteAccount(context),
+                );
               },
               backgroundColor: Color(0xff370B29),
               borderColor: Color(0xffE92D1F),
@@ -58,12 +60,9 @@ class SettingsScreen extends StatelessWidget {
             SizedBox(height: AppSizer.vertical10),
             SettingsItem(
               icon: AppImages.logout,
-              title: "Delete Account",
+              title: "Logout",
               onTap: () {
-                showDeleteAccountDialog(
-                  context,
-                  confirmTap: () => controller.deleteAccount(context),
-                );
+                controller.logOutAccount(context);
               },
               backgroundColor: Color(0xff370B29),
               borderColor: Color(0xffE92D1F),

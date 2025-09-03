@@ -208,7 +208,7 @@ class RegController extends GetxController {
         'bio': bioController.text,
         'educationLevel': selectedEducationLevel.value,
         'job': jobController.text,
-        'partnerGender': partnerLookingFor.join(","),
+        // 'partnerGender': partnerLookingFor.join(","),
         'partnerAgeRange[min]': rangeValues.value.start.toInt().toString(),
         'partnerAgeRange[max]': rangeValues.value.end.toInt().toString(),
       };
@@ -225,6 +225,10 @@ class RegController extends GetxController {
       //   'partnerAgeRange[min]': '18',
       //   'partnerAgeRange[max]': '45',
       // };
+
+      for (int i = 0; i < partnerLookingFor.length; i++) {
+        body['partnerGender[$i]'] = partnerLookingFor[i];
+      }
 
       for (int i = 0; i < selectedHobbies.length; i++) {
         body['hobbies[$i]'] = selectedHobbies[i];

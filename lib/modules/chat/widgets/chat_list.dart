@@ -1,15 +1,11 @@
-import 'dart:ffi';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/chat/models/message_response.dart';
-import 'package:hooha/modules/home/controller/home_controller.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_images.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 import '../../../routes/app_pages.dart';
-import '../../home/model/dummy_user.dart';
 import '../controller/chat_controller.dart';
 
 class ChatList extends StatelessWidget {

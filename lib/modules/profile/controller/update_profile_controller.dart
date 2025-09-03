@@ -319,12 +319,11 @@ class UpdateProfileController extends GetxController {
 
       if (response['status'] == true) {
         currentUserController.userModel.refresh();
+        await homeController.fetchMatchedProfiles();
         if (context.mounted) {
           context.pop();
           Fluttertoast.showToast(msg: response['message']);
         }
-
-        await homeController.fetchMatchedProfiles();
 
         print('Preferences updated successfully: ${response['message']}');
       } else {

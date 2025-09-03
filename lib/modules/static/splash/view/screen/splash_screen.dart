@@ -22,10 +22,7 @@ class _SplashScreenState extends State<SplashScreen>
   late bool _showSecondImage;
   late Animation<double> _logoRotation;
   late Animation<double> _logoOpacity;
-  late Animation<double> _largeTextOpacity;
   late Animation<double> _smallTextOpacity;
-
-  bool _isSecondLargeTextVisible = false;
 
   @override
   void initState() {
@@ -68,10 +65,6 @@ class _SplashScreenState extends State<SplashScreen>
       CurvedAnimation(parent: _logoController, curve: Curves.easeInOut),
     );
 
-    _largeTextOpacity = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(parent: _largeTextController, curve: Curves.easeInOut),
-    );
-
     _smallTextOpacity = Tween<double>(begin: 0.0, end: 1.0).animate(
       CurvedAnimation(parent: _smallTextController, curve: Curves.easeInOut),
     );
@@ -87,8 +80,7 @@ class _SplashScreenState extends State<SplashScreen>
       // After the logo animation completes, start the delay before changing large text
       Future.delayed(Duration(seconds: 2), () {
         setState(() {
-          _isSecondLargeTextVisible =
-              true; // Make the second large text visible after 2 seconds
+// Make the second large text visible after 2 seconds
         });
       });
     });
