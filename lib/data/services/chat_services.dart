@@ -9,7 +9,12 @@ class ChatService {
   String? _partnerId;
 
   final _messageController = StreamController<Map<String, dynamic>>.broadcast();
+  final _statusUpdateController =
+      StreamController<Map<String, dynamic>>.broadcast();
+
   Stream<Map<String, dynamic>> get messagesStream => _messageController.stream;
+  Stream<Map<String, dynamic>> get messagesStatusUpdateStream =>
+      _statusUpdateController.stream;
 
   // Initialize socket with logged-in userId
   void initializeSocket(String userId) {
@@ -53,6 +58,8 @@ class ChatService {
 
     socket.on('messageStatusUpdated', (data) {
       print("📦 Message status updated: $data");
+      final msg = Map<String, dynamic>.from(data);
+      _statusUpdateController.add(msg); // push to stream
     });
 
     socket.on('messageRead', (data) {

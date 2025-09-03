@@ -103,3 +103,35 @@ String formatChatTime(DateTime dateTime) {
     // "26 Aug, 5:50 PM"
   }
 }
+
+enum MessageStatus {
+  sent,
+  delivered,
+  read,
+}
+
+extension MessageModelCopyWith on MessageModel {
+  MessageModel copyWith({
+    String? messageId,
+    String? roomId,
+    String? sender,
+    String? receiver,
+    String? message,
+    String? status,
+    String? readAt,
+    String? deliveredAt,
+    String? createdAt,
+  }) {
+    return MessageModel(
+      messageId: messageId ?? this.messageId,
+      roomId: roomId ?? this.roomId,
+      sender: sender ?? this.sender,
+      receiver: receiver ?? this.receiver,
+      message: message ?? this.message,
+      status: status ?? this.status,
+      readAt: readAt ?? this.readAt,
+      deliveredAt: deliveredAt ?? this.deliveredAt,
+      createdAt: createdAt ?? this.createdAt,
+    );
+  }
+}
