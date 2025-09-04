@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooha/modules/auth/controller/auth_controller.dart';
 import 'package:hooha/modules/auth/controller/signup_controller.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 import 'package:video_player/video_player.dart';
@@ -16,7 +17,9 @@ import '../../controller/signin_controller.dart';
 import '../../../../utils/constants/app_sizer.dart'; // Import AppSizer
 
 class SignUpScreen extends StatefulWidget {
-  const SignUpScreen({super.key});
+  final String email;
+
+  const SignUpScreen({super.key, required this.email});
 
   @override
   State<SignUpScreen> createState() => _SignUpScreenState();
@@ -25,10 +28,10 @@ class SignUpScreen extends StatefulWidget {
 class _SignUpScreenState extends State<SignUpScreen> {
   late VideoPlayerController _controller;
   final SignInController signInController = Get.put(SignInController());
+  final AuthController authController = Get.put(AuthController());
   @override
   void initState() {
     super.initState();
-
     _controller =
         VideoPlayerController.asset('assets/video/cosmos.mp4') // Video path
           ..initialize().then((_) {
@@ -160,6 +163,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           onPressed: () {
                             if (formKey.currentState!.validate()) {
                               signupController.signup(context);
+
+                              // context.push(AppRoutes.emailVerificationScreen,
+                              //     extra: signupController.emailController.text);
                             }
                             print("Sign up pressed");
                             // context.push(AppRoutes.DATE_OF_BIRTH_SCREEN);

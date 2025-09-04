@@ -2,7 +2,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
+import 'package:hooha/modules/auth/controller/auth_controller.dart';
 import 'package:hooha/utils/components/snackbar/app_snackbar.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import '../../../data/datasources/local/user_prefrence.dart';
@@ -17,6 +17,7 @@ class SignUpController extends GetxController {
   var isLoading = false.obs;
 
   final formKey = GlobalKey<FormState>();
+  final AuthController authController = Get.put(AuthController());
   TextEditingController passwordController = TextEditingController();
   TextEditingController confirmPasswordController = TextEditingController();
   TextEditingController emailController = TextEditingController();
@@ -86,7 +87,9 @@ class SignUpController extends GetxController {
               title: "Signup Successfully",
               message: "Now complete your profile");
 
-          context.push(AppRoutes.DOB_SCREEN);
+          // context.push(AppRoutes.DOB_SCREEN);
+          authController.forgetPassword(context,
+              AppRoutes.emailVerificationScreen, emailController.text.trim());
         }
       }
     } catch (error, stackTrace) {

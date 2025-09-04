@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/auth/view/screen/confirm_email_screen.dart';
 import 'package:hooha/modules/auth/view/screen/create_password_screen.dart';
+import 'package:hooha/modules/auth/view/screen/email_verification.dart';
 import 'package:hooha/modules/auth/view/screen/password_changed_screen.dart';
 import 'package:hooha/modules/auth/view/screen/reset_password_screen.dart';
 import 'package:hooha/modules/auth/view/screen/signin_screen.dart';
 import 'package:hooha/modules/auth/view/screen/signup_screen.dart';
 import 'package:hooha/modules/chat/view/chat_detail_screen.dart';
-import 'package:hooha/modules/dashboard/views/dashboard_view.dart';
 import 'package:hooha/modules/home/view/user_detail_screen.dart';
 import 'package:hooha/modules/profile/view/screens/privacy_policy_screen.dart';
 import 'package:hooha/modules/profile/view/screens/setting_screen.dart';
@@ -36,13 +36,13 @@ import '../modules/static/onboarding/view/screen/onboarding.dart';
 import '../modules/static/splash/view/screen/splash_screen.dart';
 part 'app_routes.dart';
 
-
-final GlobalKey<NavigatorState> goRouterNavigatorKey = GlobalKey<NavigatorState>();
+final GlobalKey<NavigatorState> goRouterNavigatorKey =
+    GlobalKey<NavigatorState>();
 
 class AppGoRouter {
   static final GlobalKey<NavigatorState> navigatorKey = goRouterNavigatorKey;
   static GoRouter router = GoRouter(
-      navigatorKey: goRouterNavigatorKey,
+    navigatorKey: goRouterNavigatorKey,
     routes: [
       GoRoute(
         path: '/',
@@ -58,7 +58,12 @@ class AppGoRouter {
       ),
       GoRoute(
         path: AppRoutes.SIGNUP_SCREEN,
-        builder: (context, state) => SignUpScreen(),
+        // builder: (context, state) => SignUpScreen(),
+        builder: (context, state) {
+          final data = state.extra as Map<String, dynamic>?;
+          final email = data?["email"] ?? "";
+          return SignUpScreen(email: email);
+        },
       ),
       GoRoute(
         path: AppRoutes.CREATE_PASSWORD_SCREEN,
@@ -69,7 +74,7 @@ class AppGoRouter {
         builder: (context, state) {
           final data = state.extra as Map<String, dynamic>?;
           final email = data?["email"] ?? "";
-          return ForgetPasswordScreen(email: email); // 👈 pass into screen
+          return ForgetPasswordScreen(email: email);
         },
       ),
       GoRoute(
@@ -97,6 +102,13 @@ class AppGoRouter {
         builder: (context, state) {
           final email = state.extra as String;
           return ConfirmEmailScreen(email: email);
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.emailVerificationScreen,
+        builder: (context, state) {
+          final email = state.extra as String;
+          return EmailVerificationScreen(email: email);
         },
       ),
       GoRoute(
@@ -285,27 +297,6 @@ class AppGoRouter {
 //       _createRoute(AppRoutes.NOTIFICATION_SCREEN, NotificationScreen()),
 //     ],
 //   );
-  static GoRoute _createRoute(String path, Widget child) {
-    return GoRoute(
-      path: path,
-      pageBuilder: (context, state) =>
-          _buildTransitionPage(context, state, child),
-    );
-  }
-
-  static Page _buildTransitionPage(
-      BuildContext context, GoRouterState state, Widget child) {
-    return CustomTransitionPage(
-      key: state.pageKey,
-      child: child,
-      transitionsBuilder: (context, animation, secondaryAnimation, child) {
-        return FadeTransition(
-          opacity: animation,
-          child: child,
-        );
-      },
-    );
-  }
 }
 
 // GoRoute(

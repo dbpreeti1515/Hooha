@@ -1,6 +1,5 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-import 'package:hooha/main.dart';
 import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
@@ -10,7 +9,6 @@ import 'data/datasources/local/storage_utility.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:flutter/services.dart';
 import 'firebase_options.dart';
- 
 
 Future<void> main() async {
   await AppLocalStorage.init("user_pref");
@@ -19,7 +17,8 @@ Future<void> main() async {
 
   // print('~~~~~~~~~~~~~~~~ navigatorKey: $navigatorKey');
 
-  ZegoUIKitPrebuiltCallInvitationService().setNavigatorKey(AppGoRouter.navigatorKey);
+  ZegoUIKitPrebuiltCallInvitationService()
+      .setNavigatorKey(AppGoRouter.navigatorKey);
 
   // Initialize Firebase
   await Firebase.initializeApp(
@@ -68,7 +67,6 @@ class MyApp extends StatelessWidget {
                 primary: AppColors.primary,
                 onPrimary: Colors.white,
               )), // Apply the app theme
-          key: AppGoRouter.navigatorKey,
         ));
   }
 }

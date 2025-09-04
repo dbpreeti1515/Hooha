@@ -354,7 +354,9 @@ class _SignInScreenState extends State<SignInScreen> {
                           ),
                           InkWell(
                             onTap: () {
-                              context.push(AppRoutes.SIGNUP_SCREEN);
+                              context.push(
+                                AppRoutes.SIGNUP_SCREEN,
+                              );
                             },
                             child: MySFText(
                               text: AppText.signUp,

@@ -15,7 +15,7 @@ import '../../../../utils/customTexts/my_text.dart';
 import '../../controller/auth_controller.dart'; // Import AppSvg for lock icon
 
 class ForgetPasswordScreen extends StatefulWidget {
-  final String email; // <-- email passed from SignInScreen
+  final String email;
 
   const ForgetPasswordScreen({super.key, required this.email});
 
@@ -126,7 +126,10 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                 text: "Send Code",
                 onPressed: () {
                   if (formKey.currentState!.validate()) {
-                    forgetPasswordController.forgetPassword(context);
+                    forgetPasswordController.forgetPassword(
+                        context,
+                        AppRoutes.CONFIRM_EMAIL_SCREEN,
+                        forgetPasswordController.emailController.text.trim());
                   }
                 },
               ),
