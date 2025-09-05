@@ -107,14 +107,6 @@ class _SplashScreenState extends State<SplashScreen>
         }
       });
     });
-
-    // Future.delayed(const Duration(seconds: 6), () {
-    //   WidgetsBinding.instance.addPostFrameCallback((_) async {
-    //     if (context.mounted) {
-    //       context.go(AppRoutes.ONBOARDING_SCREEN);
-    //     }
-    //   });
-    // });
   }
 
   @override

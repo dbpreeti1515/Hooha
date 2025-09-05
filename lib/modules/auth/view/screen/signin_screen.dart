@@ -1,4 +1,3 @@
-/** WORKING FINE WITHOUT VIDEO BG*/
 // class SignInScreen extends GetView<SignInController> {
 //   const SignInScreen({super.key});
 //
@@ -165,7 +164,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:video_player/video_player.dart'; // Import video player package
+import 'package:video_player/video_player.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 import '../../../../utils/common/custom_elevated_button.dart';
 import '../../../../utils/common/my_text_field.dart';
@@ -182,23 +181,24 @@ class SignInScreen extends StatefulWidget {
   const SignInScreen({super.key});
 
   @override
-  _SignInScreenState createState() => _SignInScreenState();
+  State<SignInScreen> createState() => _SignInScreenState();
 }
 
 class _SignInScreenState extends State<SignInScreen> {
   late VideoPlayerController _controller;
+  final SignInController signInController = Get.put(SignInController());
+  final formKey = GlobalKey<FormState>();
 
   @override
   void initState() {
     super.initState();
 
-    _controller =
-        VideoPlayerController.asset('assets/video/cosmos.mp4') // Video path
-          ..initialize().then((_) {
-            setState(() {});
-            _controller.play();
-            _controller.setLooping(true);
-          });
+    _controller = VideoPlayerController.asset('assets/video/cosmos.mp4')
+      ..initialize().then((_) {
+        setState(() {});
+        _controller.play();
+        _controller.setLooping(true);
+      });
   }
 
   @override
@@ -212,8 +212,6 @@ class _SignInScreenState extends State<SignInScreen> {
     // Get height and width from AppSizer
     var height = AppSizer.height;
     var width = AppSizer.width;
-    final SignInController signInController = Get.put(SignInController());
-    final formKey = GlobalKey<FormState>();
 
     return SafeArea(
       child: Scaffold(
@@ -306,8 +304,7 @@ class _SignInScreenState extends State<SignInScreen> {
                                         extra: {"email": email});
                                   },
                                   child: MySFText(
-                                    fontSize: AppSizer
-                                        .fontSize14, // Use AppSizer for font size
+                                    fontSize: AppSizer.fontSize14,
                                     text: AppText.forgotPassword,
                                     color: AppColors.primary,
                                   ),
@@ -348,15 +345,12 @@ class _SignInScreenState extends State<SignInScreen> {
                         children: [
                           MySubheadingText(
                             text: AppText.newHere,
-                            fontSize: AppSizer
-                                .fontSize14, // Use AppSizer for font size
+                            fontSize: AppSizer.fontSize14,
                             color: AppColors.white,
                           ),
                           InkWell(
                             onTap: () {
-                              context.push(
-                                AppRoutes.SIGNUP_SCREEN,
-                              );
+                              context.go(AppRoutes.SIGNUP_SCREEN);
                             },
                             child: MySFText(
                               text: AppText.signUp,

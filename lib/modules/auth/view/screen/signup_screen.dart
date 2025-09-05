@@ -14,7 +14,7 @@ import '../../../../utils/constants/app_text.dart';
 import '../../../../utils/customTexts/my_text.dart';
 import '../../../../validator/validator.dart';
 import '../../controller/signin_controller.dart';
-import '../../../../utils/constants/app_sizer.dart'; // Import AppSizer
+import '../../../../utils/constants/app_sizer.dart';
 
 class SignUpScreen extends StatefulWidget {
   final String email;
@@ -28,17 +28,19 @@ class SignUpScreen extends StatefulWidget {
 class _SignUpScreenState extends State<SignUpScreen> {
   late VideoPlayerController _controller;
   final SignInController signInController = Get.put(SignInController());
+  final SignUpController signupController = Get.put(SignUpController());
   final AuthController authController = Get.put(AuthController());
+  final formKey = GlobalKey<FormState>();
+
   @override
   void initState() {
     super.initState();
-    _controller =
-        VideoPlayerController.asset('assets/video/cosmos.mp4') // Video path
-          ..initialize().then((_) {
-            setState(() {});
-            _controller.play();
-            _controller.setLooping(true); // Loop the video
-          });
+    _controller = VideoPlayerController.asset('assets/video/cosmos.mp4')
+      ..initialize().then((_) {
+        setState(() {});
+        _controller.play();
+        _controller.setLooping(true); // Loop the video
+      });
   }
 
   @override
@@ -52,8 +54,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
     // Get height and width from AppSizer
     var height = AppSizer.height;
     var width = AppSizer.width;
-    final SignUpController signupController = Get.put(SignUpController());
-    final formKey = GlobalKey<FormState>();
     return SafeArea(
       child: Scaffold(
         backgroundColor: Colors.black,
@@ -184,7 +184,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           ),
                           InkWell(
                             onTap: () {
-                              context.push(AppRoutes.SIGNIN_SCREEN);
+                              context.go(AppRoutes.SIGNIN_SCREEN);
                             },
                             child: MySFText(
                               text: AppText.signIn,

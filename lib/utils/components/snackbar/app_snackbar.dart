@@ -1,14 +1,10 @@
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:hooha/utils/constants/app_svg.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
-
 import '../../constants/app_sizer.dart';
 import '../../constants/enum.dart';
 import '../../helper/debouncing.dart';
-
 
 final AppDebouncer _debouncer = AppDebouncer(milliseconds: 500);
 final AppDebouncer _toastDebouncer = AppDebouncer(milliseconds: 1000);
@@ -127,7 +123,6 @@ class AppSnackBar {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(snackBar);
       }
-      // ScaffoldMessenger.of(context).showSnackBar(snackBar);
     });
   }
 

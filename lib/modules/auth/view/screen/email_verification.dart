@@ -1,15 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/auth/controller/auth_controller.dart';
-import 'package:pinput/pinput.dart'; // Import pinput package
+import 'package:pinput/pinput.dart';
 import '../../../../routes/app_pages.dart';
 import '../../../../utils/constants/app_images.dart';
 import '../../../../utils/customTexts/my_sf_text.dart';
 import '../../../../utils/common/custom_elevated_button.dart';
 import '../../../../utils/constants/app_colors.dart';
 import '../../../../utils/constants/app_sizer.dart';
-import '../../../../utils/constants/app_text.dart';
 import '../../../../utils/customTexts/my_text.dart';
 
 class EmailVerificationScreen extends StatefulWidget {
@@ -97,28 +95,6 @@ class _EmailVerificationScreenState extends State<EmailVerificationScreen> {
                           SizedBox(height: AppSizer.vertical10),
 
                           // "I didn't receive a code? Resend" text
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              MySubheadingText(
-                                text: AppText.rememberPassword,
-                                fontSize: AppSizer
-                                    .fontSize14, // Use AppSizer for font size
-                                color: AppColors.white,
-                              ),
-                              InkWell(
-                                onTap: () {
-                                  context.push(AppRoutes.SIGNIN_SCREEN);
-                                },
-                                child: MySFText(
-                                  text: AppText.signIn,
-                                  fontSize: AppSizer
-                                      .fontSize14, // Use AppSizer for font size
-                                  color: AppColors.pink,
-                                ),
-                              ),
-                            ],
-                          ),
 
                           SizedBox(height: AppSizer.vertical30),
                         ],
@@ -140,7 +116,10 @@ class _EmailVerificationScreenState extends State<EmailVerificationScreen> {
                   right: AppSizer.horizontal15),
               child: CustomElevatedButton(
                 text: "Continue",
-                onPressed: () {},
+                onPressed: () {
+                  controller.otpVerification(context,
+                      controller.emailController.text, AppRoutes.DOB_SCREEN);
+                },
               ),
             ),
           ),

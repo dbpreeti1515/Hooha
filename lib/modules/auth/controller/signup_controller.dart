@@ -75,22 +75,20 @@ class SignUpController extends GetxController {
         print("***********  Signup Api response ${response}");
         await prefs.setToken(response['data']['token']); // Save Token
         await prefs.setUserId(response['data']['id']); //  Store User ID
-        // await prefs.setIsLoggedIn(true);
         if (context.mounted) {
-          emailController.clear();
           passwordController.clear();
           confirmPasswordController.clear();
-
-          AppSnackBar.showSnackbar(
-              context: context,
-              type: SnackbarType.success,
-              title: "Signup Successfully",
-              message: "Now complete your profile");
+          print("***********************************${emailController.text}");
 
           // context.push(AppRoutes.DOB_SCREEN);
-          authController.forgetPassword(context,
-              AppRoutes.emailVerificationScreen, emailController.text.trim());
+          await authController.forgetPassword(
+              context, AppRoutes.emailVerificationScreen, emailController.text);
         }
+        AppSnackBar.showSnackbar(
+            context: context,
+            type: SnackbarType.success,
+            title: "Signup Successfully",
+            message: "Otp sent to your Email");
       }
     } catch (error, stackTrace) {
       if (context.mounted) {
