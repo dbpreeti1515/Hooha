@@ -117,8 +117,10 @@ class _EmailVerificationScreenState extends State<EmailVerificationScreen> {
               child: CustomElevatedButton(
                 text: "Continue",
                 onPressed: () {
-                  controller.otpVerification(context,
-                      controller.emailController.text, AppRoutes.DOB_SCREEN);
+                  print(controller.emailController.text);
+                  print(widget.email);
+                  controller.otpVerification(
+                      context, widget.email, AppRoutes.DOB_SCREEN);
                 },
               ),
             ),

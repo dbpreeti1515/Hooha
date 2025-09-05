@@ -104,7 +104,11 @@ class UpdateImagesController extends GetxController {
     } catch (e) {
       print("⚠️ updateUserImages error: $e");
       if (context.mounted) {
-        Fluttertoast.showToast(msg: "Error: ${e.toString()}");
+        Fluttertoast.showToast(
+            msg: e
+                .toString()
+                .replaceAll('Error During Communication', '')
+                .trim());
         context.loaderOverlay.hide();
       }
     }

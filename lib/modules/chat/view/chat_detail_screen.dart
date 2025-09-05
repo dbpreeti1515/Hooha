@@ -2,7 +2,6 @@ import 'dart:math' as math;
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:hooha/modules/chat/widgets/chat_bubble.dart';
 import 'package:hooha/modules/chat/widgets/gift_bottomsheet.dart';
@@ -14,7 +13,6 @@ import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/constants/app_svg.dart';
 import 'package:zego_uikit_prebuilt_call/zego_uikit_prebuilt_call.dart';
 import '../../../data/services/chat_services.dart';
-import '../../../kits/call/call_page.dart';
 import '../../../kits/controller/call_controller.dart';
 import '../../../utils/customTexts/my_sf_text.dart';
 import '../controller/chat_detail_controller.dart';
@@ -31,7 +29,8 @@ class ChatDetailScreen extends StatefulWidget {
   State<ChatDetailScreen> createState() => _ChatDetailScreenState();
 }
 
-class _ChatDetailScreenState extends State<ChatDetailScreen> {
+class _ChatDetailScreenState extends State<ChatDetailScreen>
+    with WidgetsBindingObserver {
   final ChatService chatService = ChatService();
   final CurrentUserController currentUserController = Get.find();
   final TextEditingController messageController = TextEditingController();
@@ -41,100 +40,118 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
   // TextInputType _keyboardLockMode = TextInputType.text;
 
   final CallController callCtrl = Get.put(CallController());
-
   @override
   void initState() {
-    var currentId = currentUserController.userModel.value?.data?.userId ?? '';
     super.initState();
+
+    final currentId = currentUserController.userModel.value?.data?.userId ?? '';
+
+    // ✅ initialize socket & join chat
     chatService.initializeSocket(currentId);
     chatService.joinChat(widget.userInfo.id ?? '');
-    chatController.fetchAllMessages(currentId, widget.userInfo.id ?? '');
 
+    // ✅ listen for keyboard open/close (system metrics)
+    WidgetsBinding.instance.addObserver(this);
+
+    // ✅ fetch messages from API
+    chatController
+        .fetchAllMessages(currentId, widget.userInfo.id ?? '')
+        .then((_) {
+      // scroll to last message after messages are loaded
+      Future.delayed(const Duration(milliseconds: 200), scrollToBottom);
+    });
+
+    // ✅ focus listener (manual focus detection)
     _focusNode.addListener(() {
       if (_focusNode.hasFocus) {
-        print("📱 Keyboard OPEN");
+        debugPrint("📱 Keyboard OPEN (focus)");
       } else {
-        print("📴 Keyboard CLOSED");
+        debugPrint("📴 Keyboard CLOSED (focus)");
       }
       scrollToBottom();
     });
 
+    // ✅ listen for status updates (delivered/read)
     chatService.messagesStatusUpdateStream.listen((msg) {
-      var messageId = msg['messageId'] ?? '';
-      var status = msg['status'] ?? '';
-      var readAt = msg['readAt'] ?? "2025-08-29T10:40:09.139Z";
-      var deliveredAt = msg['deliveredAt'] ?? '2025-08-29T10:40:09.139Z';
-      // Find the message in the list
-      var index = chatController.messageResponse.indexWhere(
+      final messageId = msg['messageId'] ?? '';
+      final status = msg['status'] ?? '';
+      final readAt = msg['readAt'] ?? "2025-08-29T10:40:09.139Z";
+      final deliveredAt = msg['deliveredAt'] ?? '2025-08-29T10:40:09.139Z';
+
+      final index = chatController.messageResponse.indexWhere(
         (m) => m.messageId == messageId,
       );
 
       if (index != -1) {
-        // Update status
-        var oldMessage = chatController.messageResponse[index];
-        var updatedMessage = MessageModel(
+        final oldMessage = chatController.messageResponse[index];
+        final updatedMessage = MessageModel(
           messageId: oldMessage.messageId,
           roomId: oldMessage.roomId,
           sender: oldMessage.sender,
           receiver: oldMessage.receiver,
           message: oldMessage.message,
           createdAt: oldMessage.createdAt,
-          status: status, // ✅ updated status
-          readAt: readAt ?? oldMessage.readAt,
-          deliveredAt: deliveredAt ?? oldMessage.deliveredAt,
+          status: status,
+          readAt: readAt,
+          deliveredAt: deliveredAt,
         );
-        // Replace in the list
         chatController.messageResponse[index] = updatedMessage;
-        chatController.messageResponse.refresh(); // ✅ trigger UI update
+        chatController.messageResponse.refresh(); // 🔥 refresh UI
       }
     });
 
+    // ✅ listen for new messages
     chatService.messagesStream.listen((msg) {
-      print("🔥 New message in Stream: $msg");
-      var messageId = msg['messageId'] ?? '';
-      var roomId = msg['roomId'] ?? '';
-      var sender = msg['senderId'] ?? '';
-      var receiver = msg['receiverId'] ?? '';
-      var message = msg['message'] ?? '';
-      var createdAt = msg['createdAt'] ?? '2025-08-29T10:40:09.139Z';
-      var status = msg['status'] ?? '';
-      var readAt = msg['readAt'] ?? '2025-08-29T10:40:09.139Z';
-      var deliveredAt = msg['deliveredAt'] ?? '2025-08-29T10:40:09.139Z';
-      var messageModel = MessageModel(
-        messageId: messageId,
-        roomId: roomId,
-        sender: sender,
-        receiver: receiver,
-        message: message,
-        createdAt: createdAt,
-        status: status,
-        readAt: readAt,
-        deliveredAt: deliveredAt,
+      debugPrint("🔥 New message in Stream: $msg");
+
+      final messageModel = MessageModel(
+        messageId: msg['messageId'] ?? '',
+        roomId: msg['roomId'] ?? '',
+        sender: msg['senderId'] ?? '',
+        receiver: msg['receiverId'] ?? '',
+        message: msg['message'] ?? '',
+        createdAt: msg['createdAt'] ?? DateTime.now().toIso8601String(),
+        status: msg['status'] ?? 'sent',
+        readAt: msg['readAt'] ?? '',
+        deliveredAt: msg['deliveredAt'] ?? '',
       );
 
-      var currentId = currentUserController.userModel.value?.data?.userId ?? '';
-      bool isSender = sender == currentId;
+      final currentId =
+          currentUserController.userModel.value?.data?.userId ?? '';
+      final isSender = messageModel.sender == currentId;
 
-      if (!isSender) {
-        // debugPrint(
-        ///  "Sender message visible → index: $index");
-        if (messageModel.status == "delivered" ||
-            messageModel.status == "sent") {
-          chatService.messageRead(message.messageId, message.receiver);
-          messageModel = messageModel.copyWith(status: "read");
-        }
+      // mark as read if it's incoming
+      if (!isSender &&
+          (messageModel.status == "delivered" ||
+              messageModel.status == "sent")) {
+        chatService.messageRead(messageModel.messageId, messageModel.receiver);
+        messageModel.copyWith(status: "read");
       }
-      chatController.messageResponse.add(messageModel);
-      chatController.messageResponse.refresh(); // trigger UI update
-      // }
 
+      chatController.messageResponse.add(messageModel);
+      chatController.messageResponse.refresh(); // 🔥 update UI
       scrollToBottom();
-      // UI ko update karo (Provider, GetX, Riverpod, etc)
     });
+
+    // ✅ ensure on first build we scroll down
+    WidgetsBinding.instance.addPostFrameCallback((_) => scrollToBottom());
+  }
+
+// 👇 this will trigger on keyboard open/close
+  @override
+  void didChangeMetrics() {
+    final bottomInset = WidgetsBinding.instance.window.viewInsets.bottom;
+    final isKeyboardOpen = bottomInset > 0.0;
+
+    if (isKeyboardOpen) {
+      scrollToBottom();
+    }
+    super.didChangeMetrics();
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     chatService.dispose();
     _focusNode.dispose();
     super.dispose();
@@ -162,7 +179,6 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
         resizeToAvoidBottomInset: true,
         appBar: SimpleAppbar(
           title: widget.userInfo.name?.capitalize ?? '',
-
           videoTap: () async {
             print(
                 "TAPPED ON VIDEO CALL\nwidget.userInfo.id.toString() ---->> ${widget.userInfo.id.toString()}\n"
@@ -178,7 +194,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
             String userID = widget.userInfo.id ?? '';
             String userName = widget.userInfo.name ?? '';
 
-              ZegoUIKitPrebuiltCallInvitationService().send(
+            ZegoUIKitPrebuiltCallInvitationService().send(
               notificationTitle: "Phone",
               notificationMessage: "Phone Uthaa le re",
               timeoutSeconds: 30,
@@ -189,7 +205,6 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
             );
             // show toast based on ok
           },
-
           callTap: () {
             print(
                 "TAPPED ON AUDIO CALL\nwidget.userInfo.id.toString() ---->> ${widget.userInfo.id.toString()}\n"
@@ -214,27 +229,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
               isVideoCall: false,
               callID: callID,
             );
-
-            // if (success == true) {
-            //   print("////Call invitation sent");
-            //   Fluttertoast.showToast(msg: "Call invitation sent");
-            // } else {
-            //   Fluttertoast.showToast(msg: "Failed to send call invitation");
-            // }
           },
-
-          /// controller logic
-          // callTap: () async {
-          //   print(
-          //       "TAPPED ON AUDIO CALL\nwidget.userInfo.id.toString() ---->> ${widget.userInfo.id.toString()}\n"
-          //       "user name ---->> ${widget.userInfo.name.toString()}");
-          //   await callCtrl.callUser(
-          //     targetUserId: widget.userInfo.id.toString(),
-          //     targetUserName: widget.userInfo.name?.toString() ?? '',
-          //     isVideo: false,
-          //   );
-          // },
-
           leadingIcon: Icon(
             Icons.arrow_back_ios,
             color: Colors.white,
@@ -265,15 +260,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
                   child: CircularProgressIndicator(),
                 );
               }
-              // if (chatController.messageResponse.isEmpty) {
-              //   return Center(
-              //     child: _TypingUserAnimation(
-              //       width: width,
-              //       height: height,
-              //       imageUrl: widget.userInfo.image ?? '',
-              //     ),
-              //   );
-              // }
+
               return Stack(
                 children: [
                   chatController.messageResponse.isEmpty
@@ -409,8 +396,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
                                             messageController, // 👈 added
                                         focusNode:
                                             _focusNode, // 👈 attach focus node
-                                        // textInputAction:
-                                        // TextInputAction.newline,
+
                                         style: TextStyle(
                                           fontSize: width * 0.035,
                                           color: AppColors.secondary,
@@ -418,19 +404,6 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
                                         decoration: InputDecoration(
                                           hintText: 'Start typing...',
                                           border: InputBorder.none,
-                                          // prefixIcon: GestureDetector(
-                                          //   child: Icon(
-                                          //       Icons.emoji_emotions_outlined,
-                                          //       color: Colors.grey),
-                                          //   onTap: () {
-                                          //     print("Emoji icon tapped");
-                                          //   _keyboardLockMode = TextInputType.emoji;
-                                          //   },
-                                          // ),
-                                          // prefixIconConstraints: BoxConstraints(
-                                          //   minHeight: width * 0.035,
-                                          //   minWidth: width * 0.035,
-                                          // ),
                                           suffixIcon: GestureDetector(
                                             onTap: () {
                                               final text =
@@ -438,8 +411,11 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
                                               if (text.isNotEmpty) {
                                                 chatService.sendMessage(
                                                     text, "text");
-                                                messageController
-                                                    .clear(); // 👈 clear after sending
+                                                messageController.clear();
+                                                Future.delayed(
+                                                    const Duration(
+                                                        milliseconds: 100),
+                                                    scrollToBottom);
                                               }
                                             },
                                             child: SvgPicture.asset(

@@ -11,7 +11,6 @@ class AuthController extends GetxController {
   late final SignUpController signUpController;
 
   AuthController() {
-    // Access existing SignUpController if available
     if (Get.isRegistered<SignUpController>()) {
       signUpController = Get.find<SignUpController>();
     }
@@ -41,7 +40,7 @@ class AuthController extends GetxController {
       print("-----------forget password response: $response");
       if (response['status'] == true) {
         if (context.mounted) {
-          context.push(nextRoute, extra: emailController.text.trim());
+          context.push(nextRoute, extra: email);
           Fluttertoast.showToast(msg: response['message']);
         }
       }

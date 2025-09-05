@@ -56,11 +56,19 @@ class SignInController extends GetxController {
       if (response['status'] == true) {
         print("***********     response ${response}");
 
-        // setUser(newUser: User.fromJson(response['data'])); //  Set User Data
+        final rawHobbies = response['data']['hasHobbies'];
+        final rawOtpVerified = response['data']['isOtpVerified'];
 
-        // -- checking boolean hasHobbies
-        final bool hasHobbies = response['data']['hasHobbies'] ?? false;
-        final bool isOtpVerified = response['data']['isOtpVerified'] ?? false;
+        final bool hasHobbies = rawHobbies is bool
+            ? rawHobbies
+            : rawHobbies == true || rawHobbies == 1;
+        final bool isOtpVerified = rawOtpVerified is bool
+            ? rawOtpVerified
+            : rawOtpVerified == true || rawOtpVerified == 1;
+
+        log("hasHobbies: $hasHobbies (${rawHobbies.runtimeType})");
+        log("isOtpVerified: $isOtpVerified (${rawOtpVerified.runtimeType})");
+
         print('*****************************$isOtpVerified');
         await prefs.setToken(response['data']['token']); // Save Token
         await prefs.setUserId(response['data']['id']); //  Store User ID
@@ -86,8 +94,6 @@ class SignInController extends GetxController {
                   AppRoutes.emailVerificationScreen, emailController.text);
             }
           }
-
-          clearControllers();
         }
       }
     } catch (error, stackTrace) {

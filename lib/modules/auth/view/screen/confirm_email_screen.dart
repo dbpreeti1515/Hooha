@@ -17,7 +17,7 @@ class ConfirmEmailScreen extends StatefulWidget {
   const ConfirmEmailScreen({super.key, required this.email});
 
   @override
-  _ConfirmEmailScreenState createState() => _ConfirmEmailScreenState();
+  State<ConfirmEmailScreen> createState() => _ConfirmEmailScreenState();
 }
 
 class _ConfirmEmailScreenState extends State<ConfirmEmailScreen> {
