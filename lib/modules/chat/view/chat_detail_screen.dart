@@ -190,50 +190,42 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
             // show toast based on ok
           },
 
-          callTap: () {
-            print(
-                "TAPPED ON AUDIO CALL\nwidget.userInfo.id.toString() ---->> ${widget.userInfo.id.toString()}\n"
-                "user name ---->> ${widget.userInfo.name}");
-
-            String callID =
-                "call_${currentUserController.userModel.value?.data?.userId}_${widget.userInfo.id}";
-            String userID = widget.userInfo.id ?? '';
-            String userName = widget.userInfo.name ?? '';
-
-            print(
-                "////callID ---->> $callID <> userID ---->> $userID <> userName ---->> $userName");
-
-            // Send the call invitation for an audio call
-            // final success =
-            ZegoUIKitPrebuiltCallInvitationService().send(
-              notificationTitle: "Phone",
-              notificationMessage: "Phone Uthaa le re",
-              timeoutSeconds: 30,
-              invitees: [ZegoCallUser(userID, userName)],
-              resourceID: "hooha_resource",
-              isVideoCall: false,
-              callID: callID,
-            );
-
-            // if (success == true) {
-            //   print("////Call invitation sent");
-            //   Fluttertoast.showToast(msg: "Call invitation sent");
-            // } else {
-            //   Fluttertoast.showToast(msg: "Failed to send call invitation");
-            // }
-          },
-
-          /// controller logic
-          // callTap: () async {
+          // callTap: () {
           //   print(
           //       "TAPPED ON AUDIO CALL\nwidget.userInfo.id.toString() ---->> ${widget.userInfo.id.toString()}\n"
-          //       "user name ---->> ${widget.userInfo.name.toString()}");
-          //   await callCtrl.callUser(
-          //     targetUserId: widget.userInfo.id.toString(),
-          //     targetUserName: widget.userInfo.name?.toString() ?? '',
-          //     isVideo: false,
+          //       "user name ---->> ${widget.userInfo.name}");
+
+          //   String callID =
+          //       "call_${currentUserController.userModel.value?.data?.userId}_${widget.userInfo.id}";
+          //   String userID = widget.userInfo.id ?? '';
+          //   String userName = widget.userInfo.name ?? '';
+
+          //   print(
+          //       "////callID ---->> $callID <> userID ---->> $userID <> userName ---->> $userName");
+
+          //   // Send the call invitation for an audio call
+          //   // final success =
+          //   ZegoUIKitPrebuiltCallInvitationService().send(
+          //     notificationTitle: "Phone",
+          //     notificationMessage: "Phone Uthaa le re",
+          //     timeoutSeconds: 30,
+          //     invitees: [ZegoCallUser(userID, userName)],
+          //     resourceID: "hooha_resource",
+          //     isVideoCall: false,
+          //     callID: callID,
           //   );
           // },
+
+          /// controller logic
+          callTap: () async {
+            print("TAPPED ON AUDIO CALL\nwidget.userInfo.id.toString() ---->> ${widget.userInfo.id.toString()}\n"
+                "user name ---->> ${widget.userInfo.name.toString()}");
+            await callCtrl.callUser(
+              targetUserId: widget.userInfo.id.toString(),
+              targetUserName: widget.userInfo.name?.toString() ?? '',
+              isVideo: false,
+            );
+          },
 
           leadingIcon: Icon(
             Icons.arrow_back_ios,
