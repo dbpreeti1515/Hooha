@@ -1,6 +1,5 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-import 'package:hooha/main.dart';
 import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
@@ -67,8 +66,7 @@ class MyApp extends StatelessWidget {
               colorScheme: const ColorScheme.light(
                 primary: AppColors.primary,
                 onPrimary: Colors.white,
-              )), // Apply the app theme
-          key: AppGoRouter.navigatorKey,
+              )), // Apply the app theme 
         ));
   }
 }
