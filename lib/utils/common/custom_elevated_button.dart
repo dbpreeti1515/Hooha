@@ -111,7 +111,11 @@ class ReusableButton extends StatelessWidget {
             iconData != null
                 ? Row(
                     children: [
-                      Icon(iconData, color: textColor),
+                      Icon(
+                        iconData,
+                        color: textColor,
+                        size: width! * .15,
+                      ),
                       SizedBox(width: width! * .05),
                     ],
                   )

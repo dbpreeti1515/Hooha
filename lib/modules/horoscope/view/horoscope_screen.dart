@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/horoscope/controllers/horoscope_screen_controller.dart';
+import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/utils/components/images/cache_image.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
+import 'package:hooha/utils/constants/app_images.dart';
+import 'package:hooha/utils/constants/app_sizer.dart';
 import '../../../utils/customTexts/my_sf_text.dart';
 
 class HoroscopeScreen extends StatelessWidget {
@@ -16,6 +20,26 @@ class HoroscopeScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.background,
+      floatingActionButton: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          FloatingActionButton(
+            backgroundColor: AppColors.chatBlueGrey,
+            tooltip: 'Ai Bot',
+            onPressed: () {
+              context.push(AppRoutes.chatBotScreen);
+            },
+            child: Image.asset(AppImages.appLogo),
+          ),
+          SizedBox(height: width * .015),
+          MySFText(
+            text: "Hooha Bot",
+            color: AppColors.white,
+            fontSize: AppSizer.fontSize14,
+            fontWeight: FontWeight.w500,
+          ),
+        ],
+      ),
       body: Center(
         child: SizedBox(
           width: width * 0.9,

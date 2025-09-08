@@ -8,7 +8,9 @@ import 'package:hooha/modules/auth/view/screen/reset_password_screen.dart';
 import 'package:hooha/modules/auth/view/screen/signin_screen.dart';
 import 'package:hooha/modules/auth/view/screen/signup_screen.dart';
 import 'package:hooha/modules/chat/view/chat_detail_screen.dart';
+import 'package:hooha/modules/dashboard/views/dashboard_view.dart';
 import 'package:hooha/modules/home/view/user_detail_screen.dart';
+import 'package:hooha/modules/horoscope/view/chat_bot_screen.dart';
 import 'package:hooha/modules/profile/view/screens/privacy_policy_screen.dart';
 import 'package:hooha/modules/profile/view/screens/setting_screen.dart';
 import 'package:hooha/modules/profile/view/screens/update_images_screen.dart';
@@ -20,7 +22,6 @@ import 'package:hooha/modules/registrations/view/screen/profile_details_screen.d
 import 'package:hooha/modules/registrations/view/screen/subscription_screen.dart';
 import 'package:hooha/modules/profile/view/screens/update_gender_screen.dart';
 import 'package:hooha/modules/registrations/view/screen/upload_photos_screen.dart';
-import 'package:hooha/modules/static/session/view/user_session_initializer.dart';
 import 'package:hooha/modules/testing_screen.dart';
 import '../modules/auth/view/screen/forget_password_screen.dart';
 import '../modules/chat/models/matched_user_model.dart';
@@ -213,6 +214,10 @@ class AppGoRouter {
       GoRoute(
         path: AppRoutes.NOTIFICATION_SCREEN,
         builder: (context, state) => NotificationScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.chatBotScreen,
+        builder: (context, state) => ChatBotScreen(),
       ),
     ],
   );

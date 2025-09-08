@@ -206,6 +206,7 @@ class DateOfBirthScreen extends StatelessWidget {
       floatingActionButton: CustomFloatingActionButton(
         context: context,
         onPressed: () {
+          print("*************************${dobController.zodiacSign}");
           dobController.addDob(context);
         },
       ),

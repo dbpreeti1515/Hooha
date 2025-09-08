@@ -42,7 +42,7 @@ class _MyTextFiledState extends State<MyTextFiled> {
   @override
   Widget build(BuildContext context) {
     // Get height and width from AppSizer
-    var height = AppSizer.height;
+    // var height = AppSizer.height;
     var width = AppSizer.width;
 
     return Column(

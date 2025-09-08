@@ -70,32 +70,32 @@ class PersonalDetailsScreen extends StatelessWidget {
               ),
 
               // First Name TextField
-              if (regController.firstNameController.text.isEmpty) ...[
-                SizedBox(height: AppSizer.vertical10),
-                MyTextFiled(
-                  controller: regController.firstNameController,
-                  hintText: "Your first name",
-                  title: "First name",
-                  onChanged: (value) {
-                    print("first name value $value");
-                    regController.firstNameController.text = value;
-                  },
-                ),
-              ],
+              // if (regController.firstNameController.text.isEmpty) ...[
+              SizedBox(height: AppSizer.vertical10),
+              MyTextFiled(
+                controller: regController.firstNameController,
+                hintText: "Your first name",
+                title: "First name",
+                onChanged: (value) {
+                  print("first name value $value");
+                  regController.firstNameController.text = value;
+                },
+              ),
+              // ],
 
-              if (regController.lastNameController.text.isEmpty) ...[
-                // Last Name TextField
-                SizedBox(height: AppSizer.vertical10),
-                MyTextFiled(
-                  controller: regController.lastNameController,
-                  hintText: "Your last name",
-                  title: "Last name",
-                  onChanged: (value) {
-                    print("last name value $value");
-                    regController.lastNameController.text = value;
-                  },
-                ),
-              ],
+              // if (regController.lastNameController.text.isEmpty) ...[
+              // Last Name TextField
+              SizedBox(height: AppSizer.vertical10),
+              MyTextFiled(
+                controller: regController.lastNameController,
+                hintText: "Your last name",
+                title: "Last name",
+                onChanged: (value) {
+                  print("last name value $value");
+                  regController.lastNameController.text = value;
+                },
+              ),
+              // ],
 
               // Gender Selection using GetX Checkbox
               SizedBox(height: AppSizer.vertical10),
