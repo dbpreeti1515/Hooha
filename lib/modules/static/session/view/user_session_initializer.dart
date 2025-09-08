@@ -24,7 +24,7 @@ class _UserSessionInitializerState extends State<UserSessionInitializer> {
   @override
   void initState() {
     super.initState();
-    initializeSession();
+    // initializeSession();
   }
 
   Future<void> initializeSession() async {
@@ -49,8 +49,8 @@ class _UserSessionInitializerState extends State<UserSessionInitializer> {
       ZegoUIKitPrebuiltCallInvitationService().init(
         appID: ZegoConfig.appId,
         appSign: ZegoConfig.appSign,
-        userID: id,
-        userName: name,
+        userID: "1235",
+        userName: "jairam",
         notificationConfig: ZegoCallInvitationNotificationConfig(),  
         plugins: [ZegoUIKitSignalingPlugin()],
         config: ZegoCallInvitationConfig(
