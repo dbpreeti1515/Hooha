@@ -27,84 +27,79 @@ class ChatBubble extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
-            SizedBox(width: width * 0.02),
-            Flexible(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: width * 0.04,
-                      vertical: height * 0.01,
-                    ),
-                    margin: EdgeInsets.only(top: height * 0.005),
-                    constraints: BoxConstraints(maxWidth: width * 0.75),
-                    decoration: BoxDecoration(
-                      color: AppColors.chatPink,
-                      borderRadius: BorderRadius.only(
-                        topLeft: Radius.circular(width * 0.03),
-                        bottomLeft: Radius.circular(width * 0.03),
-                        bottomRight: Radius.circular(width * 0.005),
-                        topRight: Radius.circular(width * 0.03),
-                      ),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        MySFText(
-                          text: chatData?.message ?? "",
-                          fontSize: width * 0.037,
-                          fontWeight: FontWeight.w500,
-                          color: AppColors.white,
-                          maxLines: 100,
-                        ),
-                        SizedBox(height: width * .02),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          children: [
-                            //  SizedBox.expand(),
-                            if (chatData?.status == "sent") ...[
-                              MySFText(
-                                text: formatChatTime(DateTime.parse(
-                                    chatData?.createdAt ??
-                                        "2025-08-29T10:40:09.139Z")),
-                                color: Colors.white,
-                                fontSize: width * 0.03,
-                                fontWeight: FontWeight.w400,
-                              ),
-                              const Icon(Icons.check,
-                                  size: 14, color: Colors.grey),
-                            ],
-                            if (chatData?.status == "delivered") ...[
-                              MySFText(
-                                text: formatChatTime(DateTime.parse(
-                                    chatData?.deliveredAt ??
-                                        "2025-08-29T10:40:09.139Z")),
-                                color: Colors.white,
-                                fontSize: width * 0.03,
-                                fontWeight: FontWeight.w400,
-                              ),
-                              const Icon(Icons.done_all,
-                                  size: 14, color: Colors.grey),
-                            ],
-                            if (chatData?.status == "read") ...[
-                              MySFText(
-                                text: formatChatTime(DateTime.parse(
-                                    chatData?.readAt ??
-                                        "2025-08-29T10:40:09.139Z")),
-                                color: Colors.white,
-                                fontSize: width * 0.03,
-                                fontWeight: FontWeight.w400,
-                              ),
-                              const Icon(Icons.done_all,
-                                  size: 14, color: AppColors.primary),
-                            ],
-                          ],
-                        )
-                      ],
-                    ),
+            ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: width * 0.75),
+              child: Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: width * 0.04,
+                  vertical: height * 0.01,
+                ),
+                margin: EdgeInsets.only(top: height * 0.005),
+                decoration: BoxDecoration(
+                  color: AppColors.chatPink,
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(width * 0.03),
+                    bottomLeft: Radius.circular(width * 0.03),
+                    bottomRight: Radius.circular(width * 0.005),
+                    topRight: Radius.circular(width * 0.03),
                   ),
-                ],
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  mainAxisSize: MainAxisSize.min, // 👈 prevents stretching
+                  children: [
+                    MySFText(
+                      text: chatData?.message ?? "",
+                      fontSize: width * 0.037,
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.white,
+                      maxLines: 100,
+                    ),
+                    SizedBox(height: width * .02),
+                    Row(
+                      mainAxisSize: MainAxisSize.min, // 👈 keeps row compact
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        if (chatData?.status == "sent") ...[
+                          MySFText(
+                            text: formatChatTime(DateTime.parse(
+                                chatData?.createdAt ??
+                                    "2025-08-29T10:40:09.139Z")),
+                            color: Colors.white,
+                            fontSize: width * 0.03,
+                            fontWeight: FontWeight.w400,
+                          ),
+                          const Icon(Icons.check, size: 14, color: Colors.grey),
+                        ],
+                        if (chatData?.status == "delivered") ...[
+                          MySFText(
+                            text: formatChatTime(DateTime.parse(
+                                chatData?.deliveredAt ??
+                                    "2025-08-29T10:40:09.139Z")),
+                            color: Colors.white,
+                            fontSize: width * 0.03,
+                            fontWeight: FontWeight.w400,
+                          ),
+                          const Icon(Icons.done_all,
+                              size: 14, color: Colors.grey),
+                        ],
+                        if (chatData?.status == "read") ...[
+                          MySFText(
+                            text: formatChatTime(DateTime.parse(
+                                chatData?.readAt ??
+                                    "2025-08-29T10:40:09.139Z")),
+                            color: Colors.white,
+                            fontSize: width * 0.03,
+                            fontWeight: FontWeight.w400,
+                          ),
+                          const Icon(Icons.done_all,
+                              size: 14, color: AppColors.primary),
+                        ],
+                      ],
+                    )
+                  ],
+                ),
               ),
             ),
           ],
@@ -141,7 +136,7 @@ class ChatBubble extends StatelessWidget {
                       ),
                     ),
                     child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.end,
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         MySFText(
                           text: chatData?.message ?? '',

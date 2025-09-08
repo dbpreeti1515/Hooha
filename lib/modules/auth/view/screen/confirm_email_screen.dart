@@ -17,7 +17,7 @@ class ConfirmEmailScreen extends StatefulWidget {
   const ConfirmEmailScreen({super.key, required this.email});
 
   @override
-  _ConfirmEmailScreenState createState() => _ConfirmEmailScreenState();
+  State<ConfirmEmailScreen> createState() => _ConfirmEmailScreenState();
 }
 
 class _ConfirmEmailScreenState extends State<ConfirmEmailScreen> {
@@ -143,7 +143,10 @@ class _ConfirmEmailScreenState extends State<ConfirmEmailScreen> {
               child: CustomElevatedButton(
                 text: "Continue",
                 onPressed: () {
-                  controller.otpVerification(context);
+                  controller.otpVerification(
+                      context,
+                      controller.emailController.text,
+                      AppRoutes.RESET_PASSWORD_SCREEN);
                 },
               ),
             ),

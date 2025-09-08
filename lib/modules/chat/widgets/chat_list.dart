@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/chat/models/message_response.dart';
+import 'package:hooha/utils/components/images/cache_image.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_images.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
@@ -57,16 +58,13 @@ class ChatList extends StatelessWidget {
                           radius: width * 0.068,
                           backgroundColor: Color(0xFF04B2F8),
                           child: ClipOval(
-                            child: Image.network(
-                              userData?.image ?? '',
+                            child: CacheImage(
+                              image: userData?.image ?? '',
                               fit: BoxFit.cover,
                               width: width * 0.14,
                               height: height * 0.14,
-                              errorBuilder: (context, error, stackTrace) =>
-                                  Image.asset(
-                                AppImages.dummyProfile,
-                                fit: BoxFit.fitWidth,
-                              ),
+                              emptyImage: AppImages.dummyProfile,
+                              emptyWidget: Image.asset(AppImages.dummyProfile),
                             ),
                           ),
                         ),

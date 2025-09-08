@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_images.dart';
 import 'package:shimmer/shimmer.dart';
@@ -59,8 +60,10 @@ class CacheImage extends StatelessWidget {
                             ),
                           ),
                         ),
-                errorListener: (value) => const Icon(Icons.error),
-                errorWidget: (_, __, ___) => errorWidget ?? Icon(Icons.error),
+                errorListener: (value) =>
+                    SvgPicture.asset(AppImages.dummyProfile),
+                errorWidget: (_, __, ___) =>
+                    errorWidget ?? Image.asset(AppImages.dummyProfile),
                 // const Icon(Icons.error),
               )
             : emptyWidget ??

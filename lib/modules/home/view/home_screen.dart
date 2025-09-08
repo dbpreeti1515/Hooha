@@ -3,7 +3,9 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/models/profile_model.dart';
 import 'package:hooha/routes/app_pages.dart';
+import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:lottie/lottie.dart';
+import 'package:shimmer/shimmer.dart';
 import 'package:swipe_cards/swipe_cards.dart';
 import '../../../utils/constants/app_images.dart';
 import '../controller/home_controller.dart';
@@ -38,9 +40,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 () {
                   if (homeController.isOneTimeLoaderShow.value) {
                     if (homeController.isLoading.value) {
-                      return const Center(
-                        child: CircularProgressIndicator(),
-                      );
+                      return const Center(child: CircularProgressIndicator());
                     }
                   }
 
@@ -133,16 +133,10 @@ class _HomeScreenState extends State<HomeScreen> {
                             _buildHeartsAnimation(height, width)
                           ],
                         )
-                      : const Center(
-                          child: Text(
-                            'No matched users',
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 20,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        );
+                      : shimmerCard(
+                          cardWidth: width * 0.82,
+                          imageHeight: height * 0.62,
+                          borderRadius: BorderRadius.circular(width * 0.05));
                 },
               ),
             ),
@@ -163,6 +157,39 @@ class _HomeScreenState extends State<HomeScreen> {
                 height: height * 0.9,
               ))
           : const SizedBox(),
+    );
+  }
+
+  Widget shimmerCard(
+      {required double cardWidth,
+      required double imageHeight,
+      required BorderRadius borderRadius}) {
+    var mq = MediaQuery.of(context).size;
+    return Shimmer.fromColors(
+      baseColor: AppColors.chatBlueGrey,
+      highlightColor: AppColors.chatBlueGrey.withAlpha((.6 * 255).round()),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            height: imageHeight,
+            width: cardWidth,
+            decoration: BoxDecoration(
+              color: AppColors.chatBlueGrey.withAlpha((.9 * 255).round()),
+              borderRadius: borderRadius,
+            ),
+          ),
+          SizedBox(height: mq.width * .01),
+          Container(
+            height: mq.width * 0.014,
+            width: cardWidth * 0.5,
+            decoration: BoxDecoration(
+              color: AppColors.chatBlueGrey.withAlpha((.9 * 255).round()),
+              borderRadius: BorderRadius.circular(4),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

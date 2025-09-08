@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooha/modules/auth/controller/auth_controller.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
@@ -16,6 +17,8 @@ import 'package:firebase_auth/firebase_auth.dart' as firebase_auth;
 import 'package:google_sign_in/google_sign_in.dart';
 
 class SignInController extends GetxController {
+  final AuthController authController = Get.put(AuthController());
+
   RxBool showPasswordField = false.obs;
   var isLoading = false.obs;
 
@@ -53,21 +56,44 @@ class SignInController extends GetxController {
       if (response['status'] == true) {
         print("***********     response ${response}");
 
-        // setUser(newUser: User.fromJson(response['data'])); //  Set User Data
+        final rawHobbies = response['data']['hasHobbies'];
+        final rawOtpVerified = response['data']['isOtpVerified'];
 
-        // -- checking boolean hasHobbies
-        final bool hasHobbies = response['data']['hasHobbies'] ?? false;
+        final bool hasHobbies = rawHobbies is bool
+            ? rawHobbies
+            : rawHobbies == true || rawHobbies == 1;
+        final bool isOtpVerified = rawOtpVerified is bool
+            ? rawOtpVerified
+            : rawOtpVerified == true || rawOtpVerified == 1;
+
+        log("hasHobbies: $hasHobbies (${rawHobbies.runtimeType})");
+        log("isOtpVerified: $isOtpVerified (${rawOtpVerified.runtimeType})");
+
+        print('*****************************$isOtpVerified');
         await prefs.setToken(response['data']['token']); // Save Token
         await prefs.setUserId(response['data']['id']); //  Store User ID
         log("--------------------HasHobbies $hasHobbies-------------------------");
+        log("--------------------HasHobbies $isOtpVerified-------------------------");
+
         if (context.mounted) {
+          // if (hasHobbies) {
+          //   await prefs.setIsLoggedIn(true);
+          //   context.pushReplacement(AppRoutes.DASHBOARD_VIEW);
+          // } else {
+          //   context.push(AppRoutes.DOB_SCREEN);
+          // }
+
           if (hasHobbies) {
             await prefs.setIsLoggedIn(true);
             context.pushReplacement(AppRoutes.DASHBOARD_VIEW);
           } else {
-            context.push(AppRoutes.DOB_SCREEN);
+            if (isOtpVerified) {
+              context.push(AppRoutes.DOB_SCREEN);
+            } else {
+              authController.forgetPassword(context,
+                  AppRoutes.emailVerificationScreen, emailController.text);
+            }
           }
-          clearControllers();
         }
       }
     } catch (error, stackTrace) {

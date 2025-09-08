@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
 import 'package:hooha/modules/profile/view/widgets/preference_card.dart';
 import 'package:hooha/routes/app_pages.dart';
+import 'package:hooha/utils/components/images/cache_image.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/constants/app_svg.dart';
@@ -48,12 +49,15 @@ class ProfileScreen extends StatelessWidget {
               child: Stack(
                 alignment: Alignment.center,
                 children: [
-                  CircleAvatar(
-                    radius: width * 0.14,
-                    backgroundImage: (user.data!.profilePicture != null &&
-                            user.data!.profilePicture!.isNotEmpty)
-                        ? NetworkImage(user.data!.profilePicture!)
-                        : AssetImage(AppImages.dummyProfile) as ImageProvider,
+                  ClipOval(
+                    child: CacheImage(
+                      image: user.data!.profilePicture ?? '',
+                      width: width * 0.28,
+                      height: width * 0.28,
+                      fit: BoxFit.cover,
+                      emptyImage: AppImages.dummyProfile,
+                      emptyWidget: Image.asset(AppImages.dummyProfile),
+                    ),
                   ),
                   Positioned(
                     bottom: 2,
