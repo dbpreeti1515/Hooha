@@ -121,7 +121,7 @@ class AppGoRouter {
       // ),
       GoRoute(
         path: AppRoutes.DASHBOARD_VIEW,
-        builder: (context, state) => UserSessionInitializer(),
+        builder: (context, state) => DashboardView(),
       ),
       GoRoute(
         path: AppRoutes.PROFILE_DETAILS_SCREEN,
