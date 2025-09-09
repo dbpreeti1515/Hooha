@@ -42,6 +42,11 @@ class AppUrls {
   static Uri getAllGift = setUrls("/api/gift/all-gifts");
   static Uri buyGift = setUrls("/api/gift/purchase-gift");
 
+  // call logs
+  static Uri startCall = setUrls("/api/call/call-start");
+  static Uri endCall = setUrls("/api/call/call-end");
+  static Uri callLogs = setUrls("/api/call/call-logs");
+
   // horoscope screen
   static Uri getHoroScopes = setUrls("/api/horoscope");
 
