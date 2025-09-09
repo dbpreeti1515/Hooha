@@ -1349,6 +1349,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.1.4"
+  veriff_flutter:
+    dependency: "direct main"
+    description:
+      name: veriff_flutter
+      sha256: bff8233849ffaeb489c0d6d7ebd1c0b2580beae968514c973c5220a9cd05f549
+      url: "https://pub.dev"
+    source: hosted
+    version: "5.2.0"
   vibration:
     dependency: transitive
     description:
