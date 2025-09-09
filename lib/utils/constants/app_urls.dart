@@ -66,3 +66,6 @@ class AppUrls {
       setUrls("/api/notification/update-settings");
   static Uri getPrivacyPolicy = setUrls("/api/page/privacy-policy");
 }
+
+
+ 

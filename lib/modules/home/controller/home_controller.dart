@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:hooha/kits/service/zego_service.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
 import 'package:hooha/utils/constants/app_images.dart';
 import 'package:swipe_cards/swipe_cards.dart';
@@ -41,9 +42,14 @@ class HomeController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    fetchMatchedProfiles();
-
+    fetchMatchedProfiles(); 
     isOneTimeLoaderShow.value = false;
+
+    Future.microtask(() {
+      ZegoService().initializeSession();
+    });
+
+
   }
 
   // -- FOR Image swiping logic

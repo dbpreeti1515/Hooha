@@ -1,10 +1,8 @@
 import 'dart:math' as math;
 import 'dart:ui';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:get/get.dart';
-import 'package:hooha/data/datasources/local/user_prefrence.dart';
-import 'package:hooha/kits/constants/zego_constant.dart';
+import 'package:flutter_svg/flutter_svg.dart'; 
+import 'package:get/get.dart'; 
 import 'package:hooha/modules/chat/widgets/chat_bubble.dart';
 import 'package:hooha/modules/chat/widgets/gift_bottomsheet.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
@@ -14,10 +12,9 @@ import 'package:hooha/utils/constants/app_images.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/constants/app_svg.dart';
 import 'package:zego_uikit/zego_uikit.dart';
-import 'package:zego_uikit_prebuilt_call/zego_uikit_prebuilt_call.dart';
-import 'package:zego_uikit_signaling_plugin/zego_uikit_signaling_plugin.dart';
+import 'package:zego_uikit_prebuilt_call/zego_uikit_prebuilt_call.dart'; 
 import '../../../data/services/chat_services.dart';
-import '../../../kits/controller/call_controller.dart';
+import '../../../kits/service/zego_service.dart';
 import '../../../utils/customTexts/my_sf_text.dart';
 import '../controller/chat_detail_controller.dart';
 import '../models/matched_user_model.dart';
@@ -43,14 +40,12 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
   TextInputType _keyboardLockMode = TextInputType.text;
   // TextInputType _keyboardLockMode = TextInputType.text;
 
-  final CallController callCtrl = Get.put(CallController());
-  @override
-  void initState() { 
-    initializeSession(); 
-    var currentId = currentUserController.userModel.value?.data?.userId ?? ''; 
-    super.initState();
 
-    final currentId = currentUserController.userModel.value?.data?.userId ?? '';
+  @override
+  void initState() {
+    ZegoService().initializeSession();
+    var currentId = currentUserController.userModel.value?.data?.userId ?? '';
+    super.initState();
 
     // ✅ initialize socket & join chat
     chatService.initializeSocket(currentId);
@@ -155,54 +150,6 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
     super.didChangeMetrics();
   }
 
-  Future<void> initializeSession() async {
-    try {
-      final prefs = UserPreferences();
-      final userId = await prefs.getUserId();
-      if (userId == null || userId.isEmpty) {
-        throw Exception("❌ User ID not found in storage");
-      }
-
-      // 1. Await population of userModel
-      await currentUserController.getCurrentUser();
-
-      // 2. Read from the reactive model
-      final id = currentUserController.userModel.value?.data?.userId ?? '';
-      final name = currentUserController.userModel.value?.data?.name ?? '';
-
-      if (id.isEmpty || name.isEmpty) {
-        throw Exception("❌ Missing user ID or name for Zego init");
-      }
-
-      // 3. Initialize Zego Call Service
-      ZegoUIKitPrebuiltCallInvitationService().init(
-        appID: ZegoConfig.appId,
-        appSign: ZegoConfig.appSign,
-        userID: userId,
-        userName: name,
-        notificationConfig: ZegoCallInvitationNotificationConfig(),
-        plugins: [ZegoUIKitSignalingPlugin()],
-        config: ZegoCallInvitationConfig(
-          canInvitingInCalling: true,
-        ),
-        requireConfig: (data) {
-          return data.type == ZegoCallInvitationType.videoCall
-              ? ZegoUIKitPrebuiltCallConfig.oneOnOneVideoCall()
-              : ZegoUIKitPrebuiltCallConfig.oneOnOneVoiceCall();
-        },
-      );
-
-      print("✅ Zego Call Service initialized in UserSessionInitializer");
-    } catch (e) {
-      print("❌ Failed during session init: $e");
-      Fluttertoast.showToast(msg: "User session failed");
-    } finally {
-      // setState(() {
-      //   isLoading = false;
-      // });
-    }
-  }
-
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
@@ -231,123 +178,78 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
     return Scaffold(
         backgroundColor: AppColors.chatBackground,
         resizeToAvoidBottomInset: true,
-appBar: AppBar(
-          actions: [
-            ZegoSendCallInvitationButton(
-              callID: "call_${currentUserController.userModel.value?.data?.userId}_${widget.userInfo.id}",
-              isVideoCall: true,
-              resourceID: "hooha_resource",
-              invitees: [
-                ZegoUIKitUser(
-                  id: widget.userInfo.id.toString(),
-                  name: widget.userInfo.name.toString(),
-                ),
-              ],
+        appBar: SimpleAppbar(
+          title: widget.userInfo.name?.capitalize ?? '',
+          leadingIcon: Icon(
+            Icons.arrow_back_ios,
+            color: Colors.white,
+            size: AppRes.width * 0.049,
+          ),
+          profileIcon: ClipRRect(
+            borderRadius: BorderRadius.circular(width * 0.1),
+            child: Image.network(
+              widget.userInfo.image ?? '',
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) => Image.asset(
+                AppImages.dummyProfile,
+                fit: BoxFit.fitWidth,
+              ),
             ),
-
-            
-            ZegoSendCallInvitationButton(
-              callID: "call_${currentUserController.userModel.value?.data?.userId}_${widget.userInfo.id}",
-              isVideoCall: false,
-              resourceID: "hooha_resource",
-              invitees: [
-                ZegoUIKitUser(
-                  id: widget.userInfo.id.toString(),
-                  name: widget.userInfo.name.toString(),
+          ),
+          actions: [
+            SizedBox(
+              width: width * 0.15,
+              child: ZegoSendCallInvitationButton(
+                callID:
+                    "call_${currentUserController.userModel.value?.data?.userId}_${widget.userInfo.id}",
+                isVideoCall: true,
+                resourceID: "hooha_resource",
+                invitees: [
+                  ZegoUIKitUser(
+                    id: widget.userInfo.id.toString(),
+                    name: widget.userInfo.name.toString(),
+                  ),
+                ],
+                icon: ButtonIcon(
+                  icon: SvgPicture.asset(
+                    AppSvg.videoCall,
+                    colorFilter: ColorFilter.mode(
+                      AppColors.white,
+                      BlendMode.srcIn,
+                    ),
+                  ),
                 ),
-              ],
-            )
+                iconSize: Size(width * 0.08, width * 0.08),
+              ),
+            ),
+            SizedBox(
+              width: width * 0.1,
+              child: ZegoSendCallInvitationButton(
+                callID:
+                    "call_${currentUserController.userModel.value?.data?.userId}_${widget.userInfo.id}",
+                isVideoCall: false,
+                resourceID: "hooha_resource",
+                invitees: [
+                  ZegoUIKitUser(
+                    id: widget.userInfo.id.toString(),
+                    name: widget.userInfo.name.toString(),
+                  ),
+                ],
+                icon: ButtonIcon(
+                  icon: SvgPicture.asset(
+                    AppSvg.callIcon,
+                    colorFilter: ColorFilter.mode(
+                      AppColors.white,
+                      BlendMode.srcIn,
+                    ),
+                  ),
+                ),
+                iconSize: Size(width * 0.07, width * 0.07),
+              ),
+            ),
+            SizedBox(width: width * 0.035),
           ],
         ),
-
-        // appBar: SimpleAppbar(
-        //   title: widget.userInfo.name?.capitalize ?? '',
-
-        //   videoTap: () async {
-        //     print(
-        //         "TAPPED ON VIDEO CALL\nwidget.userInfo.id.toString() ---->> ${widget.userInfo.id.toString()}\n"
-        //         "user name ---->> ${widget.userInfo.name}");
-        //     // await callCtrl.callUser(
-        //     //   targetUserId: widget.userInfo.id.toString(),
-        //     //   targetUserName: widget.userInfo.name?.toString() ?? '',
-        //     //   isVideo: true,
-        //     // );
-
-        //     String callID =
-        //         "call_${currentUserController.userModel.value?.data?.userId}_${widget.userInfo.id}";
-        //     String userID = widget.userInfo.id ?? '';
-        //     String userName = widget.userInfo.name ?? '';
-
-        //     ZegoUIKitPrebuiltCallInvitationService().send(
-        //       notificationTitle: "Phone",
-        //       notificationMessage: "Phone Uthaa le re",
-        //       timeoutSeconds: 30,
-        //       invitees: [ZegoCallUser(userID, userName)],
-        //       resourceID: "hooha_resource",
-        //       isVideoCall: true,
-        //       callID: callID,
-        //     );
-        //     // show toast based on ok
-        //   },
-
-        //   callTap: () {
-        //     print(
-        //         "TAPPED ON AUDIO CALL\nwidget.userInfo.id.toString() ---->> ${widget.userInfo.id.toString()}\n"
-        //         "user name ---->> ${widget.userInfo.name}");
-
-        //     String callID =
-        //         "call_${currentUserController.userModel.value?.data?.userId}_${widget.userInfo.id}";
-        //     String userID = widget.userInfo.id ?? '';
-        //     String userName = widget.userInfo.name ?? '';
-
-        //     print(
-        //         "////callID ---->> $callID <> userID ---->> $userID <> userName ---->> $userName");
-
-        //     // Send the call invitation for an audio call
-        //     // final success =
-        //     ZegoUIKitPrebuiltCallInvitationService().send(
-        //       timeoutSeconds: 30,
-        //       invitees: [ZegoCallUser(userID, userName)],
-        //       resourceID: "hooha_resource",
-        //       isVideoCall: false,
-        //       callID: callID,
-        //     );
-        //   },
-
-        //   /// controller logic
-        //   // callTap: () async {
-        //   //   print("TAPPED ON AUDIO CALL\nwidget.userInfo.id.toString() ---->> ${widget.userInfo.id.toString()}\n"
-        //   //       "user name ---->> ${widget.userInfo.name.toString()}");
-        //   //   await callCtrl.callUser(
-        //   //     targetUserId: widget.userInfo.id.toString(),
-        //   //     targetUserName: widget.userInfo.name?.toString() ?? '',
-        //   //     isVideo: false,
-        //   //   );
-        //   // },
-
-        //   leadingIcon: Icon(
-        //     Icons.arrow_back_ios,
-        //     color: Colors.white,
-        //     size: AppRes.width * 0.049,
-        //   ),
-        //   actionWidget1: SvgPicture.asset(AppSvg.videoCall,
-        //       colorFilter: ColorFilter.mode(AppColors.white, BlendMode.srcIn)),
-        //   actionWidget2: SvgPicture.asset(AppSvg.callIcon,
-        //       colorFilter: ColorFilter.mode(AppColors.white, BlendMode.srcIn)),
-        //   profileIcon: ClipRRect(
-        //     borderRadius: BorderRadius.circular(width * 0.1),
-        //     child: Image.network(
-        //       widget.userInfo.image ?? '',
-        //       fit: BoxFit.cover,
-        //       errorBuilder: (context, error, stackTrace) => Image.asset(
-        //         AppImages.dummyProfile,
-        //         fit: BoxFit.fitWidth,
-        //       ),
-        //     ),
-        //   ),
-        // ),
-
-
         body: SafeArea(
           bottom: true,
           child: Obx(
