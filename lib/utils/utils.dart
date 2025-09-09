@@ -71,3 +71,21 @@ class MembershipUtils {
     );
   }
 }
+
+class CallLogsUtils {
+  static final Map<String, String> memberShipPlans = {
+    'completed': AppSvg.outgoingCall,
+    'missed': AppSvg.missedCall,
+    'rejected': AppSvg.callDisconnected,
+    'failed': AppSvg.callDisconnected,
+  };
+
+  static Widget getCAllLogsIcon(String plan, {double? height, double? width}) {
+    final path = memberShipPlans[plan.trim()] ?? AppImages.basicPlanIcon;
+    return SvgPicture.asset(
+      path,
+      height: height,
+      width: width,
+    );
+  }
+}

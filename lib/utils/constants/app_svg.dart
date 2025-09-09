@@ -55,4 +55,9 @@ class AppSvg {
   static const String capricorn = "assets/svgs/capricorn.svg";
   static const String aquarius = "assets/svgs/aquarius.svg";
   static const String pisces = "assets/svgs/pisces.svg";
+
+  // call log status
+  static const String callDisconnected = "assets/svgs/calldisconnected.svg";
+  static const String outgoingCall = "assets/svgs/outgoing_call.svg";
+  static const String missedCall = "assets/svgs/missed_call.svg";
 }
