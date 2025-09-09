@@ -1,15 +1,15 @@
 import 'dart:math' as math;
 import 'dart:ui';
-import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart'; 
-import 'package:get/get.dart'; 
+import 'package:flutter/material.dart'; 
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:get/get.dart';
+import 'package:hooha/data/datasources/local/user_prefrence.dart';
+import 'package:hooha/kits/constants/zego_constant.dart'; 
 import 'package:hooha/modules/chat/widgets/chat_bubble.dart';
 import 'package:hooha/modules/chat/widgets/gift_bottomsheet.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
-import 'package:hooha/utils/common/simple_app_bar.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
-import 'package:hooha/utils/constants/app_images.dart';
-import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/constants/app_svg.dart';
 import 'package:zego_uikit/zego_uikit.dart';
 import 'package:zego_uikit_prebuilt_call/zego_uikit_prebuilt_call.dart'; 
@@ -43,9 +43,15 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
 
   @override
   void initState() {
+    var currentId = currentUserController.userModel.value?.data?.userId ?? '';
+    super.initState();
+
+    // final currentId = currentUserController.userModel.value?.data?.userId ?? '';
+
     ZegoService().initializeSession();
     var currentId = currentUserController.userModel.value?.data?.userId ?? '';
     super.initState();
+
 
     // ✅ initialize socket & join chat
     chatService.initializeSocket(currentId);
@@ -178,7 +184,8 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
     return Scaffold(
         backgroundColor: AppColors.chatBackground,
         resizeToAvoidBottomInset: true,
-        appBar: SimpleAppbar(
+
+         appBar: SimpleAppbar(
           title: widget.userInfo.name?.capitalize ?? '',
           leadingIcon: Icon(
             Icons.arrow_back_ios,
@@ -250,6 +257,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
             SizedBox(width: width * 0.035),
           ],
         ),
+        
         body: SafeArea(
           bottom: true,
           child: Obx(

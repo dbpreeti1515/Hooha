@@ -76,8 +76,6 @@ class SignUpController extends GetxController {
         await prefs.setToken(response['data']['token']); // Save Token
         await prefs.setUserId(response['data']['id']); //  Store User ID
         if (context.mounted) {
-          passwordController.clear();
-          confirmPasswordController.clear();
           print("***********************************${emailController.text}");
 
           // context.push(AppRoutes.DOB_SCREEN);

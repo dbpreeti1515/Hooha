@@ -5,6 +5,8 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/registrations/auth/registration_repo.dart';
+import 'package:hooha/modules/registrations/controller/dob_controller.dart';
+import 'package:hooha/services/gemini_services.dart';
 import 'package:hooha/utils/components/snackbar/app_snackbar.dart';
 import 'package:hooha/utils/constants/enum.dart';
 import 'package:loader_overlay/loader_overlay.dart';
@@ -12,11 +14,10 @@ import '../../../data/datasources/local/user_prefrence.dart';
 import '../../../routes/app_pages.dart';
 
 class RegController extends GetxController {
+  final DobController dobController = Get.put(DobController());
   final regRepo = RegistrationRepo();
+  final GeminiService _geminiService = GeminiService();
 
-  /// profile screen variables
-  //var firstNameController = TextEditingController();
-  //var lastNameController = TextEditingController();
   TextEditingController firstNameController = TextEditingController();
 
   TextEditingController lastNameController = TextEditingController();
@@ -27,6 +28,7 @@ class RegController extends GetxController {
   var selectedMonth = "Jan".obs;
   var selectedDate = "01".obs;
   var selectedYear = "1990".obs;
+  final isLoading = false.obs;
 
   List<String> nationality = [
     "Singapore",
@@ -302,6 +304,29 @@ class RegController extends GetxController {
       // );
     } finally {
       context.loaderOverlay.hide();
+    }
+  }
+
+// for generate a bio by AI
+  Future<void> generateBio() async {
+    try {
+      isLoading.value = true;
+      String gender = isMale.value
+          ? "Male"
+          : isFemale.value
+              ? "Female"
+              : "Others";
+      final prompt = "Generate a bio based on my details, "
+          "name: ${"${firstNameController.text} ${lastNameController.text}"}, zodiac: ${dobController.zodiacSign},$gender in 250 characters max.";
+
+      // Ask Gemini (only send user prompt, not chat history)
+      final result = await _geminiService.askGemini(prompt);
+
+      bioController.text = result;
+    } catch (e) {
+      bioController.text = "⚠️ Failed to generate bio";
+    } finally {
+      isLoading.value = false;
     }
   }
 }

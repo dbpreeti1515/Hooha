@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/liked_by/model/liked_by_model.dart';
 import 'package:hooha/modules/liked_by/repository/liked_by_repository.dart';
-import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:hooha/modules/home/repo/home_repo.dart';
 import '../../home/controller/home_controller.dart';
@@ -33,11 +31,11 @@ class LikedByController extends GetxController {
 
       if (response['data'] != null) {
         likedByUsers.value = LikedByModel.fromJson(response);
-        Fluttertoast.showToast(
-            msg: response['message'] ?? "Liked Profile Fetched Successfully",
-            toastLength: Toast.LENGTH_SHORT,
-            backgroundColor: AppColors.chatBackground,
-            textColor: AppColors.white);
+        // Fluttertoast.showToast(
+        //     msg: response['message'] ?? "Liked Profile Fetched Successfully",
+        //     toastLength: Toast.LENGTH_SHORT,
+        //     backgroundColor: AppColors.chatBackground,
+        //     textColor: AppColors.white);
       } else {
         throw Exception('Failed to load user data');
       }
