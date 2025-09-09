@@ -36,6 +36,7 @@ class MessageModel {
   final String sender;
   final String receiver;
   final String message;
+  final String type;
   final String status;
   final String? readAt;
   final String? deliveredAt;
@@ -47,6 +48,7 @@ class MessageModel {
     required this.sender,
     required this.receiver,
     required this.message,
+    required this.type,
     required this.status,
     this.readAt,
     this.deliveredAt,
@@ -60,6 +62,7 @@ class MessageModel {
       sender: json['sender'] ?? '',
       receiver: json['receiver'] ?? '',
       message: json['message'] ?? '',
+      type: json['type'] ?? '',
       status: json['status'] ?? '',
       readAt: json['readAt']?.toString() ?? '',
       deliveredAt: json['deliveredAt']?.toString() ?? '',
@@ -74,6 +77,7 @@ class MessageModel {
       'sender': sender,
       'receiver': receiver,
       'message': message,
+      'type': type,
       'status': status,
       'readAt': readAt ?? '',
       'deliveredAt': deliveredAt ?? '',
@@ -117,6 +121,7 @@ extension MessageModelCopyWith on MessageModel {
     String? sender,
     String? receiver,
     String? message,
+    String? type,
     String? status,
     String? readAt,
     String? deliveredAt,
@@ -128,6 +133,7 @@ extension MessageModelCopyWith on MessageModel {
       sender: sender ?? this.sender,
       receiver: receiver ?? this.receiver,
       message: message ?? this.message,
+      type: type ?? this.type,
       status: status ?? this.status,
       readAt: readAt ?? this.readAt,
       deliveredAt: deliveredAt ?? this.deliveredAt,
