@@ -2,10 +2,7 @@ import 'dart:math' as math;
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
-import 'package:hooha/data/datasources/local/user_prefrence.dart';
-import 'package:hooha/kits/constants/zego_constant.dart';
 import 'package:hooha/modules/call/controller/call_controller.dart';
 import 'package:hooha/modules/chat/widgets/chat_bubble.dart';
 import 'package:hooha/modules/chat/widgets/gift_bottomsheet.dart';
@@ -41,10 +38,11 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
   final TextEditingController messageController = TextEditingController();
   final FocusNode _focusNode = FocusNode();
   final ChatDetailController chatController = Get.put(ChatDetailController());
-  TextInputType _keyboardLockMode = TextInputType.text;
   // TextInputType _keyboardLockMode = TextInputType.text;
+ 
 
   final CallController callController = Get.put(CallController());
+ 
 
   @override
   void initState() {
@@ -53,7 +51,9 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
 
     // final currentId = currentUserController.userModel.value?.data?.userId ?? '';
 
-    ZegoService().initializeSession(); 
+ 
+    ZegoService().initializeSession();
+ 
     super.initState();
 
     // ✅ initialize socket & join chat

@@ -35,7 +35,7 @@ dependencies:
   swipe_cards: ^2.0.0+1
 
   # verrif - for the photo verifications
-  veriff_flutter: ^5.2.0
+  # veriff_flutter: ^5.2.0
 
   http: ^1.1.0
   intl: ^0.19.0
