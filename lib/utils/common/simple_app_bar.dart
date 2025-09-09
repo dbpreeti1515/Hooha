@@ -7,14 +7,10 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
   final Widget? leadingIcon;
   final Widget? profileIcon;
-  final Widget? actionWidget1;
-  final Widget? actionWidget2;
   final double? leadingWidth;
   final bool? centerTitle;
   final bool? automaticallyImplyLeading;
-  final Function()? videoTap;
-  final Function()? callTap;
-  // final List<Widget>? actions;
+  final List<Widget>? actions;
 
   const SimpleAppbar({
     super.key,
@@ -23,12 +19,8 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
     this.leadingWidth,
     this.centerTitle,
     this.automaticallyImplyLeading,
-    this.actionWidget1,
-    this.videoTap,
-    this.actionWidget2,
-    this.callTap,
     this.profileIcon,
-    // this.actions,
+    this.actions,
   });
 
   @override
@@ -41,7 +33,6 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
       toolbarHeight: mq.height * .09,
       automaticallyImplyLeading: automaticallyImplyLeading ?? false,
       centerTitle: centerTitle ?? false,
-      // actionsPadding: EdgeInsets.only(right: mq.width * .05),
       title: Row(
         children: [
           leadingIcon != null
@@ -83,18 +74,8 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
         ],
       ),
       elevation: 1,
-      // actions: actions
-      actions: [
-        actionWidget1 != null
-            ? InkWell(onTap: videoTap, child: actionWidget1)
-            : SizedBox.shrink(),
-        actionWidget2 != null
-            ? Padding(
-                padding: EdgeInsets.all(mq.width * .05),
-                child: InkWell(onTap: callTap, child: actionWidget2),
-              )
-            : SizedBox.shrink(),
-      ],
+      actions: actions,
+      actionsPadding: EdgeInsets.zero,
     );
   }
 
