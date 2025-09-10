@@ -40,6 +40,7 @@ class AppSvg {
   static const String zodiac = "assets/svgs/zodiac.svg";
   static const String planSign = "assets/svgs/plan_sign.svg";
   static const String giftBox = "assets/svgs/gift_box.svg";
+  static const String aiBot = "assets/svgs/ai_bot.svg";
 
   // all homoscope signs
 
@@ -60,4 +61,5 @@ class AppSvg {
   static const String callDisconnected = "assets/svgs/calldisconnected.svg";
   static const String outgoingCall = "assets/svgs/outgoing_call.svg";
   static const String missedCall = "assets/svgs/missed_call.svg";
+  static const String incoming = "assets/svgs/incoming.svg";
 }

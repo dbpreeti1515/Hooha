@@ -74,7 +74,8 @@ class MembershipUtils {
 
 class CallLogsUtils {
   static final Map<String, String> _callLogsIcons = {
-    'completed': AppSvg.outgoingCall,
+    'outgoing': AppSvg.outgoingCall,
+    'incoming': AppSvg.incoming,
     'missed': AppSvg.missedCall,
     'rejected': AppSvg.callDisconnected,
     'failed': AppSvg.callDisconnected,

@@ -16,17 +16,18 @@ class CallRepository {
       );
     } catch (e) {
       rethrow;
-    } 
+    }
   }
 
   // Put Api to update call status
-  Future<MapSD> updateCallStatus({MapSD? queryParams}) async {
+  Future<MapSD> updateCallStatus(
+      {required MapSS body, required String id}) async {
     try {
-      return await networkApiServices.sendHttpRequest11(
-          url: AppUrls.endCall,
-          method: HttpMethod.put,
-          useToken: true,
-          queryParams: queryParams);
+      return await networkApiServices.sendHttpRequest(
+        url: Uri.parse("https://api.hooha-social.com/api/call/call-end/$id"),
+        method: HttpMethod.put,
+        body: body,
+      );
     } catch (e) {
       rethrow;
     }
@@ -36,10 +37,7 @@ class CallRepository {
   Future<MapSD> getCallLogs() async {
     try {
       return await networkApiServices.sendHttpRequest11(
-        url: AppUrls.callLogs,
-        method: HttpMethod.get,
-        useToken: true
-      );
+          url: AppUrls.callLogs, method: HttpMethod.get, useToken: true);
     } catch (e) {
       rethrow;
     }
