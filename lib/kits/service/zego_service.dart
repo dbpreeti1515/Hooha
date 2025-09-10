@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer';
 import 'package:get/get.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:hooha/data/datasources/local/user_prefrence.dart';
@@ -19,10 +20,8 @@ class ZegoService {
         throw Exception("❌ User ID not found in storage");
       }
 
-      // 1. Await population of userModel
       await currentUserController.getCurrentUser();
 
-      // 2. Read from the reactive model
       final id = currentUserController.userModel.value?.data?.userId ?? '';
       final name = currentUserController.userModel.value?.data?.name ?? '';
 
@@ -30,7 +29,6 @@ class ZegoService {
         throw Exception("❌ Missing user ID or name for Zego init");
       }
 
-      // 3. Initialize Zego Call Service
       ZegoUIKitPrebuiltCallInvitationService().init(
         appID: ZegoConfig.appId,
         appSign: ZegoConfig.appSign,
@@ -38,67 +36,83 @@ class ZegoService {
         userName: name,
         invitationEvents: ZegoUIKitPrebuiltCallInvitationEvents(
           onIncomingCallCanceled: (callID, caller, customData) {
-            print(
-                "Incoming call canceled: callID: $callID, caller: $caller, customData: $customData");
+            final status =
+                CallStatusMapper.mapZegoToApiStatus("incoming_call_canceled");
+            log("📞 Incoming call canceled → $status");
           },
           onIncomingCallReceived:
               (callID, caller, callType, callees, customData) {
-            print(
-                "Incoming call received: callID: $callID, caller: $caller, callType: $callType, callees: $callees, customData: $customData");
-            // Show incoming call screen
+            final status =
+                CallStatusMapper.mapZegoToApiStatus("incoming_call_received");
+            log("📞 Incoming call received → $status");
           },
           onIncomingCallAcceptButtonPressed: () {
-            print("Accept button pressed");
+            final status =
+                CallStatusMapper.mapZegoToApiStatus("incoming_call_accepted");
+            log("📞 Accept button pressed → $status");
           },
           onIncomingCallTimeout: (callID, caller) {
-            print("Incoming call timeout: callID: $callID, caller: $caller");
+            final status =
+                CallStatusMapper.mapZegoToApiStatus("incoming_call_timeout");
+            log("📞 Incoming call timeout → $status");
           },
           onOutgoingCallAccepted: (callID, callee) {
-            print("Outgoing call accepted: callID: $callID, callee: $callee");
+            final status =
+                CallStatusMapper.mapZegoToApiStatus("outgoing_call_accepted");
+            log("📞 Outgoing call accepted → $status");
           },
           onOutgoingCallDeclined: (callID, callee, customData) {
-            print(
-                "Outgoing call declined: callID: $callID, callee: $callee, customData: $customData");
+            final status =
+                CallStatusMapper.mapZegoToApiStatus("outgoing_call_declined");
+            log("📞 Outgoing call declined → $status");
           },
           onOutgoingCallCancelButtonPressed: () {
-            print("Outgoing call cancel button pressed");
+            final status =
+                CallStatusMapper.mapZegoToApiStatus("outgoing_call_canceled");
+            log("📞 Outgoing call cancel button pressed → $status");
           },
           onOutgoingCallTimeout: (callID, callees, isVideoCall) {
-            print(
-                "Outgoing call timeout: callID: $callID, callees: $callees, isVideoCall: $isVideoCall");
+            final status =
+                CallStatusMapper.mapZegoToApiStatus("outgoing_call_timeout");
+            log("📞 Outgoing call timeout → $status");
           },
-          onError: (p0) {
-            print("Error: $p0");
+          onError: (error) {
+            final status = CallStatusMapper.mapZegoToApiStatus("error");
+            log("❌ Error occurred → $status");
           },
           onOutgoingCallSent: (callID, caller, callType, callees, customData) {
-            print(
-                "Outgoing call sent: callID: $callID, caller: $caller, callType: $callType, callees: $callees, customData: $customData");
+            final status =
+                CallStatusMapper.mapZegoToApiStatus("outgoing_call_sent");
+            log("📞 Outgoing call sent → $status");
           },
           onOutgoingCallRejectedCauseBusy: (callID, callee, customData) {
-            print(
-                "Outgoing call rejected cause busy: callID: $callID, callee: $callee, customData: $customData");
+            final status = CallStatusMapper.mapZegoToApiStatus("rejected_busy");
+            log("📞 Outgoing call rejected cause busy → $status");
           },
           onIncomingCallDeclineButtonPressed: () {
-            print("Decline button pressed");
-          },
-          onInvitationUserStateChanged: (p0) {
-            print("Invitation user state changed: $p0");
+            final status =
+                CallStatusMapper.mapZegoToApiStatus("incoming_call_declined");
+            log("📞 Decline button pressed → $status");
           },
           onIncomingMissedCallDialBackFailed: () {
-            print("Incoming missed call dial back failed");
+            final status = CallStatusMapper.mapZegoToApiStatus(
+                "missed_call_dialback_failed");
+            log("📞 Missed call dial back failed → $status");
           },
           onIncomingMissedCallClicked:
               (callID, caller, callType, callees, customData, defaultAction) {
-            print(
-                "Incoming missed call clicked: callID: $callID, caller: $caller, callType: $callType, callees: $callees, customData: $customData, defaultAction: $defaultAction");
-            throw ("Incoming missed call clicked: callID: $callID, caller: $caller, callType: $callType, callees: $callees, customData: $customData, defaultAction: $defaultAction");
+            final status = CallStatusMapper.mapZegoToApiStatus(
+                "incoming_missed_call_clicked");
+            log("📞 Missed call clicked → $status");
+            throw ();
           },
         ),
         notificationConfig: ZegoCallInvitationNotificationConfig(),
         plugins: [ZegoUIKitSignalingPlugin()],
         config: ZegoCallInvitationConfig(
-            canInvitingInCalling: true,
-            missedCall: ZegoCallInvitationMissedCallConfig()),
+          canInvitingInCalling: true,
+          missedCall: ZegoCallInvitationMissedCallConfig(),
+        ),
         requireConfig: (data) {
           return data.type == ZegoCallInvitationType.videoCall
               ? ZegoUIKitPrebuiltCallConfig.oneOnOneVideoCall()
@@ -106,10 +120,35 @@ class ZegoService {
         },
       );
 
-      print("✅ Zego Call Service initialized in UserSessionInitializer");
+      log("✅ Zego Call Service initialized");
     } catch (e) {
-      print("❌ Failed during session init: $e");
+      log("❌ Failed during session init: $e");
       Fluttertoast.showToast(msg: "User session failed");
-    } finally {}
+    }
+  }
+}
+
+// For status mapping
+class CallStatusMapper {
+  static String mapZegoToApiStatus(String zegoStatus) {
+    switch (zegoStatus) {
+      case "outgoing_call_accepted":
+      case "incoming_call_accepted":
+        return "completed";
+
+      case "outgoing_call_timeout":
+      case "incoming_call_timeout":
+      case "incoming_call_canceled":
+        return "missed";
+
+      case "outgoing_call_declined":
+      case "incoming_call_declined":
+      case "rejected_busy":
+        return "rejected";
+
+      case "error":
+      default:
+        return "failed";
+    }
   }
 }

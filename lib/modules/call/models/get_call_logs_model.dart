@@ -17,49 +17,58 @@ class GetCallLogsModel {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['status'] = status;
-    data['message'] = message;
-    if (this.data != null) {
-      data['data'] = this.data!.map((v) => v.toJson()).toList();
+    final Map<String, dynamic> result = <String, dynamic>{};
+    result['status'] = status;
+    result['message'] = message;
+    if (data != null) {
+      result['data'] = data!.map((v) => v.toJson()).toList();
     }
-    return data;
+    return result;
   }
 }
 
 class CallLogData {
   String? id;
   String? userId;
+  String? receiverId; // ✅ added
   String? status;
   String? callStartTime;
   String? name;
   String? image;
+  String? userRole; // ✅ added
 
-  CallLogData(
-      {this.id,
-      this.userId,
-      this.status,
-      this.callStartTime,
-      this.name,
-      this.image});
+  CallLogData({
+    this.id,
+    this.userId,
+    this.receiverId,
+    this.status,
+    this.callStartTime,
+    this.name,
+    this.image,
+    this.userRole,
+  });
 
   CallLogData.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     userId = json['userId'];
+    receiverId = json['receiverId'];
     status = json['status'];
     callStartTime = json['callStartTime'];
     name = json['name'];
     image = json['image'];
+    userRole = json['userRole'];
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['id'] = id;
-    data['userId'] = userId;
-    data['status'] = status;
-    data['callStartTime'] = callStartTime;
-    data['name'] = name;
-    data['image'] = image;
-    return data;
+    final Map<String, dynamic> result = <String, dynamic>{};
+    result['id'] = id;
+    result['userId'] = userId;
+    result['receiverId'] = receiverId;
+    result['status'] = status;
+    result['callStartTime'] = callStartTime;
+    result['name'] = name;
+    result['image'] = image;
+    result['userRole'] = userRole;
+    return result;
   }
 }

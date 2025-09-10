@@ -73,20 +73,26 @@ class MembershipUtils {
 }
 
 class CallLogsUtils {
-  static final Map<String, String> callLogsIcons = {
+  static final Map<String, String> _callLogsIcons = {
     'completed': AppSvg.outgoingCall,
     'missed': AppSvg.missedCall,
     'rejected': AppSvg.callDisconnected,
     'failed': AppSvg.callDisconnected,
   };
 
-  static Widget getCAllLogsIcon(String status,
-      {double? height, double? width}) {
-    final path = callLogsIcons[status.trim()] ?? AppSvg.callDisconnected;
+  static Widget getCallLogsIcon(
+    String? status, {
+    double? height,
+    double? width,
+  }) {
+    final key = (status ?? "").trim().toLowerCase();
+    final path = _callLogsIcons[key] ?? AppSvg.callDisconnected;
+
     return SvgPicture.asset(
       path,
       height: height,
       width: width,
+      fit: BoxFit.contain,
     );
   }
 }

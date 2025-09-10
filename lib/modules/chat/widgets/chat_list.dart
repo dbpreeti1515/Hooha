@@ -261,13 +261,13 @@ class CallLogsTile extends StatelessWidget {
                           //     maxLines: 1),
                           Row(
                             children: [
-                              CallLogsUtils.getCAllLogsIcon(
+                              CallLogsUtils.getCallLogsIcon(
                                   userData?.status ?? '',
                                   height: width * 0.05,
                                   width: width * 0.05),
                               MySFText(
                                   text: userData?.status ?? '',
-                                  color: Colors.white,
+                                  color: AppColors.white,
                                   fontSize: width * 0.035,
                                   fontWeight: FontWeight.w400,
                                   maxLines: 1),
