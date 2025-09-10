@@ -39,21 +39,16 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
   final FocusNode _focusNode = FocusNode();
   final ChatDetailController chatController = Get.put(ChatDetailController());
   // TextInputType _keyboardLockMode = TextInputType.text;
- 
 
   final CallController callController = Get.put(CallController());
- 
 
   @override
   void initState() {
     var currentId = currentUserController.userModel.value?.data?.userId ?? '';
     super.initState();
 
-    // final currentId = currentUserController.userModel.value?.data?.userId ?? '';
-
- 
     ZegoService().initializeSession();
- 
+
     super.initState();
 
     // ✅ initialize socket & join chat
@@ -210,9 +205,11 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
               width: width * 0.15,
               child: ZegoSendCallInvitationButton(
                 onPressed: (code, message, p2) {
-                  callController.startCall("video", widget.userInfo.id.toString());
-                }, 
-                callID:   "call_${currentUserController.userModel.value?.data?.userId}_${widget.userInfo.id}",
+                  callController.startCall(
+                      "video", widget.userInfo.id.toString());
+                },
+                callID:
+                    "call_${currentUserController.userModel.value?.data?.userId}_${widget.userInfo.id}",
                 isVideoCall: true,
                 resourceID: "hooha_resource",
                 invitees: [
@@ -237,8 +234,9 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
               width: width * 0.1,
               child: ZegoSendCallInvitationButton(
                 onPressed: (code, message, p2) {
-                  callController.startCall("audio", widget.userInfo.id.toString());
-                }, 
+                  callController.startCall(
+                      "audio", widget.userInfo.id.toString());
+                },
                 callID:
                     "call_${currentUserController.userModel.value?.data?.userId}_${widget.userInfo.id}",
                 isVideoCall: false,

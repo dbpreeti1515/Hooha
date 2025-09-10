@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:hooha/modules/call/controller/call_controller.dart';
 import 'package:hooha/modules/chat/controller/chat_detail_controller.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
@@ -17,6 +18,7 @@ class ChatScreen extends StatefulWidget {
 
 class _ChatScreenState extends State<ChatScreen> {
   final ChatController chatController = Get.put(ChatController());
+  final CallController callController = Get.put(CallController());
   final ChatDetailController chatDetailController =
       Get.put(ChatDetailController());
 
@@ -73,6 +75,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     color: AppColors.primary,
                     onRefresh: () async {
                       await chatController.getMatchedProfiles();
+                      await callController.getCallLog();
                     },
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -118,7 +121,6 @@ class _ChatScreenState extends State<ChatScreen> {
                               controller: chatController,
                               width: width,
                               height: height,
-                              isCallLog: false,
                             ),
                           ),
                       ],
@@ -137,6 +139,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     color: AppColors.primary,
                     onRefresh: () async {
                       await chatController.getMatchedProfiles();
+                      await callController.getCallLog();
                     },
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -157,11 +160,10 @@ class _ChatScreenState extends State<ChatScreen> {
                         //   )
                         // else
                         Expanded(
-                          child: ChatList(
-                            controller: chatController,
+                          child: CallLogsTile(
+                            controller: callController,
                             width: width,
                             height: height,
-                            isCallLog: true,
                           ),
                         ),
                       ],
