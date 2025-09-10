@@ -27,7 +27,13 @@ class ChatBubble extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
-            ConstrainedBox(
+            chatData?.type == "image"
+                ? Image.network(
+              height: width * 0.2,
+              width: width * 0.2,
+              chatData!.message,
+            )
+                : ConstrainedBox(
               constraints: BoxConstraints(maxWidth: width * 0.75),
               child: Container(
                 padding: EdgeInsets.symmetric(
@@ -115,7 +121,13 @@ class ChatBubble extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox(width: width * 0.02),
-            Flexible(
+            chatData?.type == "image"
+                ? Image.network(
+              height: width * 0.2,
+              width: width * 0.2,
+              chatData!.message,
+            )
+                : Flexible(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
