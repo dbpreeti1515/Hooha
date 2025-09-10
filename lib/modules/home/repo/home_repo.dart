@@ -12,7 +12,8 @@ class HomeRepo {
           url: AppUrls.getmatchedProfile,
           method: HttpMethod.get,
           useToken: true,
-          queryParams: queryParams);
+          queryParams: queryParams
+          );
     } catch (e) {
       rethrow;
     }

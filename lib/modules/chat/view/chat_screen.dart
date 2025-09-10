@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:hooha/modules/call/controller/call_controller.dart';
 import 'package:hooha/modules/chat/controller/chat_detail_controller.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
@@ -17,6 +18,7 @@ class ChatScreen extends StatefulWidget {
 
 class _ChatScreenState extends State<ChatScreen> {
   final ChatController chatController = Get.put(ChatController());
+  final CallController callController = Get.put(CallController());
   final ChatDetailController chatDetailController =
       Get.put(ChatDetailController());
 
@@ -33,135 +35,146 @@ class _ChatScreenState extends State<ChatScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.background, //Color(0xFF0E0828),
-      body: Obx(() {
-        if (chatController.matchedProfiles.value == null) {
-          return Center(child: CircularProgressIndicator());
-        }
-
-        final matches =
-            chatController.matchedProfiles.value?.matches ?? <dynamic>[];
-        final chats =
-            chatController.matchedProfiles.value?.chats ?? <dynamic>[];
-
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(height: height * 0.067),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: width * 0.05),
-              child: MySFText(
-                text: "Chats",
-                color: AppColors.white,
-                fontSize: height * 0.035,
-                fontWeight: FontWeight.bold,
-              ),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(height: height * 0.067),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+            child: MySFText(
+              text: "Chats",
+              color: AppColors.white,
+              fontSize: height * 0.035,
+              fontWeight: FontWeight.bold,
             ),
-            SizedBox(height: height * 0.02),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: width * 0.05),
-              child: ChatTabs(width: width, height: height),
-            ),
-            SizedBox(height: height * 0.02),
-            Expanded(
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: width * 0.05),
-                child: RefreshIndicator(
-                  color: AppColors.primary,
-                  onRefresh: () async {
-                    await chatController.getMatchedProfiles();
-                  },
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      MySFText(
-                        text: "Your matches",
-                        color: AppColors.white,
-                        fontSize: width * 0.05,
-                        fontWeight: FontWeight.w500,
-                      ),
-                      SizedBox(height: height * 0.015),
-                      if (matches.isEmpty)
-                        SingleChildScrollView(
-                          physics: const AlwaysScrollableScrollPhysics(),
-                          child: SizedBox(
+          ),
+          SizedBox(height: height * 0.02),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+            child: ChatTabs(width: width, height: height),
+          ),
+          SizedBox(height: height * 0.02),
+          Obx(() {
+            if (chatController.selectedTab.value == 0) {
+              // ---------------------------
+              // Messages Tab
+              // ---------------------------
+              if (chatController.matchedProfiles.value == null) {
+                return Center(child: CircularProgressIndicator());
+              }
+
+              final matches =
+                  chatController.matchedProfiles.value?.matches ?? <dynamic>[];
+              final chats =
+                  chatController.matchedProfiles.value?.chats ?? <dynamic>[];
+
+              return Expanded(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+                  child: RefreshIndicator(
+                    color: AppColors.primary,
+                    onRefresh: () async {
+                      await chatController.getMatchedProfiles();
+                      await callController.getCallLog();
+                    },
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        MySFText(
+                          text: "Your matches",
+                          color: AppColors.white,
+                          fontSize: width * 0.05,
+                          fontWeight: FontWeight.w500,
+                        ),
+                        SizedBox(height: height * 0.015),
+                        if (matches.isEmpty)
+                          SizedBox(
                             height: height * 0.15,
                             child: Center(
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Text("😔",
-                                      style: TextStyle(fontSize: width * 0.13)),
-                                  SizedBox(height: height * 0.01),
-                                  MySFText(
-                                    text:
-                                        "No matches found!\nTry exploring and connecting.",
-                                    color: AppColors.white,
-                                    fontSize: width * 0.04,
-                                    fontWeight: FontWeight.w400,
-                                    textAlign: TextAlign.center,
-                                  ),
-                                ],
-                              ),
+                              child: Text("No matches found!"),
                             ),
+                          )
+                        else
+                          YourMatchesList(
+                            controller: chatController,
+                            height: height,
+                            width: width,
                           ),
-                        )
-                      else
-                        YourMatchesList(
-                          controller: chatController,
-                          height: height,
-                          width: width,
+                        SizedBox(height: height * 0.02),
+                        MySFText(
+                          text: "Chats",
+                          color: AppColors.white,
+                          fontSize: width * 0.05,
+                          fontWeight: FontWeight.w500,
                         ),
-                      SizedBox(height: height * 0.02),
-                      MySFText(
-                        text: "Chats",
-                        color: AppColors.white,
-                        fontSize: width * 0.05,
-                        fontWeight: FontWeight.w500,
-                      ),
-                      SizedBox(height: height * 0.01),
-                      if (chats.isEmpty)
-                        SingleChildScrollView(
-                          physics: const AlwaysScrollableScrollPhysics(),
-                          child: SizedBox(
+                        SizedBox(height: height * 0.01),
+                        if (chats.isEmpty)
+                          SizedBox(
                             height: height * 0.4,
                             child: Center(
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Icon(Icons.chat_bubble_outline,
-                                      color: AppColors.white,
-                                      size: width * 0.15),
-                                  SizedBox(height: height * 0.02),
-                                  MySFText(
-                                    text:
-                                        "No chats found!\nSay hi and make new friends!",
-                                    color: AppColors.white,
-                                    fontSize: width * 0.04,
-                                    fontWeight: FontWeight.w400,
-                                    textAlign: TextAlign.center,
-                                  ),
-                                ],
-                              ),
+                              child: Text("No chats found!"),
+                            ),
+                          )
+                        else
+                          Expanded(
+                            child: ChatList(
+                              controller: chatController,
+                              width: width,
+                              height: height,
                             ),
                           ),
-                        )
-                      else
-                        Expanded(
-                          child: ChatList(
-                            controller: chatController,
-                            width: width,
-                            height: height,
-                            isCallLog: chatController.selectedTab.value == 1,
-                          ),
-                        ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
-              ),
-            ),
-          ],
-        );
-      }),
+              );
+            } else {
+              // ---------------------------
+              // Call Logs Tab
+              // ---------------------------
+              return Expanded(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+                  child: RefreshIndicator(
+                    color: AppColors.primary,
+                    onRefresh: () async {
+                      await chatController.getMatchedProfiles();
+                      await callController.getCallLog();
+                    },
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        MySFText(
+                          text: "Calls",
+                          color: AppColors.white,
+                          fontSize: width * 0.05,
+                          fontWeight: FontWeight.w500,
+                        ),
+                        SizedBox(height: height * 0.015),
+                        // if (calls.isEmpty)
+                        //   SizedBox(
+                        //     height: height * 0.4,
+                        //     child: Center(
+                        //       child: Text("No calls found!"),
+                        //     ),
+                        //   )
+                        // else
+                        Expanded(
+                          child: CallLogsTile(
+                            controller: callController,
+                            width: width,
+                            height: height,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              );
+            }
+          }),
+        ],
+      ),
     );
   }
 }

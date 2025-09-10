@@ -1,10 +1,11 @@
 import 'dart:math' as math;
 import 'dart:ui';
-import 'package:flutter/material.dart'; 
+import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/chat/models/gift_model.dart';
+import 'package:hooha/modules/call/controller/call_controller.dart';
 import 'package:hooha/modules/chat/widgets/chat_bubble.dart';
 import 'package:hooha/modules/chat/widgets/gift_card.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
@@ -41,20 +42,16 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
   final TextEditingController messageController = TextEditingController();
   final FocusNode _focusNode = FocusNode();
   final ChatDetailController chatController = Get.put(ChatDetailController());
-  TextInputType _keyboardLockMode = TextInputType.text;
   // TextInputType _keyboardLockMode = TextInputType.text;
 
+  final CallController callController = Get.put(CallController());
 
   @override
   void initState() {
     var currentId = currentUserController.userModel.value?.data?.userId ?? '';
     super.initState();
 
-    // final currentId = currentUserController.userModel.value?.data?.userId ?? '';
-
     ZegoService().initializeSession();
-    super.initState();
-
 
     // ✅ initialize socket & join chat
     chatService.initializeSocket(currentId);
@@ -189,8 +186,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
     return Scaffold(
         backgroundColor: AppColors.chatBackground,
         resizeToAvoidBottomInset: true,
-
-         appBar: SimpleAppbar(
+        appBar: SimpleAppbar(
           title: widget.userInfo.name?.capitalize ?? '',
           leadingIcon: Icon(
             Icons.arrow_back_ios,
@@ -212,6 +208,10 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
             SizedBox(
               width: width * 0.15,
               child: ZegoSendCallInvitationButton(
+                onPressed: (code, message, p2) {
+                  callController.startCall(
+                      "video", widget.userInfo.id.toString());
+                },
                 callID:
                     "call_${currentUserController.userModel.value?.data?.userId}_${widget.userInfo.id}",
                 isVideoCall: true,
@@ -237,6 +237,10 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
             SizedBox(
               width: width * 0.1,
               child: ZegoSendCallInvitationButton(
+                onPressed: (code, message, p2) {
+                  callController.startCall(
+                      "audio", widget.userInfo.id.toString());
+                },
                 callID:
                     "call_${currentUserController.userModel.value?.data?.userId}_${widget.userInfo.id}",
                 isVideoCall: false,
@@ -262,7 +266,6 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
             SizedBox(width: width * 0.035),
           ],
         ),
-        
         body: SafeArea(
           bottom: true,
           child: Obx(

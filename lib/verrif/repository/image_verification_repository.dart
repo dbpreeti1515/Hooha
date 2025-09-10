@@ -32,5 +32,4 @@ class ImageVerificationRepository {
       body: body,
     );
   }
-
 }

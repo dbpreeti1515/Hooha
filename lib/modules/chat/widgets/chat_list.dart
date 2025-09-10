@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooha/modules/call/controller/call_controller.dart';
 import 'package:hooha/modules/chat/models/message_response.dart';
 import 'package:hooha/utils/components/images/cache_image.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_images.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
+import 'package:hooha/utils/utils.dart';
 import '../../../routes/app_pages.dart';
 import '../controller/chat_controller.dart';
 
@@ -13,14 +15,12 @@ class ChatList extends StatelessWidget {
   final ChatController controller;
   final double height;
   final double width;
-  final bool isCallLog;
 
   const ChatList({
     super.key,
     required this.controller,
     required this.width,
     required this.height,
-    required this.isCallLog,
   });
 
   @override
@@ -161,6 +161,118 @@ class ChatList extends StatelessWidget {
                                     ],
                                   ],
                                 )
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                //  Divider(color: Colors.white, height: height * 0.03),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class CallLogsTile extends StatelessWidget {
+  final CallController controller;
+  final double height;
+  final double width;
+
+  const CallLogsTile(
+      {super.key,
+      required this.controller,
+      required this.height,
+      required this.width});
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.separated(
+      itemCount: controller.callLogValue.value!.data!.length,
+      separatorBuilder: (_, __) => const Divider(color: Colors.white12),
+      itemBuilder: (context, index) {
+        final userData = controller.callLogValue.value!.data?[index];
+        return InkWell(
+          focusColor: Colors.transparent,
+          highlightColor: Colors.transparent,
+          hoverColor: Colors.transparent,
+          splashColor: Colors.transparent,
+          onTap: () {},
+          child: SizedBox(
+            width: width,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  spacing: width * 0.03,
+                  children: [
+                    CircleAvatar(
+                      radius: width * 0.07,
+                      backgroundColor: Colors.white,
+                      child: Padding(
+                        padding: const EdgeInsets.all(1.0),
+                        child: CircleAvatar(
+                          radius: width * 0.068,
+                          backgroundColor: Color(0xFF04B2F8),
+                          child: ClipOval(
+                            child: CacheImage(
+                              image: userData?.image ?? '',
+                              fit: BoxFit.cover,
+                              width: width * 0.14,
+                              height: height * 0.14,
+                              emptyImage: AppImages.dummyProfile,
+                              emptyWidget: Image.asset(AppImages.dummyProfile),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: [
+                              MySFText(
+                                  text: userData?.name ?? 'Unkown',
+                                  color: AppColors.white,
+                                  fontSize: width * 0.035,
+                                  fontWeight: FontWeight.w600,
+                                  maxLines: 1),
+                              Spacer(),
+                              Text(
+                                userData?.callStartTime ?? '',
+                                style: TextStyle(
+                                  color: AppColors.white,
+                                  fontSize: width * 0.03,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ],
+                          ),
+                          // MySFText(
+                          //     text: userData?.status ?? '',
+                          //     color: Colors.white,
+                          //     fontSize: width * 0.035,
+                          //     fontWeight: FontWeight.w400,
+                          //     maxLines: 1),
+                          Row(
+                            children: [
+                              CallLogsUtils.getCAllLogsIcon(
+                                  userData?.status ?? '',
+                                  height: width * 0.05,
+                                  width: width * 0.05),
+                              MySFText(
+                                  text: userData?.status ?? '',
+                                  color: Colors.white,
+                                  fontSize: width * 0.035,
+                                  fontWeight: FontWeight.w400,
+                                  maxLines: 1),
+                            ],
+                          )
                         ],
                       ),
                     ),
