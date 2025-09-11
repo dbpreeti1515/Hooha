@@ -27,7 +27,7 @@ class CallController extends GetxController {
         log("calling id ${callLogId.value}");
       }
 
-      print("Call Started Successfully & Body is ----->>> $body");
+      log("Call Started Successfully & Body is ----->>> $body");
     } catch (e) {
       log("Error in starting call: $e");
     }
@@ -61,7 +61,7 @@ class CallController extends GetxController {
         print("************************* ${callLogValue.value?.data?.length}");
       }
     } catch (e) {
-      print("Error in starting call: $e");
+      log("Error in starting call: $e");
     }
   }
 

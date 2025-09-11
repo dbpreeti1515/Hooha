@@ -35,7 +35,7 @@ class ChatController extends GetxController {
         throw Exception(response['message'] ?? 'Failed to load user data');
       }
     } catch (e) {
-      print('Error fetching user data: $e');
+      log('Error fetching user data: $e');
     } finally {
       isLoading.value = false;
     }

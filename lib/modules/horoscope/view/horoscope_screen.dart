@@ -76,7 +76,7 @@ class HoroscopeScreen extends StatelessWidget {
                                     '',
                                 fontWeight: FontWeight.w500,
                                 fontSize: height * 0.025,
-                                color: Colors.white,
+                                color: AppColors.white,
                               ),
                             ],
                           ),

@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:get/get.dart';
 import 'package:hooha/modules/home/repo/user_repository.dart';
 
@@ -25,12 +27,12 @@ class CurrentUserController extends GetxController {
       if (response['data'] != null) {
         userModel.value = UserModel.fromJson(response);
 
-        print("........... Current user's id: ${userModel.value?.data?.userId}");
+        log("........... Current user's id: ${userModel.value?.data?.userId}");
       } else {
         throw Exception('Failed to load user data');
       }
     } catch (e) {
-      print('Error fetching user data: $e');
+      log('Error fetching user data: $e');
     } finally {
       isLoading.value = false;
     }
