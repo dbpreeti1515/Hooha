@@ -88,17 +88,40 @@ class UploadPhotosScreen extends StatelessWidget {
                                   ),
                                   itemCount: 9,
                                   itemBuilder: (context, index) {
-                                    return InkWell(onTap: () {
-                                      controller.pickMultipleImages();
-                                    }, child: Obx(() {
+                                    return Obx(() {
                                       if (index < controller.imageList.length) {
-                                        return CustomePhotoContainerWithImage(
-                                            height, width, index);
+                                        return InkWell(
+                                          onTap: () {
+                                            context.push(
+                                                AppRoutes.IMAGE_ENHANCE_SCREEN,
+                                              extra: {
+                                                "initialImage": controller.imageList[index],
+                                                "imageIndex": index
+                                              }
+                                            );
+                                            // Navigator.push(
+                                            //     context,
+                                            //     MaterialPageRoute(
+                                            //         builder: (context) => ImageEnhanceScreen(
+                                            //           initialImage: controller.imageList[index],
+                                            //           imageIndex: index,
+                                            //         )
+                                            //     )
+                                            // );
+                                          },
+                                          child: CustomePhotoContainerWithImage(
+                                              height, width, index),
+                                        );
                                       } else {
-                                        return CustomePhotoContainer(
-                                            height, width);
+                                        return InkWell(
+                                            onTap: () {
+                                              controller.pickMultipleImages();
+                                            },
+                                          child: CustomePhotoContainer(
+                                              height, width),
+                                        );
                                       }
-                                    }));
+                                    });
                                   },
                                 ),
                               ),

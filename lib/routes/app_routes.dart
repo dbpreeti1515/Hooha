@@ -18,6 +18,7 @@ abstract class AppRoutes {
   static const BIO_ED_JOB_SCREEN = '/bio_ed_job_screen';
   static const LOOKING_FOR_PARTNER = '/looking_for_partner';
   static const UPLOAD_PHOTOS_SCREEN = '/upload_photos_screen';
+  static const IMAGE_ENHANCE_SCREEN = '/image_enhance_screen';
   static const HOBBIES_SCREEN = '/hobbies_screen';
   static const SUBSCRIPTION_SCREEN = '/subscription_screen';
   static const PROFILE_DETAILS_SCREEN = '/profile_details_screen';
