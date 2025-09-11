@@ -272,6 +272,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
           bottom: true,
           child: Obx(
             () {
+              
               if (chatController.isLoading.value) {
                 return const Center(
                   child: CircularProgressIndicator(),
