@@ -44,7 +44,7 @@ class AppUrls {
 
   // call logs
   static Uri startCall = setUrls("/api/call/call-start");
-  static Uri endCall = setUrls("/api/call/call-end");
+  static Uri endCall = setUrls("/api/call/call-end/");
   static Uri callLogs = setUrls("/api/call/call-logs");
 
   // horoscope screen
@@ -71,6 +71,3 @@ class AppUrls {
       setUrls("/api/notification/update-settings");
   static Uri getPrivacyPolicy = setUrls("/api/page/privacy-policy");
 }
-
-
- 

@@ -42,14 +42,12 @@ class HomeController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    fetchMatchedProfiles(); 
+    fetchMatchedProfiles();
     isOneTimeLoaderShow.value = false;
 
     Future.microtask(() {
       ZegoService().initializeSession();
     });
-
-
   }
 
   // -- FOR Image swiping logic

@@ -1,11 +1,11 @@
 import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:hooha/modules/home/controller/current_user_controller.dart';
 import 'package:hooha/modules/horoscope/controllers/chat_bot_controller.dart';
 import 'package:hooha/modules/horoscope/view/widgets/typing_loader.dart';
-import 'package:hooha/utils/common/custom_app_bar.dart';
+import 'package:hooha/utils/common/simple_app_bar.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_svg.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
@@ -14,13 +14,17 @@ class ChatBotScreen extends StatelessWidget {
   ChatBotScreen({super.key});
 
   final ChatBotController chatController = Get.put(ChatBotController());
+  final CurrentUserController currentUserController = Get.find();
 
   @override
   Widget build(BuildContext context) {
     var width = MediaQuery.of(context).size.width;
     var height = MediaQuery.of(context).size.height;
     return Scaffold(
-      appBar: CustomAppBar(title: 'Ai Bot', context: context, isBackIcon: true),
+      appBar: SimpleAppbar(
+        title: "Hooha Bot",
+        profileIcon: SvgPicture.asset(AppSvg.aiBot),
+      ),
       backgroundColor: AppColors.background,
       body: Column(
         children: [

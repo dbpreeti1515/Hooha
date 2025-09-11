@@ -216,6 +216,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                     "call_${currentUserController.userModel.value?.data?.userId}_${widget.userInfo.id}",
                 isVideoCall: true,
                 resourceID: "hooha_resource",
+                timeoutSeconds: 30,
                 invitees: [
                   ZegoUIKitUser(
                     id: widget.userInfo.id.toString(),
@@ -245,6 +246,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                     "call_${currentUserController.userModel.value?.data?.userId}_${widget.userInfo.id}",
                 isVideoCall: false,
                 resourceID: "hooha_resource",
+                timeoutSeconds: 30,
                 invitees: [
                   ZegoUIKitUser(
                     id: widget.userInfo.id.toString(),
@@ -538,7 +540,6 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
               Expanded(
                 child: GridView.builder(
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-
                     childAspectRatio: 0.75,
                     crossAxisSpacing: mq.width * 0.005,
                     mainAxisSpacing: mq.width * 0.01,
@@ -562,14 +563,14 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                               decoration: BoxDecoration(
                                 gradient: isSelected ? gradient : null,
                                 borderRadius:
-                                BorderRadius.circular(mq.width * .035),
+                                    BorderRadius.circular(mq.width * .035),
                               ),
                               padding: EdgeInsets.all(mq.width * .005),
                               child: Container(
                                 decoration: BoxDecoration(
                                   color: AppColors.chatBlueGrey,
                                   borderRadius:
-                                  BorderRadius.circular(mq.width * .03),
+                                      BorderRadius.circular(mq.width * .03),
                                 ),
                                 child: GiftCard(
                                   imageUrl: normalGift.giftImage,
@@ -592,159 +593,171 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                 bool isSelected = controller.selectedNormalGifts!.isNotEmpty;
                 return isSelected
                     ? CustomElevatedButton(
-                  onPressed: () {
-                    context.pop();
-                    // purchhase gift bottom sheet
-                    showModalBottomSheet(
-                      context: context,
-                      isScrollControlled: true,
-                      backgroundColor: AppColors.background,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.vertical(
-                          top: Radius.circular(20),
-                        ),
-                      ),
-                      builder: (context) {
-                        return Obx(() {
-                          final selectedItems = normalGifts
-                              .where((gift) => controller
-                              .selectedNormalGifts!
-                              .contains(gift.id.toString()))
-                              .toList();
-
-                          return SizedBox(
-                            height: mq.height * 0.4,
-                            child: Column(
-                              children: [
-                                SizedBox(
-                                  height: mq.height * 0.02,
-                                ),
-                                Container(
-                                  width: mq.width * .15,
-                                  height: mq.height * .005,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(
-                                        mq.width * .04),
-                                    color: AppColors.lightgrey,
-                                  ),
-                                ),
-                                SizedBox(height: mq.height * 0.02),
-                                Row(
-                                  children: [
-                                    SizedBox(width: mq.width * 0.02),
-                                    Align(
-                                      alignment: Alignment.topLeft,
-                                      child: InkWell(
-                                        onTap: () => context.pop(),
-                                        child: Icon(
-                                          Icons.arrow_back_ios_new_rounded,
-                                          color: AppColors.white,
-                                        ),
-                                      ),
-                                    ),
-                                    SizedBox(width: mq.width * 0.23),
-                                    Align(
-                                      alignment: Alignment.topCenter,
-                                      child: MySFText(
-                                        text: 'Your Selected Gift',
-                                        color: AppColors.white,
-                                        fontWeight: FontWeight.w600,
-                                        fontSize: AppSizer.fontSize20,
-                                        textAlign: TextAlign.center,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                Expanded(
-                                  child: Center(
-                                    child: Obx(() {
-                                      final selectedId = controller
-                                          .selectedNormalGifts!
-                                          .isNotEmpty
-                                          ? controller
-                                          .selectedNormalGifts!.value
-                                          : null;
-
-                                      final selectedGift =
-                                      normalGifts.firstWhere(
-                                            (gift) =>
-                                        gift.id.toString() ==
-                                            selectedId,
-                                        orElse: () => NormalGifts(
-                                          id: '',
-                                          giftTitle: '',
-                                          giftImage: '',
-                                          price: 0,
-                                        ),
-                                      );
-
-                                      return Container(
-                                        decoration: BoxDecoration(
-                                          gradient:
-                                          isSelected ? gradient : null,
-                                          borderRadius:
-                                          BorderRadius.circular(
-                                              mq.width * .035),
-                                        ),
-                                        padding:
-                                        EdgeInsets.all(mq.width * .005),
-                                        child: GiftCard(
-                                          imageUrl: selectedGift.giftImage,
-                                          giftName: selectedGift.giftTitle,
-                                          giftPrice:
-                                          selectedGift.price.toString(),
-                                          width: mq.width * 0.35,
-                                          height: mq.width * 0.35,
-                                        ),
-                                      );
-                                    }),
-                                  ),
-                                ),
-                                ReusableButton(
-                                  onTap: controller.giftPurchased.value
-                                      ? () {
-                                    // Send Gift
-                                    if(selectedItems.first.giftImage != null || selectedItems.first.giftImage != '')
-                                    {
-                                      chatService.sendMessage(selectedItems.first.giftImage ?? "", "image");
-                                    }
-                                    context.pop();
-                                    controller.giftPurchased.value =
-                                    false;
-                                  }
-                                      : () {
-                                    // purchase gift
-                                    final selectedGift =
-                                        selectedItems.first;
-                                    controller.purchaseGift(
-                                        context,
-                                        selectedGift.id,
-                                        selectedGift.price);
-
-                                    print(
-                                        "Purchasing gifts: ${selectedGift.id} and ${selectedGift.price}");
-                                  },
-                                  text: controller.giftPurchased.value
-                                      ? "Send"
-                                      : "Proceed to Purchase",
-                                  backgroundColor: AppColors.primary,
-                                  textColor: AppColors.white,
-                                  width: mq.width * .75,
-                                  height: mq.width * .15,
-                                ),
-                                SizedBox(height: mq.height * .02)
-                              ],
+                        onPressed: () {
+                          context.pop();
+                          // purchhase gift bottom sheet
+                          showModalBottomSheet(
+                            context: context,
+                            isScrollControlled: true,
+                            backgroundColor: AppColors.background,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.vertical(
+                                top: Radius.circular(20),
+                              ),
                             ),
+                            builder: (context) {
+                              return Obx(() {
+                                final selectedItems = normalGifts
+                                    .where((gift) => controller
+                                        .selectedNormalGifts!
+                                        .contains(gift.id.toString()))
+                                    .toList();
+
+                                return SizedBox(
+                                  height: mq.height * 0.4,
+                                  child: Column(
+                                    children: [
+                                      SizedBox(
+                                        height: mq.height * 0.02,
+                                      ),
+                                      Container(
+                                        width: mq.width * .15,
+                                        height: mq.height * .005,
+                                        decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(
+                                              mq.width * .04),
+                                          color: AppColors.lightgrey,
+                                        ),
+                                      ),
+                                      SizedBox(height: mq.height * 0.02),
+                                      Row(
+                                        children: [
+                                          SizedBox(width: mq.width * 0.02),
+                                          Align(
+                                            alignment: Alignment.topLeft,
+                                            child: InkWell(
+                                              onTap: () => context.pop(),
+                                              child: Icon(
+                                                Icons
+                                                    .arrow_back_ios_new_rounded,
+                                                color: AppColors.white,
+                                              ),
+                                            ),
+                                          ),
+                                          SizedBox(width: mq.width * 0.23),
+                                          Align(
+                                            alignment: Alignment.topCenter,
+                                            child: MySFText(
+                                              text: 'Your Selected Gift',
+                                              color: AppColors.white,
+                                              fontWeight: FontWeight.w600,
+                                              fontSize: AppSizer.fontSize20,
+                                              textAlign: TextAlign.center,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      Expanded(
+                                        child: Center(
+                                          child: Obx(() {
+                                            final selectedId = controller
+                                                    .selectedNormalGifts!
+                                                    .isNotEmpty
+                                                ? controller
+                                                    .selectedNormalGifts!.value
+                                                : null;
+
+                                            final selectedGift =
+                                                normalGifts.firstWhere(
+                                              (gift) =>
+                                                  gift.id.toString() ==
+                                                  selectedId,
+                                              orElse: () => NormalGifts(
+                                                id: '',
+                                                giftTitle: '',
+                                                giftImage: '',
+                                                price: 0,
+                                              ),
+                                            );
+
+                                            return Container(
+                                              decoration: BoxDecoration(
+                                                gradient: isSelected
+                                                    ? gradient
+                                                    : null,
+                                                borderRadius:
+                                                    BorderRadius.circular(
+                                                        mq.width * .035),
+                                              ),
+                                              padding: EdgeInsets.all(
+                                                  mq.width * .005),
+                                              child: GiftCard(
+                                                imageUrl:
+                                                    selectedGift.giftImage,
+                                                giftName:
+                                                    selectedGift.giftTitle,
+                                                giftPrice: selectedGift.price
+                                                    .toString(),
+                                                width: mq.width * 0.35,
+                                                height: mq.width * 0.35,
+                                              ),
+                                            );
+                                          }),
+                                        ),
+                                      ),
+                                      ReusableButton(
+                                        onTap: controller.giftPurchased.value
+                                            ? () {
+                                                // Send Gift
+                                                if (selectedItems
+                                                            .first.giftImage !=
+                                                        null ||
+                                                    selectedItems
+                                                            .first.giftImage !=
+                                                        '') {
+                                                  chatService.sendMessage(
+                                                      selectedItems.first
+                                                              .giftImage ??
+                                                          "",
+                                                      "image");
+                                                }
+                                                context.pop();
+                                                controller.giftPurchased.value =
+                                                    false;
+                                              }
+                                            : () {
+                                                // purchase gift
+                                                final selectedGift =
+                                                    selectedItems.first;
+                                                controller.purchaseGift(
+                                                    context,
+                                                    selectedGift.id,
+                                                    selectedGift.price);
+
+                                                print(
+                                                    "Purchasing gifts: ${selectedGift.id} and ${selectedGift.price}");
+                                              },
+                                        text: controller.giftPurchased.value
+                                            ? "Send"
+                                            : "Proceed to Purchase",
+                                        backgroundColor: AppColors.primary,
+                                        textColor: AppColors.white,
+                                        width: mq.width * .75,
+                                        height: mq.width * .15,
+                                      ),
+                                      SizedBox(height: mq.height * .02)
+                                    ],
+                                  ),
+                                );
+                              });
+                            },
                           );
-                        });
-                      },
-                    );
-                  },
-                  text: 'Select Gift',
-                  buttonColor: AppColors.primary,
-                  textColor: AppColors.white,
-                  buttonWidth: mq.width * .9,
-                )
+                        },
+                        text: 'Select Gift',
+                        buttonColor: AppColors.primary,
+                        textColor: AppColors.white,
+                        buttonWidth: mq.width * .9,
+                      )
                     : const SizedBox.shrink();
               }),
             ],
@@ -775,144 +788,145 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
           final isGiftBuy = controller.isBuyGift.value;
           return isGiftBuy
               ? SizedBox(
-            height: mq.height * 0.253, // set bottom sheet height
-            child: Column(
-              children: [
-                // 🔹 Gift Grid
-                Expanded(
-                  child: GridView.builder(
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      childAspectRatio: 0.78,
-                      crossAxisSpacing: mq.width * 0.02,
-                      mainAxisSpacing: mq.width * 0.02,
-                      crossAxisCount: 3,
-                    ),
-                    itemCount: surpriseGifts.length,
-                    itemBuilder: (context, index) {
-                      var surpriseGift = surpriseGifts[index];
-                      return Obx(() {
+                  height: mq.height * 0.253, // set bottom sheet height
+                  child: Column(
+                    children: [
+                      // 🔹 Gift Grid
+                      Expanded(
+                        child: GridView.builder(
+                          gridDelegate:
+                              SliverGridDelegateWithFixedCrossAxisCount(
+                            childAspectRatio: 0.78,
+                            crossAxisSpacing: mq.width * 0.02,
+                            mainAxisSpacing: mq.width * 0.02,
+                            crossAxisCount: 3,
+                          ),
+                          itemCount: surpriseGifts.length,
+                          itemBuilder: (context, index) {
+                            var surpriseGift = surpriseGifts[index];
+                            return Obx(() {
+                              bool isSelected =
+                                  controller.selectedSuperGift?.value ==
+                                      surpriseGift.id.toString();
+                              return Column(
+                                children: [
+                                  GestureDetector(
+                                    onTap: () {
+                                      controller.togglePreferenceForSuper(
+                                          surpriseGift.id.toString());
+                                    },
+                                    child: Container(
+                                      decoration: BoxDecoration(
+                                        gradient: isSelected ? gradient : null,
+                                        borderRadius: BorderRadius.circular(
+                                            mq.width * .035),
+                                      ),
+                                      padding: EdgeInsets.all(mq.width * .005),
+                                      child: Container(
+                                        decoration: BoxDecoration(
+                                          color: AppColors.chatBlueGrey,
+                                          borderRadius: BorderRadius.circular(
+                                              mq.width * .03),
+                                        ),
+                                        child: GiftCard(
+                                          imageUrl: surpriseGift.giftImage,
+                                          giftName: surpriseGift.giftTitle,
+                                          giftPrice:
+                                              surpriseGift.price.toString(),
+                                          giftPackOf: surpriseGift.giftPackOf
+                                              .toString(),
+                                          width: mq.width * 0.28,
+                                          height: mq.width * 0.35,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              );
+                            });
+                          },
+                        ),
+                      ),
+
+                      // 🔹 Button at bottom
+                      Obx(() {
                         bool isSelected =
-                            controller.selectedSuperGift?.value ==
-                                surpriseGift.id.toString();
-                        return Column(
-                          children: [
-                            GestureDetector(
-                              onTap: () {
-                                controller.togglePreferenceForSuper(
-                                    surpriseGift.id.toString());
-                              },
-                              child: Container(
-                                decoration: BoxDecoration(
-                                  gradient: isSelected ? gradient : null,
-                                  borderRadius: BorderRadius.circular(
-                                      mq.width * .035),
-                                ),
-                                padding: EdgeInsets.all(mq.width * .005),
-                                child: Container(
-                                  decoration: BoxDecoration(
-                                    color: AppColors.chatBlueGrey,
-                                    borderRadius: BorderRadius.circular(
-                                        mq.width * .03),
-                                  ),
-                                  child: GiftCard(
-                                    imageUrl: surpriseGift.giftImage,
-                                    giftName: surpriseGift.giftTitle,
-                                    giftPrice:
-                                    surpriseGift.price.toString(),
-                                    giftPackOf:
-                                    surpriseGift.giftPackOf.toString(),
-                                    width: mq.width * 0.28,
-                                    height: mq.width * 0.35,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
+                            controller.selectedSuperGift?.value.isNotEmpty ??
+                                false;
+
+                        final selectGift = surpriseGifts.firstWhere(
+                          (gift) =>
+                              gift.id.toString() ==
+                              controller.selectedSuperGift?.value,
+                          orElse: () => SurpriseGifts(
+                            id: '',
+                            giftTitle: '',
+                            giftImage: '',
+                            price: 0,
+                            giftPackOf: 0,
+                          ),
                         );
-                      });
-                    },
+
+                        return ReusableButton(
+                          text: isSelected && selectGift.id!.isNotEmpty
+                              ? controller.giftPurchased.value
+                                  ? 'Send'
+                                  : "Buy ${selectGift.giftPackOf} Boxes"
+                              : "Select a surprise Box",
+                          onTap: isSelected
+                              ? controller.giftPurchased.value
+                                  ? () {
+                                      // send button pressed
+                                      context.pop();
+                                      controller.giftPurchased.value = false;
+                                    }
+                                  : () {
+                                      // purchase button pressed
+                                      controller.purchaseGift(context,
+                                          selectGift.id, selectGift.price);
+                                    }
+                              : () {},
+                          backgroundColor: isSelected
+                              ? AppColors.primary
+                              : AppColors.lightgrey,
+                          borderRadius: mq.width * .04,
+                          textColor: AppColors.white,
+                          width: mq.width * .9,
+                          height: mq.width * .15,
+                        );
+                      })
+                    ],
                   ),
-                ),
-
-                // 🔹 Button at bottom
-                Obx(() {
-                  bool isSelected =
-                      controller.selectedSuperGift?.value.isNotEmpty ??
-                          false;
-
-                  final selectGift = surpriseGifts.firstWhere(
-                        (gift) =>
-                    gift.id.toString() ==
-                        controller.selectedSuperGift?.value,
-                    orElse: () => SurpriseGifts(
-                      id: '',
-                      giftTitle: '',
-                      giftImage: '',
-                      price: 0,
-                      giftPackOf: 0,
-                    ),
-                  );
-
-                  return ReusableButton(
-                    text: isSelected && selectGift.id!.isNotEmpty
-                        ? controller.giftPurchased.value
-                        ? 'Send'
-                        : "Buy ${selectGift.giftPackOf} Boxes"
-                        : "Select a surprise Box",
-                    onTap: isSelected
-                        ? controller.giftPurchased.value
-                        ? () {
-                      // send button pressed
-                      context.pop();
-                      controller.giftPurchased.value = false;
-                    }
-                        : () {
-                      // purchase button pressed
-                      controller.purchaseGift(context,
-                          selectGift.id, selectGift.price);
-                    }
-                        : () {},
-                    backgroundColor: isSelected
-                        ? AppColors.primary
-                        : AppColors.lightgrey,
-                    borderRadius: mq.width * .04,
-                    textColor: AppColors.white,
-                    width: mq.width * .9,
-                    height: mq.width * .15,
-                  );
-                })
-              ],
-            ),
-          )
+                )
               : Column(
-            children: [
-              Container(
-                width: mq.width * .27,
-                height: mq.width * .28,
-                padding: EdgeInsets.all(mq.width * .025),
-                decoration: BoxDecoration(
-                  color: AppColors.chatBlueGrey,
-                  borderRadius: BorderRadius.circular(mq.width * .035),
-                ),
-                child: SvgPicture.asset(
-                  AppSvg.giftBox,
-                  width: (mq.width * .3) * 0.5,
-                  fit: BoxFit.contain,
-                ),
-              ),
-              SizedBox(height: mq.height * .03),
-              CustomElevatedButton(
-                text: 'Buy Gift',
-                onPressed: () {
-                  controller.isBuyGift.value = true;
-                },
-                buttonColor: AppColors.primary,
-                borderRadius: mq.width * .04,
-                textColor: AppColors.white,
-                buttonWidth: mq.width * .8,
-              )
-            ],
-          );
+                  children: [
+                    Container(
+                      width: mq.width * .27,
+                      height: mq.width * .28,
+                      padding: EdgeInsets.all(mq.width * .025),
+                      decoration: BoxDecoration(
+                        color: AppColors.chatBlueGrey,
+                        borderRadius: BorderRadius.circular(mq.width * .035),
+                      ),
+                      child: SvgPicture.asset(
+                        AppSvg.giftBox,
+                        width: (mq.width * .3) * 0.5,
+                        fit: BoxFit.contain,
+                      ),
+                    ),
+                    SizedBox(height: mq.height * .03),
+                    CustomElevatedButton(
+                      text: 'Buy Gift',
+                      onPressed: () {
+                        controller.isBuyGift.value = true;
+                      },
+                      buttonColor: AppColors.primary,
+                      borderRadius: mq.width * .04,
+                      textColor: AppColors.white,
+                      buttonWidth: mq.width * .8,
+                    )
+                  ],
+                );
         })
       ])
     ];
