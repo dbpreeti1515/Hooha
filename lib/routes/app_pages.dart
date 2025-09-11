@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/auth/view/screen/confirm_email_screen.dart';
@@ -18,6 +20,7 @@ import 'package:hooha/modules/profile/view/screens/update_job_screen.dart';
 import 'package:hooha/modules/profile/view/screens/update_personal_details_screen.dart';
 import 'package:hooha/modules/registrations/view/screen/bio_ed_job_screen.dart';
 import 'package:hooha/modules/registrations/view/screen/hobbies_screen.dart';
+import 'package:hooha/modules/registrations/view/screen/image_enhance_screen.dart';
 import 'package:hooha/modules/registrations/view/screen/profile_details_screen.dart';
 import 'package:hooha/modules/registrations/view/screen/subscription_screen.dart';
 import 'package:hooha/modules/profile/view/screens/update_gender_screen.dart';
@@ -119,6 +122,18 @@ class AppGoRouter {
       GoRoute(
         path: AppRoutes.UPLOAD_PHOTOS_SCREEN,
         builder: (context, state) => UploadPhotosScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.IMAGE_ENHANCE_SCREEN,
+        builder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>;
+          final initialImage = extra['initialImage'] as File;
+          final imageIndex = extra['imageIndex'] as int;
+          return ImageEnhanceScreen(
+            initialImage: initialImage,
+            imageIndex: imageIndex,
+          );
+        },
       ),
       GoRoute(
         path: AppRoutes.HOBBIES_SCREEN,
