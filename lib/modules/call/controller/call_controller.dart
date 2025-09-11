@@ -10,6 +10,8 @@ class CallController extends GetxController {
   final CallRepository callRepository = CallRepository();
   var callLogValue = Rxn<GetCallLogsModel>();
 
+  var callReceiverId = "".obs;
+
   // Variable to store the call ID
   var callLogId = "".obs;
 
@@ -50,6 +52,7 @@ class CallController extends GetxController {
       log(e.toString());
     }
   }
+
 // for getting all call logs
 
   Future<void> getCallLog() async {
