@@ -41,4 +41,20 @@ class RegistrationRepo {
       rethrow;
     }
   }
+
+  // verrif
+ Future<MapSD> createVerrifSession(MapSS body) async {
+    try {
+      return await services.sendHttpRequest(
+        url: AppUrls.createVerrifSession,
+        method: HttpMethod.post,
+        body: body,
+        includeHeaders: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+
 }

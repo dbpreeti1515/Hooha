@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooha/modules/liked_by/model/find_friends_model.dart';
 import 'package:hooha/modules/liked_by/model/liked_by_model.dart';
 import 'package:hooha/modules/liked_by/repository/liked_by_repository.dart';
 import 'package:loader_overlay/loader_overlay.dart';
@@ -17,6 +18,7 @@ class LikedByController extends GetxController {
 
   // Reactive user object
   var likedByUsers = Rxn<LikedByModel>();
+  var friendFinder= Rxn<FindFriendsModel>();
 
   RxBool isLoading = false.obs;
 
@@ -24,6 +26,7 @@ class LikedByController extends GetxController {
   void onInit() {
     super.onInit();
     getLikedByUsers();
+    getFindsFriends();
   }
 
   // Fetching profile who liked current user
@@ -49,54 +52,6 @@ class LikedByController extends GetxController {
     }
   }
 
-  // Future<void> likeUser(BuildContext context, String userId) async {
-  //   try {
-  //     context.loaderOverlay.show();
-
-  //     // 🔹 Remove immediately from local profile list (optimistic update)
-  //     homeController.profileModel.removeWhere((user) => user.id == userId);
-  //     homeController.profileModel.refresh();
-
-  //     final body = {'likedUserId': userId};
-  //     await homeRepo.likeApiCall(body);
-
-  //     // 🔹 Refresh data after API success
-  //     await homeController.fetchMatchedProfiles();
-
-  //     homeController.showHearts();
-
-  //     // 🔹 Navigate back to HomeScreen
-  //     if (context.mounted) context.pop();
-  //   } catch (e) {
-  //     print("Error liking user: $e");
-  //   } finally {
-  //     context.loaderOverlay.hide();
-  //   }
-  // }
-
-  // Future<void> dislikeApi(BuildContext context, String userId) async {
-  //   try {
-  //     context.loaderOverlay.show();
-
-  //     // 🔹 Remove immediately from local profile list (optimistic update)
-  //     homeController.profileModel.removeWhere((user) => user.id == userId);
-  //     homeController.profileModel.refresh();
-
-  //     final body = {'dislikedUserId': userId};
-  //     await homeRepo.dislikeApiCall(body);
-
-  //     // 🔹 Refresh data after API success
-  //     await homeController.fetchMatchedProfiles();
-
-  //     // 🔹 Navigate back to HomeScreen
-  //     if (context.mounted) context.pop();
-  //   } catch (e) {
-  //     print("Error disliking user: $e");
-  //   } finally {
-  //     context.loaderOverlay.hide();
-  //   }
-  // }
-
   Future<void> likeUser(BuildContext context, String userId) async {
     try {
       context.loaderOverlay.show();
@@ -110,6 +65,7 @@ class LikedByController extends GetxController {
 
       // 🔹 Refresh list after API success
       await getLikedByUsers();
+      await getFindsFriends();
       await homeController.fetchMatchedProfiles();
 
       homeController.showHearts();
@@ -135,6 +91,7 @@ class LikedByController extends GetxController {
 
       // 🔹 Refresh list after API success
       await getLikedByUsers();
+      await getFindsFriends();
       await homeController.fetchMatchedProfiles();
 
       if (context.mounted) context.pop();
@@ -142,6 +99,29 @@ class LikedByController extends GetxController {
       print("Error disliking user: $e");
     } finally {
       context.loaderOverlay.hide();
+    }
+  }
+
+  // for finding a frind
+    Future<void> getFindsFriends() async {
+    try {
+      isLoading.value = true;
+      final response = await _repository.getFriendFinder();
+
+      if (response['data'] != null) {
+        friendFinder.value = FindFriendsModel.fromJson(response);
+        // Fluttertoast.showToast(
+        //     msg: response['message'] ?? "Liked Profile Fetched Successfully",
+        //     toastLength: Toast.LENGTH_SHORT,
+        //     backgroundColor: AppColors.chatBackground,
+        //     textColor: AppColors.white);
+      } else {
+        throw Exception('Failed to load user data');
+      }
+    } catch (e) {
+      print('Error fetching user data: $e');
+    } finally {
+      isLoading.value = false;
     }
   }
 }

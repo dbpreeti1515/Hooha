@@ -25,6 +25,7 @@ import 'package:hooha/modules/registrations/view/screen/profile_details_screen.d
 import 'package:hooha/modules/registrations/view/screen/subscription_screen.dart';
 import 'package:hooha/modules/profile/view/screens/update_gender_screen.dart';
 import 'package:hooha/modules/registrations/view/screen/upload_photos_screen.dart';
+import 'package:hooha/modules/registrations/view/screen/verrif_web_view.dart';
 import 'package:hooha/modules/testing_screen.dart';
 import '../modules/auth/view/screen/forget_password_screen.dart';
 import '../modules/chat/models/matched_user_model.dart';
@@ -79,6 +80,15 @@ class AppGoRouter {
           final data = state.extra as Map<String, dynamic>?;
           final email = data?["email"] ?? "";
           return ForgetPasswordScreen(email: email);
+        },
+      ),
+
+       GoRoute(
+        path: AppRoutes.veriffWebViewScreen,
+        builder: (context, state) {
+          final data = state.extra as Map<String, dynamic>?;
+          final sessionUrl = data?["sessionUrl"] ?? "";
+          return VeriffWebViewScreen(sessionUrl: sessionUrl);
         },
       ),
       GoRoute(
