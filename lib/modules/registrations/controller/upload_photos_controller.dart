@@ -67,5 +67,11 @@ class UploadPhotosController extends GetxController {
     }
   }
 
+  void updateImage(int index, File newImage) {
+    if (index >= 0 && index < imageList.length) {
+      imageList[index] = newImage;
+    }
+  }
+
   RxList<File> get selectedImagesList => imageList;
 }
