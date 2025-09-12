@@ -46,7 +46,7 @@ class ZegoService {
             final status =
                 CallStatusMapper.mapZegoToApiStatus("incoming_call_received");
             log("📞 Incoming call received → $status");
-            controller.callEnd(status); // Call API when call is received
+            // controller.callEnd(status); // Call API when call is received
           },
           onIncomingCallAcceptButtonPressed: () {
             final status =
