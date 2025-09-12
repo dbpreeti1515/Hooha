@@ -7,6 +7,9 @@ class AppUrls {
     return Uri.parse("$_baseUrl$uri");
   }
 
+  // -- App Status For deployment --
+  static Uri getAppStatus = setUrls("/api/app-status");
+
   // -- Auth --
   // static Uri auth = setUrls("/api/authenticate");
   static Uri login = setUrls("/api/auth/login");

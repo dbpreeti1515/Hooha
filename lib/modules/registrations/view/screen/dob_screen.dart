@@ -125,9 +125,7 @@ class DateOfBirthScreen extends StatelessWidget {
                           children: [
                             // Month Dropdown
                             SizedBox(
-                              width: (width / 3 -
-                                  width *
-                                      0.06), // Ensure the dropdown has a finite width
+                              width: (width / 3 -  width * 0.06), // Ensure the dropdown has a finite width
                               child: CustomeDropDownWidget(
                                 list: AppList.months
                                     .map((month) =>
