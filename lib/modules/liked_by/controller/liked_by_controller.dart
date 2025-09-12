@@ -12,6 +12,9 @@ class LikedByController extends GetxController {
   final homeRepo = HomeRepo();
   final HomeController homeController = Get.put(HomeController());
 
+  // List of Tab Items
+  List<String> tabs = ['Astrological Matches', 'Friend Finder'];
+
   // Reactive user object
   var likedByUsers = Rxn<LikedByModel>();
 

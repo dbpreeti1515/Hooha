@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/liked_by/controller/liked_by_controller.dart';
 import 'package:hooha/routes/app_pages.dart';
+import 'package:hooha/utils/components/tab_bar/custom_tab_bar.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 import '../../../utils/constants/app_sizer.dart';
 import '../../../utils/customTexts/my_text.dart';
@@ -53,144 +54,153 @@ class LikedByScreen extends StatelessWidget {
               ),
             ),
 
-            // Empty State
-            if (users!.isEmpty)
-              SliverFillRemaining(
-                hasScrollBody: false,
-                child: Center(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      TweenAnimationBuilder<double>(
-                        tween: Tween(begin: 0, end: 1),
-                        duration: const Duration(seconds: 1),
-                        curve: Curves.easeInOut,
-                        builder: (context, value, child) {
-                          return Opacity(
-                            opacity: value,
-                            child: Transform.translate(
-                              offset: Offset(0, -10 * value),
-                              child: Transform.scale(
-                                scale: 1 + 0.1 * value,
-                                child: Text(
-                                  "🕵️‍♂️",
-                                  style: TextStyle(fontSize: width * 0.18),
-                                ),
+            // ✅ FIX: Use SliverToBoxAdapter instead of Expanded
+            SliverToBoxAdapter(
+              child: SizedBox(
+                height: height, // CustomTabBar ko pura height de diya
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: width * .02),
+                  child: CustomTabBar(
+                    isLikedBy: true,
+                    borderRadius: BorderRadius.circular(width * .013),
+                    tabHeight: width * .1,
+                    spacing: 0,
+                    tabs: controller.tabs,
+                    tabViews: [
+                      if (users!.isEmpty)
+                        Center(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              TweenAnimationBuilder<double>(
+                                tween: Tween(begin: 0, end: 1),
+                                duration: const Duration(seconds: 1),
+                                curve: Curves.easeInOut,
+                                builder: (context, value, child) {
+                                  return Opacity(
+                                    opacity: value,
+                                    child: Transform.translate(
+                                      offset: Offset(0, -10 * value),
+                                      child: Transform.scale(
+                                        scale: 1 + 0.1 * value,
+                                        child: Text(
+                                          "🕵️‍♂️",
+                                          style:
+                                              TextStyle(fontSize: width * 0.18),
+                                        ),
+                                      ),
+                                    ),
+                                  );
+                                },
                               ),
+                              SizedBox(height: height * 0.02),
+                              MyHeadingText(
+                                text:
+                                    'No users found!\nCheck back later for new likes.',
+                                color: Colors.white,
+                                fontSize: AppSizer.fontSize18,
+                                textAlign: TextAlign.center,
+                              ),
+                            ],
+                          ),
+                        )
+                      else
+                        // Grid for Users (use GridView instead of SliverGrid)
+                        Obx(() {
+                          var users = controller.likedByUsers.value?.data ?? [];
+                  
+                          if (users.isEmpty) {
+                            return Center(
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Text("🕵️‍♂️",
+                                      style: TextStyle(fontSize: width * 0.18)),
+                                  SizedBox(height: height * 0.02),
+                                  MyHeadingText(
+                                    text:
+                                        'No users found!\nCheck back later for new likes.',
+                                    color: Colors.white,
+                                    fontSize: AppSizer.fontSize18,
+                                    textAlign: TextAlign.center,
+                                  ),
+                                ],
+                              ),
+                            );
+                          }
+                  
+                          return GridView.builder(
+                            padding:
+                                EdgeInsets.symmetric(horizontal: width * 0.025),
+                            gridDelegate:
+                                SliverGridDelegateWithFixedCrossAxisCount(
+                              childAspectRatio: width * 0.0016,
+                              crossAxisSpacing: width * 0.07,
+                              mainAxisSpacing: width * 0.06,
+                              crossAxisCount: 2,
                             ),
+                            itemCount: users.length,
+                            itemBuilder: (context, index) {
+                              if (planName == "Basic" && users.length > 3) {
+                                if (index < 3) {
+                                  var user = users[index];
+                                  return GestureDetector(
+                                    onTap: () {
+                                      context.push(AppRoutes.USER_DETAIL_SCREEN,
+                                          extra: {
+                                            "userId": user.id,
+                                            "origin": "likedBy"
+                                          });
+                                    },
+                                    child: UserCard(
+                                      height: height,
+                                      width: width,
+                                      isLike: true,
+                                      name: user.name,
+                                      age: user.age,
+                                      image: user.profilePicture,
+                                    ),
+                                  );
+                                } else {
+                                  return MysteryCard(
+                                      height: height, width: width);
+                                }
+                              } else {
+                                var user = users[index];
+                                return GestureDetector(
+                                  onTap: () {
+                                    context.push(AppRoutes.USER_DETAIL_SCREEN,
+                                        extra: {
+                                          "userId": user.id,
+                                          "origin": "likedBy"
+                                        });
+                                  },
+                                  child: UserCard(
+                                    height: height,
+                                    width: width,
+                                    isLike: true,
+                                    name: user.name,
+                                    age: user.age,
+                                    image: user.profilePicture,
+                                  ),
+                                );
+                              }
+                            },
                           );
-                        },
-                      ),
-                      SizedBox(height: height * 0.02),
-                      MyHeadingText(
-                        text:
-                            'No users found!\nCheck back later for new likes.',
-                        color: Colors.white,
-                        fontSize: AppSizer.fontSize18,
-                        textAlign: TextAlign.center,
+                        }),
+                  
+                      // Second index of List
+                      const Center(
+                        child: Text(
+                          "Second Index",
+                          style: TextStyle(color: Colors.white, fontSize: 20),
+                        ),
                       ),
                     ],
                   ),
                 ),
-              )
-            else
-              // Grid
-              Obx(() {
-                var users = controller.likedByUsers.value?.data ?? [];
-
-                if (users.isEmpty) {
-                  return SliverFillRemaining(
-                    hasScrollBody: false,
-                    child: Center(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text("🕵️‍♂️",
-                              style: TextStyle(fontSize: width * 0.18)),
-                          SizedBox(height: height * 0.02),
-                          MyHeadingText(
-                            text:
-                                'No users found!\nCheck back later for new likes.',
-                            color: Colors.white,
-                            fontSize: AppSizer.fontSize18,
-                            textAlign: TextAlign.center,
-                          ),
-                        ],
-                      ),
-                    ),
-                  );
-                }
-
-                return SliverPadding(
-                  padding: EdgeInsets.symmetric(horizontal: width * 0.05),
-                  sliver: SliverGrid(
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      childAspectRatio: width * 0.0018,
-                      crossAxisSpacing: width * 0.07,
-                      mainAxisSpacing: width * 0.06,
-                      crossAxisCount: 2,
-                    ),
-                    delegate: SliverChildBuilderDelegate(
-                      (context, index) {
-                        if (planName == "Basic" && users.length > 3) {
-                          if (index < 3) {
-                            var user = users[index];
-                            return GestureDetector(
-                              onTap: () {
-                                context.push(AppRoutes.USER_DETAIL_SCREEN,
-                                    extra: {
-                                      "userId": user.id,
-                                      "origin": "likedBy"
-                                    });
-                              },
-                              child: UserCard(
-                                height: height,
-                                width: width,
-                                isLike: true,
-                                name: user.name,
-                                age: user.age,
-                                image: user.profilePicture,
-                              ),
-                            );
-                          } else {
-                            return MysteryCard(height: height, width: width);
-                          }
-                        } else {
-                          var user = users[index];
-                          return GestureDetector(
-                            onTap: () {
-                              context.push(AppRoutes.USER_DETAIL_SCREEN,
-                                  extra: {
-                                    "userId": user.id,
-                                    "origin": "likedBy"
-                                  });
-                            },
-                            child: UserCard(
-                              height: height,
-                              width: width,
-                              isLike: true,
-                              name: user.name,
-                              age: user.age,
-                              image: user.profilePicture,
-                            ),
-                          );
-                        }
-                      },
-                      childCount: () {
-                        if (planName == "Basic") {
-                          if (users.length <= 3) {
-                            return users.length;
-                          } else {
-                            return 4; // 3 + 1 mystery
-                          }
-                        } else {
-                          return users.length;
-                        }
-                      }(),
-                    ),
-                  ),
-                );
-              })
+              ),
+            ),
           ],
         ),
       ),

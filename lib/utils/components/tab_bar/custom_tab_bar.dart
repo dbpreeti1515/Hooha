@@ -6,11 +6,18 @@ import 'package:hooha/utils/customTexts/my_sf_text.dart';
 class CustomTabBar extends StatelessWidget {
   final List<String> tabs;
   final List<Widget> tabViews;
-
+  final double? spacing;
+  final double? tabHeight;
+  final BorderRadiusGeometry? borderRadius;
+  final bool isLikedBy;
   CustomTabBar({
     super.key,
     required this.tabs,
     required this.tabViews,
+    this.spacing,
+    this.tabHeight,
+    this.borderRadius,
+    this.isLikedBy = false,
   });
 
   final TabBarController controller = Get.put(TabBarController());
@@ -23,15 +30,17 @@ class CustomTabBar extends StatelessWidget {
       () => Column(
         children: [
           Container(
-            height: mq.width * .09,
+            height: tabHeight ?? mq.width * .09,
+            width: mq.width * .9,
+            decoration: BoxDecoration(
+            color: isLikedBy ?  AppColors.chatBlueGrey : Colors.transparent,
+            borderRadius: BorderRadius.circular(mq.width * .013)
+            ),
             margin: EdgeInsets.symmetric(
               horizontal: mq.width * 0.005,
             ),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(mq.width * .013),
-            ),
             child: Row(
-              spacing: mq.width * .05,
+              spacing: spacing ?? mq.width * .05,
               children: List.generate(tabs.length, (index) {
                 final isSelected = controller.selectedIndex.value == index;
                 return Expanded(
@@ -40,13 +49,21 @@ class CustomTabBar extends StatelessWidget {
                     child: Container(
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
-                        color: AppColors.chatBlueGrey,
-                        borderRadius: BorderRadius.circular(mq.width * .013),
+                        color: isLikedBy
+                            ? isSelected
+                                ? AppColors.white
+                                : AppColors.chatBlueGrey
+                            : AppColors.chatBlueGrey,
+                        borderRadius: borderRadius ??
+                            BorderRadius.circular(mq.width * .013),
                       ),
                       child: MySFText(
                         text: tabs[index],
-                        color:
-                            isSelected ? AppColors.white : AppColors.lightgrey,
+                        color: isLikedBy && isSelected
+                            ? AppColors.black
+                            : isSelected
+                                ? AppColors.white
+                                : AppColors.lightgrey,
                         fontSize: mq.width * .037,
                         fontWeight: FontWeight.w600,
                       ),
