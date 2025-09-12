@@ -31,6 +31,11 @@ class CustomTabBar extends StatelessWidget {
         children: [
           Container(
             height: tabHeight ?? mq.width * .09,
+            width: mq.width * .9,
+            decoration: BoxDecoration(
+            color: isLikedBy ?  AppColors.chatBlueGrey : Colors.transparent,
+            borderRadius: BorderRadius.circular(mq.width * .013)
+            ),
             margin: EdgeInsets.symmetric(
               horizontal: mq.width * 0.005,
             ),

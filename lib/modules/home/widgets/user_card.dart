@@ -43,7 +43,7 @@ class UserCard extends StatelessWidget {
       ],
     );
 
-    final imageHeight = isLike == true ? height * 0.235 : height * 0.62;
+    final imageHeight = isLike == true ? height * 0.25 : height * 0.62;
     final cardWidth = isLike == true ? width * 0.6 : width * 0.82;
 
     return Column(

@@ -62,7 +62,7 @@ class LikedByScreen extends StatelessWidget {
                   padding: EdgeInsets.symmetric(horizontal: width * .02),
                   child: CustomTabBar(
                     isLikedBy: true,
-                    borderRadius: BorderRadius.circular(0),
+                    borderRadius: BorderRadius.circular(width * .013),
                     tabHeight: width * .1,
                     spacing: 0,
                     tabs: controller.tabs,
@@ -108,7 +108,7 @@ class LikedByScreen extends StatelessWidget {
                         // Grid for Users (use GridView instead of SliverGrid)
                         Obx(() {
                           var users = controller.likedByUsers.value?.data ?? [];
-
+                  
                           if (users.isEmpty) {
                             return Center(
                               child: Column(
@@ -128,13 +128,13 @@ class LikedByScreen extends StatelessWidget {
                               ),
                             );
                           }
-
+                  
                           return GridView.builder(
                             padding:
-                                EdgeInsets.symmetric(horizontal: width * 0.05),
+                                EdgeInsets.symmetric(horizontal: width * 0.025),
                             gridDelegate:
                                 SliverGridDelegateWithFixedCrossAxisCount(
-                              childAspectRatio: width * 0.0018,
+                              childAspectRatio: width * 0.0016,
                               crossAxisSpacing: width * 0.07,
                               mainAxisSpacing: width * 0.06,
                               crossAxisCount: 2,
@@ -188,7 +188,7 @@ class LikedByScreen extends StatelessWidget {
                             },
                           );
                         }),
-
+                  
                       // Second index of List
                       const Center(
                         child: Text(
