@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:hooha/utils/common/custom_dropdown.dart';
 import 'package:hooha/utils/components/AppBar/common_app_bar.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
+import 'package:hooha/utils/constants/app_list.dart';
 import 'package:hooha/utils/constants/app_svg.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
@@ -146,8 +147,8 @@ class PersonalDetailsScreen extends StatelessWidget {
               Obx(() {
                 regController.selectedNationality.value;
                 return CustomeDropDownWidget(
-                  list: regController.nationality
-                      .map((month) => CustomDropdownModel(text: month))
+                  list: AppList.nationality
+                      .map((nationality) => CustomDropdownModel(text: nationality))
                       .toList(),
                   hint: "Select Nationality",
                   onSelected: (value, icon) {

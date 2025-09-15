@@ -183,7 +183,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: CustomAppBar(title: '', context: context, isBackIcon: false),
+      appBar: CustomAppBar(title: '', context: context, isBackIcon: true),
       body: Stack(
         children: [
           // Main content

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:hooha/forDeployment/app_controller/app_status_controller.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_images.dart';
 import 'package:hooha/utils/constants/app_list.dart';
@@ -15,11 +16,14 @@ import '../widget/custom_wrap_clips.dart'; // Assuming AppSizer is defined
 
 class HobbiesScreen extends StatelessWidget {
   final RegController controller = Get.find();
+  final AppStatusController appStatusController = Get.find();
 
   @override
   Widget build(BuildContext context) {
     // var height = MediaQuery.of(context).size.height;
     var width = MediaQuery.of(context).size.width;
+
+    var appStatus = appStatusController.appStatus.value?.data?.appStatus;
     return Scaffold(
         backgroundColor: AppColors.background,
         appBar: CommonAppBar(title: " ", showBack: true),

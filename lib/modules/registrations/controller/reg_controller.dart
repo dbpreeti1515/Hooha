@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 import 'package:flutter/material.dart';
@@ -22,6 +23,7 @@ class RegController extends GetxController {
 
   TextEditingController lastNameController = TextEditingController();
   var selectedNationality = "Select".obs;
+  var selectedPartnerNationality = <String>[].obs;
   var isMale = false.obs;
   var isFemale = false.obs;
   var isOthers = false.obs;
@@ -29,19 +31,6 @@ class RegController extends GetxController {
   var selectedDate = "01".obs;
   var selectedYear = "1990".obs;
   final isLoading = false.obs;
-
-  List<String> nationality = [
-    "Singapore",
-    "Malaysia",
-    "Thailand",
-    "Indonesia",
-    "China",
-    "India",
-    "Japan",
-    "South Korea",
-    "United States",
-    "United Kingdom"
-  ];
 
   /// bio_education_job_screen variables
   var selectedEducationLevel = ''.obs;
@@ -161,11 +150,16 @@ class RegController extends GetxController {
     log("************************** male ${(maleSelected.value)}");
     log("************************** female ${(femaleSelected.value || othersSelected.value)}");
     log("************************** other ${(othersSelected.value)}");
-    if ((maleSelected.value || femaleSelected.value || othersSelected.value)) {
+    log("************************** partner nationality ${(selectedPartnerNationality.value)}");
+    if ((maleSelected.value ||
+        femaleSelected.value ||
+        othersSelected.value ||
+        selectedPartnerNationality.isNotEmpty)) {
       context.push(AppRoutes
           .UPLOAD_PHOTOS_SCREEN); // Replace '/nextScreen' with your desired route
     } else {
-      Fluttertoast.showToast(msg: "Please select at least one gender");
+      Fluttertoast.showToast(
+          msg: "Please select at least one gender or nationality");
     }
   }
 
@@ -210,7 +204,6 @@ class RegController extends GetxController {
         'bio': bioController.text,
         'educationLevel': selectedEducationLevel.value,
         'job': jobController.text,
-        // 'partnerGender': partnerLookingFor.join(","),
         'partnerAgeRange[min]': rangeValues.value.start.toInt().toString(),
         'partnerAgeRange[max]': rangeValues.value.end.toInt().toString(),
       };
@@ -231,6 +224,15 @@ class RegController extends GetxController {
       for (int i = 0; i < partnerLookingFor.length; i++) {
         body['partnerGender[$i]'] = partnerLookingFor[i];
       }
+
+      // for (int i = 0; i < selectedPartnerNationality.length; i++) {
+      //   body['partnerCountries[$i]'] = selectedPartnerNationality[i];
+      // }
+
+      body['partnerCountries'] = jsonEncode(selectedPartnerNationality);
+
+      print(
+          "************************** partner nationality ${body['partnerCountries']}");
 
       for (int i = 0; i < selectedHobbies.length; i++) {
         body['hobbies[$i]'] = selectedHobbies[i];
@@ -261,6 +263,7 @@ class RegController extends GetxController {
           " \n partnerGender : ${partnerLookingFor.join(", ")}"
           " \n partnerAgeRangeMIN : ${rangeValues.value.start.toInt().toString()}"
           " \n partnerAgeRangeMAX : ${rangeValues.value.end.toInt().toString()}"
+          " \n partnerCountries : ${selectedPartnerNationality.join(", ")}"
           " \n hobbies : ${selectedHobbies.join(", ")}"
           " \n images count : ${imageList.map((file) => {
                 file.path
@@ -317,7 +320,7 @@ class RegController extends GetxController {
               ? "Female"
               : "Others";
       final prompt = "Generate a bio based on my details, "
-          "name: ${"${firstNameController.text} ${lastNameController.text}"}, zodiac: ${dobController.zodiacSign},$gender in 250 characters max.";
+          "name: ${"${firstNameController.text} ${lastNameController.text}"}, zodiac: ${dobController.zodiacSign},$gender in 250 characters max. Note : Do not write He, His, write like writting forself";
 
       // Ask Gemini (only send user prompt, not chat history)
       final result = await _geminiService.askGemini(prompt);

@@ -14,6 +14,7 @@ import 'package:hooha/modules/dashboard/views/dashboard_view.dart';
 import 'package:hooha/modules/home/view/user_detail_screen.dart';
 import 'package:hooha/modules/horoscope/view/chat_bot_screen.dart';
 import 'package:hooha/modules/profile/view/screens/privacy_policy_screen.dart';
+import 'package:hooha/modules/profile/view/screens/profile_screen.dart';
 import 'package:hooha/modules/profile/view/screens/setting_screen.dart';
 import 'package:hooha/modules/profile/view/screens/update_images_screen.dart';
 import 'package:hooha/modules/profile/view/screens/update_job_screen.dart';
@@ -24,8 +25,9 @@ import 'package:hooha/modules/registrations/view/screen/image_enhance_screen.dar
 import 'package:hooha/modules/registrations/view/screen/profile_details_screen.dart';
 import 'package:hooha/modules/registrations/view/screen/subscription_screen.dart';
 import 'package:hooha/modules/profile/view/screens/update_gender_screen.dart';
-import 'package:hooha/modules/registrations/view/screen/upload_photos_screen.dart';
-import 'package:hooha/modules/registrations/view/screen/verrif_web_view.dart';
+import 'package:hooha/modules/registrations/view/screen/upload_photos_screen.dart'; 
+import 'package:hooha/modules/static/splash/view/screen/splash_screen.dart'; 
+import 'package:hooha/modules/registrations/view/screen/verrif_web_view.dart'; 
 import 'package:hooha/modules/testing_screen.dart';
 import '../modules/auth/view/screen/forget_password_screen.dart';
 import '../modules/chat/models/matched_user_model.dart';
@@ -38,7 +40,6 @@ import '../modules/profile/view/screens/update_hobbies_screen.dart';
 import '../modules/registrations/view/screen/dob_screen.dart';
 import '../modules/registrations/view/screen/looking_for_partner.dart';
 import '../modules/static/onboarding/view/screen/onboarding.dart';
-import '../modules/static/splash/view/screen/splash_screen.dart';
 part 'app_routes.dart';
 
 final GlobalKey<NavigatorState> goRouterNavigatorKey =

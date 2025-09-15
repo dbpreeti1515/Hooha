@@ -71,7 +71,7 @@ class BioEdJobScreen extends StatelessWidget {
                     color: AppColors.pink,
                     fontWeight: FontWeight.w600,
                   ),
-                  SizedBox(height: AppSizer.vertical2),
+                  // SizedBox(height: AppSizer.vertical2),
                   customUnboundedTextField(
                     controller: controller.bioController,
                     hintText: "Write a few sentences about you ...",
