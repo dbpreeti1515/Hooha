@@ -63,9 +63,9 @@ class CustomTabBar extends StatelessWidget {
                             ? AppColors.black
                             : isSelected
                                 ? AppColors.white
-                                : AppColors.lightgrey,
+                                : isLikedBy ? AppColors.white : AppColors.lightgrey,
                         fontSize: mq.width * .037,
-                        fontWeight: FontWeight.w600,
+                        fontWeight: isLikedBy ? FontWeight.w500 : FontWeight.w600,
                       ),
                     ),
                   ),

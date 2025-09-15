@@ -50,6 +50,8 @@ abstract class AppRoutes {
   static const updateImagesScreen = '/update_images_screen';
   static const emailVerificationScreen = '/email_verification_screen';
   static const chatBotScreen = '/chat_bot_screen';
+  static const veriffWebViewScreen = '/veriff_web_view_screen';
+
 
   // static Widget getScreenByRoute(String route) {
   //   switch (route) {

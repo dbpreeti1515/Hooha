@@ -17,4 +17,18 @@ class LikedByRepository {
       rethrow;
     }
   }
+  
+
+    Future<MapSD> getFriendFinder() async {
+    try {
+      return await services.sendHttpRequest(
+        url: AppUrls.getFriend,
+        method: HttpMethod.get,
+        includeHeaders: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
+
 }
