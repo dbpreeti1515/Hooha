@@ -11,6 +11,7 @@ class CustomElevatedButton extends StatelessWidget {
   final bool? isLoading;
   final double? borderRadius;
   final double? buttonWidth;
+  final double? buttonHeight;
   final Color? buttonColor;
   final Color? borderColor;
   final Color? textColor;
@@ -23,6 +24,7 @@ class CustomElevatedButton extends StatelessWidget {
     this.isLoading = false,
     this.borderRadius,
     this.buttonWidth,
+    this.buttonHeight,
     this.buttonColor,
     this.borderColor,
     this.textColor,
@@ -39,7 +41,7 @@ class CustomElevatedButton extends StatelessWidget {
             ? Colors.transparent
             : buttonColor ?? AppColors.primary,
         elevation: 0,
-        fixedSize: Size(buttonWidth ?? width, height * 0.06),
+        fixedSize: Size(buttonWidth ?? width, buttonHeight ?? height * 0.06),
         shadowColor: Colors.transparent,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(borderRadius ?? width * 0.03),

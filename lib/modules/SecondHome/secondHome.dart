@@ -29,7 +29,7 @@ class SecondHome extends StatelessWidget {
   SliverGridDelegate gridDelegate =
       const SliverGridDelegateWithFixedCrossAxisCount(
     crossAxisCount: 2,
-    childAspectRatio: 0.8,
+    childAspectRatio: 0.78,
     mainAxisSpacing: 10,
     crossAxisSpacing: 10,
   );
@@ -67,7 +67,6 @@ class SecondHome extends StatelessWidget {
               ),
             ),
             Column(
-              spacing: 2,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 MySFText(
@@ -79,7 +78,12 @@ class SecondHome extends StatelessWidget {
                     color: Colors.white),
                 CustomElevatedButton(
                     text: "Send Requrest",
-                    buttonWidth: width,
+                    buttonHeight: width * 0.008,
+                    buttonWidth: width / 2 - 30,
+                    buttonColor: AppColors.primary,
+                    textColor: AppColors.white,
+                    borderRadius: width / 2,
+                    borderColor: AppColors.primary,
                     onPressed: () {
                       homeController.matchEngine.currentItem?.like();
                       homeController.showHearts();
