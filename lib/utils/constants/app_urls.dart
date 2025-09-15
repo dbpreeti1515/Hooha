@@ -22,6 +22,10 @@ class AppUrls {
   static Uri dobApi = setUrls("/api/profile/add-dob");
   static Uri createProfile = setUrls("/api/profile/create-profile");
 
+  // for verrif
+  static Uri createVerrifSession = setUrls("/api/auth/veriff/create-session");
+
+
   // ---
   static Uri getUser = setUrls("/api/profile/get-profile");
   static Uri getUserById = setUrls("/api/match/profile-details");
@@ -38,6 +42,7 @@ class AppUrls {
 
   // Like flow
   static Uri getLikedByProfiles = setUrls("/api/likes/user-likes");
+  static Uri getFriend = setUrls("/api/likes/friends-finder");
 
   // -- Chat --
   static Uri getAllMessages = setUrls("/api/chat/all-messages/");

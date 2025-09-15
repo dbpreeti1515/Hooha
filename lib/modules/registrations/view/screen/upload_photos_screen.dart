@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooha/modules/registrations/view/widget/verrif_dialog.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 
 import '../../../../routes/app_pages.dart';
@@ -17,11 +18,30 @@ import '../../controller/reg_controller.dart';
 import '../../controller/upload_photos_controller.dart';
 import '../widget/max_photo_bottom_sheet.dart';
 
-class UploadPhotosScreen extends StatelessWidget {
-  UploadPhotosScreen({super.key});
+class UploadPhotosScreen extends StatefulWidget {
+  const UploadPhotosScreen({super.key});
 
+  @override
+  State<UploadPhotosScreen> createState() => _UploadPhotosScreenState();
+}
+
+class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
   final UploadPhotosController controller = Get.put(UploadPhotosController());
+
   final RegController regController = Get.find();
+  @override
+void initState() {
+  super.initState();
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    showVerrifDialogue(
+      context,
+      confirmTap: () {
+        controller.startVerificationFlow(context);
+        print("Verification done");
+      },
+    );
+  });
+}
 
   @override
   Widget build(BuildContext context) {
