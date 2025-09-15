@@ -24,6 +24,7 @@ class ChatBotScreen extends StatelessWidget {
       appBar: SimpleAppbar(
         title: "Hooha Bot",
         profileIcon: SvgPicture.asset(AppSvg.aiBot),
+        leadingIcon: Icon(Icons.arrow_back_ios_new, color: AppColors.white,), 
       ),
       backgroundColor: AppColors.background,
       body: Column(

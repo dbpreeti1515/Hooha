@@ -56,5 +56,16 @@ class RegistrationRepo {
     }
   }
 
-
+// verify by verrif
+Future<MapSD> getVerifyStatus({required String id}) async {
+     try {
+      return await services.sendHttpRequest(
+        url: Uri.parse("https://api.hooha-social.com/api/auth/verification-status/$id"),
+        method: HttpMethod.get,
+       includeHeaders: true 
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
 }

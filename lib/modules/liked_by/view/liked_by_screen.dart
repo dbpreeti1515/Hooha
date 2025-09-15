@@ -34,151 +34,118 @@ class LikedByScreen extends StatelessWidget {
             currentUserController.getCurrentUser(),
           ]);
         },
-        child: CustomScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          slivers: [
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
             // Header
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: width * 0.05),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    MySFText(
-                      text: 'Likes',
-                      fontWeight: FontWeight.bold,
-                      fontSize: height * 0.04,
-                      color: AppColors.white,
-                    ),
-                    SizedBox(height: height * 0.01),
-                  ],
-                ),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  MySFText(
+                    text: 'Likes',
+                    fontWeight: FontWeight.bold,
+                    fontSize: height * 0.04,
+                    color: AppColors.white,
+                  ),
+                  SizedBox(height: height * 0.01),
+                ],
               ),
             ),
 
-            SliverToBoxAdapter(
-              child: SizedBox(
-                height: height,
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: width * .02),
-                  child: CustomTabBar(
-                    isLikedBy: true,
-                    borderRadius: BorderRadius.circular(width * .013),
-                    tabHeight: width * .1,
-                    spacing: 0,
-                    tabs: controller.tabs,
-                    tabViews: [
-                      if (users!.isEmpty)
-                        Center(
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              TweenAnimationBuilder<double>(
-                                tween: Tween(begin: 0, end: 1),
-                                duration: const Duration(seconds: 1),
-                                curve: Curves.easeInOut,
-                                builder: (context, value, child) {
-                                  return Opacity(
-                                    opacity: value,
-                                    child: Transform.translate(
-                                      offset: Offset(0, -10 * value),
-                                      child: Transform.scale(
-                                        scale: 1 + 0.1 * value,
-                                        child: Text(
-                                          "🕵️‍♂️",
-                                          style:
-                                              TextStyle(fontSize: width * 0.18),
-                                        ),
+            Expanded(
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: width * .02),
+                child: CustomTabBar(
+                  isLikedBy: true,
+                  borderRadius: BorderRadius.circular(width * .013),
+                  tabHeight: width * .1,
+                  spacing: 0,
+                  tabs: controller.tabs,
+                  tabViews: [
+                    if (users!.isEmpty)
+                      Center(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            TweenAnimationBuilder<double>(
+                              tween: Tween(begin: 0, end: 1),
+                              duration: const Duration(seconds: 1),
+                              curve: Curves.easeInOut,
+                              builder: (context, value, child) {
+                                return Opacity(
+                                  opacity: value,
+                                  child: Transform.translate(
+                                    offset: Offset(0, -10 * value),
+                                    child: Transform.scale(
+                                      scale: 1 + 0.1 * value,
+                                      child: Text(
+                                        "🕵️‍♂️",
+                                        style:
+                                            TextStyle(fontSize: width * 0.18),
                                       ),
                                     ),
-                                  );
-                                },
-                              ),
-                              SizedBox(height: height * 0.02),
-                              MyHeadingText(
-                                text:
-                                    'No users found!\nCheck back later for new likes.',
-                                color: Colors.white,
-                                fontSize: AppSizer.fontSize18,
-                                textAlign: TextAlign.center,
-                              ),
-                            ],
-                          ),
-                        )
-                      else
-                        // Grid for Users (use GridView instead of SliverGrid)
-                        Obx(() {
-                          var users = controller.likedByUsers.value?.data ?? [];
-
-                          if (users.isEmpty) {
-                            return Center(
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Text("🕵️‍♂️",
-                                      style: TextStyle(fontSize: width * 0.18)),
-                                  SizedBox(height: height * 0.02),
-                                  MyHeadingText(
-                                    text:
-                                        'No users found!\nCheck back later for new likes.',
-                                    color: Colors.white,
-                                    fontSize: AppSizer.fontSize18,
-                                    textAlign: TextAlign.center,
                                   ),
-                                ],
-                              ),
-                            );
-                          }
-
-                          return GridView.builder(
-                            padding:
-                                EdgeInsets.symmetric(horizontal: width * 0.025),
-                            gridDelegate:
-                                SliverGridDelegateWithFixedCrossAxisCount(
-                              childAspectRatio: width * 0.001623,
-                              crossAxisSpacing: width * 0.07,
-                              mainAxisSpacing: width * 0.06,
-                              crossAxisCount: 2,
+                                );
+                              },
                             ),
-                            itemCount: () {
-                              if (planName == "Basic" && users.length > 3) {
-                                return 4;
-                              } else {
-                                return users.length;
-                              }
-                            }(),
-                            itemBuilder: (context, index) {
-                              if (planName == "Basic" && users.length > 3) {
-                                if (index < 3) {
-                                  var user = users[index];
-                                  return GestureDetector(
-                                    onTap: () {
-                                      context.push(AppRoutes.USER_DETAIL_SCREEN,
-                                          extra: {
-                                            "userId": user.id,
-                                            "origin": "likedBy"
-                                          });
-                                    },
-                                    child: UserCard(
-                                      height: height,
-                                      width: width,
-                                      isLike: true,
-                                      name: user.name,
-                                      age: user.age,
-                                      image: user.profilePicture,
-                                    ),
-                                  );
-                                } else {
-                                  return  Align(
-                                    alignment: Alignment.topRight,
-                                    child: SizedBox(
-                                      height: height * .275,
-                                      child: MysteryCard(
-                                          height: height, width: width),
-                                    ),
-                                  );
-                                }
-                              } else {
+                            SizedBox(height: height * 0.02),
+                            MyHeadingText(
+                              text:
+                                  'No users found!\nCheck back later for new likes.',
+                              color: Colors.white,
+                              fontSize: AppSizer.fontSize18,
+                              textAlign: TextAlign.center,
+                            ),
+                          ],
+                        ),
+                      )
+                    else
+                      // Grid for Users (use GridView instead of SliverGrid)
+                      Obx(() {
+                        var users = controller.likedByUsers.value?.data ?? [];
+            
+                        if (users.isEmpty) {
+                          return Center(
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text("🕵️‍♂️",
+                                    style: TextStyle(fontSize: width * 0.18)),
+                                SizedBox(height: height * 0.02),
+                                MyHeadingText(
+                                  text:
+                                      'No users found!\nCheck back later for new likes.',
+                                  color: Colors.white,
+                                  fontSize: AppSizer.fontSize18,
+                                  textAlign: TextAlign.center,
+                                ),
+                              ],
+                            ),
+                          );
+                        }
+            
+                        return GridView.builder(
+                          padding:
+                              EdgeInsets.symmetric(horizontal: width * 0.025),
+                          gridDelegate:
+                              SliverGridDelegateWithFixedCrossAxisCount(
+                            childAspectRatio: width * 0.001623,
+                            crossAxisSpacing: width * 0.07,
+                            mainAxisSpacing: width * 0.06,
+                            crossAxisCount: 2,
+                          ),
+                          itemCount: () {
+                            if (planName == "Basic" && users.length > 3) {
+                              return 4;
+                            } else {
+                              return users.length;
+                            }
+                          }(),
+                          itemBuilder: (context, index) {
+                            if (planName == "Basic" && users.length > 3) {
+                              if (index < 3) {
                                 var user = users[index];
                                 return GestureDetector(
                                   onTap: () {
@@ -197,122 +164,122 @@ class LikedByScreen extends StatelessWidget {
                                     image: user.profilePicture,
                                   ),
                                 );
+                              } else {
+                                return  Align(
+                                  alignment: Alignment.topRight,
+                                  child: SizedBox(
+                                    height: height * .275,
+                                    child: MysteryCard(
+                                        height: height, width: width),
+                                  ),
+                                );
                               }
-                            },
-                          );
-                        }),
-
-                      // Second index of Tab Index
-                      if (friends!.isEmpty)
-                        Center(
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              TweenAnimationBuilder<double>(
-                                tween: Tween(begin: 0, end: 1),
-                                duration: const Duration(seconds: 1),
-                                curve: Curves.easeInOut,
-                                builder: (context, value, child) {
-                                  return Opacity(
-                                    opacity: value,
-                                    child: Transform.translate(
-                                      offset: Offset(0, -10 * value),
-                                      child: Transform.scale(
-                                        scale: 1 + 0.1 * value,
-                                        child: Text(
-                                          "🕵️‍♂️",
-                                          style:
-                                              TextStyle(fontSize: width * 0.18),
-                                        ),
+                            } else {
+                              var user = users[index];
+                              return GestureDetector(
+                                onTap: () {
+                                  context.push(AppRoutes.USER_DETAIL_SCREEN,
+                                      extra: {
+                                        "userId": user.id,
+                                        "origin": "likedBy"
+                                      });
+                                },
+                                child: UserCard(
+                                  height: height,
+                                  width: width,
+                                  isLike: true,
+                                  name: user.name,
+                                  age: user.age,
+                                  image: user.profilePicture,
+                                ),
+                              );
+                            }
+                          },
+                        );
+                      }),
+            
+                    // Second index of Tab Index
+                    if (friends!.isEmpty)
+                      Center(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            TweenAnimationBuilder<double>(
+                              tween: Tween(begin: 0, end: 1),
+                              duration: const Duration(seconds: 1),
+                              curve: Curves.easeInOut,
+                              builder: (context, value, child) {
+                                return Opacity(
+                                  opacity: value,
+                                  child: Transform.translate(
+                                    offset: Offset(0, -10 * value),
+                                    child: Transform.scale(
+                                      scale: 1 + 0.1 * value,
+                                      child: Text(
+                                        "🕵️‍♂️",
+                                        style:
+                                            TextStyle(fontSize: width * 0.18),
                                       ),
                                     ),
-                                  );
-                                },
-                              ),
-                              SizedBox(height: height * 0.02),
-                              MyHeadingText(
-                                text: 'No friends found!.',
-                                color: Colors.white,
-                                fontSize: AppSizer.fontSize18,
-                                textAlign: TextAlign.center,
-                              ),
-                            ],
-                          ),
-                        )
-                      else
-                        Obx(() {
-                          var friends =
-                              controller.friendFinder.value?.data ?? [];
-
-                          if (friends.isEmpty) {
-                            return Center(
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Text("🕵️‍♂️",
-                                      style: TextStyle(fontSize: width * 0.18)),
-                                  SizedBox(height: height * 0.02),
-                                  MyHeadingText(
-                                    text:
-                                        'No users found!\nCheck back later for new likes.',
-                                    color: Colors.white,
-                                    fontSize: AppSizer.fontSize18,
-                                    textAlign: TextAlign.center,
                                   ),
-                                ],
-                              ),
-                            );
-                          }
-
-                          return GridView.builder(
-                            padding:
-                                EdgeInsets.symmetric(horizontal: width * 0.025),
-                            gridDelegate:
-                                SliverGridDelegateWithFixedCrossAxisCount(
-                              childAspectRatio: width * 0.001623,
-                              crossAxisSpacing: width * 0.06,
-                              mainAxisSpacing: width * 0.02,
-                              crossAxisCount: 2,
+                                );
+                              },
                             ),
-                            itemCount: () {
-                              if (planName == "Basic" && friends.length > 3) {
-                                return 4;
-                              } else {
-                                return friends.length;
-                              }
-                            }(),
-                            itemBuilder: (context, index) {
-                              if (planName == "Basic" && friends.length > 3) {
-                                if (index < 3) {
-                                  var friend = friends[index];
-                                  return GestureDetector(
-                                    onTap: () {
-                                      context.push(AppRoutes.USER_DETAIL_SCREEN,
-                                          extra: {
-                                            "userId": friend.id,
-                                            "origin": "likedBy"
-                                          });
-                                    },
-                                    child: UserCard(
-                                      height: height,
-                                      width: width,
-                                      isLike: true,
-                                      name: friend.name,
-                                      age: friend.age,
-                                      image: friend.profilePicture,
-                                    ),
-                                  );
-                                } else {
-                                  return Align(
-                                    alignment: Alignment.topRight,
-                                    child: SizedBox(
-                                      height: height * .275,
-                                      child: MysteryCard(
-                                          height: height, width: width),
-                                    ),
-                                  );
-                                }
-                              } else {
+                            SizedBox(height: height * 0.02),
+                            MyHeadingText(
+                              text: 'No friends found!.',
+                              color: Colors.white,
+                              fontSize: AppSizer.fontSize18,
+                              textAlign: TextAlign.center,
+                            ),
+                          ],
+                        ),
+                      )
+                    else
+                      Obx(() {
+                        var friends =
+                            controller.friendFinder.value?.data ?? [];
+            
+                        if (friends.isEmpty) {
+                          return Center(
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text("🕵️‍♂️",
+                                    style: TextStyle(fontSize: width * 0.18)),
+                                SizedBox(height: height * 0.02),
+                                MyHeadingText(
+                                  text:
+                                      'No users found!\nCheck back later for new likes.',
+                                  color: Colors.white,
+                                  fontSize: AppSizer.fontSize18,
+                                  textAlign: TextAlign.center,
+                                ),
+                              ],
+                            ),
+                          );
+                        }
+            
+                        return GridView.builder(
+                          padding:
+                              EdgeInsets.symmetric(horizontal: width * 0.025),
+                          gridDelegate:
+                              SliverGridDelegateWithFixedCrossAxisCount(
+                            childAspectRatio: width * 0.001623,
+                            crossAxisSpacing: width * 0.06,
+                            mainAxisSpacing: width * 0.02,
+                            crossAxisCount: 2,
+                          ),
+                          itemCount: () {
+                            if (planName == "Basic" && friends.length > 3) {
+                              return 4;
+                            } else {
+                              return friends.length;
+                            }
+                          }(),
+                          itemBuilder: (context, index) {
+                            if (planName == "Basic" && friends.length > 3) {
+                              if (index < 3) {
                                 var friend = friends[index];
                                 return GestureDetector(
                                   onTap: () {
@@ -331,12 +298,40 @@ class LikedByScreen extends StatelessWidget {
                                     image: friend.profilePicture,
                                   ),
                                 );
+                              } else {
+                                return Align(
+                                  alignment: Alignment.topRight,
+                                  child: SizedBox(
+                                    height: height * .275,
+                                    child: MysteryCard(
+                                        height: height, width: width),
+                                  ),
+                                );
                               }
-                            },
-                          );
-                        }),
-                    ],
-                  ),
+                            } else {
+                              var friend = friends[index];
+                              return GestureDetector(
+                                onTap: () {
+                                  context.push(AppRoutes.USER_DETAIL_SCREEN,
+                                      extra: {
+                                        "userId": friend.id,
+                                        "origin": "likedBy"
+                                      });
+                                },
+                                child: UserCard(
+                                  height: height,
+                                  width: width,
+                                  isLike: true,
+                                  name: friend.name,
+                                  age: friend.age,
+                                  image: friend.profilePicture,
+                                ),
+                              );
+                            }
+                          },
+                        );
+                      }),
+                  ],
                 ),
               ),
             ),

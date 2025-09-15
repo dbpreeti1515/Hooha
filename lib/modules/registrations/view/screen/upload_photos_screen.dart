@@ -29,19 +29,28 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
   final UploadPhotosController controller = Get.put(UploadPhotosController());
 
   final RegController regController = Get.find();
-  @override
+ @override
 void initState() {
   super.initState();
-  WidgetsBinding.instance.addPostFrameCallback((_) {
-    showVerrifDialogue(
-      context,
-      confirmTap: () {
-        controller.startVerificationFlow(context);
-        print("Verification done");
-      },
-    );
+  WidgetsBinding.instance.addPostFrameCallback((_) async {
+    // 🔍 Check status
+    await controller.geVerificationStatus(context);
+
+    // If NOT verified, show dialog
+    if (!controller.isUserVerified.value) {
+      showVerrifDialogue(
+        context,
+        confirmTap: () {
+          controller.startVerificationFlow(context);
+          print("Verification flow started");
+        },
+      );
+    } else {
+      print("✅ User already verified, skip dialog");
+    }
   });
 }
+
 
   @override
   Widget build(BuildContext context) {

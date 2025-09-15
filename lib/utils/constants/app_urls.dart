@@ -24,6 +24,7 @@ class AppUrls {
 
   // for verrif
   static Uri createVerrifSession = setUrls("/api/auth/veriff/create-session");
+  static Uri getVerifyStatus = setUrls("/api/auth/veriff/create-session");
 
 
   // ---
