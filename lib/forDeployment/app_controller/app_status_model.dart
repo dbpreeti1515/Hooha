@@ -25,7 +25,7 @@ class AppStatusModel {
 class Data {
   bool? appStatus;
 
-  Data({this.appStatus = true});
+  Data({this.appStatus});
 
   Data.fromJson(Map<String, dynamic> json) {
     appStatus = json['appStatus'];
