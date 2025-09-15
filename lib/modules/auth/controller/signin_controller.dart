@@ -37,6 +37,9 @@ class SignInController extends GetxController {
     emailController.clear();
   }
 
+
+
+
   Future<void> login(BuildContext context) async {
     // Show loader
     context.loaderOverlay.show();
@@ -74,14 +77,10 @@ class SignInController extends GetxController {
         await prefs.setUserId(response['data']['id']); //  Store User ID
         log("--------------------HasHobbies $hasHobbies-------------------------");
         log("--------------------HasHobbies $isOtpVerified-------------------------");
+        
 
         if (context.mounted) {
-          // if (hasHobbies) {
-          //   await prefs.setIsLoggedIn(true);
-          //   context.pushReplacement(AppRoutes.DASHBOARD_VIEW);
-          // } else {
-          //   context.push(AppRoutes.DOB_SCREEN);
-          // }
+          
 
           if (hasHobbies) {
             await prefs.setIsLoggedIn(true);
@@ -123,28 +122,7 @@ class SignInController extends GetxController {
       log("********** apple authorizationCode: ${credential.authorizationCode}");
       log("********** apple identityToken: ${credential.identityToken}");
       log("********** apple state: ${credential.state}");
-      // log("********** apple realUserStatus: ${credential.realUserStatus}");
-
-      // final String token = await FirebaseMessaging.instance.getToken() ?? '';
-      // log("********** device token  is: ${token}");
-      // log("---------------------------------------------");
-      // final firebase_auth.OAuthCredential oauthCredential = firebase_auth.OAuthProvider("apple.com").credential(
-      //   idToken: credential.identityToken,
-      //   accessToken: credential.authorizationCode,
-      // );
-      // final firebase_auth.UserCredential userCredential = await firebase_auth.FirebaseAuth.instance.signInWithCredential(oauthCredential);
-      // final firebase_auth.User? user = userCredential.user;
-      // log("********** firebase user displayName: ${user?.displayName}");
-      // log("********** firebase user email: ${user?.email}");
-      // log("********** firebase user uid: ${user?.uid}");
-      // log("---------------------------------------------");
-      // Use the credential to sign in to your backend
-      // with your backend and get user details
-      // final firebase_auth.User? currentUser = firebase_auth.FirebaseAuth.instance.currentUser;
-      // log("********** currentUser displayName: ${currentUser?.displayName}");
-      // log("********** currentUser email: ${currentUser?.email}");
-      // log("********** currentUser uid: ${currentUser?.uid}");
-      // log("---------------------------------------------");
+     
       var firstName = credential.givenName ?? 'Apple User';
       var lastName = credential.familyName ?? '';
       try {
@@ -165,8 +143,8 @@ class SignInController extends GetxController {
           // await prefs.setToken(response['data']['token']); // Save Token
           // await prefs.setUserId(response['data']['id']); //  Store User ID
           // await prefs.setIsLoggedIn(true);
-          await prefs.setToken(response['data']['token']); // Save Token
-          await prefs.setUserId(response['data']['id']); //  Store User ID
+          await prefs.setToken(response['data']['token']);
+          await prefs.setUserId(response['data']['id']);
           final bool hasHobbies = response['data']['hasHobbies'] ?? false;
           if (context.mounted) {
             if (hasHobbies) {
