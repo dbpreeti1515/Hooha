@@ -47,15 +47,15 @@ class CacheImage extends StatelessWidget {
                 fit: fit,
                 imageUrl: image,
                 filterQuality: FilterQuality.high,
-                progressIndicatorBuilder: progressIndicatorBuilder ??
+              progressIndicatorBuilder: progressIndicatorBuilder ??
                     (context, url, progress) => Shimmer.fromColors(
-                          baseColor: AppColors.chatBlueGrey,
-                          highlightColor: AppColors.chatBlueGrey,
+                          baseColor: Colors.grey[300]!,
+                          highlightColor: Colors.grey[400]!,
                           child: Container(
                             width: width,
                             height: height,
                             decoration: BoxDecoration(
-                              color: AppColors.chatBlueGrey,
+                              color: Colors.white,
                               borderRadius: BorderRadius.circular(100),
                             ),
                           ),
