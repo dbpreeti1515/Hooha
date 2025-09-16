@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import '../../../forDeployment/app_controller/app_status_controller.dart';
+import '../../../utils/common/custom_elevated_button.dart';
 import '../../../utils/constants/app_colors.dart';
 import '../../../utils/constants/app_images.dart';
 import '../../../utils/customTexts/my_sf_text.dart';
@@ -25,12 +27,14 @@ class UserDetailScreen extends StatefulWidget {
 
 class _UserDetailScreenState extends State<UserDetailScreen> {
   final HomeController controller = Get.put(HomeController());
+  final AppStatusController appStatusController = Get.find();
 
   final UserDetailController userDetailController =
       Get.put(UserDetailController());
 
   final LikedByController likedByController = Get.put(LikedByController());
   final ScrollController _scrollController = ScrollController();
+
   bool showMenu = true;
   double blurValue = 0.0;
   @override
@@ -54,7 +58,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
   Widget build(BuildContext context) {
     var height = MediaQuery.sizeOf(context).height;
     var width = MediaQuery.sizeOf(context).width;
-
+    var appStatus = appStatusController.appStatus.value?.data?.appStatus;
     return Scaffold(
       body: SafeArea(
         child: Obx(() {
@@ -119,36 +123,64 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                 child: Column(
                   children: [
                     SizedBox(height: height * 0.18),
-                    if (widget.origin.trim() == 'home' ||
-                        widget.origin.trim() == 'likedBy') ...[
-                      Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            SizedBox(width: width * 0.03),
-                            MyIconButton(
-                              color: AppColors.white,
-                              width: width,
-                              iconImg: AppImages.dislikeIcon,
-                              onTap: () async {
-                                await likedByController.dislikeApi(
-                                    context, widget.userId);
-                              },
-                            ),
-                            SizedBox(width: width * 0.03),
-                            MyIconButton(
-                              color: AppColors.white,
-                              width: width,
-                              iconImg: AppImages.likeIcon,
-                              onTap: () async {
-                                await likedByController.likeUser(
-                                    context, widget.userId);
-                              },
-                            ),
-                          ],
+                    if (appStatus == true) ...[
+                      if (widget.origin.trim() == 'home') ...[
+                        CustomElevatedButton(
+                            text: "Send Requrest",
+                            buttonHeight: width * 0.12,
+                            buttonWidth: width - 40,
+                            buttonColor: AppColors.primary,
+                            textColor: AppColors.white,
+                            borderColor: AppColors.primary,
+                            onPressed: () {
+                              likedByController.likeUser(
+                                  context, widget.userId);
+                            })
+                      ] else ...[
+                        CustomElevatedButton(
+                            text: "Accepted",
+                            buttonHeight: width * 0.12,
+                            buttonWidth: width - 40,
+                            buttonColor: AppColors.primary,
+                            textColor: AppColors.white,
+                            borderColor: AppColors.primary,
+                            onPressed: () {
+                              likedByController.likeUser(
+                                  context, widget.userId);
+                            })
+                      ]
+                    ] else ...[
+                      if (widget.origin.trim() == 'home' ||
+                          widget.origin.trim() == 'likedBy') ...[
+                        Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              SizedBox(width: width * 0.03),
+                              MyIconButton(
+                                color: AppColors.white,
+                                width: width,
+                                iconImg: AppImages.dislikeIcon,
+                                onTap: () async {
+                                  await likedByController.dislikeApi(
+                                      context, widget.userId);
+                                },
+                              ),
+                              SizedBox(width: width * 0.03),
+                              MyIconButton(
+                                color: AppColors.white,
+                                width: width,
+                                iconImg: AppImages.likeIcon,
+                                onTap: () async {
+                                  await likedByController.likeUser(
+                                      context, widget.userId);
+                                },
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
+                      ],
                     ],
                     Container(
                       width: width,
@@ -220,25 +252,26 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                           ),
 
                           SizedBox(height: height * 0.01),
+                          if (appStatus == false) ...[
+                            MySFText(
+                              text: 'Preferences',
+                              fontSize: width * 0.04,
+                              fontWeight: FontWeight.w500,
+                              color: AppColors.pink,
+                            ),
+                            // SizedBox(height: height * 0.01),
 
+                            MySFText(
+                              text: (userDetailController.userModel.value?.data
+                                          ?.partnerPreferences?.gender ??
+                                      [])
+                                  .join(', '),
+                              fontSize: width * 0.04,
+                              fontWeight: FontWeight.w500,
+                              color: AppColors.white,
+                            ),
+                          ],
                           // Interests
-                          MySFText(
-                            text: 'Preferences',
-                            fontSize: width * 0.04,
-                            fontWeight: FontWeight.w500,
-                            color: AppColors.pink,
-                          ),
-                          // SizedBox(height: height * 0.01),
-
-                          MySFText(
-                            text: (userDetailController.userModel.value?.data
-                                        ?.partnerPreferences?.gender ??
-                                    [])
-                                .join(', '),
-                            fontSize: width * 0.04,
-                            fontWeight: FontWeight.w500,
-                            color: AppColors.white,
-                          ),
 
                           SizedBox(height: height * 0.01),
 

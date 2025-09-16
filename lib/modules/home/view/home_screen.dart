@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooha/forDeployment/app_controller/app_status_controller.dart';
 import 'package:hooha/models/profile_model.dart';
+import 'package:hooha/modules/SecondHome/secondHome.dart';
 import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:lottie/lottie.dart';
@@ -21,11 +23,13 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   final HomeController homeController = Get.put(HomeController());
+  final AppStatusController appStatusController = Get.find();
 
   @override
   Widget build(BuildContext context) {
     var height = MediaQuery.sizeOf(context).height;
     var width = MediaQuery.sizeOf(context).width;
+    var appStatus = appStatusController.appStatus.value?.data?.appStatus;
     homeController.fetchMatchedProfiles();
 
     return Scaffold(
@@ -45,94 +49,98 @@ class _HomeScreenState extends State<HomeScreen> {
                   }
 
                   return homeController.profileModel.isNotEmpty
-                      ? Stack(
-                          alignment: Alignment.topCenter,
-                          children: [
-                            SwipeCards(
-                              matchEngine: homeController.matchEngine,
-                              itemBuilder: (context, index) {
-                                final user = homeController.profileModel[index];
+                      ? appStatus == true
+                          ? SecondHome()
+                          : Stack(
+                              alignment: Alignment.topCenter,
+                              children: [
+                                SwipeCards(
+                                  matchEngine: homeController.matchEngine,
+                                  itemBuilder: (context, index) {
+                                    final user =
+                                        homeController.profileModel[index];
 
-                                bool isZodiac = user.specialIcon;
+                                    bool isZodiac = user.specialIcon;
 
-                                return GestureDetector(
-                                  onTap: () {
-                                    context.push(AppRoutes.USER_DETAIL_SCREEN,
-                                        extra: {
-                                          "userId": user.id,
-                                          "origin": "home"
-                                        });
+                                    return GestureDetector(
+                                      onTap: () {
+                                        context.push(
+                                            AppRoutes.USER_DETAIL_SCREEN,
+                                            extra: {
+                                              "userId": user.id,
+                                              "origin": "home"
+                                            });
+                                      },
+                                      child: UserCard(
+                                          height: height,
+                                          width: width,
+                                          name: user.name,
+                                          age: user.age.toString(),
+                                          image: user.profilePicture,
+                                          zodiacImage: user.zodiacImage,
+                                          zodiacSign: user.zodiacSign,
+                                          isZodiac: isZodiac),
+                                    );
                                   },
-                                  child: UserCard(
-                                      height: height,
-                                      width: width,
-                                      name: user.name,
-                                      age: user.age.toString(),
-                                      image: user.profilePicture,
-                                      zodiacImage: user.zodiacImage,
-                                      zodiacSign: user.zodiacSign,
-                                      isZodiac: isZodiac),
-                                );
-                              },
-                              onStackFinished: () {
-                                homeController.isStackFinished.value = true;
-                              },
-                              itemChanged: (SwipeItem item, int index) {
-                                homeController.currentIndex.value = index;
+                                  onStackFinished: () {
+                                    homeController.isStackFinished.value = true;
+                                  },
+                                  itemChanged: (SwipeItem item, int index) {
+                                    homeController.currentIndex.value = index;
 
-                                final user = item.content as ProfileModel;
-                                print(
-                                    '🌀 Swiped to user: ${user.name} (${user.id})');
-                              },
-                              upSwipeAllowed: false,
-                              fillSpace: false,
-                            ),
-                            homeController.matchEngine.currentItem != null
-                                ? Positioned(
-                                    top: height * 0.58,
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      children: [
-                                        MyIconButton(
-                                          width: width,
-                                          iconImg: AppImages.dislikeIcon,
-                                          onTap: () {
-                                            homeController
-                                                .matchEngine.currentItem
-                                                ?.nope();
-                                            setState(() {});
-                                          },
-                                        ),
-                                        SizedBox(width: width * 0.065),
-                                        MyIconButton(
-                                          width: width,
-                                          iconImg: AppImages.likeIcon,
-                                          onTap: () {
-                                            homeController
-                                                .matchEngine.currentItem
-                                                ?.like();
-                                            homeController.showHearts();
+                                    final user = item.content as ProfileModel;
+                                    print(
+                                        '🌀 Swiped to user: ${user.name} (${user.id})');
+                                  },
+                                  upSwipeAllowed: false,
+                                  fillSpace: false,
+                                ),
+                                homeController.matchEngine.currentItem != null
+                                    ? Positioned(
+                                        top: height * 0.58,
+                                        child: Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          children: [
+                                            MyIconButton(
+                                              width: width,
+                                              iconImg: AppImages.dislikeIcon,
+                                              onTap: () {
+                                                homeController
+                                                    .matchEngine.currentItem
+                                                    ?.nope();
+                                                setState(() {});
+                                              },
+                                            ),
+                                            SizedBox(width: width * 0.065),
+                                            MyIconButton(
+                                              width: width,
+                                              iconImg: AppImages.likeIcon,
+                                              onTap: () {
+                                                homeController
+                                                    .matchEngine.currentItem
+                                                    ?.like();
+                                                homeController.showHearts();
 
-                                            setState(() {});
-                                          },
+                                                setState(() {});
+                                              },
+                                            ),
+                                          ],
                                         ),
-                                      ],
-                                    ),
-                                  )
-                                : Center(
-                                    child: Text(
-                                      'No matched users',
-                                      style: TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 20,
-                                        fontWeight: FontWeight.bold,
+                                      )
+                                    : Center(
+                                        child: Text(
+                                          'No matched users',
+                                          style: TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 20,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
                                       ),
-                                    ),
-                                  ),
-                            _buildHeartsAnimation(height, width)
-                          ],
-                        )
+                                _buildHeartsAnimation(height, width)
+                              ],
+                            )
                       : shimmerCard(
                           cardWidth: width * 0.82,
                           imageHeight: height * 0.62,

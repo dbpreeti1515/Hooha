@@ -11,9 +11,11 @@ class CustomElevatedButton extends StatelessWidget {
   final bool? isLoading;
   final double? borderRadius;
   final double? buttonWidth;
+  final double? buttonHeight;
   final Color? buttonColor;
   final Color? borderColor;
   final Color? textColor;
+  final double? textSize;
 
   const CustomElevatedButton({
     super.key,
@@ -23,9 +25,11 @@ class CustomElevatedButton extends StatelessWidget {
     this.isLoading = false,
     this.borderRadius,
     this.buttonWidth,
+    this.buttonHeight,
     this.buttonColor,
     this.borderColor,
     this.textColor,
+    this.textSize,
   });
 
   @override
@@ -39,7 +43,7 @@ class CustomElevatedButton extends StatelessWidget {
             ? Colors.transparent
             : buttonColor ?? AppColors.primary,
         elevation: 0,
-        fixedSize: Size(buttonWidth ?? width, height * 0.06),
+        fixedSize: Size(buttonWidth ?? width, buttonHeight ?? height * 0.06),
         shadowColor: Colors.transparent,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(borderRadius ?? width * 0.03),
@@ -57,7 +61,7 @@ class CustomElevatedButton extends StatelessWidget {
           : MySubheadingText(
               text: text,
               color: textColor ?? AppColors.white,
-              fontSize: width * 0.044,
+              fontSize: textSize ?? width * 0.044,
               fontWeight: FontWeight.w600,
             ),
     );

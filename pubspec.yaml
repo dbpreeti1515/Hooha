@@ -58,6 +58,8 @@ dependencies:
 
   # chat
   socket_io_client: ^3.1.2
+  cloudinary_flutter: ^1.0.0
+  cloudinary_url_gen: ^1.0.0
 
   # Audio and video call_log
   zego_uikit_prebuilt_call: ^4.18.2
@@ -71,13 +73,10 @@ dependencies:
   webview_flutter: ^4.13.0
   flutter_inappwebview: ^6.1.5
 
-
 dependency_overrides:
   zego_plugin_adapter: 2.13.10
   zego_callkit: 1.0.0+5
   zego_zpns: 2.8.0
-
-
 
 dev_dependencies:
   flutter_test:

@@ -10,6 +10,7 @@ import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/constants/app_svg.dart';
 import 'package:hooha/utils/utils.dart';
+import '../../../../forDeployment/app_controller/app_status_controller.dart';
 import '../../../../utils/constants/app_images.dart';
 import '../../../../utils/customTexts/my_sf_text.dart';
 
@@ -19,12 +20,13 @@ class ProfileScreen extends StatelessWidget {
   // Prefer Get.find if controller is already put at app start.
   final CurrentUserController currentUserController =
       Get.put(CurrentUserController());
+  final AppStatusController appStatusController = Get.find();
 
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-
+    final appStatus = appStatusController.appStatus.value?.data?.appStatus;
     return Obx(() {
       final user = currentUserController.userModel.value; // <-- read inside Obx
 
@@ -170,8 +172,9 @@ class ProfileScreen extends StatelessWidget {
                 PreferenceCard(
                     imageUrl: AppSvg.basic, title: user.data?.planName ?? ''),
                 PreferenceCard(
-                    imageUrl: AppSvg.likes,
-                    title: '${user.data?.likedProfilesCount ?? 0} Likes'),
+                    imageUrl: appStatus == true ? AppSvg.likes : AppSvg.likes,
+                    title:
+                        '${user.data?.likedProfilesCount ?? 0} ${appStatus == true ? 'Accepted' : 'Likes'}'),
                 PreferenceCard(title: user.data?.zodiacSign ?? ''),
               ],
             ),
