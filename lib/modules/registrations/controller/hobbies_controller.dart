@@ -11,9 +11,6 @@ class HobbiesController extends GetxController {
       selectedHobbies.add(hobby); // Add the hobby to the selected list
     }
   }
-
-
-
 }
 
 

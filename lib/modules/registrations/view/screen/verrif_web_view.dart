@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:go_router/go_router.dart';
-import 'package:loader_overlay/loader_overlay.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class VeriffWebViewScreen extends StatefulWidget {
@@ -14,7 +13,6 @@ class VeriffWebViewScreen extends StatefulWidget {
 }
 
 class _VeriffWebViewScreenState extends State<VeriffWebViewScreen> {
-
   @override
   void initState() {
     super.initState();
@@ -30,25 +28,27 @@ class _VeriffWebViewScreenState extends State<VeriffWebViewScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Identity Verification"), 
-        automaticallyImplyLeading: true, 
+        title: const Text("Identity Verification"),
+        automaticallyImplyLeading: true,
       ),
       body: InAppWebView(
-        initialUrlRequest: URLRequest(url: WebUri.uri(Uri.parse(widget.sessionUrl))),
+        initialUrlRequest:
+            URLRequest(url: WebUri.uri(Uri.parse(widget.sessionUrl))),
         initialSettings: InAppWebViewSettings(
           javaScriptEnabled: true,
           mediaPlaybackRequiresUserGesture: false,
         ),
-        onLoadStart: (_, __) {
-  setState(() => context.loaderOverlay.show());
-},
-onLoadStop: (_, __) {
-  setState(() => context.loaderOverlay.hide());
-},
+        onLoadStart: (controller, url) {
+          final currentUrl = url.toString(); // convert WebUri -> String
 
-        onWebViewCreated: (controller) {
+          if (currentUrl.contains("verification-success")) {
+            context.pop(true); // success
+          } else if (currentUrl.contains("verification-cancel")) {
+            context.pop(false); // cancelled
+          }
         },
-          onPermissionRequest: (controller, request) async {
+        onWebViewCreated: (controller) {},
+        onPermissionRequest: (controller, request) async {
           return PermissionResponse(
             resources: request.resources,
             action: PermissionResponseAction.GRANT,
@@ -56,18 +56,34 @@ onLoadStop: (_, __) {
         },
         shouldOverrideUrlLoading: (controller, navigationAction) async {
           final url = navigationAction.request.url.toString();
-          debugPrint("🌐 URL: $url");
 
-          if (url.contains("success") || url.contains("completed")) {
-           context.pop();
+          if (url.contains("verification-success")) {
+            context.pop(true);
             return NavigationActionPolicy.CANCEL;
-          } else if (url.contains("fail") || url.contains("cancel")) {
-            Navigator.pop(context, false); 
+          }
+
+          if (url.contains("verification-cancel")) {
+            context.pop(false);
             return NavigationActionPolicy.CANCEL;
           }
 
           return NavigationActionPolicy.ALLOW;
         },
+
+        // shouldOverrideUrlLoading: (controller, navigationAction) async {
+        //   final url = navigationAction.request.url.toString();
+        //   debugPrint("🌐 URL: $url");
+
+        //   if (url.contains("success") || url.contains("completed")) {
+        //    context.pop();
+        //     return NavigationActionPolicy.CANCEL;
+        //   } else if (url.contains("fail") || url.contains("cancel")) {
+        //     Navigator.pop(context, false);
+        //     return NavigationActionPolicy.CANCEL;
+        //   }
+
+        //   return NavigationActionPolicy.ALLOW;
+        // },
       ),
     );
   }

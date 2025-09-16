@@ -3,18 +3,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooha/modules/registrations/controller/subscription_screen_controller.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 import 'package:hooha/utils/constants/app_images.dart';
 import 'package:hooha/utils/customTexts/my_text.dart';
+import 'package:hooha/utils/utils.dart';
 import '../../../../routes/app_pages.dart';
 
 // ignore: must_be_immutable
 class SubscriptionScreen extends StatelessWidget {
   SubscriptionScreen({super.key});
-
-  final RxDouble selectedSliderValue = 15.0.obs; // Observable for slider value
+  final SubscriptionScreenController controller =
+      Get.put(SubscriptionScreenController());
+  final RxDouble selectedSliderValue = 15.0.obs;
   final RxString planType = "Free Plan - Try it Out!".obs;
 
   // Initial selected index
@@ -144,11 +147,12 @@ class SubscriptionScreen extends StatelessWidget {
 
               SizedBox(height: AppSizer.vertical5),
               // 2) CAROUSEL SLIDER (added here)
-              CorosoulSlider(width, height),
+              corosoulSlider(width, height),
               SizedBox(height: AppSizer.vertical5),
               GradientButton("Upgrade Now", context),
               SizedBox(height: AppSizer.vertical5),
-              featureCard("Daily Horoscope Matches", "Unlimited", AppImages.ic_horoscope),
+              featureCard("Daily Horoscope Matches", "Unlimited",
+                  AppImages.ic_horoscope),
               featureCard("Advanced Hobby Filters", "10", AppImages.ic_target),
               featureCard("Daily Messages", "750", AppImages.ic_msg),
               featureCard("Photo Uploads", "8", AppImages.ic_camera_card),
@@ -187,119 +191,86 @@ class SubscriptionScreen extends StatelessWidget {
     );
   }
 
-  Widget CorosoulSlider(double width, double height) {
-    // define your three plans inline
-    final plans = [
-      {
-        'badge': AppImages.basicPlanIcon,
-        'title': 'Free Plan - Try it Out!',
-        'sub': 'Cancel Anytime',
-      },
-      {
-        'badge': AppImages.plusPlanIcon,
-        'title': '\$18/month',
-        'sub': '',
-      },
-      {
-        'badge': AppImages.goldPlanIcon,
-        'title': '\$28/month',
-        'sub': '',
-      },
-      {
-        'badge': AppImages.platinumPlanIcon,
-        'title': '\$38/month',
-        'sub': '',
-      },
-    ];
+  Widget corosoulSlider(double width, double height) {
+    return Obx(() {
+      final plans = controller.subscriptionplan.value?.data ?? [];
 
-    return SizedBox(
-      height: height * 0.25,
-      width: width * 0.82,
-      child: CarouselSlider(
-        options: CarouselOptions(
-          height: height * 0.20,
-          viewportFraction: 0.83,
-          enlargeCenterPage: true,
-          autoPlay: false,
-          // enable manual sliding by setting `enableInfiniteScroll` to true
-          enableInfiniteScroll: true,
-          // add swipe detection for manual control
-          onPageChanged: (index, reason) {
-            // Optionally handle page change
-          },
-          scrollPhysics:
-              BouncingScrollPhysics(), // Allows sliding with a bounce effect
-        ),
-        items: plans.map((plan) {
-          return Container(
-            width: width * 0.65,
-            padding: EdgeInsets.all(width * 0.02),
-            decoration: BoxDecoration(
-              color: Color(0xFF0B022C).withAlpha((0.5 * 255).round()),
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(
-                color: AppColors.primary,
-                width: 1.5,
+      if (plans.isEmpty) {
+        return const Center(child: CircularProgressIndicator());
+      }
+
+      return SizedBox(
+        height: height * 0.25,
+        width: width * 0.82,
+        child: CarouselSlider(
+          options: CarouselOptions(
+            height: height * 0.20,
+            viewportFraction: 0.83,
+            enlargeCenterPage: true,
+            autoPlay: false,
+            enableInfiniteScroll: true,
+            scrollPhysics: const BouncingScrollPhysics(),
+          ),
+          items: plans.map((plan) {
+            return Container(
+              width: width * 0.65,
+              padding: EdgeInsets.all(width * 0.02),
+              decoration: BoxDecoration(
+                color: const Color(0xFF0B022C).withAlpha((0.5 * 255).round()),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(
+                  color: AppColors.primary,
+                  width: 1.5,
+                ),
               ),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // badge
-                SvgPicture.asset(
-                  plan['badge']!,
-                ),
-                SizedBox(height: height * 0.03),
-                // title
-                MyMarkoOneText(
-                  text: plan['title']!,
-                  color: AppColors.white,
-                  fontSize: AppSizer.fontSize18,
-                  fontWeight: FontWeight.w600,
-                ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  MembershipUtils.getMembershipIcon(plan.planName.toString()),
+                  SizedBox(height: height * 0.015),
+                  MyMarkoOneText(
+                    text: "${plan.planName ?? ""} "
+                        "${plan.planDurations?.isNotEmpty == true ? "- ${plan.planDurations!.first.price}${plan.planDurations!.first.currency}/mo" : ""}",
+                    color: AppColors.white,
+                    fontSize: AppSizer.fontSize18,
+                    fontWeight: FontWeight.w600,
+                  ),
 
-                // Spacer(),
+                  SizedBox(height: height * 0.01),
 
-                SizedBox(height: height * 0.01),
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 2.0),
-                  child: Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(10),
-                        color: Color(0xff292143),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          _buildSubscriptionButton(
-                            title: '1 Month',
-                            index: 0,
-                            width: width,
-                            height: height,
+                  // dynamic duration buttons
+                  Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(10),
+                      color: const Color(0xff292143),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children:
+                          plan.planDurations!.asMap().entries.map((entry) {
+                        final idx = entry.key;
+                        final duration = entry.value;
+                        return Expanded(
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 2),
+                            child: _buildSubscriptionButton(
+                              title: "${duration.duration} Months",
+                              index: idx,
+                              width: width,
+                              height: height,
+                            ),
                           ),
-                          SizedBox(width: 1),
-                          _buildSubscriptionButton(
-                            title: '3 Months',
-                            index: 1,
-                            width: width,
-                            height: height,
-                          ),
-                          SizedBox(width: 1),
-                          _buildSubscriptionButton(
-                            title: '6 Months',
-                            index: 2,
-                            width: width,
-                            height: height,
-                          ),
-                        ],
-                      )),
-                ),
-              ],
-            ),
-          );
-        }).toList(),
-      ),
-    );
+                        );
+                      }).toList(),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          }).toList(),
+        ),
+      );
+    });
   }
 
   // Function to build each button
@@ -315,20 +286,19 @@ class SubscriptionScreen extends StatelessWidget {
         },
         child: Container(
           width: width * 0.19,
-          padding: EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+          padding: EdgeInsets.symmetric(vertical: 10, horizontal: 7),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10),
             gradient: selectedIndex.value == index
                 ? selectedGradient
                 : unselectedGradient,
           ),
-          child: Text(
-            title,
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: AppSizer.fontSize10,
-              fontWeight: FontWeight.bold,
-            ),
+          child: MySFText(
+            text: title,
+            color: AppColors.white,
+            fontSize: AppSizer.fontSize10,
+            textAlign: TextAlign.center,
+            fontWeight: FontWeight.bold,
           ),
         ),
       ),

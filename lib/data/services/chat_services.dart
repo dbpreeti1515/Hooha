@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer';
 
 import 'package:socket_io_client/socket_io_client.dart' as IO;
 
@@ -80,15 +81,18 @@ class ChatService {
   }
 
   // Send a message
-  void sendMessage(String text, String type) {
+  void sendMessage(String text, String type, String? giftId) {
     if (_userId != null && _partnerId != null && isConnected) {
       socket.emit("sendMessage", {
         "senderId": _userId,
         "receiverId": _partnerId,
         "text": text,
         "type": type,
+        "giftId": giftId,
       });
-      print("📤 Sent: $text");
+      log("📤 Sent: $text");
+      log(" 🎃 Type: $type");
+      log("🎁 Gift Sent: $giftId");
     } else {
       print("⚠️ Cannot send, socket not ready");
     }
@@ -124,3 +128,5 @@ class ChatService {
     socket.dispose();
   }
 }
+
+

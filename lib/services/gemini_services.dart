@@ -36,39 +36,6 @@ class GeminiService {
     }
   }
 
-  // Future<String> sendMessage(List<Map<String, String>> chatHistory) async {
-  //   try {
-  //     final contents = chatHistory.map((msg) {
-  //       return {
-  //         "role": msg["role"] == "user" ? "user" : "model",
-  //         "parts": [
-  //           {"text": msg["text"] ?? ""}
-  //         ]
-  //       };
-  //     }).toList();
-
-  //     final url = Uri.parse("$baseUrl?key=$apiKey");
-
-  //     final response = await http.post(
-  //       url,
-  //       headers: {"Content-Type": "application/json"},
-  //       body: jsonEncode({"contents": contents}),
-  //     );
-
-  //     if (response.statusCode == 200) {
-  //       final data = jsonDecode(response.body);
-  //       return data["candidates"]?[0]?["content"]?["parts"]?[0]?["text"] ??
-  //           "⚠️ No response from AI";
-  //     } else {
-  //       final errorData = jsonDecode(response.body);
-  //       return errorData["error"]?["message"] ??
-  //           "Error ${response.statusCode}: Something went wrong";
-  //     }
-  //   } catch (e) {
-  //     return "⚠️ Exception: $e";
-  //   }
-  // }
-
   Future<String> askGemini(String prompt) async {
     try {
       final url = Uri.parse("$baseUrl?key=$apiKey");
