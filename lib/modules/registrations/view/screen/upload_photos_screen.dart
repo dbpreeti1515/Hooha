@@ -29,19 +29,29 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
   final UploadPhotosController controller = Get.put(UploadPhotosController());
 
   final RegController regController = Get.find();
-//   @override
-// void initState() {
-//   super.initState();
-//   WidgetsBinding.instance.addPostFrameCallback((_) {
-//     showVerrifDialogue(
-//       context,
-//       confirmTap: () {
-//         controller.startVerificationFlow(context);
-//         print("Verification done");
-//       },
-//     );
-//   });
-// }
+ 
+ @override
+void initState() {
+  super.initState();
+  WidgetsBinding.instance.addPostFrameCallback((_) async {
+    // 🔍 Check status
+    await controller.geVerificationStatus(context);
+  
+    if (!controller.isUserVerified.value) {
+      showVerrifDialogue(
+        context,
+        confirmTap: () {
+          controller.startVerificationFlow(context);
+          print("Verification flow started");
+        },
+      );
+    } else {
+      print("✅ User already verified, skip dialog");
+    }
+  });
+}
+ 
+
 
   @override
   Widget build(BuildContext context) {
@@ -55,8 +65,7 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
           width: width * 0.9,
           child: Column(
             children: [
-              // SizedBox(height: height * 0.071),
-              // Title and Icon
+            
               Row(
                 children: [
                   MyMarkoOneText(
@@ -114,6 +123,7 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
                                           onTap: () {
                                             context.push(
                                                 AppRoutes.IMAGE_ENHANCE_SCREEN,
+ 
                                                 extra: {
                                                   "initialImage": controller
                                                       .imageList[index],
@@ -128,6 +138,7 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
                                             //         )
                                             //     )
                                             // );
+ 
                                           },
                                           child: CustomePhotoContainerWithImage(
                                               height, width, index),

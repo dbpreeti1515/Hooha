@@ -150,7 +150,7 @@ class RegController extends GetxController {
     log("************************** male ${(maleSelected.value)}");
     log("************************** female ${(femaleSelected.value || othersSelected.value)}");
     log("************************** other ${(othersSelected.value)}");
-    log("************************** partner nationality ${(selectedPartnerNationality.value)}");
+    log("************************** partner nationality ${(selectedPartnerNationality)}");
     if ((maleSelected.value ||
         femaleSelected.value ||
         othersSelected.value ||
