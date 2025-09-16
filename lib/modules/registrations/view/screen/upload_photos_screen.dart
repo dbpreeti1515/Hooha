@@ -29,6 +29,7 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
   final UploadPhotosController controller = Get.put(UploadPhotosController());
 
   final RegController regController = Get.find();
+ 
  @override
 void initState() {
   super.initState();
@@ -49,6 +50,7 @@ void initState() {
     }
   });
 }
+ 
 
 
   @override
@@ -121,20 +123,31 @@ void initState() {
                                           onTap: () {
                                             context.push(
                                                 AppRoutes.IMAGE_ENHANCE_SCREEN,
-                                              extra: {
-                                                "initialImage": controller.imageList[index],
-                                                "imageIndex": index
-                                              }
-                                            );                                            
+ 
+                                                extra: {
+                                                  "initialImage": controller
+                                                      .imageList[index],
+                                                  "imageIndex": index
+                                                });
+                                            // Navigator.push(
+                                            //     context,
+                                            //     MaterialPageRoute(
+                                            //         builder: (context) => ImageEnhanceScreen(
+                                            //           initialImage: controller.imageList[index],
+                                            //           imageIndex: index,
+                                            //         )
+                                            //     )
+                                            // );
+ 
                                           },
                                           child: CustomePhotoContainerWithImage(
                                               height, width, index),
                                         );
                                       } else {
                                         return InkWell(
-                                            onTap: () {
-                                              controller.pickMultipleImages();
-                                            },
+                                          onTap: () {
+                                            controller.pickMultipleImages();
+                                          },
                                           child: CustomePhotoContainer(
                                               height, width),
                                         );
