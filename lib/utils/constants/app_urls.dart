@@ -21,6 +21,8 @@ class AppUrls {
 
   static Uri dobApi = setUrls("/api/profile/add-dob");
   static Uri createProfile = setUrls("/api/profile/create-profile");
+  static Uri getSubscriptionPlans = setUrls("/api/plan/all-plans");
+  
 
   // for verrif
   static Uri createVerrifSession = setUrls("/api/auth/veriff/create-session");

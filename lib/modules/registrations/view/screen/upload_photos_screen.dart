@@ -35,8 +35,7 @@ void initState() {
   WidgetsBinding.instance.addPostFrameCallback((_) async {
     // 🔍 Check status
     await controller.geVerificationStatus(context);
-
-    // If NOT verified, show dialog
+  
     if (!controller.isUserVerified.value) {
       showVerrifDialogue(
         context,
@@ -64,8 +63,7 @@ void initState() {
           width: width * 0.9,
           child: Column(
             children: [
-              // SizedBox(height: height * 0.071),
-              // Title and Icon
+            
               Row(
                 children: [
                   MyMarkoOneText(
@@ -127,16 +125,7 @@ void initState() {
                                                 "initialImage": controller.imageList[index],
                                                 "imageIndex": index
                                               }
-                                            );
-                                            // Navigator.push(
-                                            //     context,
-                                            //     MaterialPageRoute(
-                                            //         builder: (context) => ImageEnhanceScreen(
-                                            //           initialImage: controller.imageList[index],
-                                            //           imageIndex: index,
-                                            //         )
-                                            //     )
-                                            // );
+                                            );                                            
                                           },
                                           child: CustomePhotoContainerWithImage(
                                               height, width, index),

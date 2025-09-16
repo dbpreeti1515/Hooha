@@ -23,7 +23,7 @@ class HobbiesScreen extends StatelessWidget {
     // var height = MediaQuery.of(context).size.height;
     var width = MediaQuery.of(context).size.width;
 
-    var appStatus = appStatusController.appStatus.value?.data?.appStatus;
+    // var appStatus = appStatusController.appStatus.value?.data?.appStatus;
     return Scaffold(
         backgroundColor: AppColors.background,
         appBar: CommonAppBar(title: " ", showBack: true),
@@ -51,41 +51,41 @@ class HobbiesScreen extends StatelessWidget {
                   color: AppColors.white,
                 ),
                 SizedBox(height: AppSizer.vertical10),
-                HobbiesTitle(
+                hobbiesTitle(
                     icon: AppImages.ic_adventures, text: "Adventure & Sports"),
                 SizedBox(height: AppSizer.vertical5),
                 CustomWrapClipHobbies(
-                  items: AppList.hobbies, // Adventure & Sports section
+                  items: AppList.hobbies, 
                   controller: controller,
                 ),
                 SizedBox(height: AppSizer.vertical20),
-                HobbiesTitle(
+                hobbiesTitle(
                     icon: AppImages.ic_creatives,
                     text: "Creative arts & Performance"),
                 SizedBox(height: AppSizer.vertical5),
                 CustomWrapClipHobbies(
                   items: AppList
-                      .learningAndIntellectualActivities, // Creative Arts section
+                      .learningAndIntellectualActivities,
                   controller: controller,
                 ),
                 SizedBox(height: AppSizer.vertical20),
-                HobbiesTitle(
+                hobbiesTitle(
                     icon: AppImages.ic_social_culture,
                     text: "Social & Cultural Activities"),
                 SizedBox(height: AppSizer.vertical5),
                 CustomWrapClipHobbies(
                   items: AppList
-                      .socialAndCulturalActivities, // Learning & Intellectual section
+                      .socialAndCulturalActivities,
                   controller: controller,
                 ),
                 SizedBox(height: AppSizer.vertical30),
-                HobbiesTitle(
+                hobbiesTitle(
                     icon: AppImages.ic_learning_intelluctual,
                     text: "Learning & Intellectual Activities"),
                 SizedBox(height: AppSizer.vertical5),
                 CustomWrapClipHobbies(
                   items: AppList
-                      .craftHealthAndWellness, // Learning & Intellectual section
+                      .craftHealthAndWellness, 
                   controller: controller,
                 ),
                 SizedBox(height: AppSizer.vertical30),
@@ -102,7 +102,7 @@ class HobbiesScreen extends StatelessWidget {
   }
 }
 
-Widget HobbiesTitle({
+Widget hobbiesTitle({
   required String icon,
   required String text,
 }) {

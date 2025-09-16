@@ -68,4 +68,16 @@ Future<MapSD> getVerifyStatus({required String id}) async {
       rethrow;
     }
   }
+
+  Future<MapSD> getSubscriptionPlans() async {
+     try {
+      return await services.sendHttpRequest(
+        url: AppUrls.getSubscriptionPlans,
+        method: HttpMethod.get,
+       includeHeaders: true 
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
 }

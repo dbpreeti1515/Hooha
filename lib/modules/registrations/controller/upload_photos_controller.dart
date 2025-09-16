@@ -1,4 +1,7 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'dart:async';
+import 'dart:developer';
 import 'dart:io';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/registrations/models/verification_model.dart';
@@ -19,12 +22,11 @@ class UploadPhotosController extends GetxController {
   RxList<File> get selectedImagesList => imageList;
   RxBool isUserVerified = false.obs;
 
-
   final UserPreferences pref = UserPreferences();
   final RegistrationRepo repo = RegistrationRepo();
 
   /// Polling timer for Veriff status
-  Timer? _verificationPoller;
+  // Timer? _verificationPoller; if pooling needed
 
   void showBottomSheet() {
     Get.bottomSheet(
@@ -39,7 +41,7 @@ class UploadPhotosController extends GetxController {
 
   Future<void> pickMultipleImages() async {
     if (_isImagePickerActive) {
-      print("Image picker is already active.");
+      log("Image picker is already active.");
       return;
     }
     try {
@@ -49,7 +51,7 @@ class UploadPhotosController extends GetxController {
       int remainingSlots = 9 - selectedImagesCount;
 
       if (remainingSlots <= 0) {
-        print("You can only select a maximum of 9 images.");
+        log("You can only select a maximum of 9 images.");
         return;
       }
 
@@ -64,7 +66,7 @@ class UploadPhotosController extends GetxController {
         imageList.addAll(filesToAdd);
       }
     } catch (e) {
-      print("Error picking images: $e");
+      log("Error picking images: $e");
     } finally {
       _isImagePickerActive = false;
     }
@@ -88,7 +90,7 @@ class UploadPhotosController extends GetxController {
       context.loaderOverlay.show();
 
       String? userId = await pref.getUserId();
-      print('******************** $userId');
+      log('******************** $userId');
       if (userId == null || userId.isEmpty) {
         context.loaderOverlay.hide();
         return;
@@ -99,8 +101,8 @@ class UploadPhotosController extends GetxController {
 
       if (value.status == true && value.data?.sessionUrl != null) {
         final sessionUrl = value.data!.sessionUrl!;
-        print('************************** $sessionUrl');
-        print('************************** $response');
+        log('************************** $sessionUrl');
+        log('************************** $response');
 
         context.loaderOverlay.hide();
 
@@ -111,102 +113,109 @@ class UploadPhotosController extends GetxController {
         );
 
         if (result == true) {
-          print("✅ WebView closed, start polling...");
-          startVerificationPolling(context);
+          log("✅ WebView closed, start polling...");
+          // startVerificationPolling(context);  call if need to take time from update data take a time 
+          geVerificationStatus(context);
         } else {
-          print("❌ Verification WebView cancelled");
+          log("❌ Verification WebView cancelled or failed");
         }
       } else {
         context.loaderOverlay.hide();
       }
     } catch (e, s) {
       context.loaderOverlay.hide();
-      print("❌ Error: $e");
-      print(s);
+      log("❌ Error: $e $s");
     }
   }
 
-  // 🔄 Polling Veriff status every 10s
-  void startVerificationPolling(BuildContext context) {
-    // Cancel any old poller
-    _verificationPoller?.cancel();
+  // void startVerificationPolling(BuildContext context) {
+  //   log("🔄 Checking verification status...");
 
-    _verificationPoller =
-        Timer.periodic(const Duration(seconds: 10), (timer) async {
-      print("🔄 Checking verification status...");
+  //   _verificationPoller?.cancel();
 
-      try {
-        String? userId = await pref.getUserId();
-        if (userId == null || userId.isEmpty) {
-          timer.cancel();
-          _verificationPoller = null;
-          return;
-        }
+  //   _verificationPoller =
+  //       Timer.periodic(const Duration(seconds: 10), (timer) async {
+  //     log("🔄 Checking verification status...");
 
-        final response = await repo.getVerifyStatus(id: userId);
-        final value = VerificationModel.fromJson(response);
+  //     try {
+  //       String? userId = await pref.getUserId();
+  //       if (userId == null || userId.isEmpty) {
+  //         timer.cancel();
+  //         _verificationPoller = null;
+  //         return;
+  //       }
 
-        if (value.status == true && value.data?.isVeriffVerified != null) {
-          final result = value.data!.isVeriffVerified;
+  //       final response = await repo.getVerifyStatus(id: userId);
+  //       final value = VerificationModel.fromJson(response);
 
-          if (result == true) {
-            print("✅ Verification successful!");
-            timer.cancel();
-            _verificationPoller = null;
+  //       if (value.status == true && value.data?.isVeriffVerified != null) {
+  //         final result = value.data!.isVeriffVerified;
 
-            if (context.mounted) {
-              context.loaderOverlay.hide();
-              context.pop(); // Close current screen/dialog
-            }
-          } else {
-            print("⚠️ Still not verified yet...");
-          }
-        }
-      } catch (e) {
-        print("❌ Error while polling: $e");
-      }
-    });
-  }
+  //         if (result == true) {
+  //           log("✅ Verification successful!");
+  //           timer.cancel();
+  //           _verificationPoller = null;
+  //           if (context.mounted) {
+  //             context.loaderOverlay.hide();
+  //             context.pop();
+  //           }
+  //         }else if(result == false){
+  //              log("✅ Verification Failed!");
+  //           timer.cancel();
+  //           _verificationPoller = null;
+  //           if (context.mounted) {
+  //             context.loaderOverlay.hide();
+  //         }
+  //         }
+  //          else {
+  //           print("⚠️ Still not verified yet...");
+  //         }
+  //       }
+  //     } catch (e) {
+  //       log("❌ Error while polling: $e");
+  //     }
+  //   });
+  // }
 
   // Manual one-time check
   Future<void> geVerificationStatus(BuildContext context) async {
-  try {
-    context.loaderOverlay.show();
+    try {
+      context.loaderOverlay.show();
 
-    String? userId = await pref.getUserId();
-    if (userId == null || userId.isEmpty) {
-      context.loaderOverlay.hide();
-      return;
-    }
-
-    final response = await repo.getVerifyStatus(id: userId);
-    final value = VerificationModel.fromJson(response);
-
-    if (value.status == true && value.data?.isVeriffVerified != null) {
-      final result = value.data?.isVeriffVerified;
-
-      if (result == true) {
-        isUserVerified.value = true; // ✅ Mark verified
-        print("✅ Verification completed successfully");
-      } else {
-        isUserVerified.value = false;
-        print("❌ Verification failed or not completed yet");
+      String? userId = await pref.getUserId();
+      if (userId == null || userId.isEmpty) {
+        context.loaderOverlay.hide();
+        return;
       }
+
+      final response = await repo.getVerifyStatus(id: userId);
+      final value = VerificationModel.fromJson(response);
+      log('*************************** Verification Status ${value.data?.isVeriffVerified}');
+
+      if (value.status == true && value.data?.isVeriffVerified != null) {
+        final result = value.data?.isVeriffVerified;
+
+        if (result == true) {
+          isUserVerified.value = true;
+          log("✅ Verification completed successfully");
+          context.pop();
+        } else {
+          isUserVerified.value = false;
+          log("❌ Verification failed or not completed yet");
+        }
+      }
+      context.loaderOverlay.hide();
+    } catch (e, s) {
+      context.loaderOverlay.hide();
+      log("❌ Error: $e $s");
     }
-    context.loaderOverlay.hide();
-  } catch (e, s) {
-    context.loaderOverlay.hide();
-    print("❌ Error: $e");
-    print(s);
   }
-}
 
-
-  @override
-  void onClose() {
-    _verificationPoller?.cancel();
-    super.onClose();
-  }
+  // @override
+  // void onClose() {
+  //   _verificationPoller?.cancel();
+  //   super.onClose();
+  // }
 }
 
 
