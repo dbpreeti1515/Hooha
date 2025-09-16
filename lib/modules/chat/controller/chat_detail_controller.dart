@@ -8,16 +8,22 @@ import 'package:hooha/modules/chat/repo/chat_repository.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 
 class ChatDetailController extends GetxController {
+  // ----------------Dependency Injection-----------------
+  final ChatRepository chatRepo = ChatRepository();
+
   // ----------------Variables-----------------
   var isLoading = false.obs;
-  var normalGifts = <NormalGifts>[].obs;
 
+  var totalSurpriseGiftPacksAvailable = 0.obs;
+
+  var normalGifts = <NormalGifts>[].obs;
   var surpriseGifts = <SurpriseGifts>[].obs;
   final ScrollController scrollController = ScrollController();
   RxList<String> selectedGifts = <String>[].obs;
 
   RxString? selectedSuperGift = RxString('');
   RxString? selectedNormalGifts = RxString('');
+
   var messageResponse = <MessageModel>[].obs;
 
   var isBuyGift = false.obs;
@@ -29,10 +35,6 @@ class ChatDetailController extends GetxController {
   void onInit() {
     super.onInit();
     fetchAllGifts();
-  }
-
-  void setInitialSelected(List<String> ids) {
-    selectedGifts.assignAll(ids);
   }
 
   void togglePreferenceForNormal(String giftId) {
@@ -55,15 +57,14 @@ class ChatDetailController extends GetxController {
     giftPurchased.value = false;
   }
 
-  // ----------------Dependency Injection-----------------
-  final ChatRepository chatRepo = ChatRepository();
-
   // ---------------Api Calling-----------------
   Future<void> fetchAllGifts() async {
     try {
       isLoading.value = true;
       final response = await chatRepo.getAllGift();
       final value = GiftModel.fromJson(response);
+      totalSurpriseGiftPacksAvailable.value =
+          value.data?.totalSurpriseGiftPacksAvailable ?? 0;
       if (value.status == true) {
         normalGifts.value = value.data?.normalGifts ?? [];
         surpriseGifts.value = value.data?.surpriseGifts ?? [];
@@ -77,6 +78,7 @@ class ChatDetailController extends GetxController {
 
   Future<void> purchaseGift(
       BuildContext context, String? giftId, int? ammount) async {
+    if (giftId == null) return;
     try {
       context.loaderOverlay.show();
       final body = {
@@ -89,6 +91,10 @@ class ChatDetailController extends GetxController {
       final response = await chatRepo.buyGift(body);
       final value = BuyGiftModel.fromJson(response);
       if (value.status == true) {
+        // Trigger UI update
+        surpriseGifts.refresh();
+        totalSurpriseGiftPacksAvailable.refresh();
+
         giftPurchased.value = true;
         // print(value.data?.giftId);
         // print('*****************************$giftPurchased');
@@ -100,6 +106,24 @@ class ChatDetailController extends GetxController {
       return;
     } finally {
       context.loaderOverlay.hide();
+    }
+  }
+
+  SurpriseGifts? getAvailableSurpriseGift() {
+    try {
+      return surpriseGifts.firstWhere(
+        (gift) => (gift.userRemainingGifts ?? 0) > 0,
+        orElse: () => SurpriseGifts(
+          id: null,
+          giftTitle: null,
+          giftImage: null,
+          price: 0,
+          giftPackOf: 0,
+          userRemainingGifts: 0,
+        ),
+      );
+    } catch (e) {
+      return null;
     }
   }
 

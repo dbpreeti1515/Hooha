@@ -29,19 +29,19 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
   final UploadPhotosController controller = Get.put(UploadPhotosController());
 
   final RegController regController = Get.find();
-  @override
-void initState() {
-  super.initState();
-  WidgetsBinding.instance.addPostFrameCallback((_) {
-    showVerrifDialogue(
-      context,
-      confirmTap: () {
-        controller.startVerificationFlow(context);
-        print("Verification done");
-      },
-    );
-  });
-}
+//   @override
+// void initState() {
+//   super.initState();
+//   WidgetsBinding.instance.addPostFrameCallback((_) {
+//     showVerrifDialogue(
+//       context,
+//       confirmTap: () {
+//         controller.startVerificationFlow(context);
+//         print("Verification done");
+//       },
+//     );
+//   });
+// }
 
   @override
   Widget build(BuildContext context) {
@@ -114,11 +114,11 @@ void initState() {
                                           onTap: () {
                                             context.push(
                                                 AppRoutes.IMAGE_ENHANCE_SCREEN,
-                                              extra: {
-                                                "initialImage": controller.imageList[index],
-                                                "imageIndex": index
-                                              }
-                                            );
+                                                extra: {
+                                                  "initialImage": controller
+                                                      .imageList[index],
+                                                  "imageIndex": index
+                                                });
                                             // Navigator.push(
                                             //     context,
                                             //     MaterialPageRoute(
@@ -134,9 +134,9 @@ void initState() {
                                         );
                                       } else {
                                         return InkWell(
-                                            onTap: () {
-                                              controller.pickMultipleImages();
-                                            },
+                                          onTap: () {
+                                            controller.pickMultipleImages();
+                                          },
                                           child: CustomePhotoContainer(
                                               height, width),
                                         );
