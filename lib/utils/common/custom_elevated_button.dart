@@ -15,6 +15,7 @@ class CustomElevatedButton extends StatelessWidget {
   final Color? buttonColor;
   final Color? borderColor;
   final Color? textColor;
+  final double? textSize;
 
   const CustomElevatedButton({
     super.key,
@@ -28,6 +29,7 @@ class CustomElevatedButton extends StatelessWidget {
     this.buttonColor,
     this.borderColor,
     this.textColor,
+    this.textSize,
   });
 
   @override
@@ -59,7 +61,7 @@ class CustomElevatedButton extends StatelessWidget {
           : MySubheadingText(
               text: text,
               color: textColor ?? AppColors.white,
-              fontSize: width * 0.044,
+              fontSize: textSize ?? width * 0.044,
               fontWeight: FontWeight.w600,
             ),
     );

@@ -12,15 +12,46 @@ import '../controller/liked_by_controller.dart';
 import '../model/liked_by_model.dart';
 
 class LikeByAccept extends StatelessWidget {
-  List<LikedByData> users = [];
-  LikeByAccept({super.key, required this.users});
+  // List<LikedByData> users = [];
+
+  LikeByAccept({
+    super.key,
+  }); // required this.users
+
+  final LikedByController controller = Get.put(LikedByController());
 
   @override
   Widget build(BuildContext context) {
-    return GridView.builder(
-        gridDelegate: gridDelegate,
-        itemBuilder: itemBuilders,
-        itemCount: users.length);
+    controller.getLikedByUsers();
+    var users = controller.likedByUsers.value?.data ?? [];
+    var height = MediaQuery.sizeOf(context).height;
+    return Scaffold(
+      body: Padding(
+        padding: const EdgeInsets.all(10.0),
+        child: Column(
+          children: [
+            // Add any header or static widgets here if needed
+            Row(
+              children: [
+                MySFText(
+                    text: 'Accepted',
+                    fontWeight: FontWeight.bold,
+                    fontSize: height * 0.03,
+                    color: AppColors.white),
+              ],
+            ),
+            SizedBox(height: height * 0.01),
+            Expanded(
+              child: GridView.builder(
+                gridDelegate: gridDelegate,
+                itemBuilder: itemBuilders,
+                itemCount: users.length,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   SliverGridDelegate gridDelegate =
@@ -32,64 +63,60 @@ class LikeByAccept extends StatelessWidget {
   );
   Widget itemBuilders(BuildContext context, int index) {
     var width = MediaQuery.sizeOf(context).width;
-    var user = users[index];
-    return users.isEmpty == true
-        ? const Center(child: Text("No data found"))
-        : GestureDetector(
-            onTap: () {
-              context.push(AppRoutes.USER_DETAIL_SCREEN,
-                  extra: {"userId": user.id, "origin": "home"});
-            },
-            child: Card(
-              color: Colors.black,
-              elevation: 5,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
-              ),
-              margin: EdgeInsets.zero,
-              child: Column(
-                spacing: 2,
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.only(
-                        topLeft: Radius.circular(10),
-                        topRight: Radius.circular(10)),
-                    clipBehavior: Clip.hardEdge,
-                    child: Image.network(
-                      user.profilePicture ?? '',
-                      fit: BoxFit.cover,
-                      height: width * 0.35,
-                      width: double.infinity,
-                      errorBuilder: (context, error, stackTrace) => Image.asset(
-                          AppImages.appLogo,
-                          height: width * 0.35,
-                          width: double.infinity),
-                    ),
-                  ),
-                  Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      MySFText(text: user.name ?? '', color: Colors.white),
-                      MySFText(
-                          text: "Age: ${user.age.toString()}",
-                          color: Colors.white),
-                      CustomElevatedButton(
-                          text: "Accept request",
-                          buttonHeight: width * 0.008,
-                          buttonWidth: width / 2 - 30,
-                          buttonColor: AppColors.primary,
-                          textColor: AppColors.white,
-                          borderRadius: width / 2,
-                          borderColor: AppColors.primary,
-                          onPressed: () {
-                            // homeController.matchEngine.currentItem?.like();
-                            // homeController.showHearts();
-                          })
-                    ],
-                  ),
-                ],
+    var user = controller.likedByUsers.value?.data?[index];
+    return GestureDetector(
+      onTap: () {
+        context.push(AppRoutes.USER_DETAIL_SCREEN,
+            extra: {"userId": user?.id, "origin": "likedBy"});
+      },
+      child: Card(
+        color: Colors.black,
+        elevation: 5,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(10),
+        ),
+        margin: EdgeInsets.zero,
+        child: Column(
+          spacing: 2,
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(10), topRight: Radius.circular(10)),
+              clipBehavior: Clip.hardEdge,
+              child: Image.network(
+                user?.profilePicture ?? '',
+                fit: BoxFit.cover,
+                height: width * 0.35,
+                width: double.infinity,
+                errorBuilder: (context, error, stackTrace) => Image.asset(
+                    AppImages.appLogo,
+                    height: width * 0.35,
+                    width: double.infinity),
               ),
             ),
-          );
+            Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                MySFText(text: user?.name ?? '', color: Colors.white),
+                MySFText(
+                    text: "Age: ${user?.age.toString()}", color: Colors.white),
+                CustomElevatedButton(
+                    text: "Accepted",
+                    buttonHeight: width * 0.008,
+                    buttonWidth: width / 2 - 30,
+                    buttonColor: AppColors.primary,
+                    textColor: AppColors.white,
+                    textSize: width * 0.035,
+                    borderRadius: width / 2,
+                    borderColor: AppColors.primary,
+                    onPressed: () {
+                      // homeController.showHearts();
+                    })
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }

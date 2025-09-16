@@ -138,7 +138,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                             })
                       ] else ...[
                         CustomElevatedButton(
-                            text: "Send Requrest",
+                            text: "Accepted",
                             buttonHeight: width * 0.12,
                             buttonWidth: width - 40,
                             buttonColor: AppColors.primary,

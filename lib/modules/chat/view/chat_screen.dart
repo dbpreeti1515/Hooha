@@ -4,6 +4,7 @@ import 'package:hooha/modules/call/controller/call_controller.dart';
 import 'package:hooha/modules/chat/controller/chat_detail_controller.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
+import '../../../forDeployment/app_controller/app_status_controller.dart';
 import '../controller/chat_controller.dart';
 import '../widgets/chat_list.dart';
 import '../widgets/chat_tabs.dart';
@@ -21,6 +22,7 @@ class _ChatScreenState extends State<ChatScreen> {
   final CallController callController = Get.put(CallController());
   final ChatDetailController chatDetailController =
       Get.put(ChatDetailController());
+  final AppStatusController appStatusController = Get.find();
 
   @override
   void initState() {
@@ -32,7 +34,7 @@ class _ChatScreenState extends State<ChatScreen> {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-
+    final appStatus = appStatusController.appStatus.value?.data?.appStatus;
     return Scaffold(
       backgroundColor: AppColors.background, //Color(0xFF0E0828),
       body: Column(
@@ -80,49 +82,75 @@ class _ChatScreenState extends State<ChatScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        MySFText(
-                          text: "Your matches",
-                          color: AppColors.white,
-                          fontSize: width * 0.05,
-                          fontWeight: FontWeight.w500,
-                        ),
-                        SizedBox(height: height * 0.015),
-                        if (matches.isEmpty)
-                          SizedBox(
-                            height: height * 0.15,
-                            child: Center(
-                              child: Text("No matches found!"),
-                            ),
-                          )
-                        else
-                          YourMatchesList(
-                            controller: chatController,
-                            height: height,
-                            width: width,
+                        if (appStatus == true) ...[
+                          //SizedBox(height: height * 0.02),
+                          MySFText(
+                            text: "Chats",
+                            color: AppColors.white,
+                            fontSize: width * 0.05,
+                            fontWeight: FontWeight.w500,
                           ),
-                        SizedBox(height: height * 0.02),
-                        MySFText(
-                          text: "Chats",
-                          color: AppColors.white,
-                          fontSize: width * 0.05,
-                          fontWeight: FontWeight.w500,
-                        ),
-                        SizedBox(height: height * 0.01),
-                        if (chats.isEmpty)
-                          SizedBox(
-                            height: height * 0.4,
-                            child: Center(
-                              child: Text("No chats found!"),
+                          SizedBox(height: height * 0.01),
+                          if (chats.isEmpty)
+                            SizedBox(
+                              height: height * 0.4,
+                              child: Center(
+                                child: Text("No chats found!"),
+                              ),
+                            )
+                          else
+                            Expanded(
+                              child: ChatList(
+                                controller: chatController,
+                                width: width,
+                                height: height,
+                              ),
                             ),
-                          )
-                        else
-                          Expanded(
-                            child: ChatList(
+                        ] else ...[
+                          MySFText(
+                            text: "Your matches",
+                            color: AppColors.white,
+                            fontSize: width * 0.05,
+                            fontWeight: FontWeight.w500,
+                          ),
+                          SizedBox(height: height * 0.015),
+                          if (matches.isEmpty)
+                            SizedBox(
+                              height: height * 0.15,
+                              child: Center(
+                                child: Text("No matches found!"),
+                              ),
+                            )
+                          else
+                            YourMatchesList(
                               controller: chatController,
-                              width: width,
                               height: height,
+                              width: width,
                             ),
+                          SizedBox(height: height * 0.02),
+                          MySFText(
+                            text: "Chats",
+                            color: AppColors.white,
+                            fontSize: width * 0.05,
+                            fontWeight: FontWeight.w500,
                           ),
+                          SizedBox(height: height * 0.01),
+                          if (chats.isEmpty)
+                            SizedBox(
+                              height: height * 0.4,
+                              child: Center(
+                                child: Text("No chats found!"),
+                              ),
+                            )
+                          else
+                            Expanded(
+                              child: ChatList(
+                                controller: chatController,
+                                width: width,
+                                height: height,
+                              ),
+                            ),
+                        ],
                       ],
                     ),
                   ),
