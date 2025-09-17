@@ -29,6 +29,10 @@ class AppUrls {
   static Uri getVerifyStatus = setUrls("/api/auth/veriff/create-session");
 
 
+  // for payment
+  static Uri createPaymentIntent = setUrls("/api/stripe/create-payment-intent");
+
+
   // ---
   static Uri getUser = setUrls("/api/profile/get-profile");
   static Uri getUserById = setUrls("/api/match/profile-details");
