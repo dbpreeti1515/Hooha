@@ -180,7 +180,7 @@ class SubscriptionScreen extends StatelessWidget {
       children: [
         GestureDetector(
             onTap: () {
-              context.pushReplacement(AppRoutes.DASHBOARD_VIEW);
+              context.push(AppRoutes.CHECKOUT_SCREEN, );
             },
             child: Image.asset(AppImages.chooseThePlanButton,
                 width: width * 0.77, height: height * 0.09)),

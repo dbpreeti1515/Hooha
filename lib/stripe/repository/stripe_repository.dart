@@ -7,11 +7,13 @@ class StripeRepository {
   final NetworkApiServices networkApiServices = NetworkApiServices();
 
   // create payment intent api
-  Future<MapSD> createPaymentIntent() async {
+  Future<MapSD> createPaymentIntent(MapSD body) async {
     try {
       final response = await networkApiServices.sendHttpRequest11(
-        url: AppUrls.likeApi,
+        url: AppUrls.createPaymentIntent,
         method: HttpMethod.post,
+        body: body,
+        useToken: true,
       );
       return response;
     } catch (e) {
