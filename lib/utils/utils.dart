@@ -97,3 +97,24 @@ class CallLogsUtils {
     );
   }
 }
+
+class FeatureUtils {
+  static String getFeatureIcon(String featureName) {
+    switch (featureName) {
+      case "Daily Horoscope Matches":
+        return AppImages.ic_horoscope;
+      case "Advanced Hobby Filters":
+        return AppImages.ic_target;
+      case "Daily Messages":
+        return AppImages.ic_msg;
+      case "Photo Uploads":
+        return AppImages.ic_camera_card;
+      case "See Who Likes You":
+        return AppImages.ic_love_gradient;
+      case "Audio/Video Call":
+        return AppImages.ic_call;
+      default:
+        return AppImages.appLogo; 
+    }
+  }
+}

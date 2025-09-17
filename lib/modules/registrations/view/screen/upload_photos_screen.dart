@@ -35,7 +35,7 @@ void initState() {
   super.initState();
   WidgetsBinding.instance.addPostFrameCallback((_) async {
     // 🔍 Check status
-    await controller.geVerificationStatus(context);
+    await controller.getVerificationStatus(context);
   
     if (!controller.isUserVerified.value) {
       showVerrifDialogue(
