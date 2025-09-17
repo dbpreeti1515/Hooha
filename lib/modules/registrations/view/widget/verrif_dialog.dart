@@ -9,8 +9,8 @@ void showVerrifDialogue(BuildContext context,
   showDialog(
     context: context,
      barrierDismissible: false,
-    builder: (BuildContext context) {
-      var mq = MediaQuery.of(context).size;
+    builder: (BuildContext contextt) {
+      var mq = MediaQuery.of(contextt).size;
       return PopScope(
         canPop: false,
         child: AlertDialog(

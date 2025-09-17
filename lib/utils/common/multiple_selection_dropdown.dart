@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:hooha/utils/common/custom_dropdown.dart';
+import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 
 class MultiSelectDropDownWidget extends StatefulWidget {
@@ -10,7 +11,7 @@ class MultiSelectDropDownWidget extends StatefulWidget {
   final String hint;
   final IconData? downIcon;
 
-  MultiSelectDropDownWidget({
+  const MultiSelectDropDownWidget({
     super.key,
     required this.list,
     required this.onSelected,
@@ -64,7 +65,8 @@ class _MultiSelectDropDownWidgetState extends State<MultiSelectDropDownWidget> {
             padding: EdgeInsets.symmetric(horizontal: width * 0.02),
             height: 50,
             decoration: BoxDecoration(
-              color: selectedOptions.isEmpty ? Colors.grey : Colors.white,
+              color:  AppColors.white,
+              // selectedOptions.isEmpty ? AppColors.lightgrey : AppColors.white,
               borderRadius: BorderRadius.circular(width * 0.03),
             ),
             child: Row(
