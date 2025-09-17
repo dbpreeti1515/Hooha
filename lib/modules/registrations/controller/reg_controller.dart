@@ -319,8 +319,18 @@ class RegController extends GetxController {
           : isFemale.value
               ? "Female"
               : "Others";
-      final prompt = "Generate a bio based on my details, "
-          "name: ${"${firstNameController.text} ${lastNameController.text}"}, zodiac: ${dobController.zodiacSign},$gender in 250 characters max. Note : Do not write He, His, write like writting forself";
+      // final prompt = "Generate a bio based on my details, "
+      //     "name: ${"${firstNameController.text} ${lastNameController.text}"}, zodiac: ${dobController.zodiacSign},$gender in 250 characters max. Note : Do not write He, His, write like writting forself";
+ final prompt = """
+Write a short and engaging self bio (first-person style, like I'm introducing myself). 
+Use these details: 
+- Name: ${firstNameController.text} ${lastNameController.text} ,
+- Zodiac sign: ${dobController.zodiacSign}
+- Gender: $gender
+Keep it friendly, authentic, and positive. 
+Length: max 250 characters. 
+Avoid using 'He', 'She', 'His', 'Her' — write as if I'm speaking about myself.
+""";
 
       // Ask Gemini (only send user prompt, not chat history)
       final result = await _geminiService.askGemini(prompt);

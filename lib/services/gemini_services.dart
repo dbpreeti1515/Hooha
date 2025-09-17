@@ -10,7 +10,7 @@ class GeminiService {
   // final String apiKey = "AIzaSyCPH7sB4tIhylL9U3BGq9WQAQmc3EH4S5U";
 
   final String baseUrl =
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent";
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent";
 
   Future<String> generateContent(List<Map<String, dynamic>> contents) async {
     try {

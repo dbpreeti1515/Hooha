@@ -28,7 +28,7 @@ Widget customUnboundedTextField({
         decoration: InputDecoration(
           hintText: hintText,
           hintStyle: TextStyle(
-            color: AppColors.white,
+            color: AppColors.lightgrey,
             fontSize: AppSizer.fontSize13, // Decreased font size for hint text
           ),
           enabledBorder: UnderlineInputBorder(
@@ -45,64 +45,16 @@ Widget customUnboundedTextField({
       ),
       SizedBox(height: 5),
 
-      // Using MySFText for maxLengthText with decreased font size
+
       Align(
         alignment: Alignment.centerRight,
         child: MySFText(
           text: maxLengthText,
           fontSize:
-              AppSizer.fontSize12, // Decreased font size for maxLengthText
+              AppSizer.fontSize12, 
           color: AppColors.white,
         ),
       ),
     ],
   );
 }
-
-// Widget CustomUnboundedTextField({
-//   required TextEditingController controller,
-//   required String hintText,
-//   int? maxLines,
-//   required String maxLengthText,
-// }) {
-//   return Column(
-//     crossAxisAlignment: CrossAxisAlignment.start,
-//     children: [
-//       // Using TextField but displaying hint using MySFText
-//       TextField(
-//         controller: controller,
-//         maxLines: maxLines,
-//         decoration: InputDecoration(
-//           hintText: hintText,
-//           hintStyle: TextStyle(
-//             color: AppColors.white,
-//             fontSize: AppSizer.fontSize13,  // Decreased font size for hint text
-//           ),
-//           enabledBorder: UnderlineInputBorder(
-//             borderSide: BorderSide(color: AppColors.white),
-//           ),
-//           focusedBorder: UnderlineInputBorder(
-//             borderSide: BorderSide(color: AppColors.primary),
-//           ),
-//
-//         ),
-//         style: TextStyle(
-//           color: AppColors.white,
-//           fontSize: AppSizer.fontSize14,  // Decreased font size for input text
-//         ),
-//
-//       ),
-//       SizedBox(height: 5),
-//
-//       // Using MySFText for maxLengthText with decreased font size
-//       Align(
-//         alignment: Alignment.centerRight,
-//         child: MySFText(
-//           text: maxLengthText,
-//           fontSize: AppSizer.fontSize12,  // Decreased font size for maxLengthText
-//           color: AppColors.white,
-//         ),
-//       ),
-//     ],
-//   );
-// }

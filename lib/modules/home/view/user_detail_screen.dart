@@ -4,13 +4,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooha/modules/home/controller/home_controller.dart';
+import 'package:hooha/utils/constants/app_svg.dart';
+import 'package:hooha/utils/utils.dart';
 import '../../../forDeployment/app_controller/app_status_controller.dart';
 import '../../../utils/common/custom_elevated_button.dart';
 import '../../../utils/constants/app_colors.dart';
 import '../../../utils/constants/app_images.dart';
 import '../../../utils/customTexts/my_sf_text.dart';
 import '../../liked_by/controller/liked_by_controller.dart';
-import '../controller/home_controller.dart';
 import '../controller/user_detail_controller.dart';
 import '../widgets/my_icon_button.dart';
 
@@ -206,7 +208,9 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                             runSpacing: height * 0.01,
                             children: [
                               TileWidget(
-                                  iconImg: AppImages.signAries,
+                                isZodiac: true,
+                                  iconImg: userDetailController
+                                          .userModel.value?.data?.zodiacSign,
                                   text: userDetailController
                                           .userModel.value?.data?.zodiacSign ??
                                       ''),
@@ -222,15 +226,13 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                                           .userModel
                                           .value
                                           ?.data
-                                          ?.partnerPreferences
                                           ?.gender
-                                          ?.first
                                           .toString() ??
                                       ''),
                               TileWidget(
                                   iconImg: AppImages.zodiacLogo, text: '25%'),
                               TileWidget(
-                                  iconImg: AppImages.japanIcon,
+                                  iconImg: AppSvg.flagIcon,
                                   text: userDetailController
                                           .userModel.value?.data?.location ??
                                       ''),
@@ -413,11 +415,12 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
 class TileWidget extends StatelessWidget {
   final String? iconImg;
   final String? text;
+  final bool isZodiac;
 
   const TileWidget({
     super.key,
     this.iconImg,
-    this.text,
+    this.text,  this.isZodiac = false,
   });
 
   @override
@@ -437,10 +440,15 @@ class TileWidget extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
+          isZodiac ?
+           Utils.getZodiacIcon(iconImg ?? '')
+           :
           SvgPicture.asset(
             iconImg ?? '',
             height: width * 0.045,
-          ),
+          )
+          
+         ,
           SizedBox(width: width * 0.02),
           MySFText(
             text: text ?? '',

@@ -138,27 +138,33 @@ class UserData {
 }
 
 class PartnerPreferences {
-  AgeRange? ageRange;
-  List<String>? gender;
+  final AgeRange? ageRange;
+  final List<String>? gender;
+  final List<String>? countries;
 
-  PartnerPreferences({this.ageRange, this.gender});
+  PartnerPreferences({
+    this.ageRange,
+    this.gender,
+    this.countries
+  });
 
-  PartnerPreferences.fromJson(Map<String, dynamic> json) {
-    ageRange =
-        json['ageRange'] != null ? AgeRange.fromJson(json['ageRange']) : null;
-    gender = json['gender'] != null ? List<String>.from(json['gender']) : [];
+  factory PartnerPreferences.fromJson(Map<String, dynamic> json) {
+    return PartnerPreferences(
+      ageRange:
+          json['ageRange'] != null ? AgeRange.fromJson(json['ageRange']) : null,
+      gender: (json['gender'] as List?)?.map((e) => e.toString()).toList(),
+      countries: (json['countries'] as List?)?.map((e) => e.toString()).toList(),
+    );
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> map = {};
-    if (ageRange != null) {
-      map['ageRange'] = ageRange!.toJson();
-    }
-    map['gender'] = gender;
-    return map;
+    return {
+      'ageRange': ageRange?.toJson(),
+      'gender': gender,
+      'countries': countries,
+    };
   }
 }
-
 class AgeRange {
   int? min;
   int? max;

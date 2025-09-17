@@ -51,8 +51,27 @@ class UpdateBioScreen extends StatelessWidget {
                   "Marketing Specialist at a tech startup. I work on campaigns and love exploring new strategies to reach people.",
               maxLines: 3,
               maxCharacters: 50,
-              maxLengthText: "Max : 50 characters",
+              maxLengthText: "Max : 250 characters",
             ),
+            Obx(() {
+                    return controller.isLoading.value
+                        ? CircularProgressIndicator()
+                        : ReusableButton(
+                            onTap: () {
+                              controller.generateBio();
+                            },
+                            backgroundColor: AppColors.chatBlueGrey,
+                            text: 'Generate Bio',
+                            textColor: AppColors.white,
+                            borderRadius:
+                                MediaQuery.of(context).size.width * .035,
+                            height: MediaQuery.of(context).size.width * .08,
+                            width: MediaQuery.of(context).size.width * .4,
+                            borderSide:
+                                BorderSide(color: AppColors.chatPink, width: 1),
+                            iconData: Icons.refresh,
+                          );
+                  }),
             Spacer(),
             CustomElevatedButton(
                 text: "Submit",

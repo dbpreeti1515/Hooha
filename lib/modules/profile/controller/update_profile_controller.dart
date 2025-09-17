@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
 import 'package:hooha/modules/profile/repositories/profile_repo.dart';
+import 'package:hooha/services/gemini_services.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 
 import '../../home/controller/home_controller.dart';
@@ -12,7 +13,6 @@ class UpdateProfileController extends GetxController {
   //------------------------------- for loading a data find controller -----------------
   final CurrentUserController currentUserController =
       Get.find<CurrentUserController>();
-
   final HomeController homeController = Get.put(HomeController());
 // -----------------------------TextFields controller ---------------------------
   final TextEditingController firstNameController = TextEditingController();
@@ -35,10 +35,12 @@ class UpdateProfileController extends GetxController {
 // ------------------------------- Variables ----------------------
   var selectedHobbies = <String>[].obs;
   var selectedGenders = <String>[].obs;
+  var selectedPartnerNationality = <String>[].obs;
   var selectedEducationLevel = ''.obs;
   var maleSelected = false.obs;
   var femaleSelected = false.obs;
   var othersSelected = false.obs;
+  final isLoading = false.obs;
 
   @override
   void onInit() {
@@ -54,6 +56,8 @@ class UpdateProfileController extends GetxController {
         selectedEducationLevel.value = user.data!.educationLevel ?? "";
         selectedHobbies.value = user.data!.hobbies ?? [];
         selectedGenders.value = user.data!.partnerPreferences!.gender ?? [];
+        selectedPartnerNationality.value =
+            user.data!.partnerPreferences!.countries ?? [];
         minController.text =
             user.data!.partnerPreferences!.ageRange!.min.toString();
         maxController.text =
@@ -76,6 +80,8 @@ class UpdateProfileController extends GetxController {
       selectedHobbies.value = currentUser.data!.hobbies ?? [];
       selectedGenders.value =
           currentUser.data!.partnerPreferences!.gender ?? [];
+      selectedPartnerNationality.value =
+          currentUser.data!.partnerPreferences!.countries ?? [];
       minController.text =
           currentUser.data!.partnerPreferences!.ageRange!.min.toString();
       maxController.text =
@@ -110,6 +116,7 @@ class UpdateProfileController extends GetxController {
 
   // -----------------------Dependency injection-----------------------
   final ProfileRepo profileRepo = ProfileRepo();
+  final GeminiService _geminiService = GeminiService();
 
 // ----------------------------Api Functions ---------------------------
 
@@ -313,12 +320,13 @@ class UpdateProfileController extends GetxController {
 
       final body = {
         "ageRange": {"min": minController.text, "max": maxController.text},
-        "gender": selectedGenders
+        "gender": selectedGenders,
+        "countries": selectedPartnerNationality
       };
       final response = await profileRepo.updateUserPreferences(body);
 
       if (response['status'] == true) {
-        currentUserController.userModel.refresh();
+        await currentUserController.getCurrentUser();
         await homeController.fetchMatchedProfiles();
         if (context.mounted) {
           context.pop();
@@ -337,6 +345,32 @@ class UpdateProfileController extends GetxController {
       }
     } finally {
       context.loaderOverlay.hide();
+    }
+  }
+
+// for generate a bio
+  Future<void> generateBio() async {
+    try {
+      final currentUser = currentUserController.userModel.value;
+      isLoading.value = true;
+      // Predefined prompt
+      final prompt = """
+                    Write a short and engaging self bio (first-person style, like I'm introducing myself). 
+                    Use these details: 
+                    - Name: ${currentUser?.data!.firstname ?? firstNameController.text} ${currentUser?.data!.lastname ?? ""}
+                    - Zodiac sign: ${currentUser?.data!.zodiacSign}
+                    - Gender: ${currentUser?.data!.gender}
+                    Keep it friendly, authentic, and positive. 
+                    Length: max 250 characters. 
+                    Avoid using 'He', 'She', 'His', 'Her' — write as if I'm speaking about myself.""";
+
+      final result = await _geminiService.askGemini(prompt);
+
+      bioController.text = result;
+    } catch (e) {
+      bioController.text = "⚠️ Failed to generate bio";
+    } finally {
+      isLoading.value = false;
     }
   }
 }

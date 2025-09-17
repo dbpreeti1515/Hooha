@@ -74,7 +74,7 @@ class ChatBotScreen extends StatelessWidget {
                           isUser ? Alignment.centerRight : Alignment.centerLeft,
                       child: ConstrainedBox(
                         constraints: BoxConstraints(
-                          maxWidth: width * 0.9, // max bubble width
+                          maxWidth: width * 0.9, 
                         ),
                         child: Container(
                           padding: const EdgeInsets.all(12),
@@ -95,6 +95,7 @@ class ChatBotScreen extends StatelessWidget {
                           child: MySFText(
                             text: msg["text"] ?? "",
                             color: AppColors.white,
+                            maxLines: 10,
                           ),
                         ),
                       ),
