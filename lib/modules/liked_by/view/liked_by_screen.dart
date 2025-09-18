@@ -16,7 +16,7 @@ import 'like_by_accept.dart';
 
 class LikedByScreen extends StatelessWidget {
   final LikedByController controller = Get.put(LikedByController());
-  final AppStatusController appStatusController = Get.find();
+  final AppStatusController appStatusController = Get.put(AppStatusController());
 
   LikedByScreen({super.key});
 
@@ -73,7 +73,7 @@ class LikedByScreen extends StatelessWidget {
                           if (users!.isEmpty)
                             SingleChildScrollView(
                               physics:
-                                  const AlwaysScrollableScrollPhysics(), // ✅ pull-to-refresh even if content < screen
+                                  const AlwaysScrollableScrollPhysics(),
                               child: SizedBox(
                                 height:
                                     height* .5, 
@@ -121,25 +121,25 @@ class LikedByScreen extends StatelessWidget {
                               var users =
                                   controller.likedByUsers.value?.data ?? [];
 
-                              // if (users.isEmpty) {
-                              //   return Center(
-                              //     child: Column(
-                              //       mainAxisAlignment: MainAxisAlignment.center,
-                              //       children: [
-                              //         Text("🕵️‍♂️",
-                              //             style: TextStyle(fontSize: width * 0.18)),
-                              //         SizedBox(height: height * 0.02),
-                              //         MyHeadingText(
-                              //           text:
-                              //               'No users found!\nCheck back later for new likes.',
-                              //           color: Colors.white,
-                              //           fontSize: AppSizer.fontSize18,
-                              //           textAlign: TextAlign.center,
-                              //         ),
-                              //       ],
-                              //     ),
-                              //   );
-                              // }
+                              if (users.isEmpty) {
+                                return Center(
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Text("🕵️‍♂️",
+                                          style: TextStyle(fontSize: width * 0.18)),
+                                      SizedBox(height: height * 0.02),
+                                      MyHeadingText(
+                                        text:
+                                            'No users found!\nCheck back later for new likes.',
+                                        color: Colors.white,
+                                        fontSize: AppSizer.fontSize18,
+                                        textAlign: TextAlign.center,
+                                      ),
+                                    ],
+                                  ),
+                                );
+                              }
 
                               return GridView.builder(
                                 padding: EdgeInsets.symmetric(
@@ -257,26 +257,25 @@ class LikedByScreen extends StatelessWidget {
                               var friends =
                                   controller.friendFinder.value?.data ?? [];
 
-                              // if (friends.isEmpty) {
-                              //   return Center(
-                              //     child: Column(
-                              //       mainAxisAlignment: MainAxisAlignment.center,
-                              //       children: [
-                              //         Text("🕵️‍♂️",
-                              //             style: TextStyle(fontSize: width * 0.18)),
-                              //         SizedBox(height: height * 0.02),
-                              //         MyHeadingText(
-                              //           text:
-                              //               'No friends found!.',
-                              //           color: Colors.white,
-                              //           fontSize: AppSizer.fontSize18,
-                              //           textAlign: TextAlign.center,
-                              //         ),
-                              //       ],
-                              //     ),
-                              //   );
-                              // }
-
+                              if (friends.isEmpty) {
+                                return Center(
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Text("🕵️‍♂️",
+                                          style: TextStyle(fontSize: width * 0.18)),
+                                      SizedBox(height: height * 0.02),
+                                      MyHeadingText(
+                                        text:
+                                            'No friends found!.',
+                                        color: Colors.white,
+                                        fontSize: AppSizer.fontSize18,
+                                        textAlign: TextAlign.center,
+                                      ),
+                                    ],
+                                  ),
+                                );
+                              }
                               return GridView.builder(
                                 padding: EdgeInsets.symmetric(
                                     horizontal: width * 0.025),

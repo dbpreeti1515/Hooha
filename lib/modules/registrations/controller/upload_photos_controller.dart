@@ -3,6 +3,7 @@
 import 'dart:async';
 import 'dart:developer';
 import 'dart:io';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/registrations/models/verification_model.dart';
 import 'package:hooha/routes/app_pages.dart';
@@ -117,8 +118,11 @@ class UploadPhotosController extends GetxController {
           await getVerificationStatus(context);
           if (isUserVerified.value == true) {
             if (context.mounted) {
+              Fluttertoast.showToast(msg: "Verification completed successfully");
               context.pop();
             }
+          }else{
+              Fluttertoast.showToast(msg: "Verification Failed/Rejected , Please try again");
           }
         } else {
           log("❌ Verification WebView cancelled or failed");

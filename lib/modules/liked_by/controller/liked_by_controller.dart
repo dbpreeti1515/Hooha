@@ -68,18 +68,28 @@ class LikedByController extends GetxController {
       await getFindsFriends();
       await homeController.fetchMatchedProfiles();
 
-      homeController.showHearts();
-
-      if(response['status'] == true && response['match'] == true){
-        if (context.mounted) {
-         AppSnackBar.showSnackbar(
-          context: context,
-          title: "It's a match!",
-          message: "You have liked this user.",
-          type: SnackbarType.success);
-         context.pop();
-        }
-      }      
+      if(response['status'] == true) {
+      homeController.showHearts();      
+        if(response['match'] == true){
+         if (context.mounted) {    
+           AppSnackBar.showSnackbar(
+           context: context,
+           title: "It's a match!",
+           message: "You have liked this user.",
+           type: SnackbarType.success);
+           context.pop();   
+         }
+       }else{
+         if (context.mounted) {      
+           AppSnackBar.showSnackbar(
+           context: context,
+           title: "Request Sent!",
+           message: "You have liked this user.",
+           type: SnackbarType.success);
+          context.pop();   
+         }
+       }      
+      }
     } catch (e) {
       print("Error liking user: $e");
     } finally {

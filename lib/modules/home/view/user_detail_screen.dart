@@ -151,8 +151,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                             })
                       ]
                     ] else ...[
-                      if (widget.origin.trim() == 'home' ||
-                          widget.origin.trim() == 'likedBy') ...[
+                      if (widget.origin.trim() == 'likedBy') ...[
                         Padding(
                           padding: const EdgeInsets.all(8.0),
                           child: Row(
@@ -226,7 +225,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                                           .toString() ??
                                       ''),
                               TileWidget(
-                                  iconImg: AppImages.zodiacLogo, text: '25%'),
+                                  iconImg: AppImages.zodiacLogo, text: "${userDetailController.userModel.value?.data?.matchPercentage.toString()} %"),
                               TileWidget(
                                   iconImg: AppSvg.flagIcon,
                                   text: userDetailController

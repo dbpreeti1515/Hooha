@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
@@ -89,7 +91,7 @@ class SettingScreenController extends GetxController {
 
       if (value.success == true && value.data != null) {
         final privacyPolicy = value.data!
-            .firstWhere((element) => element.title == "Privacy Policy");
+            .firstWhere((element) => element.title == "privacy-policy page");
 
         privacyPolicyTitle.value = privacyPolicy.title ?? '';
         privacyPolicyDescription.value = privacyPolicy.description ?? '';
@@ -101,7 +103,8 @@ class SettingScreenController extends GetxController {
 
         // 👉 You can now display privacyPolicy.description in your UI
       }
-    } catch (e) {
+    } catch (e , stackTrace) {
+      log(e.toString() + stackTrace.toString());
       Fluttertoast.showToast(
         msg: "Something went wrong: $e",
         backgroundColor: AppColors.error,

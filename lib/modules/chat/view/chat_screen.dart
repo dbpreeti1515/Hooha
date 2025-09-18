@@ -122,7 +122,7 @@ class _ChatScreenState extends State<ChatScreen> {
                             SizedBox(
                               height: height * 0.15,
                               child: Center(
-                                child: Text("No matches found!"),
+                                child: MySFText( text: "No matches found!", color: AppColors.white, fontSize: AppSizer.fontSize12,),
                               ),
                             )
                           else
@@ -143,7 +143,7 @@ class _ChatScreenState extends State<ChatScreen> {
                             SizedBox(
                               height: height * 0.4,
                               child: Center(
-                                child: Text("No chats found!"),
+                                child: MySFText( text: "No chats found!" , color: AppColors.white, fontSize: AppSizer.fontSize18,),
                               ),
                             )
                           else
