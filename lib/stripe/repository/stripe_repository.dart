@@ -20,4 +20,20 @@ class StripeRepository {
       rethrow;
     }
   }
+
+
+  // Apply coupon api
+    Future<MapSD> applyCoupon(MapSD body) async {
+    try {
+      final response = await networkApiServices.sendHttpRequest11(
+        url: AppUrls.applyCoupon,
+        method: HttpMethod.post,
+        body: body,
+        useToken: true,
+      );
+      return response;
+    } catch (e) {
+      rethrow;
+    }
+  }
 }

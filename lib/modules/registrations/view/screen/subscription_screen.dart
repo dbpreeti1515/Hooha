@@ -154,7 +154,23 @@ class SubscriptionScreen extends StatelessWidget {
                 corosoulSlider(width, height, controller),
                 SizedBox(height: AppSizer.vertical5),
 
-                gradientButton("Upgrade Now", context),
+                gradientButton(
+                    context,
+                    "Upgrade Now",
+                    selectedPlan.planName ?? '',
+                    double.parse(selectedPlan
+                            .planDurations![controller.selectedDurations[
+                                    controller.selectedPlanIndex.value] ??
+                                0]
+                            .price ??
+                        '0'),
+                    int.parse(selectedPlan
+                            .planDurations![controller.selectedDurations[
+                                    controller.selectedPlanIndex.value] ??
+                                0]
+                            .duration ??
+                        '0'),
+                        selectedPlan.id ?? ''),
                 SizedBox(height: AppSizer.vertical5),
 
                 // ✅ dynamic feature cards
@@ -173,14 +189,21 @@ class SubscriptionScreen extends StatelessWidget {
     });
   }
 
-  Widget gradientButton(String text, BuildContext context) {
+  Widget gradientButton(BuildContext context, String text, String planName,
+      double price, int duration, String planId) {
     final width = AppSizer.width;
     final height = AppSizer.height;
     return Stack(
       children: [
         GestureDetector(
             onTap: () {
-              context.push(AppRoutes.CHECKOUT_SCREEN, );
+              context.push(AppRoutes.CHECKOUT_SCREEN, extra: {
+                "planName": planName,
+                "price": price,
+                "duration": duration,
+                "planId": planId,
+              }
+              );
             },
             child: Image.asset(AppImages.chooseThePlanButton,
                 width: width * 0.77, height: height * 0.09)),
@@ -234,25 +257,25 @@ class SubscriptionScreen extends StatelessWidget {
 
                   SizedBox(height: height * 0.01),
 
-                  plan.planName == 'Basic' ?
-                  SizedBox.shrink():
-                  MyMarkoOneText(
-                    text: "${controller.getSelectedPrice(planIndex)}/month",
-                    color: AppColors.white,
-                    fontSize: AppSizer.fontSize18,
-                    fontWeight: FontWeight.w600,
-                  ),
+                  plan.planName == 'Basic'
+                      ? SizedBox.shrink()
+                      : MyMarkoOneText(
+                          text:
+                              "${controller.getSelectedPrice(planIndex)}/month",
+                          color: AppColors.white,
+                          fontSize: AppSizer.fontSize18,
+                          fontWeight: FontWeight.w600,
+                        ),
 
                   SizedBox(height: height * 0.015),
 
                   // dynamic duration buttons
                   plan.planName == 'Basic'
                       ? Column(
-                        children: [
-                  SizedBox(height: height * 0.015),
-
-                          Center(
-                            child: MyMarkoOneText(
+                          children: [
+                            SizedBox(height: height * 0.015),
+                            Center(
+                              child: MyMarkoOneText(
                                 text: "Free Plan - Try it Out!",
                                 textAlign: TextAlign.center,
                                 color: AppColors.white,
@@ -260,9 +283,9 @@ class SubscriptionScreen extends StatelessWidget {
                                 fontWeight: FontWeight.bold,
                                 maxLines: 2,
                               ),
-                          ),
-                        ],
-                      )
+                            ),
+                          ],
+                        )
                       : Container(
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(10),
@@ -293,7 +316,7 @@ class SubscriptionScreen extends StatelessWidget {
                               );
                             }).toList(),
                           ),
-                        ),                        
+                        ),
                 ],
               ),
             );

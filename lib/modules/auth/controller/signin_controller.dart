@@ -89,8 +89,10 @@ class SignInController extends GetxController {
             if (isOtpVerified) {
               context.push(AppRoutes.DOB_SCREEN);
             } else {
-              authController.forgetPassword(context,
-                  AppRoutes.emailVerificationScreen, emailController.text);
+              context.push(AppRoutes.emailVerificationScreen,
+                  extra: emailController.text);
+              // authController.forgetPassword(context,
+              //     AppRoutes.emailVerificationScreen, emailController.text);
             }
           }
         }

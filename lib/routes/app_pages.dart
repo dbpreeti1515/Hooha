@@ -1,4 +1,4 @@
-import 'dart:io'; 
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/auth/view/screen/confirm_email_screen.dart';
@@ -12,7 +12,7 @@ import 'package:hooha/modules/chat/view/chat_detail_screen.dart';
 import 'package:hooha/modules/dashboard/views/dashboard_view.dart';
 import 'package:hooha/modules/home/view/user_detail_screen.dart';
 import 'package:hooha/modules/horoscope/view/chat_bot_screen.dart';
-import 'package:hooha/modules/profile/view/screens/privacy_policy_screen.dart'; 
+import 'package:hooha/modules/profile/view/screens/privacy_policy_screen.dart';
 import 'package:hooha/modules/profile/view/screens/setting_screen.dart';
 import 'package:hooha/modules/profile/view/screens/update_images_screen.dart';
 import 'package:hooha/modules/profile/view/screens/update_job_screen.dart';
@@ -23,10 +23,11 @@ import 'package:hooha/modules/registrations/view/screen/image_enhance_screen.dar
 import 'package:hooha/modules/registrations/view/screen/profile_details_screen.dart';
 import 'package:hooha/modules/registrations/view/screen/subscription_screen.dart';
 import 'package:hooha/modules/profile/view/screens/update_gender_screen.dart';
-import 'package:hooha/modules/registrations/view/screen/upload_photos_screen.dart'; 
-import 'package:hooha/modules/static/splash/view/screen/splash_screen.dart'; 
-import 'package:hooha/modules/registrations/view/screen/verrif_web_view.dart'; 
-import 'package:hooha/modules/testing_screen.dart';
+import 'package:hooha/modules/registrations/view/screen/upload_photos_screen.dart';
+import 'package:hooha/modules/static/splash/view/screen/splash_screen.dart';
+import 'package:hooha/modules/registrations/view/screen/verrif_web_view.dart';
+import 'package:hooha/modules/testing_screen.dart'; 
+import 'package:hooha/stripe/view/checkout_screen.dart'; 
 import '../modules/auth/view/screen/forget_password_screen.dart';
 import '../modules/chat/models/matched_user_model.dart';
 import '../modules/notification/view/notification_screen.dart';
@@ -82,7 +83,7 @@ class AppGoRouter {
         },
       ),
 
-       GoRoute(
+      GoRoute(
         path: AppRoutes.veriffWebViewScreen,
         builder: (context, state) {
           final data = state.extra as Map<String, dynamic>?;
@@ -152,12 +153,22 @@ class AppGoRouter {
         path: AppRoutes.SUBSCRIPTION_SCREEN,
         builder: (context, state) => SubscriptionScreen(),
       ),
-      // GoRoute(
-      //   path: AppRoutes.CHECKOUT_SCREEN,
-      //   builder: (context, state) {
-          
-      //   } 
-      // ),
+      GoRoute(
+        path: AppRoutes.CHECKOUT_SCREEN,
+        builder: (context, state) { 
+          final extra = state.extra as Map<String, dynamic>;
+          final planName = extra['planName'] as String;
+          final price = extra['price'] as double;
+          final duration = extra['duration'] as int;
+          final planId = extra['planId'] as String;
+          return CheckoutScreen(
+            planName: planName,
+            price: price,
+            duration: duration,
+            planId: planId,
+          );
+        }
+      ),
       GoRoute(
         path: AppRoutes.DASHBOARD_VIEW,
         builder: (context, state) => DashboardView(),

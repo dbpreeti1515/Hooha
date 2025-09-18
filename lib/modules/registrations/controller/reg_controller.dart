@@ -209,14 +209,14 @@ class RegController extends GetxController {
       };
 
       // final body = <String, String>{
-      //   'firstName': 'Fourth',
-      //   'lastName': 'User',
-      //   'gender': 'Female',
+      //   'firstName': 'Peter',
+      //   'lastName': 'Parker',
+      //   'gender': 'Male',
       //   'nationality': 'Indian',
-      //   'bio': 'Coding Vo-ding',
+      //   'bio': 'Like Science and Technology',
       //   'educationLevel': 'Bachelors',
       //   'job': 'Software Dev Eng',
-      //   'partnerGender': 'Male',
+      //   'partnerGender': 'Female',
       //   'partnerAgeRange[min]': '18',
       //   'partnerAgeRange[max]': '45',
       // };
@@ -231,8 +231,7 @@ class RegController extends GetxController {
 
       body['partnerCountries'] = jsonEncode(selectedPartnerNationality);
 
-      print(
-          "************************** partner nationality ${body['partnerCountries']}");
+      print(  "************************** partner nationality ${body['partnerCountries']}");
 
       for (int i = 0; i < selectedHobbies.length; i++) {
         body['hobbies[$i]'] = selectedHobbies[i];
