@@ -2,6 +2,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/auth/controller/auth_controller.dart';
 import 'package:hooha/utils/components/snackbar/app_snackbar.dart';
 import 'package:loader_overlay/loader_overlay.dart';
@@ -78,9 +79,10 @@ class SignUpController extends GetxController {
         if (context.mounted) {
           print("***********************************${emailController.text}");
 
-          // context.push(AppRoutes.DOB_SCREEN);
-          await authController.forgetPassword(
-              context, AppRoutes.emailVerificationScreen, emailController.text);
+          context.push(AppRoutes.emailVerificationScreen,
+              extra: emailController.text);
+          // await authController.forgetPassword(
+          //     context, AppRoutes.emailVerificationScreen, emailController.text);
         }
         AppSnackBar.showSnackbar(
             context: context,

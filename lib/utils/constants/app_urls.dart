@@ -30,7 +30,8 @@ class AppUrls {
 
 
   // for payment
-  static Uri createPaymentIntent = setUrls("/api/stripe/create-payment-intent");
+  static Uri createPaymentIntent = setUrls("/api/stripe/create-payment-intent"); 
+  static Uri applyCoupon = setUrls("/api/stripe/apply-coupon"); 
 
 
   // ---

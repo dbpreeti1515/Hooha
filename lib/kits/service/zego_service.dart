@@ -12,7 +12,7 @@ import '../constants/zego_constant.dart';
 class ZegoService {
   final CurrentUserController currentUserController = Get.find();
   // final ChatController chatController = Get.find();
-  final CallController controller = Get.find();
+  final CallController controller = Get.put(CallController());
 
   /// Initialize Zego Call Invitation Service
   Future<void> initializeSession() async {
