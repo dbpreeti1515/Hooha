@@ -135,8 +135,10 @@ class AppSnackBar {
         toastLength: Toast.LENGTH_SHORT,
         gravity: ToastGravity.BOTTOM,
         timeInSecForIosWeb: 1,
-        backgroundColor: Colors.grey.shade900,
-        textColor: Colors.white,
+        // backgroundColor: Colors.grey.shade900,
+        // textColor: Colors.white,
+        backgroundColor: Colors.white,
+        textColor: Colors.black,
         fontSize: AppSizer.width * 0.03,
       );
     });
