@@ -1,15 +1,13 @@
+// ignore_for_file: must_be_immutable
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:go_router/go_router.dart';
-
 import '../../../routes/app_pages.dart';
 import '../../../utils/common/custom_elevated_button.dart';
 import '../../../utils/constants/app_colors.dart';
 import '../../../utils/constants/app_images.dart';
 import '../../../utils/customTexts/my_sf_text.dart';
 import '../controller/liked_by_controller.dart';
-import '../model/liked_by_model.dart';
 
 class LikeByAccept extends StatelessWidget {
   // List<LikedByData> users = [];

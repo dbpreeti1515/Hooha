@@ -95,4 +95,4 @@ class StripeController extends GetxController {
       context.loaderOverlay.hide();
     }
   }
-}
+} 

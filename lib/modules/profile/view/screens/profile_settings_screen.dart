@@ -91,9 +91,8 @@ class ProfileSettingScreen extends StatelessWidget {
                         if (appStatus == false) ...[
                           customTextFieldWithNavigation(
                             title: "Preferences",
-                            subtitle: user?.data?.partnerPreferences!.gender!
-                                    .join(' , ') ??
-                                '',
+                            subtitle: "${user?.data?.partnerPreferences!.gender!
+                                    .join(' , ') }, ${user?.data?.partnerPreferences!.countries!.join(' , ')}",
                             context: context,
                             navigateToScreen: AppRoutes.UPDATE__GENDER_SCREEN,
                             onTap: () =>

@@ -54,7 +54,6 @@ class CallController extends GetxController {
   }
 
 // for getting all call logs
-
   Future<void> getCallLog() async {
     try {
       final response = await callRepository.getCallLogs();
@@ -73,12 +72,4 @@ class CallController extends GetxController {
     super.onInit();
     getCallLog();
   }
-}
-
-enum CallStatus {
-  // ["completed", "missed", "rejected", "failed"],
-  completed,
-  missed,
-  rejected,
-  failed
 }

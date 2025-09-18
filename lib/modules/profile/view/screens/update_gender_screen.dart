@@ -1,11 +1,16 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hooha/modules/profile/controller/update_profile_controller.dart';
 import 'package:hooha/modules/registrations/view/widget/age_range_slider.dart';
 import 'package:hooha/modules/registrations/view/widget/custom_gender_checkbox.dart';
 import 'package:hooha/utils/common/custom_app_bar.dart';
+import 'package:hooha/utils/common/custom_dropdown.dart';
 import 'package:hooha/utils/common/custom_elevated_button.dart';
+import 'package:hooha/utils/common/multiple_selection_dropdown.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
+import 'package:hooha/utils/constants/app_list.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 
@@ -88,7 +93,28 @@ class UpdateGenderScreen extends StatelessWidget {
                 minRange: 18,
                 maxRange: 100,
               ),
-              SizedBox(height: AppSizer.vertical30), // Space before the button
+              SizedBox(height: AppSizer.vertical5),
+              MySFText(
+                text: "Select Partner Nationality",
+                // text: appStatus == true
+                // ? "Select Friends Nationality"
+                // : "Select Partner Nationality",
+                fontSize: AppSizer.fontSize14,
+                color: AppColors.white,
+              ),
+              SizedBox(height: AppSizer.vertical5),
+
+              MultiSelectDropDownWidget(
+                list: AppList.nationality
+                    .map((n) => CustomDropdownModel(text: n))
+                    .toList(),
+                hint: "Select Partner Nationality",
+                initialSelected: controller.selectedPartnerNationality,
+                onSelected: (selectedOptions, selectedIcons) {
+                  controller.selectedPartnerNationality.value = selectedOptions;
+                  log(selectedOptions.toString());
+                },
+              ),
             ],
           ),
         ),

@@ -110,46 +110,6 @@ class _ChatScreenState extends State<ChatScreen> {
                               ),
                               ),
 
-//                         MySFText(
-//                           text: "Your matches",
-//                           color: AppColors.white,
-//                           fontSize: width * 0.05,
-//                           fontWeight: FontWeight.w500,
-//                         ),
-//                         SizedBox(height: height * 0.015),
-//                         if (matches.isEmpty)
-//                           SizedBox(
-//                             height: height * 0.15,
-//                             child: Center(
-//                               child: MySFText(
-//                                 text: "No matches found!",
-//                                 color: AppColors.white,
-//                                 fontSize: width * 0.04,
-//                                 fontWeight: FontWeight.w500,
-//                               ),
-//                             ),
-//                           )
-//                         else
-//                           YourMatchesList(
-//                             controller: chatController,
-//                             height: height,
-//                             width: width,
-//                           ),
-//                         SizedBox(height: height * 0.02),
-//                         MySFText(
-//                           text: "Chats",
-//                           color: AppColors.white,
-//                           fontSize: width * 0.05,
-//                           fontWeight: FontWeight.w500,
-//                         ),
-//                         SizedBox(height: height * 0.01),
-//                         if (chats.isEmpty)
-//                           SizedBox(
-//                             height: height * 0.4,
-//                             child: Center(
-//                               child: MySFText(
-//                                 text: "No Chats found!", color: AppColors.white,fontSize: AppSizer.fontSize18,),
-//                             ),
                         ] else ...[
                           MySFText(
                             text: "Your matches",

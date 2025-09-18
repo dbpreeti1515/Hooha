@@ -75,7 +75,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                           height: height,
                                           width: width,
                                           name: user.name,
-                                          age: user.age.toString(),
+                                          age: "${user.age.toString()} Years",
                                           image: user.profilePicture,
                                           zodiacImage: user.zodiacImage,
                                           zodiacSign: user.zodiacSign,

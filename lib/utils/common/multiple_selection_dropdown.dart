@@ -11,12 +11,16 @@ class MultiSelectDropDownWidget extends StatefulWidget {
   final String hint;
   final IconData? downIcon;
 
+  /// 🔹 New: allow pre-selected options
+  final List<String>? initialSelected;
+
   const MultiSelectDropDownWidget({
     super.key,
     required this.list,
     required this.onSelected,
     required this.hint,
     this.downIcon,
+    this.initialSelected, // new param
   });
 
   @override
@@ -29,6 +33,30 @@ class _MultiSelectDropDownWidgetState extends State<MultiSelectDropDownWidget> {
   List<IconData?> selectedIcons = [];
   bool isDropDownOpen = false;
 
+  @override
+  void initState() {
+    super.initState();
+
+    // 🔹 Pre-fill from initialSelected
+    if (widget.initialSelected != null) {
+      selectedOptions = List.from(widget.initialSelected!);
+
+      // Try to also restore icons (if matching in list)
+      for (var option in selectedOptions) {
+        final match = widget.list.firstWhere(
+          (e) => e.text == option,
+          orElse: () => CustomDropdownModel(text: option),
+        );
+        selectedIcons.add(match.icon);
+      }
+
+      // Notify parent about initial state
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        widget.onSelected(selectedOptions, selectedIcons);
+      });
+    }
+  }
+
   void toggleSelection(String option, IconData? icon) {
     if (selectedOptions.contains(option)) {
       selectedOptions.remove(option);
@@ -38,7 +66,6 @@ class _MultiSelectDropDownWidgetState extends State<MultiSelectDropDownWidget> {
         selectedOptions.add(option);
         selectedIcons.add(icon);
       } else {
-        // Display a message when trying to select more than 3
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('You can select up to 3 options.')),
         );
@@ -65,9 +92,9 @@ class _MultiSelectDropDownWidgetState extends State<MultiSelectDropDownWidget> {
             padding: EdgeInsets.symmetric(horizontal: width * 0.02),
             height: 50,
             decoration: BoxDecoration(
-              color:  AppColors.white,
-              // selectedOptions.isEmpty ? AppColors.lightgrey : AppColors.white,
+              color:  AppColors.background,
               borderRadius: BorderRadius.circular(width * 0.03),
+              border: Border.all(width: width * 0.002 , color: AppColors.white)
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -78,13 +105,14 @@ class _MultiSelectDropDownWidgetState extends State<MultiSelectDropDownWidget> {
                       selectedOptions.isEmpty
                           ? widget.hint
                           : selectedOptions.join(', '),
-                      style: TextStyle(fontSize: width * 0.035),
+                      style: TextStyle(fontSize: width * 0.035 , color: AppColors.white),
                     ),
                   ],
                 ),
                 Icon(
                   widget.downIcon ?? Icons.keyboard_arrow_down_outlined,
                   size: width * 0.06,
+                  color: AppColors.white,
                 ),
               ],
             ),

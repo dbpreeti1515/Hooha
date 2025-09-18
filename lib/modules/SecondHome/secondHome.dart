@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hooha/modules/home/widgets/my_icon_button.dart';
 import 'package:hooha/utils/common/custom_elevated_button.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
-import 'package:swipe_cards/swipe_cards.dart';
 
 import '../../routes/app_pages.dart';
 import '../../utils/constants/app_images.dart';

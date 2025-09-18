@@ -31,6 +31,7 @@ class UserDataModel {
   final String? firstName;
   final String? lastName;
   final String? name;
+  final String? gender;
   final List<String>? images;
   final String? profilePicture;
   final String? bio;
@@ -48,6 +49,7 @@ class UserDataModel {
     this.firstName,
     this.lastName,
     this.name,
+    this.gender,
     this.images,
     this.profilePicture,
     this.bio,
@@ -67,6 +69,7 @@ class UserDataModel {
       firstName: json['firstName'],
       lastName: json['lastName'],
       name: json['name'],
+      gender: json['gender'],
       images: (json['images'] as List?)?.map((e) => e.toString()).toList(),
       profilePicture: json['profilePicture'],
       bio: json['bio'],
@@ -90,6 +93,7 @@ class UserDataModel {
       'firstName': firstName,
       'lastName': lastName,
       'name': name,
+      'gender': gender,
       'images': images,
       'profilePicture': profilePicture,
       'bio': bio,
@@ -108,10 +112,12 @@ class UserDataModel {
 class PartnerPreferences {
   final AgeRange? ageRange;
   final List<String>? gender;
+  final List<String>? countries;
 
   PartnerPreferences({
     this.ageRange,
     this.gender,
+    this.countries
   });
 
   factory PartnerPreferences.fromJson(Map<String, dynamic> json) {
@@ -119,6 +125,7 @@ class PartnerPreferences {
       ageRange:
           json['ageRange'] != null ? AgeRange.fromJson(json['ageRange']) : null,
       gender: (json['gender'] as List?)?.map((e) => e.toString()).toList(),
+      countries: (json['countries'] as List?)?.map((e) => e.toString()).toList(),
     );
   }
 
@@ -126,6 +133,7 @@ class PartnerPreferences {
     return {
       'ageRange': ageRange?.toJson(),
       'gender': gender,
+      'countries': countries,
     };
   }
 }

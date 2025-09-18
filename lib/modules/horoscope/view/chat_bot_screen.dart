@@ -24,7 +24,10 @@ class ChatBotScreen extends StatelessWidget {
       appBar: SimpleAppbar(
         title: "Hooha Bot",
         profileIcon: SvgPicture.asset(AppSvg.aiBot),
-        leadingIcon: Icon(Icons.arrow_back_ios_new, color: AppColors.white,), 
+        leadingIcon: Icon(
+          Icons.arrow_back_ios_new,
+          color: AppColors.white,
+        ),
       ),
       backgroundColor: AppColors.background,
       body: Column(
@@ -74,7 +77,7 @@ class ChatBotScreen extends StatelessWidget {
                           isUser ? Alignment.centerRight : Alignment.centerLeft,
                       child: ConstrainedBox(
                         constraints: BoxConstraints(
-                          maxWidth: width * 0.9, // max bubble width
+                          maxWidth: width * 0.9,
                         ),
                         child: Container(
                           padding: const EdgeInsets.all(12),
@@ -95,6 +98,7 @@ class ChatBotScreen extends StatelessWidget {
                           child: MySFText(
                             text: msg["text"] ?? "",
                             color: AppColors.white,
+                            maxLines: 10,
                           ),
                         ),
                       ),
@@ -127,76 +131,104 @@ class ChatBotScreen extends StatelessWidget {
               }
             }),
           ),
-          Align(
-            alignment: Alignment.bottomCenter,
-            child: ClipRRect(
-              // borderRadius: BorderRadius.circular(40),
-              child: BackdropFilter(
-                filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
-                child: Container(
-                  height: width * .20,
-                  decoration: BoxDecoration(
-                    color: AppColors.white.withAlpha((0.2 * 255).round()),
+
+          Container(
+            height: 60,
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              itemCount: chatController.predefinedPrompts.length,
+              separatorBuilder: (_, __) => const SizedBox(width: 8),
+              itemBuilder: (context, index) {
+                final prompt = chatController.predefinedPrompts[index];
+                return GestureDetector(
+                  onTap: () => chatController.sendMessage(prompt),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 16, vertical: 10),
+                    decoration: BoxDecoration(
+                      color: Colors.blueGrey.shade800,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Text(
+                      prompt,
+                      style: const TextStyle(color: Colors.white),
+                    ),
                   ),
-                  padding: EdgeInsets.symmetric(
-                    horizontal: width * 0.04,
-                    vertical: height * 0.011,
-                  ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Container(
-                          padding:
-                              EdgeInsets.symmetric(horizontal: width * 0.04),
-                          decoration: BoxDecoration(
-                            color: AppColors.white,
-                            borderRadius: BorderRadius.circular(width * 0.09),
-                            border: Border.all(
-                              width: width * .0002,
-                              color: AppColors.secondary,
-                            ),
-                          ),
-                          child: TextField(
-                            controller: chatController.textController,
-                            style: TextStyle(
-                              fontSize: width * 0.035,
-                              color: AppColors.secondary,
-                            ),
-                            decoration: InputDecoration(
-                              hintText: 'Start typing...',
-                              border: InputBorder.none,
-                              hintStyle: TextStyle(
-                                color: AppColors.secondary,
-                                fontSize: width * 0.035,
-                              ),
-                            ),
-                            cursorColor: AppColors.darkgrey,
-                          ),
-                        ),
-                      ),
-                      SizedBox(width: width * 0.02),
-                      GestureDetector(
-                        onTap: () {
-                          chatController
-                              .sendMessage(chatController.textController.text);
-                          chatController.textController.clear();
-                        },
-                        child: CircleAvatar(
-                          radius: width * 0.07,
-                          backgroundColor: AppColors.offWhite,
-                          child: SvgPicture.asset(
-                            AppSvg.sendMessageIcon,
-                            fit: BoxFit.scaleDown,
-                            width: width * .15,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
+                );
+              },
             ),
           ),
+          // Align(
+          //   alignment: Alignment.bottomCenter,
+          //   child: ClipRRect(
+          //     // borderRadius: BorderRadius.circular(40),
+          //     child: BackdropFilter(
+          //       filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
+          //       child: Container(
+          //         height: width * .20,
+          //         decoration: BoxDecoration(
+          //           color: AppColors.white.withAlpha((0.2 * 255).round()),
+          //         ),
+          //         padding: EdgeInsets.symmetric(
+          //           horizontal: width * 0.04,
+          //           vertical: height * 0.011,
+          //         ),
+          //         child: Row(
+          //           children: [
+          //             Expanded(
+          //               child: Container(
+          //                 padding:
+          //                     EdgeInsets.symmetric(horizontal: width * 0.04),
+          //                 decoration: BoxDecoration(
+          //                   color: AppColors.white,
+          //                   borderRadius: BorderRadius.circular(width * 0.09),
+          //                   border: Border.all(
+          //                     width: width * .0002,
+          //                     color: AppColors.secondary,
+          //                   ),
+          //                 ),
+          //                 child: TextField(
+          //                   controller: chatController.textController,
+          //                   style: TextStyle(
+          //                     fontSize: width * 0.035,
+          //                     color: AppColors.secondary,
+          //                   ),
+          //                   decoration: InputDecoration(
+          //                     hintText: 'Start typing...',
+          //                     border: InputBorder.none,
+          //                     hintStyle: TextStyle(
+          //                       color: AppColors.secondary,
+          //                       fontSize: width * 0.035,
+          //                     ),
+          //                   ),
+          //                   cursorColor: AppColors.darkgrey,
+          //                 ),
+          //               ),
+          //             ),
+          //             SizedBox(width: width * 0.02),
+          //             GestureDetector(
+          //               onTap: () {
+          //                 chatController
+          //                     .sendMessage(chatController.textController.text);
+          //                 chatController.textController.clear();
+          //               },
+          //               child: CircleAvatar(
+          //                 radius: width * 0.07,
+          //                 backgroundColor: AppColors.offWhite,
+          //                 child: SvgPicture.asset(
+          //                   AppSvg.sendMessageIcon,
+          //                   fit: BoxFit.scaleDown,
+          //                   width: width * .15,
+          //                 ),
+          //               ),
+          //             ),
+          //           ],
+          //         ),
+          //       ),
+          //     ),
+          //   ),
+          // ),
         ],
       ),
     );
