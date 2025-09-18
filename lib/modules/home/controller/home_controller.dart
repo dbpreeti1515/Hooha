@@ -4,10 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hooha/kits/service/zego_service.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
-import 'package:hooha/utils/constants/app_images.dart';
 import 'package:swipe_cards/swipe_cards.dart';
 import '../../../models/profile_model.dart';
-import '../model/dummy_user.dart';
 import '../repo/home_repo.dart';
 
 class HomeController extends GetxController {
@@ -229,21 +227,21 @@ class HomeController extends GetxController {
     });
   }
 
-  final users = <DummyUser>[
-    DummyUser(
-        name: 'Dawn Ho',
-        age: 23,
-        image: AppImages.dummyUserOne,
-        zodiacIcon: AppImages.ariesIcon),
-    DummyUser(
-        name: 'Emma Won',
-        age: 25,
-        image: AppImages.dummyUserThree,
-        zodiacIcon: AppImages.cancerIcon),
-    DummyUser(
-        name: 'Shane Paul',
-        age: 25,
-        image: AppImages.dummyUserTwo,
-        zodiacIcon: AppImages.leoIcon),
-  ];
+  // final users = <DummyUser>[
+  //   DummyUser(
+  //       name: 'Dawn Ho',
+  //       age: 23,
+  //       image: AppImages.dummyUserOne,
+  //       zodiacIcon: AppImages.ariesIcon),
+  //   DummyUser(
+  //       name: 'Emma Won',
+  //       age: 25,
+  //       image: AppImages.dummyUserThree,
+  //       zodiacIcon: AppImages.cancerIcon),
+  //   DummyUser(
+  //       name: 'Shane Paul',
+  //       age: 25,
+  //       image: AppImages.dummyUserTwo,
+  //       zodiacIcon: AppImages.leoIcon),
+  // ];
 }

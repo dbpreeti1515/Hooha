@@ -34,7 +34,7 @@ class HomeRepo {
   }
 
   // Like API
-  Future<MapSD> likeApiCall(MapSS? body) async {
+  Future<MapSD> likeApiCall(MapSD? body) async {
     try {
       return await services.sendHttpRequest11(
           url: AppUrls.likeApi,

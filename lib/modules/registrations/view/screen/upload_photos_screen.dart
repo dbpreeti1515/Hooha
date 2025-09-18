@@ -4,9 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hooha/modules/registrations/view/widget/verrif_dialog.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
-
 import '../../../../routes/app_pages.dart';
 import '../../../../utils/common/custom_elevated_button.dart';
 import '../../../../utils/components/AppBar/common_app_bar.dart';
@@ -30,29 +28,27 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
 
   final RegController regController = Get.find();
  
- @override
-void initState() {
-  super.initState();
-  WidgetsBinding.instance.addPostFrameCallback((_) async {
-    // 🔍 Check status
-    await controller.getVerificationStatus(context);
+//  @override
+// void initState() {
+//   super.initState();
+//   WidgetsBinding.instance.addPostFrameCallback((_) async {
+//     // 🔍 Check status
+//     await controller.getVerificationStatus(context);
   
-    if (!controller.isUserVerified.value) {
-      showVerrifDialogue(
-        context,
-        confirmTap: () {
-          controller.startVerificationFlow(context);
-          print("Verification flow started");
-        },
-      );
-    } else {
-      print("✅ User already verified, skip dialog");
-    }
-  });
-}
+//     if (!controller.isUserVerified.value) {
+//       showVerrifDialogue(
+//         context,
+//         confirmTap: () {
+//           controller.startVerificationFlow(context);
+//           print("Verification flow started");
+//         },
+//       );
+//     } else {
+//       print("✅ User already verified, skip dialog");
+//     }
+//   });
+// }
  
-
-
   @override
   Widget build(BuildContext context) {
     var width = MediaQuery.sizeOf(context).width;

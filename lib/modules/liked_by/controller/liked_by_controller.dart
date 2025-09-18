@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/liked_by/model/find_friends_model.dart';
 import 'package:hooha/modules/liked_by/model/liked_by_model.dart';
 import 'package:hooha/modules/liked_by/repository/liked_by_repository.dart';
+import 'package:hooha/utils/components/snackbar/app_snackbar.dart';
+import 'package:hooha/utils/constants/enum.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:hooha/modules/home/repo/home_repo.dart';
 import '../../home/controller/home_controller.dart';
@@ -18,7 +20,7 @@ class LikedByController extends GetxController {
 
   // Reactive user object
   var likedByUsers = Rxn<LikedByModel>();
-  var friendFinder= Rxn<FindFriendsModel>();
+  var friendFinder = Rxn<FindFriendsModel>();
 
   RxBool isLoading = false.obs;
 
@@ -60,17 +62,24 @@ class LikedByController extends GetxController {
       likedByUsers.value?.data!.removeWhere((user) => user.id == userId);
       likedByUsers.refresh();
 
-      final body = {'likedUserId': userId};
-      await homeRepo.likeApiCall(body);
-
-      // 🔹 Refresh list after API success
+      final body = {'likedUserId': userId , 'superLike': false};
+    final response = await homeRepo.likeApiCall(body);
       await getLikedByUsers();
       await getFindsFriends();
       await homeController.fetchMatchedProfiles();
 
       homeController.showHearts();
 
-      if (context.mounted) context.pop();
+      if(response['status'] == true && response['match'] == true){
+        if (context.mounted) {
+         AppSnackBar.showSnackbar(
+          context: context,
+          title: "It's a match!",
+          message: "You have liked this user.",
+          type: SnackbarType.success);
+         context.pop();
+        }
+      }      
     } catch (e) {
       print("Error liking user: $e");
     } finally {
@@ -103,7 +112,7 @@ class LikedByController extends GetxController {
   }
 
   // for finding a frind
-    Future<void> getFindsFriends() async {
+  Future<void> getFindsFriends() async {
     try {
       isLoading.value = true;
       final response = await _repository.getFriendFinder();

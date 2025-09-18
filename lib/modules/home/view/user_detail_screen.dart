@@ -1,5 +1,4 @@
 import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -176,7 +175,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                                 iconImg: AppImages.likeIcon,
                                 onTap: () async {
                                   await likedByController.likeUser(
-                                      context, widget.userId);
+                                      context, widget.userId);                                                                  
                                 },
                               ),
                             ],
@@ -208,9 +207,9 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                             runSpacing: height * 0.01,
                             children: [
                               TileWidget(
-                                isZodiac: true,
+                                  isZodiac: true,
                                   iconImg: userDetailController
-                                          .userModel.value?.data?.zodiacSign,
+                                      .userModel.value?.data?.zodiacSign,
                                   text: userDetailController
                                           .userModel.value?.data?.zodiacSign ??
                                       ''),
@@ -223,10 +222,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                               TileWidget(
                                   iconImg: AppImages.femaleIcon,
                                   text: userDetailController
-                                          .userModel
-                                          .value
-                                          ?.data
-                                          ?.gender
+                                          .userModel.value?.data?.gender
                                           .toString() ??
                                       ''),
                               TileWidget(
@@ -420,7 +416,8 @@ class TileWidget extends StatelessWidget {
   const TileWidget({
     super.key,
     this.iconImg,
-    this.text,  this.isZodiac = false,
+    this.text,
+    this.isZodiac = false,
   });
 
   @override
@@ -440,15 +437,12 @@ class TileWidget extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          isZodiac ?
-           Utils.getZodiacIcon(iconImg ?? '')
-           :
-          SvgPicture.asset(
-            iconImg ?? '',
-            height: width * 0.045,
-          )
-          
-         ,
+          isZodiac
+              ? Utils.getZodiacIcon(iconImg ?? '')
+              : SvgPicture.asset(
+                  iconImg ?? '',
+                  height: width * 0.045,
+                ),
           SizedBox(width: width * 0.02),
           MySFText(
             text: text ?? '',
