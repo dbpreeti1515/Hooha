@@ -25,10 +25,12 @@ class HomeController extends GetxController {
   final RxInt? filterMaxFrom = RxInt(0);
   final RxInt? filterMinTo = RxInt(0);
   final RxBool isApplyFilter = false.obs;
+  // for superLike
+  final RxBool isSuperLike = false.obs;
 
   final RxBool isStackFinished = false.obs;
   RxBool isLoading = true.obs;
-  RxBool isOneTimeLoaderShow = true.obs;
+  // RxBool isOneTimeLoaderShow = true.obs;
 
   // Swipe and users
   final List<SwipeItem> swipeItems = [];
@@ -41,7 +43,7 @@ class HomeController extends GetxController {
   void onInit() {
     super.onInit();
     fetchMatchedProfiles();
-    isOneTimeLoaderShow.value = false;
+    isLoading.value = false;
 
     Future.microtask(() {
       ZegoService().initializeSession();
@@ -77,7 +79,7 @@ class HomeController extends GetxController {
         SwipeItem(
           content: user,
           likeAction: () async {
-            await likeUser(user.id);
+            await likeUser(user.id );
             showHearts();
             print("Liked ${user.name}");
           },
@@ -196,52 +198,38 @@ class HomeController extends GetxController {
   }
 
   // Like user
-  Future<void> likeUser(String userId) async {
-    try {
-      final body = {'likedUserId': userId};
-      await homeRepo.likeApiCall(body);
+Future<void> likeUser(String userId) async {
+  try {
+    profileModel.removeWhere((user) => user.id == userId);
+    initializeSwipeItems(); 
 
-      // await fetchMatchedProfiles();
-    } catch (e) {
-      print("Error liking user: $e");
-    }
+    final body = {'likedUserId': userId, "superlike": isSuperLike.value};
+    await homeRepo.likeApiCall(body);
+
+    showHearts();
+  } catch (e) {
+    print("Error liking user: $e");
   }
+}
 
-  // Dislike user
-  Future<void> dislikeApi(String userId) async {
-    try {
-      final body = {'dislikedUserId': userId};
-      await homeRepo.dislikeApiCall(body);
-
-      // await fetchMatchedProfiles();
-    } catch (e) {
-      print("Error liking user: $e");
-    }
+// Dislike user
+Future<void> dislikeApi(String userId) async {
+  try {
+    // 🔹 Optimistic removal
+    profileModel.removeWhere((user) => user.id == userId);
+    initializeSwipeItems(); 
+    final body = {'dislikedUserId': userId};
+    await homeRepo.dislikeApiCall(body);
+  } catch (e) {
+    print("Error disliking user: $e");
   }
+}
 
   // Show hearts
   void showHearts() {
     showingHearts.value = true;
-    Future.delayed(const Duration(seconds: 1), () {
+    Future.delayed(const Duration(seconds: 2), () {
       showingHearts.value = false;
     });
   }
-
-  // final users = <DummyUser>[
-  //   DummyUser(
-  //       name: 'Dawn Ho',
-  //       age: 23,
-  //       image: AppImages.dummyUserOne,
-  //       zodiacIcon: AppImages.ariesIcon),
-  //   DummyUser(
-  //       name: 'Emma Won',
-  //       age: 25,
-  //       image: AppImages.dummyUserThree,
-  //       zodiacIcon: AppImages.cancerIcon),
-  //   DummyUser(
-  //       name: 'Shane Paul',
-  //       age: 25,
-  //       image: AppImages.dummyUserTwo,
-  //       zodiacIcon: AppImages.leoIcon),
-  // ];
 }

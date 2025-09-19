@@ -11,6 +11,7 @@ import 'package:hooha/modules/call/controller/call_controller.dart';
 import 'package:hooha/modules/chat/widgets/chat_bubble.dart';
 import 'package:hooha/modules/chat/widgets/gift_card.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
+import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/utils/common/custom_elevated_button.dart';
 import 'package:hooha/utils/common/simple_app_bar.dart';
 import 'package:hooha/utils/components/dialogue/alert_dialogue.dart';
@@ -216,15 +217,17 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                       onTap: () {
                         AlertMessege.showAlert(
                           context,
-                          confirmText: 'Purchase',
-                          cencelText: 'Okay',
                             cancelTap: () {
                               context.pop();
                             },
-                            confirmTap: () {},
-                            iconData: Icons.warning,                            
+                            confirmTap: () {
+                              context.push(AppRoutes.SUBSCRIPTION_SCREEN);
+                              context.pop();
+
+                            },
+                            imageIcon: AppImages.membershipIcon,                            
                             title: "Basic Plan",
-                            message: "Upgrade your plan to use this feature.");
+                            );
                       },
                       child: SvgPicture.asset(
                         AppSvg.videoCall,
@@ -270,15 +273,16 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                       onTap: () {
                         AlertMessege.showAlert(
                           context,
-                          confirmText: 'Purchase',
-                          cencelText: 'Okay',
                             cancelTap: () {
                               context.pop();
                             },
-                            confirmTap: () {},
-                            iconData: Icons.warning,                            
+                            confirmTap: () {
+                              context.push(AppRoutes.SUBSCRIPTION_SCREEN);
+                              context.pop();
+                            },
+                            imageIcon: AppImages.membershipIcon,
                             title: "Basic Plan",
-                            message: "Upgrade your plan to use this feature.");
+                           );
                       },
                       child: SvgPicture.asset(
                         AppSvg.callIcon,

@@ -1,3 +1,4 @@
+// ignore_for_file: must_be_immutable
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -31,6 +32,8 @@ class SecondHome extends StatelessWidget {
     mainAxisSpacing: 10,
     crossAxisSpacing: 10,
   );
+
+  SecondHome({super.key});
   Widget itemBuilder(BuildContext context, int index) {
     var width = MediaQuery.sizeOf(context).width;
     return GestureDetector(

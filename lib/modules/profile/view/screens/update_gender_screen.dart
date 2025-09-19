@@ -95,10 +95,7 @@ class UpdateGenderScreen extends StatelessWidget {
               ),
               SizedBox(height: AppSizer.vertical5),
               MySFText(
-                text: "Select Partner Nationality",
-                // text: appStatus == true
-                // ? "Select Friends Nationality"
-                // : "Select Partner Nationality",
+                text: "Select Partner Nationality", 
                 fontSize: AppSizer.fontSize14,
                 color: AppColors.white,
               ),

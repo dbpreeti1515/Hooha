@@ -3,9 +3,11 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/forDeployment/app_controller/app_status_controller.dart';
 import 'package:hooha/models/profile_model.dart';
-import 'package:hooha/modules/SecondHome/secondHome.dart';
+import 'package:hooha/modules/SecondHome/second_home.dart';
+import 'package:hooha/modules/registrations/controller/subscription_screen_controller.dart';
 import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
+import 'package:hooha/utils/constants/app_svg.dart';
 import 'package:lottie/lottie.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:swipe_cards/swipe_cards.dart';
@@ -24,6 +26,8 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   final HomeController homeController = Get.put(HomeController());
   final AppStatusController appStatusController = Get.find();
+  final SubscriptionScreenController subscriptionScreenController =
+      Get.put(SubscriptionScreenController());
 
   @override
   Widget build(BuildContext context) {
@@ -42,10 +46,19 @@ class _HomeScreenState extends State<HomeScreen> {
               height: height * 0.7,
               child: Obx(
                 () {
-                  if (homeController.isOneTimeLoaderShow.value) {
-                    if (homeController.isLoading.value) {
-                      return const Center(child: CircularProgressIndicator());
-                    }
+                  final hasSuperLikePlan = subscriptionScreenController
+                          .subscriptionplan.value?.data
+                          ?.any((plan) =>
+                              plan.isActive == true &&
+                              plan.superLike == true) ??
+                      false;
+                  if (homeController.isLoading.value) {
+                    return Center(
+                      child: shimmerCard(
+                          cardWidth: width * 0.82,
+                          imageHeight: height * 0.62,
+                          borderRadius: BorderRadius.circular(width * 0.05)),
+                    );
                   }
 
                   return homeController.profileModel.isNotEmpty
@@ -121,10 +134,26 @@ class _HomeScreenState extends State<HomeScreen> {
                                                     .matchEngine.currentItem
                                                     ?.like();
                                                 homeController.showHearts();
-
                                                 setState(() {});
                                               },
                                             ),
+                                            SizedBox(width: width * 0.065),
+                                            hasSuperLikePlan
+                                                ? MyIconButton(
+                                                    width: width,
+                                                    iconImg: AppSvg.icSuperLike,
+                                                    onTap: () {
+                                                      homeController.isSuperLike
+                                                          .value = true;
+                                                      homeController.matchEngine
+                                                          .currentItem
+                                                          ?.like();
+                                                      homeController
+                                                          .showHearts();
+                                                      setState(() {});
+                                                    },
+                                                  )
+                                                : SizedBox.shrink()
                                           ],
                                         ),
                                       )
@@ -141,10 +170,16 @@ class _HomeScreenState extends State<HomeScreen> {
                                 _buildHeartsAnimation(height, width)
                               ],
                             )
-                      : shimmerCard(
-                          cardWidth: width * 0.82,
-                          imageHeight: height * 0.62,
-                          borderRadius: BorderRadius.circular(width * 0.05));
+                      : Center(
+                          child: Text(
+                            'No Users',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        );
                 },
               ),
             ),

@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/home/controller/home_controller.dart';
+import 'package:hooha/modules/registrations/controller/subscription_screen_controller.dart';
 import 'package:hooha/utils/constants/app_svg.dart';
 import 'package:hooha/utils/utils.dart';
 import '../../../forDeployment/app_controller/app_status_controller.dart';
@@ -29,7 +30,7 @@ class UserDetailScreen extends StatefulWidget {
 class _UserDetailScreenState extends State<UserDetailScreen> {
   final HomeController controller = Get.put(HomeController());
   final AppStatusController appStatusController = Get.find();
-
+  final SubscriptionScreenController subscriptionScreenController = Get.find();
   final UserDetailController userDetailController =
       Get.put(UserDetailController());
 
@@ -69,6 +70,12 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
             );
           }
           final user = userDetailController.userModel.value?.data;
+           final hasSuperLikePlan = subscriptionScreenController
+                          .subscriptionplan.value?.data
+                          ?.any((plan) =>
+                              plan.isActive == true &&
+                              plan.superLike == true) ??
+                      false;
           if (user == null) {
             return const Center(
               child: Text('User not found'),
@@ -114,7 +121,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                       sigmaY: blurValue,
                     ),
                     child: Container(
-                        color: Colors.transparent), // transparent overlay
+                        color: Colors.transparent),
                   ),
                 ),
               ),
@@ -174,9 +181,21 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                                 iconImg: AppImages.likeIcon,
                                 onTap: () async {
                                   await likedByController.likeUser(
-                                      context, widget.userId);                                                                  
+                                      context, widget.userId);
                                 },
                               ),
+                              SizedBox(width: width * 0.03),
+                              hasSuperLikePlan
+                                  ? MyIconButton(
+                                      width: width,
+                                      iconImg: AppSvg.icSuperLike,
+                                      onTap: () async {
+                                        controller.isSuperLike.value = true;
+                                        await likedByController.likeUser(
+                                            context, widget.userId);
+                                      },
+                                    )
+                                  : SizedBox.shrink()
                             ],
                           ),
                         ),
@@ -225,7 +244,9 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                                           .toString() ??
                                       ''),
                               TileWidget(
-                                  iconImg: AppImages.zodiacLogo, text: "${userDetailController.userModel.value?.data?.matchPercentage.toString()} %"),
+                                  iconImg: AppImages.zodiacLogo,
+                                  text:
+                                      "${userDetailController.userModel.value?.data?.matchPercentage.toString()} %"),
                               TileWidget(
                                   iconImg: AppSvg.flagIcon,
                                   text: userDetailController

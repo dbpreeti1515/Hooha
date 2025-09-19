@@ -14,6 +14,7 @@ class UpdateProfileController extends GetxController {
   final CurrentUserController currentUserController =
       Get.find<CurrentUserController>();
   final HomeController homeController = Get.put(HomeController());
+
 // -----------------------------TextFields controller ---------------------------
   final TextEditingController firstNameController = TextEditingController();
   final TextEditingController lastNameController = TextEditingController();
@@ -22,7 +23,8 @@ class UpdateProfileController extends GetxController {
   final TextEditingController jobController = TextEditingController();
   TextEditingController minController = TextEditingController();
   TextEditingController maxController = TextEditingController();
-  Rx<RangeValues> rangeValues = Rx<RangeValues>(RangeValues(18, 35));
+  final Rx<RangeValues> rangeValues =
+      Rx<RangeValues>(const RangeValues(18, 100));
 
   List<String> educationLevels = [
     "College/High School",
@@ -58,10 +60,19 @@ class UpdateProfileController extends GetxController {
         selectedGenders.value = user.data!.partnerPreferences!.gender ?? [];
         selectedPartnerNationality.value =
             user.data!.partnerPreferences!.countries ?? [];
-        minController.text =
-            user.data!.partnerPreferences!.ageRange!.min.toString();
-        maxController.text =
-            user.data!.partnerPreferences!.ageRange!.max.toString();
+        // minController.text =
+        //     user.data!.partnerPreferences!.ageRange!.min.toString();
+        // maxController.text =
+        //     user.data!.partnerPreferences!.ageRange!.max.toString();
+        final min = user.data!.partnerPreferences!.ageRange!.min ?? 18;
+        final max = user.data!.partnerPreferences!.ageRange!.max ?? 100;
+
+        // keep controllers
+        minController.text = min.toString();
+        maxController.text = max.toString();
+
+        // 🔹 update rangeValues too
+        rangeValues.value = RangeValues(min.toDouble(), max.toDouble());
       }
     });
   }
@@ -82,10 +93,16 @@ class UpdateProfileController extends GetxController {
           currentUser.data!.partnerPreferences!.gender ?? [];
       selectedPartnerNationality.value =
           currentUser.data!.partnerPreferences!.countries ?? [];
-      minController.text =
-          currentUser.data!.partnerPreferences!.ageRange!.min.toString();
-      maxController.text =
-          currentUser.data!.partnerPreferences!.ageRange!.max.toString();
+      // minController.text =
+      //     currentUser.data!.partnerPreferences!.ageRange!.min.toString();
+      // maxController.text =
+      //     currentUser.data!.partnerPreferences!.ageRange!.max.toString();
+      final min = currentUser.data!.partnerPreferences!.ageRange!.min ?? 18;
+      final max = currentUser.data!.partnerPreferences!.ageRange!.max ?? 100;
+
+      minController.text = min.toString();
+      maxController.text = max.toString();
+      rangeValues.value = RangeValues(min.toDouble(), max.toDouble());
     }
   }
 

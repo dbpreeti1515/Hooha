@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:hooha/utils/common/custom_elevated_button.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
@@ -6,9 +7,9 @@ import 'package:hooha/utils/customTexts/my_sf_text.dart';
 
 class AlertMessege {
   static void showAlert(BuildContext context,
-    {required IconData iconData,
+    {required String imageIcon,
       required String title,
-      required String message,
+      String? message,
       String? cencelText,
       String? confirmText,
       required VoidCallback cancelTap,
@@ -32,14 +33,9 @@ class AlertMessege {
               width: mq.width * .15,
               alignment: Alignment.center,
               height: mq.width * .15,
-              decoration: BoxDecoration(
-                  color: AppColors.error,
+              decoration: BoxDecoration(                  
                   borderRadius: BorderRadius.circular(mq.width * .1)),
-              child: Icon(
-                iconData,
-                color: AppColors.white,
-                size: mq.width * .1,
-              ),
+              child: SvgPicture.asset(imageIcon , fit: BoxFit.cover, height: mq.width * .15, width: mq.width * .15,),
             ),
             SizedBox(height: mq.height * .02),
             MySFText(
@@ -52,8 +48,8 @@ class AlertMessege {
             
             MySFText(
               text:
-                  message,
-              maxLines: 3,
+                  message ?? "Your current plan doesn't include this feature. Upgrade to a higher plan to explore all premium options and make the most out of your membership.",
+              maxLines: 4,
               color: AppColors.white,
               fontSize: AppSizer.fontSize12,
               fontWeight: FontWeight.w500,
@@ -68,21 +64,21 @@ class AlertMessege {
             children: [
               Expanded(
                 child: ReusableButton(
-                  text: cencelText ?? 'No',
+                  text: cencelText ?? 'Not Now',
                   onTap: cancelTap,
                   backgroundColor: AppColors.white,
-                  textColor: AppColors.error,
+                  textColor: AppColors.pink,
                   width: mq.width * .35,
                   height: mq.width * .1,
-                  borderSide: BorderSide(color: AppColors.error),
+                  borderSide: BorderSide(color: AppColors.pink),
                 ),
               ),
               SizedBox(width: mq.width * .01),
               Expanded(
                 child: ReusableButton(
-                  text: confirmText ?? 'Yes',
+                  text: confirmText ?? 'Upgrade',
                   onTap: confirmTap,
-                  backgroundColor: AppColors.error,
+                  backgroundColor: AppColors.pink,
                   textColor: AppColors.white,
                   width: mq.width * .35,
                   height: mq.width * .1,

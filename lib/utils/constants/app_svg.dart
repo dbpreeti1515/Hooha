@@ -33,6 +33,7 @@ class AppSvg {
   static const String callIcon = "assets/svgs/call_icon.svg";
   static const String gift = "assets/svgs/gift.svg";
   static const String sendMessageIcon = "assets/svgs/send_message_icon.svg";
+  static const String icSuperLike = "assets/svgs/ic_super_like.svg";
 
   // Prashant
   static const String basic = "assets/svgs/basic.svg";
