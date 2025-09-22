@@ -10,7 +10,8 @@ import '../../../../utils/constants/app_svg.dart';
 import '../../../../utils/customTexts/my_sf_text.dart';
 import '../../../../utils/customTexts/my_text.dart';
 
-void maxPhotoBottomSheet(BuildContext context) {
+void maxPhotoBottomSheet(BuildContext context,
+    {required String type, String? reason, String? message}) {
   final height = MediaQuery.of(context).size.height;
   final width = MediaQuery.of(context).size.width;
 
@@ -49,27 +50,27 @@ void maxPhotoBottomSheet(BuildContext context) {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                MyMarkoOneText(
-                  text: "That's a wrap!",
-                  fontSize: AppSizer.fontSize22,
-                  color: AppColors.white,
-                ),
-                SizedBox(width: AppSizer.horizontal10),
                 SvgPicture.asset(
                   AppSvg.ic_camera,
                   width: AppSizer.width * 0.03,
                   height: AppSizer.height * 0.03,
                 ),
+                SizedBox(width: AppSizer.horizontal10),
+                MyMarkoOneText(
+                  text: "That's a wrap!",
+                  fontSize: AppSizer.fontSize22,
+                  color: AppColors.white,
+                ),
               ],
             ),
             SizedBox(height: 20),
             MySFText(
-              text: "You've added 3 pics !",
+              text: "You've added 3 $type !",
               color: Colors.white,
               fontSize: AppSizer.fontSize16,
             ),
             MySFText(
-              text: "But you're more than just 3 good angles.",
+              text: reason ?? "But you're more than just 3 good angles.",
               color: Colors.white,
               fontSize: AppSizer.fontSize16,
             ),
@@ -85,7 +86,7 @@ void maxPhotoBottomSheet(BuildContext context) {
                   textAlign: TextAlign.center,
                 ),
                 MySFText(
-                  text: "to add more pics, get more matches",
+                  text: message ?? "to add more pics, get more matches",
                   color: Colors.white,
                   fontSize: AppSizer.fontSize16,
                 ),
@@ -105,9 +106,8 @@ void maxPhotoBottomSheet(BuildContext context) {
               ),
               child: ElevatedButton(
                 onPressed: () {
-                  // Add upgrade functionality here
-                  Navigator.of(context).pop();
-                  context.pushReplacement(AppRoutes.SUBSCRIPTION_SCREEN);
+                  context.pop();
+                  context.push(AppRoutes.SUBSCRIPTION_SCREEN);
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.transparent,
@@ -127,7 +127,9 @@ void maxPhotoBottomSheet(BuildContext context) {
             SizedBox(height: 15),
             CustomElevatedButton(
                 text: "Not now, may be later!",
-                onPressed: () {},
+                onPressed: () {
+                  context.pop();
+                },
                 borderColor: AppColors.primary,
                 buttonColor: Colors.transparent,
                 textColor: AppColors.white,

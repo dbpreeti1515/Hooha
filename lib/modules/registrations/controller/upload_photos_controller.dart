@@ -119,7 +119,9 @@ class UploadPhotosController extends GetxController {
           if (isUserVerified.value == true) {
             if (context.mounted) {
               Fluttertoast.showToast(msg: "Verification completed successfully");
-              context.pop();
+              Future.delayed(const Duration(seconds: 2), () {
+                context.pop();
+              });
             }
           }else{
               Fluttertoast.showToast(msg: "Verification Failed/Rejected , Please try again");

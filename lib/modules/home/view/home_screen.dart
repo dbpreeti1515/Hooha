@@ -172,7 +172,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             )
                       : Center(
                           child: Text(
-                            'No Users',
+                            'No matches found',
                             style: TextStyle(
                               color: Colors.white,
                               fontSize: 20,

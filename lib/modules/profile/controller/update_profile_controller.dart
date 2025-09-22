@@ -60,10 +60,6 @@ class UpdateProfileController extends GetxController {
         selectedGenders.value = user.data!.partnerPreferences!.gender ?? [];
         selectedPartnerNationality.value =
             user.data!.partnerPreferences!.countries ?? [];
-        // minController.text =
-        //     user.data!.partnerPreferences!.ageRange!.min.toString();
-        // maxController.text =
-        //     user.data!.partnerPreferences!.ageRange!.max.toString();
         final min = user.data!.partnerPreferences!.ageRange!.min ?? 18;
         final max = user.data!.partnerPreferences!.ageRange!.max ?? 100;
 
@@ -93,10 +89,6 @@ class UpdateProfileController extends GetxController {
           currentUser.data!.partnerPreferences!.gender ?? [];
       selectedPartnerNationality.value =
           currentUser.data!.partnerPreferences!.countries ?? [];
-      // minController.text =
-      //     currentUser.data!.partnerPreferences!.ageRange!.min.toString();
-      // maxController.text =
-      //     currentUser.data!.partnerPreferences!.ageRange!.max.toString();
       final min = currentUser.data!.partnerPreferences!.ageRange!.min ?? 18;
       final max = currentUser.data!.partnerPreferences!.ageRange!.max ?? 100;
 
@@ -314,11 +306,12 @@ class UpdateProfileController extends GetxController {
         }
 
         print('Hobbies updated successfully: ${response['message']}');
-      } else {
-        if (context.mounted) {
-          Fluttertoast.showToast(msg: response['message'] ?? "Update failed");
-        }
       }
+      // else {
+      // if (context.mounted) {
+      //   Fluttertoast.showToast(msg: response['message'] ?? "Update failed");
+      // }
+      // }
     } catch (e) {
       if (context.mounted) {
         Fluttertoast.showToast(msg: "Error: $e");

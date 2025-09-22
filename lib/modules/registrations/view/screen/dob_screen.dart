@@ -32,8 +32,9 @@ class DateOfBirthScreen extends StatelessWidget {
           height: height,
           child: Stack(
             children: [
-              Positioned(
-                  top: height * 0.25,
+              Align(
+                  alignment: Alignment.center,
+                  // top: height * 0.25,
                   child: Obx(() {
                     return dobController.showZodiac.value
                         ? Column(
@@ -42,17 +43,11 @@ class DateOfBirthScreen extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               //  SizedBox(height: AppSizer.vertical40),
-                              Padding(
-                                padding: EdgeInsets.symmetric(
-                                  horizontal: width * 0.051,
-                                ),
-                                child: MyMarkoOneText(
-                                    text: "Your Zodiac",
-                                    color: Colors.white,
-                                    fontSize: AppSizer.fontSize20),
-                              ),
+                              MyMarkoOneText(
+                                  text: "Your Zodiac",
+                                  color: Colors.white,
+                                  fontSize: AppSizer.fontSize20),
                               SizedBox(height: AppSizer.vertical20),
-                              // Image.network(dobController.zodiacImage, height: height*0.15,),
                               Column(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 crossAxisAlignment: CrossAxisAlignment.center,
@@ -125,7 +120,9 @@ class DateOfBirthScreen extends StatelessWidget {
                           children: [
                             // Month Dropdown
                             SizedBox(
-                              width: (width / 3 -  width * 0.06), // Ensure the dropdown has a finite width
+                              width: (width / 3 -
+                                  width *
+                                      0.06), // Ensure the dropdown has a finite width
                               child: CustomeDropDownWidget(
                                 list: AppList.months
                                     .map((month) =>

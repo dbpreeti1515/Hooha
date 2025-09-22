@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooha/utils/common/custom_app_bar.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class VeriffWebViewScreen extends StatefulWidget {
@@ -27,9 +28,9 @@ class _VeriffWebViewScreenState extends State<VeriffWebViewScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text("Identity Verification"),
-        automaticallyImplyLeading: true,
+      appBar: CustomAppBar(
+        title: "Identity Verification",
+        isBackIcon: true, context: context,
       ),
       body: InAppWebView(
         initialUrlRequest:

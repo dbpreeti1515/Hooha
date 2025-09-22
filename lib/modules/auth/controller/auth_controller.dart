@@ -68,7 +68,7 @@ class AuthController extends GetxController {
       print("-----------forget password response: $response");
       if (response['status'] == true) {
         if (context.mounted) {
-          context.pushReplacement(nextRoute);
+          context.go(nextRoute);
           Fluttertoast.showToast(msg: response['message']);
         }
       }

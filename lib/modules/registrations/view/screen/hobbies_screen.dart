@@ -2,10 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:hooha/forDeployment/app_controller/app_status_controller.dart';
+import 'package:hooha/modules/registrations/view/widget/max_photo_bottom_sheet.dart';
+import 'package:hooha/utils/components/snackbar/app_snackbar.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_images.dart';
 import 'package:hooha/utils/constants/app_list.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
+import 'package:hooha/utils/constants/enum.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart'; // Assuming MySFText is defined
 import '../../../../utils/components/AppBar/common_app_bar.dart';
 import '../../../../utils/constants/app_svg.dart';
@@ -55,7 +58,7 @@ class HobbiesScreen extends StatelessWidget {
                     icon: AppImages.ic_adventures, text: "Adventure & Sports"),
                 SizedBox(height: AppSizer.vertical5),
                 CustomWrapClipHobbies(
-                  items: AppList.hobbies, 
+                  items: AppList.hobbies,
                   controller: controller,
                 ),
                 SizedBox(height: AppSizer.vertical20),
@@ -64,8 +67,7 @@ class HobbiesScreen extends StatelessWidget {
                     text: "Creative arts & Performance"),
                 SizedBox(height: AppSizer.vertical5),
                 CustomWrapClipHobbies(
-                  items: AppList
-                      .learningAndIntellectualActivities,
+                  items: AppList.learningAndIntellectualActivities,
                   controller: controller,
                 ),
                 SizedBox(height: AppSizer.vertical20),
@@ -74,8 +76,7 @@ class HobbiesScreen extends StatelessWidget {
                     text: "Social & Cultural Activities"),
                 SizedBox(height: AppSizer.vertical5),
                 CustomWrapClipHobbies(
-                  items: AppList
-                      .socialAndCulturalActivities,
+                  items: AppList.socialAndCulturalActivities,
                   controller: controller,
                 ),
                 SizedBox(height: AppSizer.vertical30),
@@ -84,8 +85,7 @@ class HobbiesScreen extends StatelessWidget {
                     text: "Learning & Intellectual Activities"),
                 SizedBox(height: AppSizer.vertical5),
                 CustomWrapClipHobbies(
-                  items: AppList
-                      .craftHealthAndWellness, 
+                  items: AppList.craftHealthAndWellness,
                   controller: controller,
                 ),
                 SizedBox(height: AppSizer.vertical30),
@@ -96,7 +96,22 @@ class HobbiesScreen extends StatelessWidget {
         floatingActionButton: CustomFloatingActionButton(
           context: context,
           onPressed: () async {
-            await controller.submitProfile(context);
+            final count = controller.selectedHobbies.length;
+
+            if (count == 0) {
+              AppSnackBar.showSnackbar(
+                context: context,
+                title: "Please select at least one hobby",
+                type: SnackbarType.error,
+              );
+            } else if (count > 3) {
+              maxPhotoBottomSheet(context,
+                  type: 'Hobbies',
+                  reason: "But you're more than just 3 vibes.",
+                  message: "to unlock more & find your true tribe.");
+            } else {
+              await controller.submitProfile(context);
+            }
           },
         ));
   }
