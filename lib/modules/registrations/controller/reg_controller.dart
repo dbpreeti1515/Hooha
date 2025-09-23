@@ -84,13 +84,17 @@ class RegController extends GetxController {
 
   // Function to check if all fields are filled and then navigate to another screen
   void checkProfileAndNavigate(BuildContext context) {
-    log("first name : ${firstNameController.text}");
-    log("last name : ${lastNameController.text}");
+    final firstName = firstNameController.text.trim();
+    final lastName = lastNameController.text.trim();
+
+    log("first name : $firstName");
+    log("last name : $lastName");
     log("gender : ${isMale.value}, ${isFemale.value}, ${isOthers.value}");
     log("nationality : ${selectedNationality.value}");
-    log("************************** logicsss ${firstNameController.text.isNotEmpty && lastNameController.text.isNotEmpty && (isMale.value || isFemale.value || isOthers.value) && selectedNationality.value != "Select"}");
-    if (firstNameController.text.isNotEmpty &&
-        lastNameController.text.isNotEmpty &&
+    log("************************** logicsss ${firstName.isNotEmpty && lastName.isNotEmpty && (isMale.value || isFemale.value || isOthers.value) && selectedNationality.value != "Select"}");
+
+    if (firstName.isNotEmpty &&
+        lastName.isNotEmpty &&
         (isMale.value || isFemale.value || isOthers.value) &&
         selectedNationality.value != "Select") {
       // All conditions met, navigate to the next screen
@@ -113,9 +117,11 @@ class RegController extends GetxController {
 
   // Check if all fields are valid and navigate
   void checkBioJobEdAndNavigate(BuildContext context) {
+    final userBio = bioController.text.trim();
+    final userJob = jobController.text.trim();
     log("************************** logicsss ${bioController.text.isNotEmpty && jobController.text.isNotEmpty && selectedEducationLevel.isNotEmpty}");
-    if (bioController.text.isNotEmpty &&
-        jobController.text.isNotEmpty &&
+    if (userBio.isNotEmpty &&
+        userJob.isNotEmpty &&
         selectedEducationLevel.isNotEmpty) {
       context.push(AppRoutes
           .LOOKING_FOR_PARTNER); // Replace '/nextScreen' with your desired route
@@ -153,8 +159,7 @@ class RegController extends GetxController {
     log("************************** partner nationality ${(selectedPartnerNationality)}");
     if ((maleSelected.value ||
         femaleSelected.value ||
-        othersSelected.value ||
-        selectedPartnerNationality.isNotEmpty)) {
+        othersSelected.value && selectedPartnerNationality.isNotEmpty)) {
       context.push(AppRoutes
           .UPLOAD_PHOTOS_SCREEN); // Replace '/nextScreen' with your desired route
     } else {
@@ -183,17 +188,6 @@ class RegController extends GetxController {
       if (maleSelected.value) partnerLookingFor.add("Male");
       if (femaleSelected.value) partnerLookingFor.add("Female");
       if (othersSelected.value) partnerLookingFor.add("Others");
-
-      // Validate required fields
-      // if (selectedHobbies.isEmpty) {
-      //   AppSnackBar.showSnackbar(
-      //     context: context,
-      //     title: "Please select at least one hobby",
-      //     type: SnackbarType.error,
-      //   );
-      //   context.loaderOverlay.hide();
-      //   return;
-      // }
 
       // Prepare request body
       final body = <String, String>{
@@ -231,7 +225,8 @@ class RegController extends GetxController {
 
       body['partnerCountries'] = jsonEncode(selectedPartnerNationality);
 
-      print(  "************************** partner nationality ${body['partnerCountries']}");
+      print(
+          "************************** partner nationality ${body['partnerCountries']}");
 
       for (int i = 0; i < selectedHobbies.length; i++) {
         body['hobbies[$i]'] = selectedHobbies[i];
@@ -242,9 +237,6 @@ class RegController extends GetxController {
       for (int i = 0; i < imageList.length; i++) {
         files.add({'images[$i]': imageList[i].path});
       }
-
-      // List<Map<String, String>> files =
-      //     imageList.map((file) => {'images': file.path}).toList();
 
       log("######### Images List: ");
       for (int i = 0; i < imageList.length; i++) {
@@ -276,19 +268,23 @@ class RegController extends GetxController {
       log("----response : $response");
 
       if (response['status'] == true) {
+ 
         // setUser(newUser: User.fromJson(response['data'])); //  Set User Data
-
         // await prefs.setToken(response['data']['token']); // Save Token
         // await prefs.setUserId(response['data']['id']); //  Store User ID
         //await prefs.setIsLoggedIn(true);
-        AppSnackBar.showSnackbar(
-          context: context,
-          title: "Profile created successfully!",
-          type: SnackbarType.success,
-        );
+ 
+        if (context.mounted) {
+          Fluttertoast.showToast(msg: "Profile created successfully!");
+        } 
         await prefs.setIsLoggedIn(true);
-        // context.push(AppRoutes.SUBSCRIPTION_SCREEN);
-        context.go(AppRoutes.DASHBOARD_VIEW);
+        if (context.mounted) {
+          context.push(AppRoutes.DASHBOARD_VIEW);
+        } // Future.delayed(Duration(seconds: 2), () {
+        //   if (context.mounted) {
+        //     context.push(AppRoutes.DASHBOARD_VIEW);
+        //   }
+        // });
       } else {
         AppSnackBar.showSnackbar(
           context: context,
@@ -299,11 +295,6 @@ class RegController extends GetxController {
     } catch (e, st) {
       log("Error creating profile: $e");
       log("***************************$st");
-      // AppSnackBar.showSnackbar(
-      //   context: context,
-      //   title: "Failed to create profile",
-      //   type: SnackbarType.error,
-      // );
     } finally {
       context.loaderOverlay.hide();
     }
@@ -320,7 +311,7 @@ class RegController extends GetxController {
               : "Others";
       // final prompt = "Generate a bio based on my details, "
       //     "name: ${"${firstNameController.text} ${lastNameController.text}"}, zodiac: ${dobController.zodiacSign},$gender in 250 characters max. Note : Do not write He, His, write like writting forself";
- final prompt = """
+      final prompt = """
 Write a short and engaging self bio (first-person style, like I'm introducing myself). 
 Use these details: 
 - Name: ${firstNameController.text} ${lastNameController.text} ,

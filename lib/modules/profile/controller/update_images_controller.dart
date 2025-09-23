@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -10,52 +11,116 @@ import 'package:image_picker/image_picker.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 
 class UpdateImagesController extends GetxController {
-  final CurrentUserController currentUserController =
-      Get.find<CurrentUserController>();
-  // --------------------- Variables -----------------------
-  RxBool isLoading = false.obs;
-  final images = <File>[].obs;
-  var updateLoading = false.obs;
+  // --------------------- Constants -----------------------
+  static const int maxImages = 9;
 
-  var userImageList = Rx<UserModel?>(null);
-
+  // --------------------- Deps ----------------------------
+  final CurrentUserController currentUserController = Get.find<CurrentUserController>();
   final ProfileRepo profileRepo = ProfileRepo();
 
-  int get totalImagesCount {
-    final apiCount = userImageList.value?.data?.images?.length ?? 0;
-    return apiCount + images.length;
+  // --------------------- State ---------------------------
+  final isLoading = false.obs;
+  final updateLoading = false.obs;
+
+  /// Local images selected but not uploaded yet
+  final RxList<File> images = <File>[].obs;
+
+  /// Server user (to access server image URLs)
+  final userImageList = Rx<UserModel?>(null);
+
+  // --------------------- Helpers -------------------------
+  List<String> get _apiImages => userImageList.value?.data?.images ?? <String>[];
+  int get _apiCountStored => _apiImages.length;
+
+  /// Optionally call this once when opening the screen (pass the URLs you're already showing in UI)
+  void seedServerImages(List<String> urls) {
+    if (userImageList.value == null) {
+      // Minimal UserModel with only images; adjust if you prefer to set a full UserModel
+      userImageList.value = UserModel.fromJson({
+        "status": true,
+        "message": "seeded",
+        "data": {"images": urls}
+      });
+    } else {
+      final u = userImageList.value!;
+      u.data?.images = urls;
+      userImageList.value = u;
+      userImageList.refresh();
+    }
+    update();
   }
 
-  Future<void> pickMultipleImage() async {
-    if (totalImagesCount >= 9) {
-      Fluttertoast.showToast(msg: "You can upload up to 9 photos only");
+  int _remainingSlots({int? overrideApiCount}) {
+    final apiCount = overrideApiCount ?? _apiCountStored;
+    final currentTotal = apiCount + images.length;
+    final remain = maxImages - currentTotal;
+    return remain < 0 ? 0 : remain;
+  }
+
+  // --------------------- Picking -------------------------
+  /// If your UI already knows the number of API images visible, pass it via [overrideApiCount].
+  Future<void> pickMultipleImage({int? overrideApiCount}) async {
+    final remain = _remainingSlots(overrideApiCount: overrideApiCount);
+
+    if (remain <= 0) {
+      Fluttertoast.showToast(msg: "You can upload up to $maxImages photos only");
       return;
     }
 
     final picker = ImagePicker();
     final pickedFiles = await picker.pickMultiImage();
+    if (pickedFiles.isEmpty) return;
 
-    if (pickedFiles.isNotEmpty) {
-      final allowedSlots = 9 - totalImagesCount;
-      final filesToAdd =
-          pickedFiles.take(allowedSlots).map((e) => File(e.path)).toList();
+    final selected = pickedFiles.take(remain).map((e) => File(e.path)).toList();
+    final droppedCount = pickedFiles.length - selected.length;
 
-      images.addAll(filesToAdd);
+    if (selected.isNotEmpty) {
+      images.addAll(selected);
       update();
-      print("Picked multiple images list: $images");
+    }
+
+    if (droppedCount > 0) {
+      final apiCount = overrideApiCount ?? _apiCountStored;
+      final totalAfterAdd = apiCount + images.length;
+      log( "Only $maxImages photos allowed in total. ${selected.length} added, $droppedCount ignored. (Now: $totalAfterAdd/$maxImages)");
+      // Fluttertoast.showToast(
+      //   msg:
+      //       "Only $maxImages photos allowed in total. ${selected.length} added, $droppedCount ignored. (Now: $totalAfterAdd/$maxImages)",
+      // );
     }
   }
 
-  void removeImages(int index) {
+  /// Single file variant (camera/gallery) respecting the cap
+  Future<void> pickSingleImage({ImageSource source = ImageSource.gallery, int? overrideApiCount}) async {
+    final remain = _remainingSlots(overrideApiCount: overrideApiCount);
+    if (remain <= 0) {
+      Fluttertoast.showToast(msg: "You can upload up to $maxImages photos only");
+      return;
+    }
+
+    final picker = ImagePicker();
+    final picked = await picker.pickImage(source: source);
+    if (picked == null) return;
+
+    images.add(File(picked.path));
+    update();
+  }
+
+  void removeLocalImage(int index) {
+    if (index < 0 || index >= images.length) return;
     images.removeAt(index);
     update();
   }
 
-  /// ✅ Upload API call
-
+  // --------------------- Upload --------------------------
   Future<void> updateUserImages(BuildContext context) async {
+    if (!context.mounted) return;
+    if (images.isEmpty) {
+      Fluttertoast.showToast(msg: "Please select images to upload.");
+      return;
+    }
+
     try {
-      if (!context.mounted) return; // check if widget is still active
       context.loaderOverlay.show();
 
       final imageFiles = images.map((file) => {"images": file.path}).toList();
@@ -69,80 +134,56 @@ class UpdateImagesController extends GetxController {
           timeInSecForIosWeb: 1,
         );
 
-        // ✅ Extract new images from API
+        // Assume API returns the full, latest list of server images
         final newImages = List<String>.from(response['data'] ?? []);
-
-        if (userImageList.value != null) {
-          final updatedUser = userImageList.value!;
-          updatedUser.data?.images = newImages;
-          userImageList.value = updatedUser;
-          userImageList.refresh();
-        } else {
-          userImageList.value = UserModel.fromJson({
-            "status": true,
-            "message": response['message'],
-            "data": {
-              "images": newImages,
-            }
-          });
-        }
+        seedServerImages(newImages); // refresh the source of truth
 
         images.clear();
         update();
+
         await currentUserController.getCurrentUser();
-        if (context.mounted) context.loaderOverlay.hide();
         if (context.mounted) context.pop();
-      } else {
-        if (context.mounted) {
-          Fluttertoast.showToast(
-            msg: response['message'] ?? "Upload failed",
-            toastLength: Toast.LENGTH_SHORT,
-          );
-          context.loaderOverlay.hide();
-        }
-      }
+      } 
+      
     } catch (e) {
-      print("⚠️ updateUserImages error: $e");
+      debugPrint("⚠️ updateUserImages error: $e");
       if (context.mounted) {
         Fluttertoast.showToast(
-            msg: e
-                .toString()
-                .replaceAll('Error During Communication', '')
-                .trim());
-        context.loaderOverlay.hide();
+          msg: e.toString().replaceAll('Error During Communication', '').trim(),
+        );
       }
+    } finally {
+      if (context.mounted) context.loaderOverlay.hide();
     }
   }
 
+  // --------------------- Delete (Server Image) -----------
   Future<void> deleteUserImages(BuildContext context, String imageUrl) async {
+    if (!context.mounted) return;
+
     try {
-      if (context.mounted) context.loaderOverlay.show();
+      context.loaderOverlay.show();
 
-      final body = {
-        "imagePath": imageUrl, // API expects full path
-      };
-
+      final body = {"imagePath": imageUrl};
       final response = await profileRepo.deleteImages(body);
-      final images = userImageList.value?.data?.images ?? [];
 
       if (response['status'] == true) {
-        final updatedUser = userImageList.value!;
-        updatedUser.data?.images = images;
-        userImageList.refresh();
+        // Remove from our local server list immediately
+        final current = List<String>.from(_apiImages);
+        current.removeWhere((url) => url == imageUrl);
+        seedServerImages(current);
         Fluttertoast.showToast(msg: response['message'] ?? "Image deleted");
+      } else {
+        Fluttertoast.showToast(msg: response['message'] ?? "Delete failed");
       }
-      images.clear();
+
       await currentUserController.getCurrentUser();
       update();
     } catch (e) {
-      return print(e.toString());
+      debugPrint("⚠️ deleteUserImages error: $e");
+      Fluttertoast.showToast(msg: "Something went wrong. Please try again.");
     } finally {
-      context.loaderOverlay.hide();
+      if (context.mounted) context.loaderOverlay.hide();
     }
-  }
-
-  void removeImage(int index) {
-    images.removeAt(index);
-    update();
   }
 }

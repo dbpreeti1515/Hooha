@@ -33,18 +33,23 @@ class SubscriptionData {
   List<String>? features;
   bool? isActive;
   List<PlanDurations>? planDurations;
+  bool? superLike;
+  bool? boostYourProfile;
 
-  SubscriptionData(
-      {this.id,
-      this.planName,
-      this.features,
-      this.isActive,
-      this.planDurations});
+  SubscriptionData({
+    this.id,
+    this.planName,
+    this.features,
+    this.isActive,
+    this.planDurations,
+    this.superLike,
+    this.boostYourProfile,
+  });
 
   SubscriptionData.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     planName = json['planName'];
-    features = json['features'].cast<String>();
+    features = json['features'] != null ? List<String>.from(json['features']) : [];
     isActive = json['isActive'];
     if (json['planDurations'] != null) {
       planDurations = <PlanDurations>[];
@@ -52,6 +57,8 @@ class SubscriptionData {
         planDurations!.add(PlanDurations.fromJson(v));
       });
     }
+    superLike = json['superLike'];
+    boostYourProfile = json['boostYourProfile'];
   }
 
   Map<String, dynamic> toJson() {
@@ -64,6 +71,8 @@ class SubscriptionData {
       data['planDurations'] =
           planDurations!.map((v) => v.toJson()).toList();
     }
+    data['superLike'] = superLike;
+    data['boostYourProfile'] = boostYourProfile;
     return data;
   }
 }

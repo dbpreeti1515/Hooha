@@ -129,10 +129,11 @@ class ProfileRepo {
 
   Future<MapSD> getPrivacyPolicy() async {
     try {
-      return await services.sendHttpRequest(
+      return await services.sendHttpRequest0(
         url: AppUrls.getPrivacyPolicy,
         method: HttpMethod.get,
-        includeHeaders: true,
+        useToken: true,
+        
       );
     } catch (e) {
       rethrow;

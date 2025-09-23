@@ -62,12 +62,37 @@ class HoroscopeScreen extends StatelessWidget {
                         Center(
                           child: Column(
                             children: [
-                              CacheImage(
-                                image: controller
-                                        .horoScopeData.value?.data?.image ??
-                                    '',
-                                height: height * 0.2,
-                                width: height * 0.2,
+                              Container(
+                                decoration: BoxDecoration(
+                                  color: AppColors.background,
+                                  borderRadius:
+                                      BorderRadius.circular(width * 1),
+                                  border: Border.all(
+                                    color: AppColors.border,
+                                    width: width * 0.0005,
+                                  ),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: AppColors.border
+                                          .withAlpha((0.5*255).round()), // shadow color
+                                      blurRadius: 8, // softness of shadow
+                                      spreadRadius: 1, // how far it spreads
+                                      offset: const Offset(
+                                          0, 0), // 0,0 = shadow on all sides
+                                    ),
+                                  ],
+                                ),
+                                child: ClipRRect(
+                                  borderRadius:
+                                      BorderRadius.circular(width * 1),
+                                  child: CacheImage(
+                                    image: controller
+                                            .horoScopeData.value?.data?.image ??
+                                        '',
+                                    height: height * 0.2,
+                                    width: height * 0.2,
+                                  ),
+                                ),
                               ),
                               SizedBox(height: height * 0.01),
                               MySFText(

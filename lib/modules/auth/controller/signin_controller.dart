@@ -5,6 +5,8 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/auth/controller/auth_controller.dart';
+import 'package:hooha/utils/components/snackbar/app_snackbar.dart';
+import 'package:hooha/utils/constants/enum.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
@@ -82,13 +84,21 @@ class SignInController extends GetxController {
         if (context.mounted) {
           if (hasHobbies) {
             await prefs.setIsLoggedIn(true);
+            Get.delete<SignInController>();
             context.pushReplacement(AppRoutes.DASHBOARD_VIEW);
           } else {
             if (isOtpVerified) {
               context.push(AppRoutes.DOB_SCREEN);
             } else {
-              context.push(AppRoutes.emailVerificationScreen,
-                  extra: emailController.text);
+              if (context.mounted) {
+                context.push(AppRoutes.emailVerificationScreen,
+                    extra: emailController.text);
+              }
+              AppSnackBar.showSnackbar(
+                  context: context,
+                  type: SnackbarType.success,
+                  title: "Sign In Successfully",
+                  message: "Otp sent to your Email");
               // authController.forgetPassword(context,
               //     AppRoutes.emailVerificationScreen, emailController.text);
             }

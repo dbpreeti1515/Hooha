@@ -14,7 +14,6 @@ Widget buildRangeSection(
   required double maxRange,
 }) {
   final width = MediaQuery.of(context).size.width;
-  // final height = MediaQuery.of(context).size.height;
 
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,

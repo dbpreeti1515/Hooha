@@ -1,10 +1,16 @@
 // ignore_for_file: invalid_use_of_protected_member
 
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hooha/kits/service/zego_service.dart';
+import 'package:hooha/modules/call/controller/call_controller.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
-import 'package:swipe_cards/swipe_cards.dart';
+import 'package:swipe_cards/swipe_cards.dart'; 
+import 'package:zego_uikit_prebuilt_call/zego_uikit_prebuilt_call.dart';
+import 'package:zego_uikit_signaling_plugin/zego_uikit_signaling_plugin.dart';
+import '../../../kits/constants/zego_constant.dart'; 
 import '../../../models/profile_model.dart';
 import '../repo/home_repo.dart';
 
@@ -25,10 +31,11 @@ class HomeController extends GetxController {
   final RxInt? filterMaxFrom = RxInt(0);
   final RxInt? filterMinTo = RxInt(0);
   final RxBool isApplyFilter = false.obs;
+  // for superLike
+  final RxBool isSuperLike = false.obs;
 
   final RxBool isStackFinished = false.obs;
   RxBool isLoading = true.obs;
-  // RxBool isOneTimeLoaderShow = true.obs;
 
   // Swipe and users
   final List<SwipeItem> swipeItems = [];
@@ -41,11 +48,15 @@ class HomeController extends GetxController {
   void onInit() {
     super.onInit();
     fetchMatchedProfiles();
+
+    Get.put(CallController());
+    // callController.initZegoCallInvitationService();
+ 
     isLoading.value = false;
 
     Future.microtask(() {
       ZegoService().initializeSession();
-    });
+    }); 
   }
 
   // -- FOR Image swiping logic
@@ -77,7 +88,7 @@ class HomeController extends GetxController {
         SwipeItem(
           content: user,
           likeAction: () async {
-            await likeUser(user.id);
+            await likeUser(user.id );
             showHearts();
             print("Liked ${user.name}");
           },
@@ -101,7 +112,6 @@ class HomeController extends GetxController {
       Map<String, dynamic> queryParameters = {};
 
       if (isApplyFilter.value) {
-        // Assign default or filtered values to queryParameters here if needed
         int currentYear = DateTime.now().year;
 
         int? fromYear = filterMaxFrom?.value != null
@@ -136,12 +146,16 @@ class HomeController extends GetxController {
         print(
             "fromYear: $fromYear, toYear: $toYear --- DOB : ${user?.data?.dob}");
 
+        print(
+            " user's preferences: ${user?.data?.partnerPreferences?.gender} & min age: ${user?.data?.partnerPreferences?.ageRange?.min} & max age: ${user?.data?.partnerPreferences?.ageRange?.max}");
+
         queryParameters = {
           'gender': user?.data?.partnerPreferences?.gender,
           'fromYear': fromYear?.toString(),
           'toYear': toYear?.toString(),
         };
       }
+      log("************************** Query Parameters $queryParameters");
 
       final response =
           await homeRepo.matchedProfiles(queryParams: queryParameters);
@@ -155,6 +169,8 @@ class HomeController extends GetxController {
 
         profileModel.value =
             data.map((userJson) => ProfileModel.fromJson(userJson)).toList();
+
+        print("---=-------Matched profiles: ${profileModel.first.name}");
 
         initializeSwipeItems();
       } else {
@@ -196,52 +212,38 @@ class HomeController extends GetxController {
   }
 
   // Like user
-  Future<void> likeUser(String userId) async {
-    try {
-      final body = {'likedUserId': userId};
-      await homeRepo.likeApiCall(body);
+Future<void> likeUser(String userId) async {
+  try {
+    profileModel.removeWhere((user) => user.id == userId);
+    initializeSwipeItems(); 
 
-      // await fetchMatchedProfiles();
-    } catch (e) {
-      print("Error liking user: $e");
-    }
+    final body = {'likedUserId': userId, "superlike": isSuperLike.value};
+    await homeRepo.likeApiCall(body);
+
+    showHearts();
+  } catch (e) {
+    print("Error liking user: $e");
   }
+}
 
-  // Dislike user
-  Future<void> dislikeApi(String userId) async {
-    try {
-      final body = {'dislikedUserId': userId};
-      await homeRepo.dislikeApiCall(body);
-
-      // await fetchMatchedProfiles();
-    } catch (e) {
-      print("Error liking user: $e");
-    }
+// Dislike user
+Future<void> dislikeApi(String userId) async {
+  try {
+    // 🔹 Optimistic removal
+    profileModel.removeWhere((user) => user.id == userId);
+    initializeSwipeItems(); 
+    final body = {'dislikedUserId': userId};
+    await homeRepo.dislikeApiCall(body);
+  } catch (e) {
+    print("Error disliking user: $e");
   }
+}
 
   // Show hearts
   void showHearts() {
     showingHearts.value = true;
-    Future.delayed(const Duration(seconds: 1), () {
+    Future.delayed(const Duration(seconds: 2), () {
       showingHearts.value = false;
     });
   }
-
-  // final users = <DummyUser>[
-  //   DummyUser(
-  //       name: 'Dawn Ho',
-  //       age: 23,
-  //       image: AppImages.dummyUserOne,
-  //       zodiacIcon: AppImages.ariesIcon),
-  //   DummyUser(
-  //       name: 'Emma Won',
-  //       age: 25,
-  //       image: AppImages.dummyUserThree,
-  //       zodiacIcon: AppImages.cancerIcon),
-  //   DummyUser(
-  //       name: 'Shane Paul',
-  //       age: 25,
-  //       image: AppImages.dummyUserTwo,
-  //       zodiacIcon: AppImages.leoIcon),
-  // ];
 }

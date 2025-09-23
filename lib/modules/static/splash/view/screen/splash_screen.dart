@@ -5,6 +5,7 @@ import 'package:hooha/forDeployment/app_controller/app_status_controller.dart';
 import 'package:hooha/routes/app_pages.dart';
 import 'package:video_player/video_player.dart';
 import '../../../../../data/datasources/local/user_prefrence.dart';
+import '../../../../../kits/controller/call_controller.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -128,11 +129,8 @@ class _SplashScreenState extends State<SplashScreen>
     final h = MediaQuery.of(context).size.height;
     final w = MediaQuery.of(context).size.width;
 
-    return Scaffold(
-      body:
-          // Obx(
-          //   () {
-          //     return
+    return Scaffold( 
+      body:      
           Stack(
         children: [
           // Video background
@@ -213,6 +211,5 @@ class _SplashScreenState extends State<SplashScreen>
       ),
       // },
     );
-    // );
   }
 }

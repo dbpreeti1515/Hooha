@@ -2,9 +2,9 @@ class AppUrls {
   // static const String _baseUrl =
   //     "https://hooha-dating-app-x93ea.ondigitalocean.app";
 
-  static const String _baseUrl = "https://api.hooha-social.com";
+  static const String baseUrl = "https://api.hooha-social.com";
   static Uri setUrls(String uri) {
-    return Uri.parse("$_baseUrl$uri");
+    return Uri.parse("$baseUrl$uri");
   }
 
   // -- App Status For deployment --

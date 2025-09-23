@@ -84,14 +84,13 @@ class SignUpController extends GetxController {
 
           context.push(AppRoutes.emailVerificationScreen,
               extra: emailController.text);
-          // await authController.forgetPassword(
-          //     context, AppRoutes.emailVerificationScreen, emailController.text);
         }
         AppSnackBar.showSnackbar(
             context: context,
             type: SnackbarType.success,
             title: "Signup Successfully",
-            message: "Otp sent to your Email");
+            message: "Otp sent to your Email",
+            );
       }
     } catch (error, stackTrace) {
       if (context.mounted) {

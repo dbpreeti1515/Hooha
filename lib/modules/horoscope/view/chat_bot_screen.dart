@@ -19,6 +19,7 @@ class ChatBotScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     var width = MediaQuery.of(context).size.width;
     var height = MediaQuery.of(context).size.height;
+
     return Scaffold(
       appBar: SimpleAppbar(
         title: "Hooha Bot",
@@ -40,195 +41,131 @@ class ChatBotScreen extends StatelessWidget {
               if (msgs.isNotEmpty) {
                 return ListView.builder(
                   controller: chatController.scrollController,
-                  itemCount:
-                      msgs.length + (isLoading ? 1 : 0), // add 1 if loading
+                  itemCount: msgs.length + (isLoading ? 1 : 0),
                   itemBuilder: (context, index) {
                     if (isLoading && index == msgs.length) {
-                      return Align(
-                        alignment: Alignment.centerLeft,
-                        child: Container(
-                          padding: const EdgeInsets.all(12),
-                          margin:
-                              EdgeInsets.symmetric(vertical: 4, horizontal: 15),
-                          decoration: BoxDecoration(
-                            color: AppColors.pink,
-                            borderRadius: BorderRadius.only(
-                                topLeft: Radius.circular(width * .0),
-                                topRight: Radius.circular(width * .04),
-                                bottomLeft: Radius.circular(width * .04),
-                                bottomRight: Radius.circular(width * .04)),
-                          ),
-                          child: TypingIndicator(
-                            dotColor: AppColors.chatBlueGrey,
-                            dotSize: 10,
-                            dotCount: 3,
-                            duration: Duration(milliseconds: 400),
-                          ),
-                        ),
-                      );
+                      return _typingBubble(width);
                     }
 
-                    // ✅ Normal message
                     final msg = msgs[index];
                     final isUser = msg["role"] == "user";
-                    return Align(
-                      alignment:
-                          isUser ? Alignment.centerRight : Alignment.centerLeft,
-                      child: ConstrainedBox(
-                        constraints: BoxConstraints(
-                          maxWidth: width * 0.9,
-                        ),
-                        child: Container(
-                          padding: const EdgeInsets.all(12),
-                          margin: const EdgeInsets.symmetric(
-                              vertical: 4, horizontal: 15),
-                          decoration: BoxDecoration(
-                            color: isUser ? AppColors.primary : AppColors.pink,
-                            borderRadius: BorderRadius.only(
-                                topLeft: isUser
-                                    ? Radius.circular(width * .04)
-                                    : Radius.circular(width * .0),
-                                topRight: Radius.circular(width * .04),
-                                bottomLeft: Radius.circular(width * .04),
-                                bottomRight: isUser
-                                    ? Radius.circular(width * .0)
-                                    : Radius.circular(width * .04)),
-                          ),
-                          child: MySFText(
-                            text: msg["text"] ?? "",
-                            color: AppColors.white,
-                            maxLines: 10,
-                          ),
-                        ),
-                      ),
-                    );
+                    return _chatBubble(msg["text"] ?? "", isUser, width);
                   },
                 );
               } else {
-                return SizedBox(
-                  height: height * 0.4,
-                  child: Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(Icons.chat_bubble_outline,
-                            color: AppColors.white, size: width * 0.15),
-                        SizedBox(height: height * 0.02),
-                        MySFText(
-                          text:
-                              "No chats found!\nSay hi and ask something about your horoscope!",
-                          color: AppColors.white,
-                          fontSize: width * 0.04,
-                          fontWeight: FontWeight.w400,
-                          textAlign: TextAlign.center,
-                          maxLines: 2,
-                        ),
-                      ],
-                    ),
-                  ),
-                );
+                return _emptyState(width, height);
               }
             }),
           ),
 
-          Container(
-            height: 60,
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            child: ListView.separated(
-              scrollDirection: Axis.horizontal,
-              itemCount: chatController.predefinedPrompts.length,
-              separatorBuilder: (_, __) => const SizedBox(width: 8),
-              itemBuilder: (context, index) {
-                final prompt = chatController.predefinedPrompts[index];
-                return GestureDetector(
-                  onTap: () => chatController.sendMessage(prompt),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 16, vertical: 10),
-                    decoration: BoxDecoration(
-                      color: Colors.blueGrey.shade800,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Text(
-                      prompt,
-                      style: const TextStyle(color: Colors.white),
-                    ),
-                  ),
+          // 🔹 Predefined Prompts (quick replies)
+          SafeArea(
+            child: Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: width * 0.04,
+                vertical: width * 0.03,
+              ),
+              child: Obx(() {
+                if (chatController.predefinedPrompts.isEmpty) {
+                  return const SizedBox.shrink();
+                }
+                return Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  alignment : WrapAlignment.end,
+                  children: chatController.predefinedPrompts.map((prompt) {
+                    return GestureDetector(
+                      onTap: () => chatController.handlePromptTap(prompt),
+                      child: Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: width * 0.04,
+                          vertical: width * 0.025,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.chatBlueGrey,
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: MySFText(text: prompt , color: AppColors.primary,)
+                      ),
+                    );
+                  }).toList(),
                 );
-              },
+              }),
             ),
           ),
-          // Align(
-          //   alignment: Alignment.bottomCenter,
-          //   child: ClipRRect(
-          //     // borderRadius: BorderRadius.circular(40),
-          //     child: BackdropFilter(
-          //       filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
-          //       child: Container(
-          //         height: width * .20,
-          //         decoration: BoxDecoration(
-          //           color: AppColors.white.withAlpha((0.2 * 255).round()),
-          //         ),
-          //         padding: EdgeInsets.symmetric(
-          //           horizontal: width * 0.04,
-          //           vertical: height * 0.011,
-          //         ),
-          //         child: Row(
-          //           children: [
-          //             Expanded(
-          //               child: Container(
-          //                 padding:
-          //                     EdgeInsets.symmetric(horizontal: width * 0.04),
-          //                 decoration: BoxDecoration(
-          //                   color: AppColors.white,
-          //                   borderRadius: BorderRadius.circular(width * 0.09),
-          //                   border: Border.all(
-          //                     width: width * .0002,
-          //                     color: AppColors.secondary,
-          //                   ),
-          //                 ),
-          //                 child: TextField(
-          //                   controller: chatController.textController,
-          //                   style: TextStyle(
-          //                     fontSize: width * 0.035,
-          //                     color: AppColors.secondary,
-          //                   ),
-          //                   decoration: InputDecoration(
-          //                     hintText: 'Start typing...',
-          //                     border: InputBorder.none,
-          //                     hintStyle: TextStyle(
-          //                       color: AppColors.secondary,
-          //                       fontSize: width * 0.035,
-          //                     ),
-          //                   ),
-          //                   cursorColor: AppColors.darkgrey,
-          //                 ),
-          //               ),
-          //             ),
-          //             SizedBox(width: width * 0.02),
-          //             GestureDetector(
-          //               onTap: () {
-          //                 chatController
-          //                     .sendMessage(chatController.textController.text);
-          //                 chatController.textController.clear();
-          //               },
-          //               child: CircleAvatar(
-          //                 radius: width * 0.07,
-          //                 backgroundColor: AppColors.offWhite,
-          //                 child: SvgPicture.asset(
-          //                   AppSvg.sendMessageIcon,
-          //                   fit: BoxFit.scaleDown,
-          //                   width: width * .15,
-          //                 ),
-          //               ),
-          //             ),
-          //           ],
-          //         ),
-          //       ),
-          //     ),
-          //   ),
-          // ),
         ],
+      ),
+    );
+  }
+
+  Widget _chatBubble(String text, bool isUser, double width) {
+    return Align(
+      alignment: isUser ? Alignment.centerRight : Alignment.centerLeft,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: width * 0.9),
+        child: Container(
+          padding: const EdgeInsets.all(12),
+          margin: const EdgeInsets.symmetric(vertical: 4, horizontal: 15),
+          decoration: BoxDecoration(
+            color: isUser ? AppColors.primary : AppColors.pink,
+            borderRadius: BorderRadius.only(
+              topLeft: isUser ? Radius.circular(width * .04) : Radius.zero,
+              topRight: Radius.circular(width * .04),
+              bottomLeft: Radius.circular(width * .04),
+              bottomRight: isUser ? Radius.zero : Radius.circular(width * .04),
+            ),
+          ),
+          child: MySFText(
+            text: text,
+            color: AppColors.white,
+            maxLines: 10,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _typingBubble(double width) {
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: Container(
+        padding: const EdgeInsets.all(12),
+        margin: const EdgeInsets.symmetric(vertical: 4, horizontal: 15),
+        decoration: BoxDecoration(
+          color: AppColors.pink,
+          borderRadius: BorderRadius.circular(width * .04),
+        ),
+        child: TypingIndicator(
+          dotColor: AppColors.chatBlueGrey,
+          dotSize: 10,
+          dotCount: 3,
+          duration: const Duration(milliseconds: 400),
+        ),
+      ),
+    );
+  }
+
+  Widget _emptyState(double width, double height) {
+    return SizedBox(
+      height: height * 0.4,
+      child: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.chat_bubble_outline,
+                color: AppColors.white, size: width * 0.15),
+            SizedBox(height: height * 0.02),
+            MySFText(
+              text:
+                  "No chats found!\nSay hi and ask something about your horoscope!",
+              color: AppColors.white,
+              fontSize: width * 0.04,
+              fontWeight: FontWeight.w400,
+              textAlign: TextAlign.center,
+              maxLines: 2,
+            ),
+          ],
+        ),
       ),
     );
   }

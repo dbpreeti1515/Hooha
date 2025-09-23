@@ -26,7 +26,7 @@ class ProfileSettingScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: CustomAppBar(
-          title: "Profile Setting", isBackIcon: true, context: context),
+          title: "Profile Setting", isBackIcon: true, context: context, ),
       body: Center(
         child: SizedBox(
           width: width * 0.95,

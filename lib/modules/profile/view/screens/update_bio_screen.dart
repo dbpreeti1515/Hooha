@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/profile/controller/update_profile_controller.dart';
 import 'package:hooha/utils/common/custom_app_bar.dart';
 import 'package:hooha/utils/common/custom_elevated_button.dart';
@@ -17,70 +18,76 @@ class UpdateBioScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     var height = MediaQuery.of(context).size.height;
     var width = MediaQuery.of(context).size.width;
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: CustomAppBar(title: "", context: context, isBackIcon: true),
-      body: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: width * 0.05,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                MySFText(
-                  text: "Bio",
-                  fontSize: AppSizer.fontSize22,
-                  color: AppColors.white,
-                  fontWeight: FontWeight.bold,
-                ),
-              ],
-            ),
-            SizedBox(height: AppSizer.vertical5),
-            MySFText(
-              text: "Add a Bio to Let Others Know You Better",
-              fontSize: AppSizer.fontSize14,
-              color: AppColors.white,
-            ),
-            SizedBox(height: AppSizer.vertical10),
-            customUnboundedTextField(
-              controller: controller.bioController,
-              hintText:
-                  "Marketing Specialist at a tech startup. I work on campaigns and love exploring new strategies to reach people.",
-              maxLines: 3,
-              maxCharacters: 50,
-              maxLengthText: "Max : 250 characters",
-            ),
-            Obx(() {
-                    return controller.isLoading.value
-                        ? CircularProgressIndicator()
-                        : ReusableButton(
-                            onTap: () {
-                              controller.generateBio();
-                            },
-                            backgroundColor: AppColors.chatBlueGrey,
-                            text: 'Generate Bio',
-                            textColor: AppColors.white,
-                            borderRadius:
-                                MediaQuery.of(context).size.width * .035,
-                            height: MediaQuery.of(context).size.width * .08,
-                            width: MediaQuery.of(context).size.width * .4,
-                            borderSide:
-                                BorderSide(color: AppColors.chatPink, width: 1),
-                            iconData: Icons.refresh,
-                          );
+    return PopScope(
+      onPopInvokedWithResult: (didPop, result) => Get.delete<UpdateProfileController>(),
+      child: Scaffold(
+        backgroundColor: AppColors.background,
+        appBar: CustomAppBar(title: "", context: context, isBackIcon: true ,  onBackPress: () {
+            Get.delete<UpdateProfileController>();
+            context.pop();
+          },),
+        body: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: width * 0.05,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  MySFText(
+                    text: "Bio",
+                    fontSize: AppSizer.fontSize22,
+                    color: AppColors.white,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ],
+              ),
+              SizedBox(height: AppSizer.vertical5),
+              MySFText(
+                text: "Add a Bio to Let Others Know You Better",
+                fontSize: AppSizer.fontSize14,
+                color: AppColors.white,
+              ),
+              SizedBox(height: AppSizer.vertical10),
+              customUnboundedTextField(
+                controller: controller.bioController,
+                hintText:
+                    "Marketing Specialist at a tech startup. I work on campaigns and love exploring new strategies to reach people.",
+                maxLines: 3,
+                maxCharacters: 50,
+                maxLengthText: "Max : 250 characters",
+              ),
+              Obx(() {
+                      return controller.isLoading.value
+                          ? CircularProgressIndicator()
+                          : ReusableButton(
+                              onTap: () {
+                                controller.generateBio();
+                              },
+                              backgroundColor: AppColors.chatBlueGrey,
+                              text: 'Generate Bio',
+                              textColor: AppColors.white,
+                              borderRadius:
+                                  MediaQuery.of(context).size.width * .035,
+                              height: MediaQuery.of(context).size.width * .08,
+                              width: MediaQuery.of(context).size.width * .4,
+                              borderSide:
+                                  BorderSide(color: AppColors.chatPink, width: 1),
+                              iconData: Icons.refresh,
+                            );
+                    }),
+              Spacer(),
+              CustomElevatedButton(
+                  text: "Submit",
+                  onPressed: () {
+                    controller.updateBioDetail(context);
+                    // Navigator.pop(context);
                   }),
-            Spacer(),
-            CustomElevatedButton(
-                text: "Submit",
-                onPressed: () {
-                  controller.updateBioDetail(context);
-                  // Navigator.pop(context);
-                }),
-            SizedBox(height: height * 0.09)
-          ],
+              SizedBox(height: height * 0.09)
+            ],
+          ),
         ),
       ),
     );

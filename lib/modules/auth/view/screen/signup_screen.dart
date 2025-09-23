@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -138,7 +140,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                             MyTextFiled(
                               controller:
                                   signupController.confirmPasswordController,
-                              hintText: AppText.confirmPassword,
+                              hintText: AppText.password,
                               isPassword: true,
                               title: "Confirm Password",
                               onTap: () {
@@ -162,10 +164,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           text: "Sign up",
                           onPressed: () {
                             if (formKey.currentState!.validate()) {
-                              signupController.signup(context);
-
-                              // context.push(AppRoutes.emailVerificationScreen,
-                              //     extra: signupController.emailController.text);
+                              signupController.signup(context);                            
                             }
                             print("Sign up pressed");
                             // context.push(AppRoutes.DATE_OF_BIRTH_SCREEN);
@@ -185,6 +184,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           InkWell(
                             onTap: () {
                               context.go(AppRoutes.SIGNIN_SCREEN);
+                              Get.delete<SignUpController>();
                             },
                             child: MySFText(
                               text: AppText.signIn,
@@ -220,19 +220,21 @@ class _SignUpScreenState extends State<SignUpScreen> {
                             ),
                           ),
                           SizedBox(width: AppSizer.horizontal20),
-                          GestureDetector(
-                            onTap: () {
-                              // Handle Apple sign-in
-                              // log("************ Apple sign-in clicked");
-
-                              signInController.appleSignInRequrest(context);
-                            },
-                            child: SvgPicture.asset(
-                              'assets/svgs/ic_apple.svg', // Apple icon path
-                              width: width * 0.05,
-                              height: height * 0.04,
-                            ),
-                          ),
+                          Platform.isAndroid
+                              ? SizedBox.shrink()
+                              : GestureDetector(
+                                  onTap: () {
+                                    // Handle Apple sign-in
+                                    // log("************ Apple sign-in clicked");
+                                    signInController
+                                        .appleSignInRequrest(context);
+                                  },
+                                  child: SvgPicture.asset(
+                                    'assets/svgs/ic_apple.svg', // Apple icon path
+                                    width: width * 0.05,
+                                    height: height * 0.04,
+                                  ),
+                                ),
                         ],
                       ),
                       SizedBox(

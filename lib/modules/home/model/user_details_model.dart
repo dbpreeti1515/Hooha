@@ -38,6 +38,7 @@ class UserDataModel {
   final String? zodiacSign;
   final String? zodiacImage;
   final int? age;
+  final int? matchPercentage;
   final PartnerPreferences? partnerPreferences;
   final String? job;
   final List<String>? hobbies;
@@ -56,6 +57,7 @@ class UserDataModel {
     this.zodiacSign,
     this.zodiacImage,
     this.age,
+    this.matchPercentage,
     this.partnerPreferences,
     this.job,
     this.hobbies,
@@ -76,6 +78,7 @@ class UserDataModel {
       zodiacSign: json['zodiacSign'],
       zodiacImage: json['zodiacImage'],
       age: json['age'],
+      matchPercentage: json['matchPercentage'],
       partnerPreferences: json['partnerPreferences'] != null
           ? PartnerPreferences.fromJson(json['partnerPreferences'])
           : null,
@@ -100,6 +103,7 @@ class UserDataModel {
       'zodiacSign': zodiacSign,
       'zodiacImage': zodiacImage,
       'age': age,
+      'matchPercentage': matchPercentage,
       'partnerPreferences': partnerPreferences?.toJson(),
       'job': job,
       'hobbies': hobbies,
