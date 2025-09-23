@@ -79,6 +79,7 @@ class ReusableButton extends StatelessWidget {
   final TextStyle? textStyle; // Optional text style
   final BorderSide? borderSide; // Optional border style
   final IconData? iconData;
+  final Widget? imageUrl;
 
   const ReusableButton({
     super.key,
@@ -91,7 +92,7 @@ class ReusableButton extends StatelessWidget {
     this.borderRadius = 50.0,
     this.textStyle,
     this.borderSide,
-    this.iconData,
+    this.iconData, this.imageUrl,
   });
 
   @override
@@ -123,7 +124,13 @@ class ReusableButton extends StatelessWidget {
                       SizedBox(width: width! * .05),
                     ],
                   )
-                : const SizedBox.shrink(),
+                : imageUrl != null ?
+                 Row(
+                    children: [
+                      imageUrl!,
+                      SizedBox(width: width! * .05),
+                    ],
+                  ) : SizedBox.shrink(),
             MySubheadingText(
               text: text,
               color: textColor,

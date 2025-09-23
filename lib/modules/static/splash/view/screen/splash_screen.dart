@@ -129,10 +129,7 @@ class _SplashScreenState extends State<SplashScreen>
     final w = MediaQuery.of(context).size.width;
 
     return Scaffold(
-      body:
-          // Obx(
-          //   () {
-          //     return
+      body:     
           Stack(
         children: [
           // Video background
@@ -213,6 +210,6 @@ class _SplashScreenState extends State<SplashScreen>
       ),
       // },
     );
-    // );
+  
   }
 }

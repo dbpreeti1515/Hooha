@@ -4,6 +4,8 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/auth/controller/auth_controller.dart';
+import 'package:hooha/utils/components/snackbar/app_snackbar.dart';
+import 'package:hooha/utils/constants/enum.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
@@ -36,9 +38,6 @@ class SignInController extends GetxController {
     passwordController.clear();
     emailController.clear();
   }
-
-
-
 
   Future<void> login(BuildContext context) async {
     // Show loader
@@ -77,20 +76,25 @@ class SignInController extends GetxController {
         await prefs.setUserId(response['data']['id']); //  Store User ID
         log("--------------------HasHobbies $hasHobbies-------------------------");
         log("--------------------HasHobbies $isOtpVerified-------------------------");
-        
 
         if (context.mounted) {
-          
-
           if (hasHobbies) {
             await prefs.setIsLoggedIn(true);
+            Get.delete<SignInController>();
             context.pushReplacement(AppRoutes.DASHBOARD_VIEW);
           } else {
             if (isOtpVerified) {
               context.push(AppRoutes.DOB_SCREEN);
             } else {
-              context.push(AppRoutes.emailVerificationScreen,
-                  extra: emailController.text);
+              if (context.mounted) {
+                context.push(AppRoutes.emailVerificationScreen,
+                    extra: emailController.text);
+              }
+              AppSnackBar.showSnackbar(
+                  context: context,
+                  type: SnackbarType.success,
+                  title: "Sign In Successfully",
+                  message: "Otp sent to your Email");
               // authController.forgetPassword(context,
               //     AppRoutes.emailVerificationScreen, emailController.text);
             }
@@ -124,7 +128,7 @@ class SignInController extends GetxController {
       log("********** apple authorizationCode: ${credential.authorizationCode}");
       log("********** apple identityToken: ${credential.identityToken}");
       log("********** apple state: ${credential.state}");
-     
+
       var firstName = credential.givenName ?? 'Apple User';
       var lastName = credential.familyName ?? '';
       try {

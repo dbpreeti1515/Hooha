@@ -27,14 +27,15 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
   final UploadPhotosController controller = Get.put(UploadPhotosController());
 
   final RegController regController = Get.find();
- 
+
+  // this is for verrif
 //  @override
 // void initState() {
 //   super.initState();
 //   WidgetsBinding.instance.addPostFrameCallback((_) async {
 //     // 🔍 Check status
 //     await controller.getVerificationStatus(context);
-  
+
 //     if (!controller.isUserVerified.value) {
 //       showVerrifDialogue(
 //         context,
@@ -48,7 +49,7 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
 //     }
 //   });
 // }
- 
+
   @override
   Widget build(BuildContext context) {
     var width = MediaQuery.sizeOf(context).width;
@@ -61,7 +62,6 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
           width: width * 0.9,
           child: Column(
             children: [
-            
               Row(
                 children: [
                   MyMarkoOneText(
@@ -119,22 +119,11 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
                                           onTap: () {
                                             context.push(
                                                 AppRoutes.IMAGE_ENHANCE_SCREEN,
- 
                                                 extra: {
                                                   "initialImage": controller
                                                       .imageList[index],
                                                   "imageIndex": index
                                                 });
-                                            // Navigator.push(
-                                            //     context,
-                                            //     MaterialPageRoute(
-                                            //         builder: (context) => ImageEnhanceScreen(
-                                            //           initialImage: controller.imageList[index],
-                                            //           imageIndex: index,
-                                            //         )
-                                            //     )
-                                            // );
- 
                                           },
                                           child: CustomePhotoContainerWithImage(
                                               height, width, index),
@@ -170,7 +159,7 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
                                           2) {
                                     context.push(AppRoutes.HOBBIES_SCREEN);
                                   } else {
-                                    maxPhotoBottomSheet(context);
+                                    maxPhotoBottomSheet(context , type: 'pics' ,); 
                                   }
                                 },
                               ),

@@ -11,8 +11,10 @@ import 'package:hooha/modules/call/controller/call_controller.dart';
 import 'package:hooha/modules/chat/widgets/chat_bubble.dart';
 import 'package:hooha/modules/chat/widgets/gift_card.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
+import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/utils/common/custom_elevated_button.dart';
 import 'package:hooha/utils/common/simple_app_bar.dart';
+import 'package:hooha/utils/components/dialogue/alert_dialogue.dart';
 import 'package:hooha/utils/components/tab_bar/custom_tab_bar.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_images.dart';
@@ -209,63 +211,114 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
           actions: [
             SizedBox(
               width: width * 0.15,
-              child: ZegoSendCallInvitationButton(
-                onPressed: (code, message, p2) {
-                  callController.startCall(
-                      "video", widget.userInfo.id.toString());
-                },
-                callID:
-                    "call_${currentUserController.userModel.value?.data?.userId}_${widget.userInfo.id}",
-                isVideoCall: true,
-                resourceID: "hooha_resource",
-                timeoutSeconds: 30,
-                invitees: [
-                  ZegoUIKitUser(
-                    id: widget.userInfo.id.toString(),
-                    name: widget.userInfo.name.toString(),
-                  ),
-                ],
-                icon: ButtonIcon(
-                  icon: SvgPicture.asset(
-                    AppSvg.videoCall,
-                    colorFilter: ColorFilter.mode(
-                      AppColors.white,
-                      BlendMode.srcIn,
+              child: currentUserController.userModel.value?.data?.planName ==
+                      'Basic'
+                  ? InkWell(
+                      onTap: () {
+                        AlertMessege.showAlert(
+                          context,
+                            cancelTap: () {
+                              context.pop();
+                            },
+                            confirmTap: () {
+                              context.push(AppRoutes.SUBSCRIPTION_SCREEN);
+                              context.pop();
+
+                            },
+                            imageIcon: AppImages.membershipIcon,                            
+                            title: "Basic Plan",
+                            );
+                      },
+                      child: SvgPicture.asset(
+                        AppSvg.videoCall,
+                        colorFilter: ColorFilter.mode(
+                          AppColors.white,
+                          BlendMode.srcIn,
+                        ),
+                      ),
+                    )
+                  : ZegoSendCallInvitationButton(
+                      onPressed: (code, message, p2) {
+                        callController.startCall(
+                            "video", widget.userInfo.id.toString());
+                      },
+                      callID:
+                          "call_${currentUserController.userModel.value?.data?.userId}_${widget.userInfo.id}",
+                      isVideoCall: true,
+                      resourceID: "hooha_resource",
+                      timeoutSeconds: 30,
+                      invitees: [
+                        ZegoUIKitUser(
+                          id: widget.userInfo.id.toString(),
+                          name: widget.userInfo.name.toString(),
+                        ),
+                      ],
+                      icon: ButtonIcon(
+                        icon: SvgPicture.asset(
+                          AppSvg.videoCall,
+                          colorFilter: ColorFilter.mode(
+                            AppColors.white,
+                            BlendMode.srcIn,
+                          ),
+                        ),
+                      ),
+                      iconSize: Size(width * 0.08, width * 0.08),
                     ),
-                  ),
-                ),
-                iconSize: Size(width * 0.08, width * 0.08),
-              ),
             ),
             SizedBox(
               width: width * 0.1,
-              child: ZegoSendCallInvitationButton(
-                onPressed: (code, message, p2) {
-                  callController.startCall(
-                      "audio", widget.userInfo.id.toString());
-                },
-                callID:
-                    "call_${currentUserController.userModel.value?.data?.userId}_${widget.userInfo.id}",
-                isVideoCall: false,
-                resourceID: "hooha_resource",
-                timeoutSeconds: 30,
-                invitees: [
-                  ZegoUIKitUser(
-                    id: widget.userInfo.id.toString(),
-                    name: widget.userInfo.name.toString(),
-                  ),
-                ],
-                icon: ButtonIcon(
-                  icon: SvgPicture.asset(
-                    AppSvg.callIcon,
-                    colorFilter: ColorFilter.mode(
-                      AppColors.white,
-                      BlendMode.srcIn,
+              child: currentUserController.userModel.value?.data?.planName ==
+                      'Basic'
+                  ? InkWell(
+                      onTap: () {
+                        AlertMessege.showAlert(
+                          context,
+                            cancelTap: () {
+                              context.pop();
+                            },
+                            confirmTap: () {
+                              context.push(AppRoutes.SUBSCRIPTION_SCREEN);
+                              context.pop();
+                            },
+                            imageIcon: AppImages.membershipIcon,
+                            title: "Basic Plan",
+                           );
+                      },
+                      child: SvgPicture.asset(
+                        AppSvg.callIcon,
+                        colorFilter: ColorFilter.mode(
+                          AppColors.white,
+                          BlendMode.srcIn,
+                        ),
+                      ),
+                    )
+                  : ZegoSendCallInvitationButton(
+                      onPressed: (code, message, p2) {
+                        callController.startCall(
+                            "audio", widget.userInfo.id.toString());
+                      },
+                      callID:
+                          "call_${currentUserController.userModel.value?.data?.userId}_${widget.userInfo.id}",
+                      isVideoCall: false,
+                      resourceID: "hooha_resource",
+                      timeoutSeconds: 30,
+                      invitees: [
+                        ZegoUIKitUser(
+                          id: widget.userInfo.id.toString(),
+                          name: widget.userInfo.name.toString(),
+                        ),
+                      ],
+                      icon: ButtonIcon(
+                        icon: SvgPicture.asset(
+                          AppSvg.callIcon,
+                          colorFilter: ColorFilter.mode(
+                            AppColors.white,
+                            BlendMode.srcIn,
+                          ),
+                        ),
+                      ),
+                      iconSize: Size(width * 0.07, width * 0.07),
                     ),
-                  ),
-                ),
-                iconSize: Size(width * 0.07, width * 0.07),
-              ),
             ),
             SizedBox(width: width * 0.035),
           ],

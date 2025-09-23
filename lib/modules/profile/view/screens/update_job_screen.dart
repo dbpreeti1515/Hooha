@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/profile/controller/update_profile_controller.dart';
 import 'package:hooha/utils/common/custom_app_bar.dart';
 import 'package:hooha/utils/common/custom_elevated_button.dart';
@@ -11,54 +12,68 @@ import '../../../registrations/view/widget/custom_unbounded_textfield.dart';
 class UpdateJobScreen extends StatelessWidget {
   UpdateJobScreen({super.key});
 
-  final UpdateProfileController controller =
-      Get.find<UpdateProfileController>();
+  final UpdateProfileController controller = Get.put(UpdateProfileController());
   @override
   Widget build(BuildContext context) {
     var height = MediaQuery.of(context).size.height;
     var width = MediaQuery.of(context).size.width;
 
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: CustomAppBar(title: "", context: context, isBackIcon: true),
-      body: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: width * 0.05,
+    return PopScope(
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) {
+          Get.delete<UpdateProfileController>();
+        }
+      },
+      child: Scaffold(
+        backgroundColor: AppColors.background,
+        appBar: CustomAppBar(
+          title: "",
+          context: context,
+          isBackIcon: true,
+          onBackPress: () {
+            Get.delete<UpdateProfileController>();
+            context.pop();
+          },
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            MySFText(
-              text: "Job",
-              fontSize: AppSizer.fontSize22,
-              color: AppColors.white,
-              fontWeight: FontWeight.bold,
-            ),
-            SizedBox(height: AppSizer.vertical5),
-            MySFText(
-              text:
-                  "Share a bit about what you do! This can help others get to know you better.",
-              fontSize: AppSizer.fontSize14,
-              color: AppColors.white,
-            ),
-            SizedBox(height: AppSizer.vertical10),
-            customUnboundedTextField(
-              controller: controller.jobController,
-              hintText:
-                  "Marketing Specialist at a tech startup. I work on campaigns and love exploring new strategies to reach people.",
-              maxLines: 3,
-              maxCharacters: 50,
-              maxLengthText: "Max : 50 characters",
-            ),
-            Spacer(),
-            CustomElevatedButton(
-                text: "Submit",
-                onPressed: () {
-                  controller.updateJobDetail(context);
-                  // Navigator.pop(context);
-                }),
-            SizedBox(height: height * 0.09)
-          ],
+        body: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: width * 0.05,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              MySFText(
+                text: "Job",
+                fontSize: AppSizer.fontSize22,
+                color: AppColors.white,
+                fontWeight: FontWeight.bold,
+              ),
+              SizedBox(height: AppSizer.vertical5),
+              MySFText(
+                text:
+                    "Share a bit about what you do! This can help others get to know you better.",
+                fontSize: AppSizer.fontSize14,
+                color: AppColors.white,
+              ),
+              SizedBox(height: AppSizer.vertical10),
+              customUnboundedTextField(
+                controller: controller.jobController,
+                hintText:
+                    "Marketing Specialist at a tech startup. I work on campaigns and love exploring new strategies to reach people.",
+                maxLines: 3,
+                maxCharacters: 50,
+                maxLengthText: "Max : 50 characters",
+              ),
+              Spacer(),
+              CustomElevatedButton(
+                  text: "Submit",
+                  onPressed: () {
+                    controller.updateJobDetail(context);
+                    // Navigator.pop(context);
+                  }),
+              SizedBox(height: height * 0.09)
+            ],
+          ),
         ),
       ),
     );

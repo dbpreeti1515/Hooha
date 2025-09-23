@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/profile/controller/update_profile_controller.dart';
 import 'package:hooha/modules/profile/view/widgets/custom_update_hobies_clip.dart';
+import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/utils/common/custom_app_bar.dart';
 import 'package:hooha/utils/common/custom_elevated_button.dart';
+import 'package:hooha/utils/components/dialogue/alert_dialogue.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_images.dart';
 import 'package:hooha/utils/constants/app_list.dart';
@@ -17,100 +21,139 @@ class HobbiesUpdateScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Reset selectedHobbies to show only saved hobbies from API
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      controller.resetToSavedHobbies();
+    });
     var width = MediaQuery.of(context).size.width;
 
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: CustomAppBar(title: "", context: context, isBackIcon: true),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: width * 0.05,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  MySFText(
-                    text: "Hobbies",
-                    fontSize: AppSizer.fontSize22,
-                    color: AppColors.white,
-                    fontWeight: FontWeight.bold,
-                  ),
-                  MySFText(
-                    text: "3 of 3",
-                    fontSize: AppSizer.fontSize12,
-                    color: AppColors.white,
-                  ),
-                ],
-              ),
-              SizedBox(height: AppSizer.vertical5),
-              MySFText(
-                text:
-                    "Add up to 3 Hobbies to your Profile to help you find people who share what you love",
-                fontSize: AppSizer.fontSize14,
-                color: AppColors.white,
-              ),
-              SizedBox(height: AppSizer.vertical5),
-              hobbiesTitle(
-                  icon: AppImages.ic_adventures, text: "Adventure & Sports"),
-              SizedBox(height: AppSizer.vertical10),
-              customWrapClipHobbies(
-                items: AppList.hobbies,
-                controller: controller,
-              ),
-              SizedBox(height: AppSizer.vertical10),
-              hobbiesTitle(
-                  icon: AppImages.ic_creatives,
-                  text: "Creative arts & Performance"),
-              SizedBox(height: AppSizer.vertical5),
-              customWrapClipHobbies(
-                items: AppList.competitiveGamesMusicPerformingArts,
-                controller: controller,
-              ),
-              SizedBox(height: AppSizer.vertical10),
-              hobbiesTitle(
-                  icon: AppImages.ic_learning_intelluctual,
-                  text: "Learning & Intellectual Activities"),
-              SizedBox(height: AppSizer.vertical5),
-              customWrapClipHobbies(
-                items: AppList
-                    .learningAndIntellectualActivities, // Learning & Intellectual section
-                controller: controller,
-              ),
-              SizedBox(height: AppSizer.vertical10),
-              hobbiesTitle(
-                  icon: AppImages.ic_social_culture,
-                  text: "Social & Cultural Activities"),
-              SizedBox(height: AppSizer.vertical5),
-              customWrapClipHobbies(
-                items: AppList
-                    .socialAndCulturalActivities, // Learning & Intellectual section
-                controller: controller,
-              ),
-              SizedBox(height: AppSizer.vertical10),
-              hobbiesTitle(
-                  icon: AppImages.ic_adventures,
-                  text: "Craft, Health &  Wellness"),
-              SizedBox(height: AppSizer.vertical5),
-              customWrapClipHobbies(
-                items: AppList
-                    .craftHealthAndWellness, // Learning & Intellectual section
-                controller: controller,
-              ),
-              SizedBox(height: AppSizer.vertical30),
-              CustomElevatedButton(
-                  text: "Save",
-                  onPressed: () {
-                    print(
-                        '*********************************************${controller.selectedHobbies}');
-                    controller.updateUserHobbies(context);
-                    // Navigator.pop(context);
-                  }),
-              SizedBox(height: AppSizer.vertical40)
-            ],
+    return PopScope(
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) {
+          // Reset to saved hobbies when leaving the screen
+          controller.resetToSavedHobbies();
+        }
+      },
+      child: Scaffold(
+        backgroundColor: AppColors.background,
+        appBar: CustomAppBar(
+          title: "",
+          context: context,
+          isBackIcon: true,
+          onBackPress: () {
+            // Reset to saved hobbies when going back
+            controller.resetToSavedHobbies();
+            context.pop();
+          },
+        ),
+        body: SingleChildScrollView(
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: width * 0.05,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    MySFText(
+                      text: "Hobbies",
+                      fontSize: AppSizer.fontSize22,
+                      color: AppColors.white,
+                      fontWeight: FontWeight.bold,
+                    ),
+                    MySFText(
+                      text: "3 of 3",
+                      fontSize: AppSizer.fontSize12,
+                      color: AppColors.white,
+                    ),
+                  ],
+                ),
+                SizedBox(height: AppSizer.vertical5),
+                MySFText(
+                  text:
+                      "Add up to 3 Hobbies to your Profile to help you find people who share what you love",
+                  fontSize: AppSizer.fontSize14,
+                  color: AppColors.white,
+                ),
+                SizedBox(height: AppSizer.vertical5),
+                hobbiesTitle(
+                    icon: AppImages.ic_adventures, text: "Adventure & Sports"),
+                SizedBox(height: AppSizer.vertical10),
+                customWrapClipHobbies(
+                  items: AppList.hobbies,
+                  controller: controller,
+                ),
+                SizedBox(height: AppSizer.vertical10),
+                hobbiesTitle(
+                    icon: AppImages.ic_creatives,
+                    text: "Creative arts & Performance"),
+                SizedBox(height: AppSizer.vertical5),
+                customWrapClipHobbies(
+                  items: AppList.competitiveGamesMusicPerformingArts,
+                  controller: controller,
+                ),
+                SizedBox(height: AppSizer.vertical10),
+                hobbiesTitle(
+                    icon: AppImages.ic_learning_intelluctual,
+                    text: "Learning & Intellectual Activities"),
+                SizedBox(height: AppSizer.vertical5),
+                customWrapClipHobbies(
+                  items: AppList
+                      .learningAndIntellectualActivities, // Learning & Intellectual section
+                  controller: controller,
+                ),
+                SizedBox(height: AppSizer.vertical10),
+                hobbiesTitle(
+                    icon: AppImages.ic_social_culture,
+                    text: "Social & Cultural Activities"),
+                SizedBox(height: AppSizer.vertical5),
+                customWrapClipHobbies(
+                  items: AppList
+                      .socialAndCulturalActivities, // Learning & Intellectual section
+                  controller: controller,
+                ),
+                SizedBox(height: AppSizer.vertical10),
+                hobbiesTitle(
+                    icon: AppImages.ic_adventures,
+                    text: "Craft, Health &  Wellness"),
+                SizedBox(height: AppSizer.vertical5),
+                customWrapClipHobbies(
+                  items: AppList
+                      .craftHealthAndWellness, // Learning & Intellectual section
+                  controller: controller,
+                ),
+                SizedBox(height: AppSizer.vertical30),
+                CustomElevatedButton(
+                    text: "Save",
+                    onPressed: () {
+                      print(
+                          '*********************************************${controller.selectedHobbies}');
+                      if (controller.selectedHobbies.isEmpty) {
+                        Fluttertoast.showToast(
+                            msg: "Select at least one hobby");
+                      } else if (controller.selectedHobbies.length > 3) {
+                        AlertMessege.showAlert(
+                          context,
+                          imageIcon: AppImages.membershipIcon,
+                          title: "Basic Plan",
+                          cancelTap: () {
+                            context.pop();
+                          },
+                          confirmTap: () {
+                            context.push(AppRoutes.SUBSCRIPTION_SCREEN);
+                            context.pop();
+                          },
+                        );
+                      } else {
+                        controller.updateUserHobbies(context);
+                      }
+                      // Navigator.pop(context);
+                    }),
+                SizedBox(height: AppSizer.vertical40)
+              ],
+            ),
           ),
         ),
       ),

@@ -73,7 +73,7 @@ class SignUpController extends GetxController {
       if (response['status'] == true) {
         // setUser(newUser: User.fromJson(response['data'])); //
         // Set User Data
-        print("***********  Signup Api response ${response}");
+        print("***********  Signup Api response $response");
         await prefs.setToken(response['data']['token']); // Save Token
         await prefs.setUserId(response['data']['id']); //  Store User ID
         if (context.mounted) {
@@ -81,14 +81,13 @@ class SignUpController extends GetxController {
 
           context.push(AppRoutes.emailVerificationScreen,
               extra: emailController.text);
-          // await authController.forgetPassword(
-          //     context, AppRoutes.emailVerificationScreen, emailController.text);
         }
         AppSnackBar.showSnackbar(
             context: context,
             type: SnackbarType.success,
             title: "Signup Successfully",
-            message: "Otp sent to your Email");
+            message: "Otp sent to your Email",
+            );
       }
     } catch (error, stackTrace) {
       if (context.mounted) {

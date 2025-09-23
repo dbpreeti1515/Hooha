@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -62,24 +64,48 @@ class LikedByController extends GetxController {
       likedByUsers.value?.data!.removeWhere((user) => user.id == userId);
       likedByUsers.refresh();
 
-      final body = {'likedUserId': userId , 'superLike': false};
-    final response = await homeRepo.likeApiCall(body);
+      final body = {
+        'likedUserId': userId,
+        'superLike': homeController.isSuperLike.value
+      };
+      log('************************Body $body');
+      final response = await homeRepo.likeApiCall(body);
       await getLikedByUsers();
       await getFindsFriends();
       await homeController.fetchMatchedProfiles();
 
-      homeController.showHearts();
-
-      if(response['status'] == true && response['match'] == true){
-        if (context.mounted) {
-         AppSnackBar.showSnackbar(
-          context: context,
-          title: "It's a match!",
-          message: "You have liked this user.",
-          type: SnackbarType.success);
-         context.pop();
+      if (response['status'] == true) {
+        homeController.showHearts();
+        if (response['match'] == true) {
+          if (context.mounted) {
+            AppSnackBar.showSnackbar(
+                context: context,
+                title: "It's a match!",
+                message: "You have liked this user.",
+                type: SnackbarType.success);
+            // 👇 Delay before popping
+            Future.delayed(const Duration(seconds: 2), () {
+              if (context.mounted) {
+                context.pop();
+              }
+            });
+          }
+        } else {
+          if (context.mounted) {
+            AppSnackBar.showSnackbar(
+                context: context,
+                title: "Request Sent!",
+                message: "You have liked this user.",
+                type: SnackbarType.success);
+            // 👇 Delay before popping
+            Future.delayed(const Duration(seconds: 2), () {
+              if (context.mounted) {
+                context.pop();
+              }
+            });
+          }
         }
-      }      
+      }
     } catch (e) {
       print("Error liking user: $e");
     } finally {

@@ -14,7 +14,6 @@ Widget buildRangeSection(
   required double maxRange,
 }) {
   final width = MediaQuery.of(context).size.width;
-  // final height = MediaQuery.of(context).size.height;
 
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
@@ -42,8 +41,8 @@ Widget buildRangeSection(
               ),
               onChanged: (RangeValues values) {
                 rangeValues.value = values;
-                minController.text = '${values.start.toStringAsFixed(0)}';
-                maxController.text = '${values.end.toStringAsFixed(0)}';
+                minController.text = values.start.toStringAsFixed(0);
+                maxController.text = values.end.toStringAsFixed(0);
               },
             ),
           )),
