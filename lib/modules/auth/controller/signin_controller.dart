@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
@@ -20,6 +21,7 @@ import 'package:google_sign_in/google_sign_in.dart';
 
 class SignInController extends GetxController {
   final AuthController authController = Get.put(AuthController());
+  final FirebaseMessaging firebaseMessaging = FirebaseMessaging.instance;
 
   RxBool showPasswordField = false.obs;
   var isLoading = false.obs;
@@ -43,7 +45,9 @@ class SignInController extends GetxController {
     // Show loader
     context.loaderOverlay.show();
 
-    final token = "token@123";
+    final token = await firebaseMessaging.getToken();
+
+    print("********** token: $token");
 
     try {
       context.loaderOverlay.show();
@@ -56,7 +60,7 @@ class SignInController extends GetxController {
       final response = await authRepo.login(body);
       // print("***********    $response");
       if (response['status'] == true) {
-        print("***********     response ${response}");
+        print("***********     response $response");
 
         final rawHobbies = response['data']['hasHobbies'];
         final rawOtpVerified = response['data']['isOtpVerified'];
@@ -120,7 +124,7 @@ class SignInController extends GetxController {
           AppleIDAuthorizationScopes.fullName,
         ],
       );
-      log("********** apple credential: ${credential}");
+      log("********** apple credential: $credential");
       log("********** apple userIdentifier: ${credential.userIdentifier}");
       log("********** apple email: ${credential.email}");
       log("********** apple givenName: ${credential.givenName}");
@@ -144,7 +148,7 @@ class SignInController extends GetxController {
         final response = await authRepo.socialLogin(body);
         // print("***********    $response");
         if (response['status'] == true) {
-          print("***********     response ${response}");
+          print("***********     response $response");
           // setUser(newUser: User.fromJson(response['data'])); //  Set User Data
           // await prefs.setToken(response['data']['token']); // Save Token
           // await prefs.setUserId(response['data']['id']); //  Store User ID
@@ -184,14 +188,14 @@ class SignInController extends GetxController {
       await firebase_auth.FirebaseAuth.instance.signOut();
       await GoogleSignIn().signOut();
 
-      final GoogleSignIn _googleSignIn = GoogleSignIn(
+      final GoogleSignIn googleSignIn = GoogleSignIn(
         scopes: ['email', 'profile'],
       );
 
       // Sign in with Google
-      final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
+      final GoogleSignInAccount? googleUser = await googleSignIn.signIn();
       if (googleUser == null) {
-        return null; // User canceled the sign-in
+        return; // User canceled the sign-in
       }
 
       // Get authentication details
@@ -200,7 +204,7 @@ class SignInController extends GetxController {
 
       // Check if the idToken is available
       if (googleAuth.idToken == null) {
-        return null; // ID Token is required for Firebase authentication
+        return; // ID Token is required for Firebase authentication
       }
       // final String token = await FirebaseMessaging.instance.getToken() ?? '';
       log("---------------------------------------------");
@@ -225,7 +229,7 @@ class SignInController extends GetxController {
         final response = await authRepo.socialLogin(body);
         // print("***********    $response");
         if (response['status'] == true) {
-          print("***********     response ${response}");
+          print("***********     response $response");
 
           final bool hasHobbies = response['data']['hasHobbies'] ?? false;
           await prefs.setToken(response['data']['token']);

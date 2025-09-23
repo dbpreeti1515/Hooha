@@ -183,7 +183,14 @@ class CheckoutScreen extends StatelessWidget {
             text: 'Pay Now',
             onPressed: () {
               print("clicked on create payment intent button");
-              stripeController.createPaymentIntent(planId, duration, '');
+              stripeController.createPaymentIntent(
+                  context,
+                  planId,
+                  duration,
+                  stripeController.couponCtrl.text.isNotEmpty
+                      ? stripeController.couponCtrl.text
+                      : "",
+                  planName);
             },
             textColor: Colors.white,
             // horizontalPadding: w * 0.06,

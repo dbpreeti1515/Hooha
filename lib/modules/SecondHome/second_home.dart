@@ -86,8 +86,9 @@ class SecondHome extends StatelessWidget {
                     borderRadius: width / 2,
                     borderColor: AppColors.primary,
                     onPressed: () {
-                      homeController.matchEngine.currentItem?.like();
-                      homeController.showHearts();
+                      homeController
+                          .likeUser(homeController.profileModel[index].id);
+                      // homeController.showHearts();
                     })
               ],
             ),

@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
@@ -22,6 +23,8 @@ class SignUpController extends GetxController {
   TextEditingController passwordController = TextEditingController();
   TextEditingController confirmPasswordController = TextEditingController();
   TextEditingController emailController = TextEditingController();
+
+  final FirebaseMessaging firebaseMessaging = FirebaseMessaging.instance;
 
   // User & prefs
   final prefs = UserPreferences();
@@ -56,7 +59,7 @@ class SignUpController extends GetxController {
     // Show loader
     context.loaderOverlay.show();
 
-    final token = "token@123";
+    final token = await firebaseMessaging.getToken();
 
     try {
       context.loaderOverlay.show();

@@ -21,6 +21,8 @@ class HobbiesScreen extends StatelessWidget {
   final RegController controller = Get.find();
   final AppStatusController appStatusController = Get.find();
 
+  HobbiesScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     // var height = MediaQuery.of(context).size.height;

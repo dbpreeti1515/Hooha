@@ -82,7 +82,7 @@ class NetworkApiServices {
     print("bodyyyyyyyyy------ $body");
     if (includeHeaders) {
       final headers = await UserPreferences().getHeader();
-      print("------------HEADER = -------${headers}");
+      print("------------HEADER = -------$headers");
       request.headers.addAll(headers);
     } else {
       request.headers.addAll(
@@ -179,7 +179,7 @@ class NetworkApiServices {
       if (includeHeaders) {
         final headers = await UserPreferences().getHeader();
         headers.remove('Content-Type');
-        print("------------HEADER-------${headers}");
+        print("------------HEADER-------$headers");
         request.headers.addAll(headers);
       } else {
         request.headers.addAll({'Accept': 'application/json'});
@@ -192,10 +192,10 @@ class NetworkApiServices {
       });
 
       print("📂📂 FILES ATTACHED:");
-      request.files.forEach((file) {
+      for (var file in request.files) {
         print(
             "   File field: ${file.field}, Name: ${file.filename}, Size: ${file.length}");
-      });
+      }
 
       // Log all fields and files being sent
       print("Multipart Request Fields: ${request.fields}");

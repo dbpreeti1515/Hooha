@@ -18,7 +18,7 @@ class MyTextFiled extends StatefulWidget {
   final bool readOnly;
   final Function(String)? onChanged;
 
-  MyTextFiled({
+  const MyTextFiled({
     super.key,
     this.prefixIconImg,
     this.title,

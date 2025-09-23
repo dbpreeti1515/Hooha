@@ -16,8 +16,7 @@ import 'like_by_accept.dart';
 
 class LikedByScreen extends StatelessWidget {
   final LikedByController controller = Get.put(LikedByController());
-  final AppStatusController appStatusController =
-      Get.put(AppStatusController());
+  final AppStatusController appStatusController = Get.put(AppStatusController()); 
 
   LikedByScreen({super.key});
 

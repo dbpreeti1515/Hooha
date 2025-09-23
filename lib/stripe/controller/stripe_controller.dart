@@ -1,7 +1,10 @@
 import 'dart:developer';
 import 'package:flutter/material.dart';
+import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/stripe/repository/stripe_repository.dart';
 import 'package:hooha/stripe/service/stripe_service.dart';
 import 'package:loader_overlay/loader_overlay.dart';
@@ -18,10 +21,13 @@ class StripeController extends GetxController {
 
   // ---------------- Create payment intent ----------------
   Future<void> createPaymentIntent(
+    BuildContext context,
     String planId,
     int duration,
     String couponCode,
+    String planName,
   ) async {
+    context.loaderOverlay.show();
     try {
       print("createPaymentIntent function called");
 
@@ -35,9 +41,9 @@ class StripeController extends GetxController {
 
       print("Received response: $response");
 
-      // Expect backend to return clientSecret
-
       final clientSecret = response["data"]["clientSecret"];
+      final paymentIntentId = response["data"]["paymentIntent"];
+
       if (clientSecret == null || clientSecret.isEmpty) {
         throw Exception("Client secret not found in response");
       }
@@ -47,15 +53,66 @@ class StripeController extends GetxController {
       await StripeService.initializePaymentSheet(clientSecret);
       log("Payment Sheet initialized successfully");
 
+      context.loaderOverlay.hide();
+
       // 2️⃣ Show Payment Sheet
       log("Displaying Payment Sheet...");
       await StripeService.displayPaymentSheet();
       log("Payment Sheet displayed successfully");
 
-      Fluttertoast.showToast(msg: "Payment completed successfully!");
-    } on Exception catch (e) {
+      // 4. After successful payment sheet, retrieve the PaymentIntent status
+      final retrieved =
+          await Stripe.instance.retrievePaymentIntent(clientSecret);
+      final String status = retrieved
+          .status.name; // e.g. "succeeded", "requires_payment_method", etc.
+      final transactionId = retrieved.paymentMethodId; // this is Id
+
+      log("Stripe paymentIntent status: $status");
+      log("Stripe transactionId: $transactionId");
+
+      String purchaseStatus = '';
+      String paymentStatus = '';
+
+      if (status == "Succeeded") {
+        purchaseStatus = PurchasePlanStatus.succeeded.name;
+        paymentStatus = PaymentStatus.completed.name;
+      } else if (status == "RequiresPaymentMethod") {
+        purchaseStatus = PurchasePlanStatus.requires_payment_method.name;
+        paymentStatus = PaymentStatus.pending.name;
+      } else if (status == "Canceled") {
+        purchaseStatus = PurchasePlanStatus.canceled.name;
+        paymentStatus = PaymentStatus.failed.name;
+      } else if (status == "Processing") {
+        purchaseStatus = PurchasePlanStatus.processing.name;
+      } else if (status == "Unknown") {
+        purchaseStatus = PurchasePlanStatus.failed.name;
+        paymentStatus = PaymentStatus.failed.name;
+      }
+
+      // If successful → call purchase API
+      await purchasePlan(
+          transactionId ?? '',
+          "${duration.toString()} month",
+          couponCode,
+          planId,
+          finalPrice.value == 0 ? originalPrice.value : finalPrice.value,
+          currency.value,
+          purchaseStatus);
+
+      // Update payment status API
+      await updatedPaymentStatus(
+          paymentIntentId, transactionId ?? '', paymentStatus);
+
+      context.go(AppRoutes.PAYMENT_SUCCESS_SCREEN, extra: {
+        "payment": finalPrice.value,
+        "plan": planName,
+      });
+    } catch (e) {
       print("Error in createPaymentIntent: $e");
-      Fluttertoast.showToast(msg: e.toString());
+      // Fluttertoast.showToast(msg: e.toString());
+    } finally {
+      log("Function run till this time");
+      context.loaderOverlay.hide();
     }
   }
 
@@ -78,7 +135,6 @@ class StripeController extends GetxController {
       print("applyCoupon Received response: $response");
 
       final data = response["data"];
-      // if (data == null) throw Exception("No data found in response");
 
       discountValue.value =
           double.tryParse(data["discountValue"] ?? "0") ?? 0.0;
@@ -95,4 +151,77 @@ class StripeController extends GetxController {
       context.loaderOverlay.hide();
     }
   }
-} 
+
+  // ---------------- Purchase Plan ----------------
+  Future<void> purchasePlan(
+    String transactionId,
+    String duration,
+    String couponCode,
+    String planId,
+    double amount,
+    String currency,
+    String paymentStatus,
+  ) async {
+    log('-----------process is now in purchase plan');
+    try {
+      final body = {
+        "transactionId": transactionId,
+        "planId": planId,
+        "amount": amount,
+        "duration": duration,
+        "currency": currency,
+        "paymentStatus": paymentStatus,
+        "couponCode": couponCode,
+      };
+
+      final response = await stripeRepository.purchasePlan(body);
+
+      print("purchasePlan Received response: $response");
+
+      // final data = response["data"];
+      Fluttertoast.showToast(msg: "Plan purchased successfully!");
+    } catch (e) {
+      print("Error in purchasePlan: $e");
+    }
+  }
+
+  // ---------------- Payment Plan ----------------
+  Future<void> updatedPaymentStatus(
+    String paymentIntent,
+    String transactionId,
+    String status,
+  ) async {
+    log('process is now in payment status-----------');
+    try {
+      final body = {
+        "paymentIntent": paymentIntent,
+        "transactionId": transactionId,
+        "status": status,
+      };
+
+      final response = await stripeRepository.paymentStatus(body);
+
+      print("--------> paymentStatus Received response: $response");
+
+      Fluttertoast.showToast(msg: "Payment status updated successfully!");
+    } catch (e) {
+      print("Error in paymentStatus: $e");
+    }
+  }
+}
+
+// Purchase plan enums
+enum PurchasePlanStatus {
+  succeeded,
+  processing,
+  failed,
+  requires_payment_method,
+  canceled
+}
+
+// Payment status enums
+enum PaymentStatus {
+  completed,
+  pending,
+  failed,
+}

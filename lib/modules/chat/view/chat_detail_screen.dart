@@ -996,7 +996,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                               )
                             : CustomElevatedButton(
                                 text: 'Send',
-                                onPressed: () {
+                                onPressed: () async {
                                   final availableGift =
                                       controller.getAvailableSurpriseGift();
 
@@ -1009,6 +1009,8 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                                       "image",
                                       availableGift.id ?? "",
                                     );
+
+                                    await controller.fetchAllGifts();
 
                                     // decrement local count since 1 gift is sent
                                     // availableGift.copyWith(
@@ -1249,7 +1251,7 @@ class _TypingUserAnimationState extends State<_TypingUserAnimation>
 // Helper widget for animated typing dots
 class DotWidget extends StatefulWidget {
   final double delay;
-  const DotWidget({this.delay = 0});
+  const DotWidget({super.key, this.delay = 0});
 
   @override
   State<DotWidget> createState() => _DotWidgetState();

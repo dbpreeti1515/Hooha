@@ -381,7 +381,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                       userDetailController
                                   .userModel.value?.data?.images?.length ==
                               1
-                          ? Container(
+                          ? SizedBox(
                               height: 0,
                               width: 0,
                             )

@@ -96,6 +96,8 @@ class ChatDetailController extends GetxController {
         totalSurpriseGiftPacksAvailable.refresh();
 
         giftPurchased.value = true;
+
+        await fetchAllGifts();
         // print(value.data?.giftId);
         // print('*****************************$giftPurchased');
         Fluttertoast.showToast(
