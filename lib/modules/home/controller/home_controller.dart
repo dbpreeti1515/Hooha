@@ -1,5 +1,7 @@
 // ignore_for_file: invalid_use_of_protected_member
 
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hooha/kits/service/zego_service.dart';
@@ -103,7 +105,6 @@ class HomeController extends GetxController {
       Map<String, dynamic> queryParameters = {};
 
       if (isApplyFilter.value) {
-        // Assign default or filtered values to queryParameters here if needed
         int currentYear = DateTime.now().year;
 
         int? fromYear = filterMaxFrom?.value != null
@@ -144,6 +145,7 @@ class HomeController extends GetxController {
           'toYear': toYear?.toString(),
         };
       }
+      log("************************** Query Parameters $queryParameters");
 
       final response =
           await homeRepo.matchedProfiles(queryParams: queryParameters);

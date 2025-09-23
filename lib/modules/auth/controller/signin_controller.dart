@@ -80,6 +80,7 @@ class SignInController extends GetxController {
         if (context.mounted) {
           if (hasHobbies) {
             await prefs.setIsLoggedIn(true);
+            Get.delete<SignInController>();
             context.pushReplacement(AppRoutes.DASHBOARD_VIEW);
           } else {
             if (isOtpVerified) {

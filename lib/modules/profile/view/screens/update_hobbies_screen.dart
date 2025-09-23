@@ -21,12 +21,17 @@ class HobbiesUpdateScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Reset selectedHobbies to show only saved hobbies from API
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      controller.resetToSavedHobbies();
+    });
     var width = MediaQuery.of(context).size.width;
 
     return PopScope(
       onPopInvokedWithResult: (didPop, result) {
         if (didPop) {
-          Get.delete<UpdateProfileController>();
+          // Reset to saved hobbies when leaving the screen
+          controller.resetToSavedHobbies();
         }
       },
       child: Scaffold(
@@ -36,7 +41,8 @@ class HobbiesUpdateScreen extends StatelessWidget {
           context: context,
           isBackIcon: true,
           onBackPress: () {
-            Get.delete<UpdateProfileController>();
+            // Reset to saved hobbies when going back
+            controller.resetToSavedHobbies();
             context.pop();
           },
         ),

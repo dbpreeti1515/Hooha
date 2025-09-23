@@ -190,6 +190,7 @@ class _SignInScreenState extends State<SignInScreen> {
                           InkWell(
                             onTap: () {
                               context.go(AppRoutes.SIGNUP_SCREEN);
+                              Get.delete<SignInController>();
                             },
                             child: MySFText(
                               text: AppText.signUp,

@@ -23,20 +23,24 @@ class UpdateGenderScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      controller.resetToSavedGenderPreferences();
+    });
+    
     var height = MediaQuery.of(context).size.height;
     var width = MediaQuery.of(context).size.width;
 
     return PopScope(
       onPopInvokedWithResult: (didPop, result) {
         if (didPop) {
-          Get.delete<UpdateProfileController>();
+          controller.resetToSavedGenderPreferences();
         }
       },
       child: Scaffold(
         backgroundColor: AppColors.background,
         appBar: CustomAppBar(
             title: "Preferences", context: context, isBackIcon: true , onBackPress: () {
-              Get.delete<UpdateProfileController>();
+              controller.resetToSavedGenderPreferences();
               context.pop();
             },),
         body: SingleChildScrollView(

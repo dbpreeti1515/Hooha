@@ -123,6 +123,40 @@ class UpdateProfileController extends GetxController {
     }
   }
 
+  /// Reset selectedHobbies to show only saved hobbies from API
+  void resetToSavedHobbies() {
+    final currentUser = currentUserController.userModel.value;
+    if (currentUser != null && currentUser.data != null) {
+      selectedHobbies.value =
+          List<String>.from(currentUser.data!.hobbies ?? []);
+    } else {
+      selectedHobbies.clear();
+    }
+  }
+
+  /// Reset gender preferences to show only saved values from API
+  void resetToSavedGenderPreferences() {
+    final currentUser = currentUserController.userModel.value;
+    if (currentUser != null && currentUser.data != null) {
+      selectedGenders.value =
+          List<String>.from(currentUser.data!.partnerPreferences!.gender ?? []);
+      selectedPartnerNationality.value = List<String>.from(
+          currentUser.data!.partnerPreferences!.countries ?? []);
+
+      final min = currentUser.data!.partnerPreferences!.ageRange!.min ?? 18;
+      final max = currentUser.data!.partnerPreferences!.ageRange!.max ?? 100;
+      minController.text = min.toString();
+      maxController.text = max.toString();
+      rangeValues.value = RangeValues(min.toDouble(), max.toDouble());
+    } else {
+      selectedGenders.clear();
+      selectedPartnerNationality.clear();
+      minController.text = "18";
+      maxController.text = "100";
+      rangeValues.value = const RangeValues(18, 100);
+    }
+  }
+
   // -----------------------Dependency injection-----------------------
   final ProfileRepo profileRepo = ProfileRepo();
   final GeminiService _geminiService = GeminiService();
@@ -358,7 +392,7 @@ class UpdateProfileController extends GetxController {
     }
   }
 
-// for generate a bio
+  // for generate a bio
   Future<void> generateBio() async {
     try {
       final currentUser = currentUserController.userModel.value;

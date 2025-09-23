@@ -164,10 +164,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           text: "Sign up",
                           onPressed: () {
                             if (formKey.currentState!.validate()) {
-                              signupController.signup(context);
-
-                              // context.push(AppRoutes.emailVerificationScreen,
-                              //     extra: signupController.emailController.text);
+                              signupController.signup(context);                            
                             }
                             print("Sign up pressed");
                             // context.push(AppRoutes.DATE_OF_BIRTH_SCREEN);
@@ -187,6 +184,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           InkWell(
                             onTap: () {
                               context.go(AppRoutes.SIGNIN_SCREEN);
+                              Get.delete<SignUpController>();
                             },
                             child: MySFText(
                               text: AppText.signIn,

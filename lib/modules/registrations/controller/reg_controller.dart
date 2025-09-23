@@ -238,9 +238,6 @@ class RegController extends GetxController {
         files.add({'images[$i]': imageList[i].path});
       }
 
-      // List<Map<String, String>> files =
-      //     imageList.map((file) => {'images': file.path}).toList();
-
       log("######### Images List: ");
       for (int i = 0; i < imageList.length; i++) {
         log("images[$i] : ${imageList[i].path}");
@@ -271,25 +268,17 @@ class RegController extends GetxController {
       log("----response : $response");
 
       if (response['status'] == true) {
-        // setUser(newUser: User.fromJson(response['data'])); //  Set User Data
-
-        // await prefs.setToken(response['data']['token']); // Save Token
-        // await prefs.setUserId(response['data']['id']); //  Store User ID
-        //await prefs.setIsLoggedIn(true);
         if (context.mounted) {
-          AppSnackBar.showSnackbar(
-            context: context,
-            title: "Profile created successfully!",
-            type: SnackbarType.success,
-          );
+          Fluttertoast.showToast(msg: "Profile created successfully!");
         }
         await prefs.setIsLoggedIn(true);
-        // context.push(AppRoutes.SUBSCRIPTION_SCREEN);
-        Future.delayed(Duration(seconds: 2), () {
-          if (context.mounted) {
-            context.push(AppRoutes.SUBSCRIPTION_SCREEN);
-          }
-        });
+        if (context.mounted) {
+          context.push(AppRoutes.DASHBOARD_VIEW);
+        } // Future.delayed(Duration(seconds: 2), () {
+        //   if (context.mounted) {
+        //     context.push(AppRoutes.DASHBOARD_VIEW);
+        //   }
+        // });
       } else {
         AppSnackBar.showSnackbar(
           context: context,
