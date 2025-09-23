@@ -57,7 +57,7 @@ class MyHeadingText extends StatelessWidget {
   final TextAlign? textAlign;
   final int? maxLines;
 
-  MyHeadingText({
+  const MyHeadingText({
     super.key,
     required this.text,
     this.fontSize,
@@ -101,7 +101,7 @@ class MyMarkoOneText extends StatelessWidget {
   final TextAlign? textAlign;
   final int? maxLines;
 
-  MyMarkoOneText({
+  const MyMarkoOneText({
     super.key,
     required this.text,
     this.fontSize,

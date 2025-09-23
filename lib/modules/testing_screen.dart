@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 class TestingScreen extends StatefulWidget {
+  const TestingScreen({super.key});
+
   @override
   _SubscriptionScreenState createState() => _SubscriptionScreenState();
 }

@@ -41,7 +41,7 @@ class ChatList extends StatelessWidget {
             var json = userData as Object;
             context.push(AppRoutes.CHAT_DETAIL_SCREEN, extra: json);
           },
-          child: Container(
+          child: SizedBox(
             width: width,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -108,8 +108,24 @@ class ChatList extends StatelessWidget {
                             ],
                           ),
 
-                          (userData?.lastMessage ?? "").isEmpty
-                              ? const SizedBox()
+                          (userData?.lastMessage ?? "").contains("gift")
+                              ? Row(
+                                  children: [
+                                    Icon(
+                                      Icons.image,
+                                      color: Colors.white,
+                                      size: 16,
+                                    ),
+                                    SizedBox(width: width * 0.02),
+                                    MySFText(
+                                      text: 'Gift',
+                                      color: Colors.white,
+                                      fontSize: width * 0.035,
+                                      fontWeight: FontWeight.w400,
+                                      maxLines: 1,
+                                    ),
+                                  ],
+                                )
                               : MySFText(
                                   text: userData?.lastMessage ?? '',
                                   color: Colors.white,

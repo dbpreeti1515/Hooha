@@ -42,8 +42,8 @@ Widget buildRangeSection(
               ),
               onChanged: (RangeValues values) {
                 rangeValues.value = values;
-                minController.text = '${values.start.toStringAsFixed(0)}';
-                maxController.text = '${values.end.toStringAsFixed(0)}';
+                minController.text = values.start.toStringAsFixed(0);
+                maxController.text = values.end.toStringAsFixed(0);
               },
             ),
           )),

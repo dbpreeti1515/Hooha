@@ -31,6 +31,8 @@ class SecondHome extends StatelessWidget {
     mainAxisSpacing: 10,
     crossAxisSpacing: 10,
   );
+
+  SecondHome({super.key});
   Widget itemBuilder(BuildContext context, int index) {
     var width = MediaQuery.sizeOf(context).width;
     return GestureDetector(
@@ -83,8 +85,9 @@ class SecondHome extends StatelessWidget {
                     borderRadius: width / 2,
                     borderColor: AppColors.primary,
                     onPressed: () {
-                      homeController.matchEngine.currentItem?.like();
-                      homeController.showHearts();
+                      homeController
+                          .likeUser(homeController.profileModel[index].id);
+                      // homeController.showHearts();
                     })
               ],
             ),

@@ -42,10 +42,8 @@ class _HomeScreenState extends State<HomeScreen> {
               height: height * 0.7,
               child: Obx(
                 () {
-                  if (homeController.isOneTimeLoaderShow.value) {
-                    if (homeController.isLoading.value) {
-                      return const Center(child: CircularProgressIndicator());
-                    }
+                  if (homeController.isLoading.value) {
+                    return const Center(child: CircularProgressIndicator());
                   }
 
                   return homeController.profileModel.isNotEmpty

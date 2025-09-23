@@ -1,6 +1,6 @@
-class AppImages{
+class AppImages {
   /// Images
-  static const String appLogo     = 'assets/images/logo.png';
+  static const String appLogo = 'assets/images/logo.png';
   static const String onboardImg1 = 'assets/images/onboarding_img1.png';
   static const String onboardImg2 = 'assets/images/onboarding_img2.png';
   static const String onboardImg3 = 'assets/images/onboarding_img3.png';
@@ -14,7 +14,8 @@ class AppImages{
 
   //registration
   static const String ic_creatives = "assets/images/ic_creatives.png";
-  static const String ic_learning_intelluctual = "assets/images/ic_learning.png";
+  static const String ic_learning_intelluctual =
+      "assets/images/ic_learning.png";
   static const String ic_social_culture = "assets/images/ic_social.png";
   static const String ic_adventures = "assets/images/ic_adventures.png";
   static const String ic_video_games = "assets/images/ic_adventures.png";
@@ -22,27 +23,38 @@ class AppImages{
   static const String ic_camera_card = "assets/images/ic_camera_card.png";
   static const String ic_horoscope = "assets/images/ic_horoscope.png";
   static const String ic_love_gradient = "assets/images/ic_love_grandient.png";
-  static const String ic_msg  = "assets/images/ic_msg.png";
+  static const String ic_msg = "assets/images/ic_msg.png";
   static const String ic_target = "assets/images/ic_target.png";
-  static const String gradient_card_button = "assets/images/gradient_card_button.png";
-  static const String subscription_card_bg = "assets/images/subscription_card_bg.png";
+  static const String gradient_card_button =
+      "assets/images/gradient_card_button.png";
+  static const String subscription_card_bg =
+      "assets/images/subscription_card_bg.png";
   static const String ic_edit_w_bar = "assets/images/ic_edit_w_bar.png";
-  static const String ic_board_games = "assets/images/update_hobbies/ic_board_games.png";
-  static const String ic_camping = "assets/images/update_hobbies/ic_camping.png";
+  static const String ic_board_games =
+      "assets/images/update_hobbies/ic_board_games.png";
+  static const String ic_camping =
+      "assets/images/update_hobbies/ic_camping.png";
   static const String ic_cards = "assets/images/update_hobbies/ic_cards.png";
-  static const String ic_dancing = "assets/images/update_hobbies/ic_dancing.png";
+  static const String ic_dancing =
+      "assets/images/update_hobbies/ic_dancing.png";
   static const String ic_movies = "assets/images/update_hobbies/ic_movies.png";
   static const String ic_riding = "assets/images/update_hobbies/ic_riding.png";
-  static const String ic_shoppings = "assets/images/update_hobbies/ic_shoppings.png";
-  static const String ic_skin_care = "assets/images/update_hobbies/ic_skin_care.png";
-  static const String ic_traveling = "assets/images/update_hobbies/ic_traveling.png";
+  static const String ic_shoppings =
+      "assets/images/update_hobbies/ic_shoppings.png";
+  static const String ic_skin_care =
+      "assets/images/update_hobbies/ic_skin_care.png";
+  static const String ic_traveling =
+      "assets/images/update_hobbies/ic_traveling.png";
   static const String ic_yoga = "assets/images/update_hobbies/ic_yoga.png";
-  static const String ic_drawing = "assets/images/update_hobbies/ic_drawing.png";
+  static const String ic_drawing =
+      "assets/images/update_hobbies/ic_drawing.png";
 
   ///settings
-  static const String ic_privacy_policy = "assets/images/settings/ic_privacy_policy.png";
+  static const String ic_privacy_policy =
+      "assets/images/settings/ic_privacy_policy.png";
   static const String logout = "assets/images/settings/logout.png";
-  static const String notification_status = "assets/images/settings/notification_status.png";
+  static const String notification_status =
+      "assets/images/settings/notification_status.png";
 
   /// Svgs
   // icons
@@ -53,18 +65,21 @@ class AppImages{
   static const String eyeToggleIcon = 'assets/svg/icons/eye_toggle.svg';
   static const String eyeToggle2Icon = 'assets/svg/icons/eye_toggle2.svg';
 
-
   // Bottom Nav -- Tushar
   static const String homeSelectedIcon = 'assets/svgs/ic_home_selected.svg';
   static const String homeUnselectedIcon = 'assets/svgs/ic_home_unselected.svg';
   static const String likeSelectedIcon = 'assets/svgs/ic_like_selected.svg';
   static const String likeUnselectedIcon = 'assets/svgs/ic_like_unselected.svg';
-  static const String horoscopeSelectedIcon = 'assets/svgs/ic_horoscope_selected.svg';
-  static const String horoscopeUnselectedIcon = 'assets/svgs/ic_horoscope_unselected.svg';
+  static const String horoscopeSelectedIcon =
+      'assets/svgs/ic_horoscope_selected.svg';
+  static const String horoscopeUnselectedIcon =
+      'assets/svgs/ic_horoscope_unselected.svg';
   static const String chatSelectedIcon = 'assets/svgs/ic_chat_selected.svg';
   static const String chatUnselectedIcon = 'assets/svgs/ic_chat_unselected.svg';
-  static const String profileSelectedIcon = 'assets/svgs/ic_profile_selected.svg';
-  static const String profileUnselectedIcon = 'assets/svgs/ic_profile_unselected.svg';
+  static const String profileSelectedIcon =
+      'assets/svgs/ic_profile_selected.svg';
+  static const String profileUnselectedIcon =
+      'assets/svgs/ic_profile_unselected.svg';
 
   // Dashboard App Bar -- Tushar
   static const String hoohaTextIcon = 'assets/svgs/ic_hooha_text.svg';
@@ -79,6 +94,7 @@ class AppImages{
   static const String likeIcon = 'assets/svgs/ic_like.svg';
   static const String dislikeIcon = 'assets/svgs/ic_dislike.svg';
   static const String zodiacLogo = 'assets/svgs/ic_zodiac_logo.svg';
+  static const String noUserFound = 'assets/svgs/no_user_found.svg';
 
   static const String dummyUserOne = 'assets/images/dummy_user_one.png';
   static const String dummyUserTwo = 'assets/images/dummy_user_two.png';
@@ -110,11 +126,10 @@ class AppImages{
   static const String japanIcon = 'assets/svgs/ic_japan.svg';
   static const String signAries = 'assets/svgs/ic_sign_aries.svg';
 
-  static const String bg_subscription_screen = 'assets/images/bg_subscription_screen.png';
-  static const String chooseThePlanButton = 'assets/images/choose_the_plan_button.png';
-
-
-
+  static const String bg_subscription_screen =
+      'assets/images/bg_subscription_screen.png';
+  static const String chooseThePlanButton =
+      'assets/images/choose_the_plan_button.png';
 
   // Chat -- Tushar
   static const String dummyUI = 'assets/images/dummy_image.png';
@@ -123,5 +138,6 @@ class AppImages{
   static const String emojiIcon = 'assets/svg/ic_emoji.svg';
   static const String sendMessageIcon = 'assets/svg/ic_send_icon.svg';
   static const String giftChat = 'assets/svg/ic_gift_chat.svg';
-
+  static const String paymentSuccessAnimation =
+      'assets/lottie/success-animation.json';
 }

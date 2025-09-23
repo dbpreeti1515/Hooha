@@ -45,6 +45,7 @@ abstract class AppRoutes {
   static const USER_DETAIL_SCREEN = '/user_detail_screen';
   static const NOTIFICATION_SCREEN = '/notification_screen';
   static const CHECKOUT_SCREEN = '/checkout_screen';
+  static const PAYMENT_SUCCESS_SCREEN = '/payment_success_screen';
 
   // Prashant
   static const updatePersonalDetail = '/update_personal_detail_screen';

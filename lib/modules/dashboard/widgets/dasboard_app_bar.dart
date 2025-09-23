@@ -29,8 +29,9 @@ class DashboardAppBar extends StatelessWidget implements PreferredSizeWidget {
       final index = controller.selectedIndex.value;
 
       /// Hide AppBar completely for Chat Screen (index == 3)
-      if (index == 3)
+      if (index == 3) {
         return const PreferredSize(preferredSize: Size.zero, child: SizedBox());
+      }
 
       return AppBar(
         backgroundColor: const Color(0xFF0B022C),
