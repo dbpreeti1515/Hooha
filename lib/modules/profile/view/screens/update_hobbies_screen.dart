@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooha/modules/home/controller/current_user_controller.dart';
 import 'package:hooha/modules/profile/controller/update_profile_controller.dart';
 import 'package:hooha/modules/profile/view/widgets/custom_update_hobies_clip.dart';
 import 'package:hooha/routes/app_pages.dart';
@@ -16,6 +17,8 @@ import 'package:hooha/utils/customTexts/my_sf_text.dart';
 
 class HobbiesUpdateScreen extends StatelessWidget {
   final UpdateProfileController controller = Get.put(UpdateProfileController());
+  final CurrentUserController currentUserController =
+      Get.find<CurrentUserController>();
 
   HobbiesUpdateScreen({super.key});
 
@@ -41,7 +44,6 @@ class HobbiesUpdateScreen extends StatelessWidget {
           context: context,
           isBackIcon: true,
           onBackPress: () {
-            // Reset to saved hobbies when going back
             controller.resetToSavedHobbies();
             context.pop();
           },
@@ -133,7 +135,8 @@ class HobbiesUpdateScreen extends StatelessWidget {
                       if (controller.selectedHobbies.isEmpty) {
                         Fluttertoast.showToast(
                             msg: "Select at least one hobby");
-                      } else if (controller.selectedHobbies.length > 3) {
+                      } 
+                      else if (controller.selectedHobbies.length > 3 && currentUserController.userModel.value?.data?.planName == 'Basic') {
                         AlertMessege.showAlert(
                           context,
                           imageIcon: AppImages.membershipIcon,

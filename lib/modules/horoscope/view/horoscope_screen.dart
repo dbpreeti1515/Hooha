@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -119,16 +120,27 @@ class HoroscopeScreen extends StatelessWidget {
                             color: const Color(0xFF231942),
                             borderRadius: BorderRadius.circular(10),
                           ),
-                          child: MySFText(
-                            text: controller
-                                    .horoScopeData.value?.data?.description ??
-                                '',
-                            color: Color(0xFFDDDDDD),
-                            fontSize: width * 0.038,
-                            fontWeight: FontWeight.w400,
-                            maxLines: 1000,
-                            textAlign: TextAlign.center,
-                          ),
+                          child: Html(data: controller
+                                    .horoScopeData.value?.data?.description ?? '' , 
+                                    style: {
+                                      'body': Style(
+                                        color: AppColors.white,
+                                        fontSize: FontSize(width * 0.038),
+                                        fontWeight: FontWeight.w400,
+                                        textAlign: TextAlign.center,
+                                        maxLines: 1000
+                                      ),
+                                    },),
+                          // child: MySFText(
+                          //   text: controller
+                          //           .horoScopeData.value?.data?.description ??
+                          //       '',
+                          //   color: Color(0xFFDDDDDD),
+                          //   fontSize: width * 0.038,
+                          //   fontWeight: FontWeight.w400,
+                          //   maxLines: 1000,
+                          //   textAlign: TextAlign.center,
+                          // ),
                         ),
                       ],
                     ),

@@ -137,27 +137,37 @@ class HomeController extends GetxController {
         fromYear = maxAge != null ? currentYear - maxAge : null;
         toYear = minAge != null ? currentYear - minAge : null;
 
-        print(
-            "fromYear: $fromYear, toYear: $toYear --- DOB : ${user?.data?.dob}");
+        print("=== FETCHING MATCHED PROFILES ===");
+        print("User model: ${user?.data?.userId}");
+        print("fromYear: $fromYear, toYear: $toYear --- DOB : ${user?.data?.dob}");
+        print("user's preferences: ${user?.data?.partnerPreferences?.gender} & min age: ${user?.data?.partnerPreferences?.ageRange?.min} & max age: ${user?.data?.partnerPreferences?.ageRange?.max}");
 
-        print(
-            " user's preferences: ${user?.data?.partnerPreferences?.gender} & min age: ${user?.data?.partnerPreferences?.ageRange?.min} & max age: ${user?.data?.partnerPreferences?.ageRange?.max}");
-
-        queryParameters = {
-          'gender': user?.data?.partnerPreferences?.gender,
-          'fromYear': fromYear?.toString(),
-          'toYear': toYear?.toString(),
-        };
+        // queryParameters = {
+        //   'gender': user?.data?.partnerPreferences?.gender,
+        //   'fromYear': fromYear?.toString(),
+        //   'toYear': toYear?.toString(),
+        // };
+        
+        print("Query parameters being sent: $queryParameters");
       }
       log("************************** Query Parameters $queryParameters");
 
       final response =
           await homeRepo.matchedProfiles(queryParams: queryParameters);
 
+      print("=== API RESPONSE ===");
+      print("Response status: ${response['status']}");
+      print("Response data: ${response['data']}");
+      print("Response message: ${response['message']}");
+
       if (response['status'] == true) {
         List<dynamic> data = response['data'] ?? [];
+        print("Data length: ${data.length}");
+        
         if (data.isEmpty) {
-          print("No matched profiles found.");
+          print("No matched profiles found - data is empty");
+          // Clear existing profiles when no matches found
+          clearAllProfiles();
           return;
         }
 
@@ -165,10 +175,14 @@ class HomeController extends GetxController {
             data.map((userJson) => ProfileModel.fromJson(userJson)).toList();
 
         print("---=-------Matched profiles: ${profileModel.first.name}");
+        print("Total profiles loaded: ${profileModel.length}");
 
         initializeSwipeItems();
       } else {
-        print("No matched profiles found.");
+        print("API returned false status: ${response['message']}");
+        // Clear existing profiles when API returns false
+        profileModel.clear();
+        swipeItems.clear();
       }
     } catch (e) {
       print("Error fetching matched profiles: $e");
@@ -239,5 +253,13 @@ Future<void> dislikeApi(String userId) async {
     Future.delayed(const Duration(seconds: 2), () {
       showingHearts.value = false;
     });
+  }
+
+  // Clear all profiles and reset state
+  void clearAllProfiles() {
+    profileModel.clear();
+    swipeItems.clear();
+    isStackFinished.value = false;
+    currentIndex.value = 0;
   }
 }

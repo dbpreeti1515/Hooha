@@ -44,7 +44,6 @@ class ProfileSettingScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         SizedBox(height: height * 0.021),
-
                         // Profile fields
                         customTextFieldWithNavigation(
                           title: "Personal Details",

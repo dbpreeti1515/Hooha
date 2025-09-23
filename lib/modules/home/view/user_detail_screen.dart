@@ -70,12 +70,11 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
             );
           }
           final user = userDetailController.userModel.value?.data;
-           final hasSuperLikePlan = subscriptionScreenController
-                          .subscriptionplan.value?.data
-                          ?.any((plan) =>
-                              plan.isActive == true &&
-                              plan.superLike == true) ??
-                      false;
+          final hasSuperLikePlan = subscriptionScreenController
+                  .subscriptionplan.value?.data
+                  ?.any((plan) =>
+                      plan.isActive == true && plan.superLike == true) ??
+              false;
           if (user == null) {
             return const Center(
               child: Text('User not found'),
@@ -120,8 +119,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                       sigmaX: blurValue,
                       sigmaY: blurValue,
                     ),
-                    child: Container(
-                        color: Colors.transparent),
+                    child: Container(color: Colors.transparent),
                   ),
                 ),
               ),
@@ -280,10 +278,9 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                             // SizedBox(height: height * 0.01),
 
                             MySFText(
-                              text: (userDetailController.userModel.value?.data
-                                          ?.partnerPreferences?.gender ??
-                                      [])
-                                  .join(', '),
+                              text:
+                                  "${(userDetailController.userModel.value?.data?.partnerPreferences?.gender ?? []).join(', ')} , ${userDetailController.userModel.value?.data?.partnerPreferences?.ageRange?.min}",
+                                  // -${userDetailController.userModel.value?.data?.partnerPreferences?.ageRange?.max}",
                               fontSize: width * 0.04,
                               fontWeight: FontWeight.w500,
                               color: AppColors.white,

@@ -28,7 +28,6 @@ class LikeByAccept extends StatelessWidget {
         padding: const EdgeInsets.all(10.0),
         child: Column(
           children: [
-            // Add any header or static widgets here if needed
             Row(
               children: [
                 MySFText(
@@ -39,13 +38,14 @@ class LikeByAccept extends StatelessWidget {
               ],
             ),
             SizedBox(height: height * 0.01),
-            Expanded(
-              child: GridView.builder(
-                gridDelegate: gridDelegate,
-                itemBuilder: itemBuilders,
-                itemCount: users.length,
+            if (users.isEmpty)
+              Expanded(
+                child: GridView.builder(
+                  gridDelegate: gridDelegate,
+                  itemBuilder: itemBuilders,
+                  itemCount: users.length,
+                ),
               ),
-            ),
           ],
         ),
       ),
