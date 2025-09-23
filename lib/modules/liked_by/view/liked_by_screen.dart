@@ -70,50 +70,50 @@ class LikedByScreen extends StatelessWidget {
                         spacing: 0,
                         tabs: controller.tabs,
                         tabViews: [
-                          if (users!.isEmpty)
-                            SingleChildScrollView(
-                              physics: const AlwaysScrollableScrollPhysics(),
-                              child: SizedBox(
-                                height: height * .5,
-                                child: Center(
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      TweenAnimationBuilder<double>(
-                                        tween: Tween(begin: 0, end: 1),
-                                        duration: const Duration(seconds: 1),
-                                        curve: Curves.easeInOut,
-                                        builder: (context, value, child) {
-                                          return Opacity(
-                                            opacity: value,
-                                            child: Transform.translate(
-                                              offset: Offset(0, -10 * value),
-                                              child: Transform.scale(
-                                                scale: 1 + 0.1 * value,
-                                                child: Text(
-                                                  "🕵️‍♂️",
-                                                  style: TextStyle(
-                                                      fontSize: width * 0.18),
-                                                ),
-                                              ),
-                                            ),
-                                          );
-                                        },
-                                      ),
-                                      SizedBox(height: height * 0.02),
-                                      MyHeadingText(
-                                        text:
-                                            'No users found!\nCheck back later for new likes.',
-                                        color: Colors.white,
-                                        fontSize: AppSizer.fontSize18,
-                                        textAlign: TextAlign.center,
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            )
-                          else
+                          // if (users!.isEmpty)
+                          //   SingleChildScrollView(
+                          //     physics: const AlwaysScrollableScrollPhysics(),
+                          //     child: SizedBox(
+                          //       height: height * .5,
+                          //       child: Center(
+                          //         child: Column(
+                          //           mainAxisAlignment: MainAxisAlignment.center,
+                          //           children: [
+                          //             TweenAnimationBuilder<double>(
+                          //               tween: Tween(begin: 0, end: 1),
+                          //               duration: const Duration(seconds: 1),
+                          //               curve: Curves.easeInOut,
+                          //               builder: (context, value, child) {
+                          //                 return Opacity(
+                          //                   opacity: value,
+                          //                   child: Transform.translate(
+                          //                     offset: Offset(0, -10 * value),
+                          //                     child: Transform.scale(
+                          //                       scale: 1 + 0.1 * value,
+                          //                       child: Text(
+                          //                         "🕵️‍♂️",
+                          //                         style: TextStyle(
+                          //                             fontSize: width * 0.18),
+                          //                       ),
+                          //                     ),
+                          //                   ),
+                          //                 );
+                          //               },
+                          //             ),
+                          //             SizedBox(height: height * 0.02),
+                          //             MyHeadingText(
+                          //               text:
+                          //                   'No users found!\nCheck back later for new likes.',
+                          //               color: Colors.white,
+                          //               fontSize: AppSizer.fontSize18,
+                          //               textAlign: TextAlign.center,
+                          //             ),
+                          //           ],
+                          //         ),
+                          //       ),
+                          //     ),
+                          //   )
+                          // else
                             // Grid for Users (use GridView instead of SliverGrid)
                             Obx(() {
                               var users =
@@ -220,49 +220,49 @@ class LikedByScreen extends StatelessWidget {
                             }),
 
                           // Second index of Tab Index
-                          if (friends!.isEmpty)
-                            SingleChildScrollView(
-                              physics: AlwaysScrollableScrollPhysics(),
-                              child: SizedBox(
-                                height: height * .5,
-                                child: Center(
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      TweenAnimationBuilder<double>(
-                                        tween: Tween(begin: 0, end: 1),
-                                        duration: const Duration(seconds: 1),
-                                        curve: Curves.easeInOut,
-                                        builder: (context, value, child) {
-                                          return Opacity(
-                                            opacity: value,
-                                            child: Transform.translate(
-                                              offset: Offset(0, -10 * value),
-                                              child: Transform.scale(
-                                                scale: 1 + 0.1 * value,
-                                                child: Text(
-                                                  "🕵️‍♂️",
-                                                  style: TextStyle(
-                                                      fontSize: width * 0.18),
-                                                ),
-                                              ),
-                                            ),
-                                          );
-                                        },
-                                      ),
-                                      SizedBox(height: height * 0.02),
-                                      MyHeadingText(
-                                        text: 'No friends found.',
-                                        color: Colors.white,
-                                        fontSize: AppSizer.fontSize18,
-                                        textAlign: TextAlign.center,
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            )
-                          else
+                          // if (friends!.isEmpty)
+                          //   SingleChildScrollView(
+                          //     physics: AlwaysScrollableScrollPhysics(),
+                          //     child: SizedBox(
+                          //       height: height * .5,
+                          //       child: Center(
+                          //         child: Column(
+                          //           mainAxisAlignment: MainAxisAlignment.center,
+                          //           children: [
+                          //             TweenAnimationBuilder<double>(
+                          //               tween: Tween(begin: 0, end: 1),
+                          //               duration: const Duration(seconds: 1),
+                          //               curve: Curves.easeInOut,
+                          //               builder: (context, value, child) {
+                          //                 return Opacity(
+                          //                   opacity: value,
+                          //                   child: Transform.translate(
+                          //                     offset: Offset(0, -10 * value),
+                          //                     child: Transform.scale(
+                          //                       scale: 1 + 0.1 * value,
+                          //                       child: Text(
+                          //                         "🕵️‍♂️",
+                          //                         style: TextStyle(
+                          //                             fontSize: width * 0.18),
+                          //                       ),
+                          //                     ),
+                          //                   ),
+                          //                 );
+                          //               },
+                          //             ),
+                          //             SizedBox(height: height * 0.02),
+                          //             MyHeadingText(
+                          //               text: 'No friends found.',
+                          //               color: Colors.white,
+                          //               fontSize: AppSizer.fontSize18,
+                          //               textAlign: TextAlign.center,
+                          //             ),
+                          //           ],
+                          //         ),
+                          //       ),
+                          //     ),
+                          //   )
+                          // else
                             Obx(() {
                               var friends =
                                   controller.friendFinder.value?.data ?? [];

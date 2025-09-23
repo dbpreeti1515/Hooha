@@ -267,32 +267,34 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
             ),
             SizedBox(
               width: width * 0.1,
-              child: currentUserController.userModel.value?.data?.planName ==
-                      'Basic'
-                  ? InkWell(
-                      onTap: () {
-                        AlertMessege.showAlert(
-                          context,
-                            cancelTap: () {
-                              context.pop();
-                            },
-                            confirmTap: () {
-                              context.push(AppRoutes.SUBSCRIPTION_SCREEN);
-                              context.pop();
-                            },
-                            imageIcon: AppImages.membershipIcon,
-                            title: "Basic Plan",
-                           );
-                      },
-                      child: SvgPicture.asset(
-                        AppSvg.callIcon,
-                        colorFilter: ColorFilter.mode(
-                          AppColors.white,
-                          BlendMode.srcIn,
-                        ),
-                      ),
-                    )
-                  : ZegoSendCallInvitationButton(
+              child: 
+              // currentUserController.userModel.value?.data?.planName ==
+              //         'Basic'
+              //     ? InkWell(
+              //         onTap: () {
+              //           AlertMessege.showAlert(
+              //             context,
+              //               cancelTap: () {
+              //                 context.pop();
+              //               },
+              //               confirmTap: () {
+              //                 context.push(AppRoutes.SUBSCRIPTION_SCREEN);
+              //                 context.pop();
+              //               },
+              //               imageIcon: AppImages.membershipIcon,
+              //               title: "Basic Plan",
+              //              );
+              //         },
+              //         child: SvgPicture.asset(
+              //           AppSvg.callIcon,
+              //           colorFilter: ColorFilter.mode(
+              //             AppColors.white,
+              //             BlendMode.srcIn,
+              //           ),
+              //         ),
+              //       )
+              //     : 
+                  ZegoSendCallInvitationButton(
                       onPressed: (code, message, p2) {
                         callController.startCall(
                             "audio", widget.userInfo.id.toString());

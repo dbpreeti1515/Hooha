@@ -15,7 +15,7 @@ class SettingScreenController extends GetxController {
   // ------------------------- Rx Variables ------------------------
   RxBool isLoading = false.obs;
   var privacyPolicyTitle = "".obs;
-  var privacyPolicyDescription = "".obs;
+  RxString cmsPrivacyHtmlData = ''.obs;
   var privacyPolicycreatedAt = "".obs;
 
   // ----------------------- dependency Injection---------------------
@@ -91,16 +91,15 @@ class SettingScreenController extends GetxController {
 
       if (value.success == true && value.data != null) {
         final privacyPolicy = value.data!
-            .firstWhere((element) => element.title == "privacy-policy page");
+            .firstWhere((element) => element.title == "Privacy Policy");
 
         privacyPolicyTitle.value = privacyPolicy.title ?? '';
-        privacyPolicyDescription.value = privacyPolicy.description ?? '';
+        cmsPrivacyHtmlData.value = privacyPolicy.description ?? '';
         privacyPolicycreatedAt.value = privacyPolicy.createdAt ?? '';
 
         print("********************************Privacy Policy");
         print("Title: ${privacyPolicy.title}");
         print("Description: ${privacyPolicy.description}");
-
         // 👉 You can now display privacyPolicy.description in your UI
       }
     } catch (e , stackTrace) {
