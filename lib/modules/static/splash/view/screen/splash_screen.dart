@@ -5,7 +5,6 @@ import 'package:hooha/forDeployment/app_controller/app_status_controller.dart';
 import 'package:hooha/routes/app_pages.dart';
 import 'package:video_player/video_player.dart';
 import '../../../../../data/datasources/local/user_prefrence.dart';
-import '../../../../../kits/controller/call_controller.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});

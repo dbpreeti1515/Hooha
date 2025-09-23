@@ -1,16 +1,11 @@
 // ignore_for_file: invalid_use_of_protected_member
-
 import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hooha/kits/service/zego_service.dart';
 import 'package:hooha/modules/call/controller/call_controller.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
 import 'package:swipe_cards/swipe_cards.dart'; 
-import 'package:zego_uikit_prebuilt_call/zego_uikit_prebuilt_call.dart';
-import 'package:zego_uikit_signaling_plugin/zego_uikit_signaling_plugin.dart';
-import '../../../kits/constants/zego_constant.dart'; 
 import '../../../models/profile_model.dart';
 import '../repo/home_repo.dart';
 
@@ -48,7 +43,6 @@ class HomeController extends GetxController {
   void onInit() {
     super.onInit();
     fetchMatchedProfiles();
-
     Get.put(CallController());
     // callController.initZegoCallInvitationService();
  
