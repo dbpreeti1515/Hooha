@@ -56,6 +56,20 @@ class AppList {
   static final List<String> days =
       List.generate(31, (index) => (index + 1).toString());
 
+  // nationality
+  static List<String> nationality = [
+    "Singapore",
+    "Malaysia",
+    "Thailand",
+    "Indonesia",
+    "China",
+    "India",
+    "Japan",
+    "South Korea",
+    "United States",
+    "United Kingdom"
+  ];
+
 // Adventure and sports
   static List<String> hobbies = [
     "Sports",
@@ -70,7 +84,6 @@ class AppList {
 
 // creative and artistic activities
   static List<String> competitiveGamesMusicPerformingArts = [
-    "Competitive Games",
     "Music",
     "Performing Arts",
     "Fashion",

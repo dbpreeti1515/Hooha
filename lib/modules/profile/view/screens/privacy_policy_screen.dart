@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_state_manager/get_state_manager.dart';
 import 'package:hooha/modules/profile/controller/setting_screen_controller.dart';
 import 'package:hooha/utils/common/custom_app_bar.dart';
 import 'package:hooha/utils/constants/app_colors.dart';

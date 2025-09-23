@@ -615,7 +615,7 @@ class NetworkApiServices {
           await request.send().timeout(const Duration(seconds: 30));
       http.Response response = await http.Response.fromStream(streamedResponse);
       print(response.statusCode);
-      print("responseJson ---------------------------- ${response.body}");
+      print("responseJson body ---------------------------- ${response.body}");
 
       dynamic responseJson = errorHandling(response);
       print("responseJson ---------------------------- $responseJson");

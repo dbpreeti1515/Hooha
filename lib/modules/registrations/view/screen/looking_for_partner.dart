@@ -1,28 +1,39 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
+import 'package:hooha/forDeployment/app_controller/app_status_controller.dart';
 import 'package:hooha/modules/registrations/controller/reg_controller.dart';
+import 'package:hooha/utils/common/custom_dropdown.dart';
+import 'package:hooha/utils/common/multiple_selection_dropdown.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
+import 'package:hooha/utils/constants/app_list.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
-
-import '../../../../routes/app_pages.dart';
 import '../../../../utils/components/AppBar/common_app_bar.dart';
 import '../../../../utils/constants/app_svg.dart';
 import '../../../../utils/customTexts/my_text.dart';
-import '../../controller/looking_for_partner_controller.dart';
 import '../widget/age_range_slider.dart';
 import '../widget/custom_floating_action_button.dart';
 import '../widget/custom_gender_checkbox.dart'; // Assuming MySFText is defined
 
 class LookingForPartner extends StatelessWidget {
+  // final RegController regController = Get.put(RegController());
+
   final RegController regController = Get.find();
+
+  final AppStatusController appStatusController =
+      Get.put(AppStatusController());
+      // Get.find();
+
+  LookingForPartner({super.key});
 
   @override
   Widget build(BuildContext context) {
-    var height = MediaQuery.of(context).size.height;
+    // var height = MediaQuery.of(context).size.height;
     var width = MediaQuery.of(context).size.width;
+
+    var appStatus = appStatusController.appStatus.value?.data?.appStatus;
+
     return Scaffold(
         backgroundColor: Color(0xFF0B022C),
         appBar: CommonAppBar(title: " ", showBack: true),
@@ -50,7 +61,9 @@ class LookingForPartner extends StatelessWidget {
                 ),
                 SizedBox(height: AppSizer.vertical5),
                 MySFText(
-                  text: "Tell us who you're looking for.",
+                  text: appStatus == true
+                      ? "Tell us whome you wanted to connect with."
+                      : "Tell us who you're looking for.",
                   fontSize: AppSizer.fontSize14,
                   color: AppColors.white,
                 ),
@@ -58,7 +71,9 @@ class LookingForPartner extends StatelessWidget {
 
                 // Partner Looking For Heading
                 MySFText(
-                  text: "Partner Looking For",
+                  text: appStatus == true
+                      ? "Friends Looking For"
+                      : "Partner Looking For",
                   fontSize: AppSizer.fontSize20,
                   color: AppColors.pink,
                   fontWeight: FontWeight.w500,
@@ -111,8 +126,30 @@ class LookingForPartner extends StatelessWidget {
                   minRange: 18,
                   maxRange: 99,
                 ),
-                SizedBox(
-                    height: AppSizer.vertical30), // Space before the button
+                SizedBox(height: AppSizer.vertical20),
+
+                MySFText(
+                  text: appStatus == true
+                      ? "Select Friends Nationality"
+                      : "Select Partner Nationality",
+                  fontSize: AppSizer.fontSize14,
+                  color: AppColors.white,
+                ),
+                SizedBox(height: AppSizer.vertical5),
+                // Obx(() {
+                //   return
+                MultiSelectDropDownWidget(
+                  list: AppList.nationality
+                      .map((nationality) =>
+                          CustomDropdownModel(text: nationality))
+                      .toList(),
+                  hint: "Select Partner Nationality",
+                  onSelected: (selectedOptions, selectedIcons) {
+                    regController.selectedPartnerNationality.value =
+                        selectedOptions;
+                  },
+                  
+                ),
               ],
             ),
           ),

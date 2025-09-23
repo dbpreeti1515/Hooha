@@ -1,21 +1,14 @@
 import 'dart:developer';
-
-import 'package:flutter/material.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:hooha/modules/chat/models/matched_user_model.dart';
 import 'package:hooha/modules/chat/repo/chat_repository.dart';
 
-import '../../../utils/constants/app_images.dart';
-import '../../home/model/dummy_user.dart';
-import '../models/message_response.dart';
-
 class ChatController extends GetxController {
   final repository = ChatRepository();
-  final ScrollController scrollController = ScrollController();
+
   var isLoading = false.obs;
   var selectedTab = 0.obs;
-  var messageResponse = <MessageModel>[].obs;
+
   var matchedProfiles = Rxn<MatchedUserModel>();
 
   void switchTab(int index) {
@@ -30,6 +23,7 @@ class ChatController extends GetxController {
 
   // Fetching matched profiles -- Your Matches section
   Future<void> getMatchedProfiles() async {
+    matchedProfiles.refresh();
     try {
       isLoading.value = true;
       final response = await repository.getMatchedProfiles();
@@ -41,43 +35,9 @@ class ChatController extends GetxController {
         throw Exception(response['message'] ?? 'Failed to load user data');
       }
     } catch (e) {
-      print('Error fetching user data: $e');
+      log('Error fetching user data: $e');
     } finally {
       isLoading.value = false;
     }
-  }
-
-  String generateRoomId(String userId1, String userId2) {
-    final sorted = [userId1, userId2]..sort();
-    return "${sorted[0]}_${sorted[1]}";
-  }
-
-  Future<void> fetchAllMessages(String userId, String partnerId) async {
-    var roomId = generateRoomId(userId, partnerId);
-    log("---->>> Room ID: $roomId");
-    try {
-      isLoading.value = true;
-      final response = await repository.getAllMessages(roomId);
-      final value = MessageResponse.fromJson(response);
-      if (value.status == true) {
-        messageResponse.value = value.data ?? [];
-        print("---->>> Messages: ${messageResponse.length}");
-        scrollWithoutAnimationBottom();
-      }
-    } catch (e) {
-      Fluttertoast.showToast(msg: e.toString());
-    } finally {
-      isLoading.value = false;
-    }
-  }
-
-  void scrollWithoutAnimationBottom() {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (scrollController.hasClients) {
-        scrollController.jumpTo(
-          scrollController.position.maxScrollExtent,
-        );
-      }
-    });
   }
 }

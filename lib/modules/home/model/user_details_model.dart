@@ -31,12 +31,14 @@ class UserDataModel {
   final String? firstName;
   final String? lastName;
   final String? name;
+  final String? gender;
   final List<String>? images;
   final String? profilePicture;
   final String? bio;
   final String? zodiacSign;
   final String? zodiacImage;
   final int? age;
+  final int? matchPercentage;
   final PartnerPreferences? partnerPreferences;
   final String? job;
   final List<String>? hobbies;
@@ -48,12 +50,14 @@ class UserDataModel {
     this.firstName,
     this.lastName,
     this.name,
+    this.gender,
     this.images,
     this.profilePicture,
     this.bio,
     this.zodiacSign,
     this.zodiacImage,
     this.age,
+    this.matchPercentage,
     this.partnerPreferences,
     this.job,
     this.hobbies,
@@ -67,12 +71,14 @@ class UserDataModel {
       firstName: json['firstName'],
       lastName: json['lastName'],
       name: json['name'],
+      gender: json['gender'],
       images: (json['images'] as List?)?.map((e) => e.toString()).toList(),
       profilePicture: json['profilePicture'],
       bio: json['bio'],
       zodiacSign: json['zodiacSign'],
       zodiacImage: json['zodiacImage'],
       age: json['age'],
+      matchPercentage: json['matchPercentage'],
       partnerPreferences: json['partnerPreferences'] != null
           ? PartnerPreferences.fromJson(json['partnerPreferences'])
           : null,
@@ -90,12 +96,14 @@ class UserDataModel {
       'firstName': firstName,
       'lastName': lastName,
       'name': name,
+      'gender': gender,
       'images': images,
       'profilePicture': profilePicture,
       'bio': bio,
       'zodiacSign': zodiacSign,
       'zodiacImage': zodiacImage,
       'age': age,
+      'matchPercentage': matchPercentage,
       'partnerPreferences': partnerPreferences?.toJson(),
       'job': job,
       'hobbies': hobbies,
@@ -108,10 +116,12 @@ class UserDataModel {
 class PartnerPreferences {
   final AgeRange? ageRange;
   final List<String>? gender;
+  final List<String>? countries;
 
   PartnerPreferences({
     this.ageRange,
     this.gender,
+    this.countries
   });
 
   factory PartnerPreferences.fromJson(Map<String, dynamic> json) {
@@ -119,6 +129,7 @@ class PartnerPreferences {
       ageRange:
           json['ageRange'] != null ? AgeRange.fromJson(json['ageRange']) : null,
       gender: (json['gender'] as List?)?.map((e) => e.toString()).toList(),
+      countries: (json['countries'] as List?)?.map((e) => e.toString()).toList(),
     );
   }
 
@@ -126,6 +137,7 @@ class PartnerPreferences {
     return {
       'ageRange': ageRange?.toJson(),
       'gender': gender,
+      'countries': countries,
     };
   }
 }

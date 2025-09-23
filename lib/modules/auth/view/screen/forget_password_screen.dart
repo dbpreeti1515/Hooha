@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooha/utils/common/custom_app_bar.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 import 'package:hooha/validator/validator.dart';
 import '../../../../routes/app_pages.dart';
@@ -10,34 +10,37 @@ import '../../../../utils/common/my_text_field.dart';
 import '../../../../utils/constants/app_colors.dart';
 import '../../../../utils/constants/app_images.dart';
 import '../../../../utils/constants/app_sizer.dart'; // Import AppSizer
-import '../../../../utils/constants/app_svg.dart';
 import '../../../../utils/constants/app_text.dart';
 import '../../../../utils/customTexts/my_text.dart';
 import '../../controller/auth_controller.dart'; // Import AppSvg for lock icon
 
 class ForgetPasswordScreen extends StatefulWidget {
-  const ForgetPasswordScreen({super.key});
+  final String email; 
+
+  const ForgetPasswordScreen({super.key, required this.email});
 
   @override
-  _ForgetPasswordScreenState createState() => _ForgetPasswordScreenState();
+  State<ForgetPasswordScreen> createState() => _ForgetPasswordScreenState();
 }
 
 class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
   final formKey = GlobalKey<FormState>();
+  final AuthController forgetPasswordController = Get.put(AuthController());
 
-  final AuthController forgetPasswordController =
-  Get.put(AuthController());
-
-
+  @override
+  void initState() {
+    super.initState();
+    // Pre-fill the email field with the value received
+    forgetPasswordController.emailController.text = widget.email;
+  }
 
   @override
   Widget build(BuildContext context) {
-    // Get height and width from AppSizer
-    var height = AppSizer.height;
     var width = AppSizer.width;
 
     return Scaffold(
-      backgroundColor: Color(0xFF0B022C), // Set background color
+      backgroundColor: AppColors.background,
+      appBar: CustomAppBar(title: '', context: context, isBackIcon: true),
       body: Stack(
         children: [
           // Main content
@@ -50,9 +53,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      SizedBox(height: AppSizer.vertical30),
-
-                      // Create Password title with lock icon
+                      // Title + Icon
                       Row(
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: [
@@ -64,19 +65,17 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                           Image.asset(AppImages.lock, width: width * 0.08),
                         ],
                       ),
-
                       SizedBox(height: AppSizer.vertical10),
 
-                      // Time to set password
                       MySFText(
-                        text:"Let’s create a new one and make your account secure again.",
+                        text:
+                            "Let’s create a new one and make your account secure again.",
                         fontSize: AppSizer.fontSize14,
                         color: AppColors.white,
                       ),
-
                       SizedBox(height: AppSizer.vertical20),
 
-                      // Password field
+                      // Email field (already pre-filled)
                       MyTextFiled(
                         controller: forgetPasswordController.emailController,
                         hintText: "Your email address",
@@ -92,16 +91,16 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                         children: [
                           MySubheadingText(
                             text: AppText.rememberPassword,
-                            fontSize: AppSizer.fontSize14,  // Use AppSizer for font size
+                            fontSize: AppSizer.fontSize14,
                             color: AppColors.white,
                           ),
                           InkWell(
                             onTap: () {
-                              context.push(AppRoutes.SIGNIN_SCREEN);
+                              context.go(AppRoutes.SIGNIN_SCREEN);
                             },
                             child: MySFText(
                               text: AppText.signIn,
-                              fontSize: AppSizer.fontSize14,  // Use AppSizer for font size
+                              fontSize: AppSizer.fontSize14,
                               color: AppColors.pink,
                             ),
                           ),
@@ -114,24 +113,28 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
             ),
           ),
 
-          // Set Password button aligned at the bottom of the screen
+          // Button at bottom
           Align(
             alignment: Alignment.bottomCenter,
             child: Padding(
-              padding: EdgeInsets.only(bottom: AppSizer.vertical30, left: AppSizer.horizontal15, right: AppSizer.horizontal15),
+              padding: EdgeInsets.only(
+                bottom: AppSizer.vertical30,
+                left: AppSizer.horizontal15,
+                right: AppSizer.horizontal15,
+              ),
               child: CustomElevatedButton(
-                text: "Set Password",
+                text: "Send Code",
                 onPressed: () {
-
                   if (formKey.currentState!.validate()) {
-                    forgetPasswordController.forgetPassword(context);
+                    forgetPasswordController.forgetPassword(
+                        context,
+                        AppRoutes.CREATE_PASSWORD_SCREEN,
+                        forgetPasswordController.emailController.text.trim());
                   }
-                  
                 },
               ),
             ),
           ),
-
         ],
       ),
     );

@@ -1,3 +1,5 @@
+// ignore_for_file: must_be_immutable
+
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -49,17 +51,6 @@ class _CustomeDropDownWidgetState extends State<CustomeDropDownWidget> {
   void initData() {
     selectedOption = widget.hint;
     isGrey = widget.isGrey;
-    if (selectedOption == 'Gender' ||
-        selectedOption == 'Pronouns' ||
-        selectedOption == 'Religion' ||
-        selectedOption == 'Smoking...' ||
-        selectedOption == 'Alcohol...' ||
-        selectedOption == 'Exercise...' ||
-        selectedOption == 'Select your disability type' ||
-        selectedOption == 'Connect with...' ||
-        selectedOption == 'Disability...') {
-      isGrey = false;
-    }
   }
 
   @override

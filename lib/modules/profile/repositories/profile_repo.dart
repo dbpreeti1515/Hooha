@@ -5,6 +5,18 @@ import 'package:hooha/utils/constants/enum.dart';
 class ProfileRepo {
   final NetworkApiServices services = NetworkApiServices();
 
+  Future<MapSD> deleteAccount() async {
+    try {
+      return await services.sendHttpRequest(
+        url: AppUrls.deleteAccount,
+        method: HttpMethod.delete,
+        includeHeaders: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
+
   Future<MapSD> logOut() async {
     try {
       return await services.sendHttpRequest(
@@ -117,10 +129,11 @@ class ProfileRepo {
 
   Future<MapSD> getPrivacyPolicy() async {
     try {
-      return await services.sendHttpRequest(
+      return await services.sendHttpRequest0(
         url: AppUrls.getPrivacyPolicy,
         method: HttpMethod.get,
-        includeHeaders: true,
+        useToken: true,
+        
       );
     } catch (e) {
       rethrow;

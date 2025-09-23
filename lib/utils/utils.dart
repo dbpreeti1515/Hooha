@@ -71,3 +71,50 @@ class MembershipUtils {
     );
   }
 }
+
+class CallLogsUtils {
+  static final Map<String, String> _callLogsIcons = {
+    'outgoing': AppSvg.outgoingCall,
+    'incoming': AppSvg.incoming,
+    'missed': AppSvg.missedCall,
+    'rejected': AppSvg.callDisconnected,
+    'failed': AppSvg.callDisconnected,
+  };
+
+  static Widget getCallLogsIcon(
+    String? status, {
+    double? height,
+    double? width,
+  }) {
+    final key = (status ?? "").trim().toLowerCase();
+    final path = _callLogsIcons[key] ?? AppSvg.callDisconnected;
+
+    return SvgPicture.asset(
+      path,
+      height: height,
+      width: width,
+      fit: BoxFit.contain,
+    );
+  }
+}
+
+class FeatureUtils {
+  static String getFeatureIcon(String featureName) {
+    switch (featureName) {
+      case "Daily Horoscope Matches":
+        return AppImages.ic_horoscope;
+      case "Advanced Hobby Filters":
+        return AppImages.ic_target;
+      case "Daily Messages":
+        return AppImages.ic_msg;
+      case "Photo Uploads":
+        return AppImages.ic_camera_card;
+      case "See Who Likes You":
+        return AppImages.ic_love_gradient;
+      case "Audio/Video Call":
+        return AppImages.ic_call;
+      default:
+        return AppImages.appLogo; 
+    }
+  }
+}

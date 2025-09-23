@@ -35,9 +35,48 @@ class RegistrationRepo {
         files: files,
         useToken: true,
       );
-    } catch (e, s) {
+    } catch (e) {
       print("🚨 Repository error: $e");
       // print("🚨 Repository stack Trace: $s");
+      rethrow;
+    }
+  }
+
+  // verrif
+ Future<MapSD> createVerrifSession(MapSS body) async {
+    try {
+      return await services.sendHttpRequest(
+        url: AppUrls.createVerrifSession,
+        method: HttpMethod.post,
+        body: body,
+        includeHeaders: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+// verify by verrif
+Future<MapSD> getVerifyStatus({required String id}) async {
+     try {
+      return await services.sendHttpRequest(
+        url: Uri.parse("https://api.hooha-social.com/api/auth/verification-status/$id"),
+        method: HttpMethod.get,
+       includeHeaders: true 
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<MapSD> getSubscriptionPlans() async {
+     try {
+      return await services.sendHttpRequest(
+        url: AppUrls.getSubscriptionPlans,
+        method: HttpMethod.get,
+       includeHeaders: true 
+      );
+    } catch (e) {
       rethrow;
     }
   }

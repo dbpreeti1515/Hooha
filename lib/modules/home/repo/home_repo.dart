@@ -12,7 +12,8 @@ class HomeRepo {
           url: AppUrls.getmatchedProfile,
           method: HttpMethod.get,
           useToken: true,
-          queryParams: queryParams);
+          queryParams: queryParams
+          );
     } catch (e) {
       rethrow;
     }
@@ -33,7 +34,7 @@ class HomeRepo {
   }
 
   // Like API
-  Future<MapSD> likeApiCall(MapSS? body) async {
+  Future<MapSD> likeApiCall(MapSD? body) async {
     try {
       return await services.sendHttpRequest11(
           url: AppUrls.likeApi,

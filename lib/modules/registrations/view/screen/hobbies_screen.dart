@@ -1,28 +1,32 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
+import 'package:hooha/forDeployment/app_controller/app_status_controller.dart';
+import 'package:hooha/modules/registrations/view/widget/max_photo_bottom_sheet.dart';
+import 'package:hooha/utils/components/snackbar/app_snackbar.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_images.dart';
 import 'package:hooha/utils/constants/app_list.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
+import 'package:hooha/utils/constants/enum.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart'; // Assuming MySFText is defined
-import '../../../../routes/app_pages.dart';
 import '../../../../utils/components/AppBar/common_app_bar.dart';
 import '../../../../utils/constants/app_svg.dart';
 import '../../../../utils/customTexts/my_text.dart';
-import '../../controller/hobbies_controller.dart';
 import '../../controller/reg_controller.dart';
 import '../widget/custom_floating_action_button.dart';
 import '../widget/custom_wrap_clips.dart'; // Assuming AppSizer is defined
 
 class HobbiesScreen extends StatelessWidget {
   final RegController controller = Get.find();
+  final AppStatusController appStatusController = Get.find();
 
   @override
   Widget build(BuildContext context) {
-    var height = MediaQuery.of(context).size.height;
+    // var height = MediaQuery.of(context).size.height;
     var width = MediaQuery.of(context).size.width;
+
+    // var appStatus = appStatusController.appStatus.value?.data?.appStatus;
     return Scaffold(
         backgroundColor: AppColors.background,
         appBar: CommonAppBar(title: " ", showBack: true),
@@ -50,41 +54,38 @@ class HobbiesScreen extends StatelessWidget {
                   color: AppColors.white,
                 ),
                 SizedBox(height: AppSizer.vertical10),
-                HobbiesTitle(
+                hobbiesTitle(
                     icon: AppImages.ic_adventures, text: "Adventure & Sports"),
                 SizedBox(height: AppSizer.vertical5),
                 CustomWrapClipHobbies(
-                  items: AppList.hobbies, // Adventure & Sports section
+                  items: AppList.hobbies,
                   controller: controller,
                 ),
                 SizedBox(height: AppSizer.vertical20),
-                HobbiesTitle(
+                hobbiesTitle(
                     icon: AppImages.ic_creatives,
                     text: "Creative arts & Performance"),
                 SizedBox(height: AppSizer.vertical5),
                 CustomWrapClipHobbies(
-                  items: AppList
-                      .learningAndIntellectualActivities, // Creative Arts section
+                  items: AppList.learningAndIntellectualActivities,
                   controller: controller,
                 ),
                 SizedBox(height: AppSizer.vertical20),
-                HobbiesTitle(
+                hobbiesTitle(
                     icon: AppImages.ic_social_culture,
                     text: "Social & Cultural Activities"),
                 SizedBox(height: AppSizer.vertical5),
                 CustomWrapClipHobbies(
-                  items: AppList
-                      .socialAndCulturalActivities, // Learning & Intellectual section
+                  items: AppList.socialAndCulturalActivities,
                   controller: controller,
                 ),
                 SizedBox(height: AppSizer.vertical30),
-                HobbiesTitle(
+                hobbiesTitle(
                     icon: AppImages.ic_learning_intelluctual,
                     text: "Learning & Intellectual Activities"),
                 SizedBox(height: AppSizer.vertical5),
                 CustomWrapClipHobbies(
-                  items: AppList
-                      .craftHealthAndWellness, // Learning & Intellectual section
+                  items: AppList.craftHealthAndWellness,
                   controller: controller,
                 ),
                 SizedBox(height: AppSizer.vertical30),
@@ -95,13 +96,28 @@ class HobbiesScreen extends StatelessWidget {
         floatingActionButton: CustomFloatingActionButton(
           context: context,
           onPressed: () async {
-            await controller.submitProfile(context);
+            final count = controller.selectedHobbies.length;
+
+            if (count == 0) {
+              AppSnackBar.showSnackbar(
+                context: context,
+                title: "Please select at least one hobby",
+                type: SnackbarType.error,
+              );
+            } else if (count > 3) {
+              maxPhotoBottomSheet(context,
+                  type: 'Hobbies',
+                  reason: "But you're more than just 3 vibes.",
+                  message: "to unlock more & find your true tribe.");
+            } else {
+              await controller.submitProfile(context);
+            }
           },
         ));
   }
 }
 
-Widget HobbiesTitle({
+Widget hobbiesTitle({
   required String icon,
   required String text,
 }) {

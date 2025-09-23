@@ -36,8 +36,11 @@ class MessageModel {
   final String sender;
   final String receiver;
   final String message;
-  final String sentAt;
+  final String type;
   final String status;
+  final String? readAt;
+  final String? deliveredAt;
+  final String createdAt;
 
   MessageModel({
     required this.messageId,
@@ -45,8 +48,11 @@ class MessageModel {
     required this.sender,
     required this.receiver,
     required this.message,
-    required this.sentAt,
+    required this.type,
     required this.status,
+    this.readAt,
+    this.deliveredAt,
+    required this.createdAt,
   });
 
   factory MessageModel.fromJson(Map<String, dynamic> json) {
@@ -56,24 +62,29 @@ class MessageModel {
       sender: json['sender'] ?? '',
       receiver: json['receiver'] ?? '',
       message: json['message'] ?? '',
-      sentAt: json['sentAt'] ?? '',
+      type: json['type'] ?? '',
       status: json['status'] ?? '',
+      readAt: json['readAt']?.toString() ?? '',
+      deliveredAt: json['deliveredAt']?.toString() ?? '',
+      createdAt: json['createdAt'] ?? '',
     );
   }
 
   Map<String, dynamic> toJson() {
     return {
-      "messageId": messageId,
-      "roomId": roomId,
-      "sender": sender,
-      "receiver": receiver,
-      "message": message,
-      "sentAt": sentAt,
-      "status": status,
+      'messageId': messageId,
+      'roomId': roomId,
+      'sender': sender,
+      'receiver': receiver,
+      'message': message,
+      'type': type,
+      'status': status,
+      'readAt': readAt ?? '',
+      'deliveredAt': deliveredAt ?? '',
+      'createdAt': createdAt,
     };
   }
 }
-
 
 String formatChatTime(DateTime dateTime) {
   final now = DateTime.now();
@@ -89,10 +100,44 @@ String formatChatTime(DateTime dateTime) {
       dateTime.day == now.subtract(const Duration(days: 1)).day) {
     return "Yesterday ${DateFormat.jm().format(dateTime)}";
   } else if (diff.inDays < 7) {
-    return "${DateFormat.E().format(dateTime)} ${DateFormat.jm().format(dateTime)}"; 
+    return "${DateFormat.E().format(dateTime)} ${DateFormat.jm().format(dateTime)}";
     // "Fri 5:50 PM"
   } else {
-    return DateFormat('dd MMM, h:mm a').format(dateTime); 
+    return DateFormat('dd MMM, h:mm a').format(dateTime);
     // "26 Aug, 5:50 PM"
+  }
+}
+
+enum MessageStatus {
+  sent,
+  delivered,
+  read,
+}
+
+extension MessageModelCopyWith on MessageModel {
+  MessageModel copyWith({
+    String? messageId,
+    String? roomId,
+    String? sender,
+    String? receiver,
+    String? message,
+    String? type,
+    String? status,
+    String? readAt,
+    String? deliveredAt,
+    String? createdAt,
+  }) {
+    return MessageModel(
+      messageId: messageId ?? this.messageId,
+      roomId: roomId ?? this.roomId,
+      sender: sender ?? this.sender,
+      receiver: receiver ?? this.receiver,
+      message: message ?? this.message,
+      type: type ?? this.type,
+      status: status ?? this.status,
+      readAt: readAt ?? this.readAt,
+      deliveredAt: deliveredAt ?? this.deliveredAt,
+      createdAt: createdAt ?? this.createdAt,
+    );
   }
 }

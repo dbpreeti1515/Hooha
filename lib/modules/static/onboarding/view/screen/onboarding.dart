@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 import 'package:hooha/utils/customTexts/my_text.dart';
 
 import '../../../../../routes/app_pages.dart';
 
-
 class OnboardingScreen extends StatefulWidget {
+  const OnboardingScreen({super.key});
+
   @override
-  _OnboardingScreenState createState() => _OnboardingScreenState();
+  State<OnboardingScreen> createState() => _OnboardingScreenState();
 }
 
 class _OnboardingScreenState extends State<OnboardingScreen> {
@@ -18,21 +20,22 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   final List<Map<String, String>> onboardingData = [
     {
-      'image': 'assets/images/ob.png',
+      'image': 'assets/images/ob2.png',
       'title': 'Discover Your Cosmic Match',
-      'description':  'Dive into a universe of astrology and connection. Your perfect match is written in the stars.'
+      'description':
+          'Dive into a universe of astrology and connection. Your perfect match is written in the stars.'
     },
     {
-      'image': 'assets/images/ob2.png',
-      'title': 'Personalized Horoscope',
+      'image': 'assets/images/ob.png',
+      'title': 'Connect Over Shared Passion & Hobbies',
       'description':
-          'Receive daily astrological insights tailored just for you.'
+          'Find matches who love what you love.'
     },
     {
       'image': 'assets/images/ob3.png',
-      'title': 'Find Meaningful Connections',
+      'title': 'Unlock Premium Benefits',
       'description':
-          'Let the stars guide you to deeper and more meaningful relationships.'
+          'Go Gold or Platinum - unlock more vibes, deeper connections & Surprise Boxes for your faves!.'
     },
   ];
 
@@ -52,6 +55,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
+    var mq = MediaQuery.of(context).size;
     return Scaffold(
       backgroundColor: Colors.black,
       body: Stack(
@@ -83,16 +87,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         ),
                       ),
                       // Skip Button Positioned on top of the image
+
                       Positioned(
                         top: 40, // Adjust the top position for the button
                         right: 16, // Adjust the right position for the button
-                        child: TextButton(
+                        child: 
+                        _currentPage == onboardingData.length - 1 ?
+                         SizedBox.shrink() :  TextButton(
                           onPressed: _goToHome,
                           child: Text(
                             'Skip',
                             style: TextStyle(color: Colors.white, fontSize: 16),
                           ),
-                        ),
+                        )
                       ),
                     ],
                   ),
@@ -120,30 +127,34 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             color: Colors.white,
                             fontSize: AppSizer.fontSize20,
                             fontWeight: FontWeight.w500,
+                              textAlign: TextAlign.center
                           ),
                           SizedBox(height: 12),
                           MySFText(
                               text: onboardingData[index]['description']!,
                               color: Colors.white,
-                              fontSize: AppSizer.fontSize14),
+                              fontSize: AppSizer.fontSize14,
+                              textAlign: TextAlign.center,),
                           SizedBox(height: 24),
                           Align(
                             alignment: Alignment.bottomRight,
-                            child: ElevatedButton(
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: Colors.white,
-                                foregroundColor: Colors.black,
-                                padding: EdgeInsets.symmetric(
-                                    horizontal: 24, vertical: 12),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(30),
-                                ),
-                              ),
-                              onPressed: _nextPage,
-                              child: Text(
-                                _currentPage == onboardingData.length - 1
-                                    ? "Get Started"
-                                    : "Next",
+                            child: InkWell(
+                             onTap: _nextPage,
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.end,
+                                mainAxisAlignment: MainAxisAlignment.end,
+                                children: [
+                                  MySFText(
+                                  text: _currentPage == onboardingData.length - 1
+                                        ? "Get Started"
+                                        : "Next",
+                                        fontSize: AppSizer.fontSize20,
+                                        fontWeight: FontWeight.w500,
+                                        color: AppColors.white,
+                                  ),
+                                  SizedBox(width: mq.width * .01,),
+                                  Icon(Icons.arrow_forward_ios,color: AppColors.white,)
+                                ],
                               ),
                             ),
                           ),

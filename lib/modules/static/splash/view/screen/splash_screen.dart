@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooha/forDeployment/app_controller/app_status_controller.dart';
 import 'package:hooha/routes/app_pages.dart';
 import 'package:video_player/video_player.dart';
 import '../../../../../data/datasources/local/user_prefrence.dart';
@@ -17,6 +18,9 @@ class _SplashScreenState extends State<SplashScreen>
     with TickerProviderStateMixin {
   late VideoPlayerController _controller;
 
+  final AppStatusController appStatusController =
+      Get.put(AppStatusController());
+
   // Animation Controllers for rotation and opacity
   late AnimationController _logoController;
   late AnimationController _largeTextController;
@@ -24,10 +28,7 @@ class _SplashScreenState extends State<SplashScreen>
   late bool _showSecondImage;
   late Animation<double> _logoRotation;
   late Animation<double> _logoOpacity;
-  late Animation<double> _largeTextOpacity;
   late Animation<double> _smallTextOpacity;
-
-  bool _isSecondLargeTextVisible = false;
 
   @override
   void initState() {
@@ -70,10 +71,6 @@ class _SplashScreenState extends State<SplashScreen>
       CurvedAnimation(parent: _logoController, curve: Curves.easeInOut),
     );
 
-    _largeTextOpacity = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(parent: _largeTextController, curve: Curves.easeInOut),
-    );
-
     _smallTextOpacity = Tween<double>(begin: 0.0, end: 1.0).animate(
       CurvedAnimation(parent: _smallTextController, curve: Curves.easeInOut),
     );
@@ -89,8 +86,7 @@ class _SplashScreenState extends State<SplashScreen>
       // After the logo animation completes, start the delay before changing large text
       Future.delayed(Duration(seconds: 2), () {
         setState(() {
-          _isSecondLargeTextVisible =
-              true; // Make the second large text visible after 2 seconds
+// Make the second large text visible after 2 seconds
         });
       });
     });
@@ -133,11 +129,8 @@ class _SplashScreenState extends State<SplashScreen>
     final h = MediaQuery.of(context).size.height;
     final w = MediaQuery.of(context).size.width;
 
-    return Scaffold(
-      body:
-          // Obx(
-          //   () {
-          //     return
+    return Scaffold( 
+      body:      
           Stack(
         children: [
           // Video background
@@ -218,6 +211,5 @@ class _SplashScreenState extends State<SplashScreen>
       ),
       // },
     );
-    // );
   }
 }

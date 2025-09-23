@@ -1,9 +1,14 @@
 class AppUrls {
-  static const String _baseUrl =
-      "https://hooha-dating-app-x93ea.ondigitalocean.app";
+  // static const String _baseUrl =
+  //     "https://hooha-dating-app-x93ea.ondigitalocean.app";
+
+  static const String baseUrl = "https://api.hooha-social.com";
   static Uri setUrls(String uri) {
-    return Uri.parse("$_baseUrl$uri");
+    return Uri.parse("$baseUrl$uri");
   }
+
+  // -- App Status For deployment --
+  static Uri getAppStatus = setUrls("/api/app-status");
 
   // -- Auth --
   // static Uri auth = setUrls("/api/authenticate");
@@ -16,6 +21,18 @@ class AppUrls {
 
   static Uri dobApi = setUrls("/api/profile/add-dob");
   static Uri createProfile = setUrls("/api/profile/create-profile");
+  static Uri getSubscriptionPlans = setUrls("/api/plan/all-plans");
+  
+
+  // for verrif
+  static Uri createVerrifSession = setUrls("/api/auth/veriff/create-session");
+  static Uri getVerifyStatus = setUrls("/api/auth/veriff/create-session");
+
+
+  // for payment
+  static Uri createPaymentIntent = setUrls("/api/stripe/create-payment-intent"); 
+  static Uri applyCoupon = setUrls("/api/stripe/apply-coupon"); 
+
 
   // ---
   static Uri getUser = setUrls("/api/profile/get-profile");
@@ -33,12 +50,18 @@ class AppUrls {
 
   // Like flow
   static Uri getLikedByProfiles = setUrls("/api/likes/user-likes");
+  static Uri getFriend = setUrls("/api/likes/friends-finder");
 
   // -- Chat --
   static Uri getAllMessages = setUrls("/api/chat/all-messages/");
   static Uri getMatches = setUrls("/api/chat/");
   static Uri getAllGift = setUrls("/api/gift/all-gifts");
   static Uri buyGift = setUrls("/api/gift/purchase-gift");
+
+  // call logs
+  static Uri startCall = setUrls("/api/call/call-start");
+  static Uri endCall = setUrls("/api/call/call-end/");
+  static Uri callLogs = setUrls("/api/call/call-logs");
 
   // horoscope screen
   static Uri getHoroScopes = setUrls("/api/horoscope");
@@ -55,6 +78,7 @@ class AppUrls {
   static Uri deleteImages = setUrls("/api/profile/delete-image");
 
   static Uri logout = setUrls("/api/profile/logout");
+  static Uri deleteAccount = setUrls("/api/auth/delete-account");
 
   static Uri getNotification = setUrls("/api/notification");
 

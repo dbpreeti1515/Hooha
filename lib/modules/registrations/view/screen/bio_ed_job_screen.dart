@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:hooha/modules/registrations/controller/reg_controller.dart';
+import 'package:hooha/utils/common/custom_elevated_button.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 import '../../../../utils/components/AppBar/common_app_bar.dart';
@@ -22,7 +23,7 @@ class BioEdJobScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var height = MediaQuery.of(context).size.height;
+    // var height = MediaQuery.of(context).size.height;
     var width = MediaQuery.of(context).size.width;
 
     return Scaffold(
@@ -70,15 +71,35 @@ class BioEdJobScreen extends StatelessWidget {
                     color: AppColors.pink,
                     fontWeight: FontWeight.w600,
                   ),
-                  SizedBox(height: AppSizer.vertical2),
+                  // SizedBox(height: AppSizer.vertical2),
                   customUnboundedTextField(
                     controller: controller.bioController,
                     hintText: "Write a few sentences about you ...",
-                    maxLines: 1,
-                    maxCharacters: 50,
-                    maxLengthText: "Max : 50 characters",
+                    maxLines: 5,
+                    maxCharacters: 250,
+                    maxLengthText: "Max : 250 characters",
                   ),
-
+                  Obx(() {
+                    return controller.isLoading.value
+                        ? CircularProgressIndicator()
+                        : ReusableButton(
+                            onTap: () {
+                              controller.generateBio();
+                              print(
+                                  "****************************${controller.bioController.text}");
+                            },
+                            backgroundColor: AppColors.chatBlueGrey,
+                            text: 'Generate Bio',
+                            textColor: AppColors.white,
+                            borderRadius:
+                                MediaQuery.of(context).size.width * .035,
+                            height: MediaQuery.of(context).size.width * .08,
+                            width: MediaQuery.of(context).size.width * .4,
+                            borderSide:
+                                BorderSide(color: AppColors.chatPink, width: 1),
+                            iconData: Icons.refresh,
+                          );
+                  }),
                   // Education Level Section
                   SizedBox(height: AppSizer.vertical10),
                   MySFText(

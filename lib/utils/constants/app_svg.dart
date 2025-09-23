@@ -33,6 +33,7 @@ class AppSvg {
   static const String callIcon = "assets/svgs/call_icon.svg";
   static const String gift = "assets/svgs/gift.svg";
   static const String sendMessageIcon = "assets/svgs/send_message_icon.svg";
+  static const String icSuperLike = "assets/svgs/ic_super_like.svg";
 
   // Prashant
   static const String basic = "assets/svgs/basic.svg";
@@ -40,6 +41,8 @@ class AppSvg {
   static const String zodiac = "assets/svgs/zodiac.svg";
   static const String planSign = "assets/svgs/plan_sign.svg";
   static const String giftBox = "assets/svgs/gift_box.svg";
+  static const String aiBot = "assets/svgs/ai_bot.svg";
+  static const String flagIcon = "assets/svgs/flag_icon.svg";
 
   // all homoscope signs
 
@@ -55,4 +58,10 @@ class AppSvg {
   static const String capricorn = "assets/svgs/capricorn.svg";
   static const String aquarius = "assets/svgs/aquarius.svg";
   static const String pisces = "assets/svgs/pisces.svg";
+
+  // call log status
+  static const String callDisconnected = "assets/svgs/calldisconnected.svg";
+  static const String outgoingCall = "assets/svgs/outgoing_call.svg";
+  static const String missedCall = "assets/svgs/missed_call.svg";
+  static const String incoming = "assets/svgs/incoming.svg";
 }

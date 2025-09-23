@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_images.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 import 'package:hooha/utils/utils.dart';
@@ -43,7 +44,7 @@ class UserCard extends StatelessWidget {
       ],
     );
 
-    final imageHeight = isLike == true ? height * 0.235 : height * 0.62;
+    final imageHeight = isLike == true ? height * 0.25 : height * 0.62;
     final cardWidth = isLike == true ? width * 0.6 : width * 0.82;
 
     return Column(
@@ -172,8 +173,8 @@ class UserCard extends StatelessWidget {
             padding: const EdgeInsets.only(top: 8, left: 4),
             child: MySFText(
               text: '$name  $age',
-              color: Colors.white,
-              fontSize: width * 0.035,
+              color: AppColors.white,
+              fontSize: width * 0.037,
               fontWeight: FontWeight.w500,
             ),
           ),

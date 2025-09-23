@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/horoscope/controllers/horoscope_screen_controller.dart';
+import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/utils/components/images/cache_image.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
+import 'package:hooha/utils/constants/app_sizer.dart';
+import 'package:hooha/utils/constants/app_svg.dart';
 import '../../../utils/customTexts/my_sf_text.dart';
 
 class HoroscopeScreen extends StatelessWidget {
@@ -16,6 +21,27 @@ class HoroscopeScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.background,
+      floatingActionButton: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          FloatingActionButton(
+            shape: CircleBorder(side: BorderSide(width: 0)),
+            backgroundColor: AppColors.chatBlueGrey,
+            tooltip: 'Ai Bot',
+            onPressed: () {
+              context.push(AppRoutes.chatBotScreen);
+            },
+            child: SvgPicture.asset(AppSvg.aiBot),
+          ),
+          SizedBox(height: width * .015),
+          MySFText(
+            text: "Hooha Bot",
+            color: AppColors.white,
+            fontSize: AppSizer.fontSize14,
+            fontWeight: FontWeight.w500,
+          ),
+        ],
+      ),
       body: Center(
         child: SizedBox(
           width: width * 0.9,
@@ -36,12 +62,37 @@ class HoroscopeScreen extends StatelessWidget {
                         Center(
                           child: Column(
                             children: [
-                              CacheImage(
-                                image: controller
-                                        .horoScopeData.value?.data?.image ??
-                                    '',
-                                height: height * 0.2,
-                                width: height * 0.2,
+                              Container(
+                                decoration: BoxDecoration(
+                                  color: AppColors.background,
+                                  borderRadius:
+                                      BorderRadius.circular(width * 1),
+                                  border: Border.all(
+                                    color: AppColors.border,
+                                    width: width * 0.0005,
+                                  ),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: AppColors.border
+                                          .withAlpha((0.5*255).round()), // shadow color
+                                      blurRadius: 8, // softness of shadow
+                                      spreadRadius: 1, // how far it spreads
+                                      offset: const Offset(
+                                          0, 0), // 0,0 = shadow on all sides
+                                    ),
+                                  ],
+                                ),
+                                child: ClipRRect(
+                                  borderRadius:
+                                      BorderRadius.circular(width * 1),
+                                  child: CacheImage(
+                                    image: controller
+                                            .horoScopeData.value?.data?.image ??
+                                        '',
+                                    height: height * 0.2,
+                                    width: height * 0.2,
+                                  ),
+                                ),
                               ),
                               SizedBox(height: height * 0.01),
                               MySFText(
@@ -50,7 +101,7 @@ class HoroscopeScreen extends StatelessWidget {
                                     '',
                                 fontWeight: FontWeight.w500,
                                 fontSize: height * 0.025,
-                                color: Colors.white,
+                                color: AppColors.white,
                               ),
                             ],
                           ),

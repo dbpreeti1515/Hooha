@@ -13,6 +13,7 @@ PreferredSize CustomAppBar({
   required bool isBackIcon,
   Color backgroundColor = AppColors.background, // default background color
   double elevation = 4.0, // default elevation
+  VoidCallback? onBackPress,
 }) {
   var height = MediaQuery.sizeOf(context).height;
 
@@ -29,7 +30,7 @@ PreferredSize CustomAppBar({
               ? Padding(
                   padding: EdgeInsets.only(left: AppRes.width * 0.05),
                   child: IconButton(
-                      onPressed: () => context.pop(),
+                      onPressed: onBackPress ?? () => context.pop(),
                       icon: Icon(
                         Icons.arrow_back_ios,
                         color: Colors.white,

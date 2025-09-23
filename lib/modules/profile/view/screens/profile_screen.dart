@@ -5,10 +5,13 @@ import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
 import 'package:hooha/modules/profile/view/widgets/preference_card.dart';
 import 'package:hooha/routes/app_pages.dart';
+import 'package:hooha/utils/common/custom_elevated_button.dart';
+import 'package:hooha/utils/components/images/cache_image.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/constants/app_svg.dart';
 import 'package:hooha/utils/utils.dart';
+import '../../../../forDeployment/app_controller/app_status_controller.dart';
 import '../../../../utils/constants/app_images.dart';
 import '../../../../utils/customTexts/my_sf_text.dart';
 
@@ -18,14 +21,15 @@ class ProfileScreen extends StatelessWidget {
   // Prefer Get.find if controller is already put at app start.
   final CurrentUserController currentUserController =
       Get.put(CurrentUserController());
+  final AppStatusController appStatusController = Get.find();
 
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-
+    final appStatus = appStatusController.appStatus.value?.data?.appStatus;
     return Obx(() {
-      final user = currentUserController.userModel.value; // <-- read inside Obx
+      final user = currentUserController.userModel.value; 
 
       if (currentUserController.isLoading.value) {
         return const Center(
@@ -48,12 +52,15 @@ class ProfileScreen extends StatelessWidget {
               child: Stack(
                 alignment: Alignment.center,
                 children: [
-                  CircleAvatar(
-                    radius: width * 0.14,
-                    backgroundImage: (user.data!.profilePicture != null &&
-                            user.data!.profilePicture!.isNotEmpty)
-                        ? NetworkImage(user.data!.profilePicture!)
-                        : AssetImage(AppImages.dummyProfile) as ImageProvider,
+                  ClipOval(
+                    child: CacheImage(
+                      image: user.data!.profilePicture ?? '',
+                      width: width * 0.28,
+                      height: width * 0.28,
+                      fit: BoxFit.cover,
+                      emptyImage: AppImages.dummyProfile,
+                      emptyWidget: Image.asset(AppImages.dummyProfile),
+                    ),
                   ),
                   Positioned(
                     bottom: 2,
@@ -123,38 +130,37 @@ class ProfileScreen extends StatelessWidget {
               fontSize: AppSizer.fontSize14,
               fontWeight: FontWeight.w400,
               color: AppColors.white,
+              maxLines: 3,
             ),
 
-            SizedBox(height: height * 0.03),
+            SizedBox(height: height * 0.01),
 
             // Edit Profile Button
-            Center(
-              child: SizedBox(
-                width: width * 0.4,
-                height: height * 0.05,
-                child: ElevatedButton(
-                  onPressed: () =>
-                      context.push(AppRoutes.PROFILE_DETAILS_SCREEN),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF858196),
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(24)),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Image.asset(AppImages.ic_edit_w_bar),
-                      SizedBox(width: width * 0.02),
-                      MySFText(
-                        text: 'Edit Profile',
-                        color: AppColors.white,
-                        fontSize: width * 0.04,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                ReusableButton(
+                    onTap: () {
+                      context.push(AppRoutes.PROFILE_DETAILS_SCREEN);
+                    },
+                    text: 'Edit Profile',
+                    height: height * 0.05,            
+                    width: width * 0.35,
+                    imageUrl: Image.asset(AppImages.ic_edit_w_bar),
+                    backgroundColor: AppColors.greyButton,
+                    textColor: AppColors.white),
+                ReusableButton(
+                    onTap: () {
+                     appStatusController.isFriendFinder.value = !appStatusController.isFriendFinder.value;
+                    },
+                    text: 'Friend Finder',
+                    height: height * 0.05,            
+                    width: width * 0.4,
+                    imageUrl: SvgPicture.asset(AppSvg.aiBot , width: width * 0.05,),
+                    backgroundColor: appStatusController.isFriendFinder.value ? AppColors.greyButton : AppColors.white,
+                    textColor:appStatusController.isFriendFinder.value? AppColors.white : AppColors.black),
+              ],
             ),
 
             SizedBox(height: width * .05),
@@ -166,8 +172,9 @@ class ProfileScreen extends StatelessWidget {
                 PreferenceCard(
                     imageUrl: AppSvg.basic, title: user.data?.planName ?? ''),
                 PreferenceCard(
-                    imageUrl: AppSvg.likes,
-                    title: '${user.data?.likedProfilesCount ?? 0} Likes'),
+                    imageUrl: appStatus == true ? AppSvg.likes : AppSvg.likes,
+                    title:
+                        '${user.data?.likedProfilesCount ?? 0} ${appStatus == true ? 'Accepted' : 'Likes'}'),
                 PreferenceCard(title: user.data?.zodiacSign ?? ''),
               ],
             ),

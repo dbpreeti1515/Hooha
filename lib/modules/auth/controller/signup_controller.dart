@@ -1,9 +1,9 @@
 import 'dart:developer';
-import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooha/modules/auth/controller/auth_controller.dart';
 import 'package:hooha/utils/components/snackbar/app_snackbar.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import '../../../data/datasources/local/user_prefrence.dart';
@@ -18,6 +18,7 @@ class SignUpController extends GetxController {
   var isLoading = false.obs;
 
   final formKey = GlobalKey<FormState>();
+  final AuthController authController = Get.put(AuthController());
   TextEditingController passwordController = TextEditingController();
   TextEditingController confirmPasswordController = TextEditingController();
   TextEditingController emailController = TextEditingController();
@@ -69,26 +70,24 @@ class SignUpController extends GetxController {
 
       final response = await authRepo.signup(body);
 
-      if (response != null && response['status'] == true) {
+      if (response['status'] == true) {
         // setUser(newUser: User.fromJson(response['data'])); //
         // Set User Data
-        print("***********  Signup Api response ${response}");
-        // await prefs.setToken(response['data']['token']); // Save Token
-        // await prefs.setUserId(response['data']['id']); //  Store User ID
-        // await prefs.setIsLoggedIn(true);
+        print("***********  Signup Api response $response");
+        await prefs.setToken(response['data']['token']); // Save Token
+        await prefs.setUserId(response['data']['id']); //  Store User ID
         if (context.mounted) {
-          emailController.clear();
-          passwordController.clear();
-          confirmPasswordController.clear();
+          print("***********************************${emailController.text}");
 
-          AppSnackBar.showSnackbar(
-              context: context,
-              type: SnackbarType.success,
-              title: "Signup Successfully",
-              message: "Now complete your profile");
-
-          context.go(AppRoutes.DOB_SCREEN);
+          context.push(AppRoutes.emailVerificationScreen,
+              extra: emailController.text);
         }
+        AppSnackBar.showSnackbar(
+            context: context,
+            type: SnackbarType.success,
+            title: "Signup Successfully",
+            message: "Otp sent to your Email",
+            );
       }
     } catch (error, stackTrace) {
       if (context.mounted) {

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer';
 
 import 'package:socket_io_client/socket_io_client.dart' as IO;
 
@@ -9,7 +10,12 @@ class ChatService {
   String? _partnerId;
 
   final _messageController = StreamController<Map<String, dynamic>>.broadcast();
+  final _statusUpdateController =
+      StreamController<Map<String, dynamic>>.broadcast();
+
   Stream<Map<String, dynamic>> get messagesStream => _messageController.stream;
+  Stream<Map<String, dynamic>> get messagesStatusUpdateStream =>
+      _statusUpdateController.stream;
 
   // Initialize socket with logged-in userId
   void initializeSocket(String userId) {
@@ -53,6 +59,8 @@ class ChatService {
 
     socket.on('messageStatusUpdated', (data) {
       print("📦 Message status updated: $data");
+      final msg = Map<String, dynamic>.from(data);
+      _statusUpdateController.add(msg); // push to stream
     });
 
     socket.on('messageRead', (data) {
@@ -73,14 +81,42 @@ class ChatService {
   }
 
   // Send a message
-  void sendMessage(String text) {
+  void sendMessage(String text, String type, String? giftId) {
     if (_userId != null && _partnerId != null && isConnected) {
       socket.emit("sendMessage", {
         "senderId": _userId,
         "receiverId": _partnerId,
         "text": text,
+        "type": type,
+        "giftId": giftId,
       });
-      print("📤 Sent: $text");
+      log("📤 Sent: $text");
+      log(" 🎃 Type: $type");
+      log("🎁 Gift Sent: $giftId");
+    } else {
+      print("⚠️ Cannot send, socket not ready");
+    }
+  }
+
+  void messageDelivered(String messageId, String receiverId) {
+    if (isConnected) {
+      socket.emit("messageDelivered", {
+        "messageId": messageId,
+        "receiverId": receiverId,
+      });
+      print("📤 Sent: $messageId");
+    } else {
+      print("⚠️ Cannot send, socket not ready");
+    }
+  }
+
+  void messageRead(String messageId, String receiverId) {
+    if (isConnected) {
+      socket.emit("messageRead", {
+        "messageId": messageId,
+        "receiverId": receiverId,
+      });
+      print("📤 Sent: $messageId");
     } else {
       print("⚠️ Cannot send, socket not ready");
     }
@@ -92,3 +128,5 @@ class ChatService {
     socket.dispose();
   }
 }
+
+

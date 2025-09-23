@@ -11,9 +11,11 @@ class CustomElevatedButton extends StatelessWidget {
   final bool? isLoading;
   final double? borderRadius;
   final double? buttonWidth;
+  final double? buttonHeight;
   final Color? buttonColor;
   final Color? borderColor;
   final Color? textColor;
+  final double? textSize;
 
   const CustomElevatedButton({
     super.key,
@@ -23,9 +25,11 @@ class CustomElevatedButton extends StatelessWidget {
     this.isLoading = false,
     this.borderRadius,
     this.buttonWidth,
+    this.buttonHeight,
     this.buttonColor,
     this.borderColor,
     this.textColor,
+    this.textSize,
   });
 
   @override
@@ -39,7 +43,7 @@ class CustomElevatedButton extends StatelessWidget {
             ? Colors.transparent
             : buttonColor ?? AppColors.primary,
         elevation: 0,
-        fixedSize: Size(buttonWidth ?? width, height * 0.06),
+        fixedSize: Size(buttonWidth ?? width, buttonHeight ?? height * 0.06),
         shadowColor: Colors.transparent,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(borderRadius ?? width * 0.03),
@@ -57,7 +61,7 @@ class CustomElevatedButton extends StatelessWidget {
           : MySubheadingText(
               text: text,
               color: textColor ?? AppColors.white,
-              fontSize: width * 0.044,
+              fontSize: textSize ?? width * 0.044,
               fontWeight: FontWeight.w600,
             ),
     );
@@ -66,8 +70,8 @@ class CustomElevatedButton extends StatelessWidget {
 
 class ReusableButton extends StatelessWidget {
   final VoidCallback onTap; // Function to execute when tapped
-  final double height; // Button height
-  final double width; // Button width
+  final double? height; // Button height
+  final double? width; // Button width
   final String text; // Button text
   final Color backgroundColor; // Background color
   final Color textColor; // Text color
@@ -75,19 +79,20 @@ class ReusableButton extends StatelessWidget {
   final TextStyle? textStyle; // Optional text style
   final BorderSide? borderSide; // Optional border style
   final IconData? iconData;
+  final Widget? imageUrl;
 
   const ReusableButton({
     super.key,
     required this.onTap,
-    required this.height,
-    required this.width,
+    this.height,
+    this.width,
     required this.text,
     required this.backgroundColor,
     required this.textColor,
     this.borderRadius = 50.0,
     this.textStyle,
     this.borderSide,
-    this.iconData,
+    this.iconData, this.imageUrl,
   });
 
   @override
@@ -111,11 +116,21 @@ class ReusableButton extends StatelessWidget {
             iconData != null
                 ? Row(
                     children: [
-                      Icon(iconData, color: textColor),
-                      SizedBox(width: width * .05),
+                      Icon(
+                        iconData,
+                        color: textColor,
+                        size: width! * .15,
+                      ),
+                      SizedBox(width: width! * .05),
                     ],
                   )
-                : const SizedBox.shrink(),
+                : imageUrl != null ?
+                 Row(
+                    children: [
+                      imageUrl!,
+                      SizedBox(width: width! * .05),
+                    ],
+                  ) : SizedBox.shrink(),
             MySubheadingText(
               text: text,
               color: textColor,

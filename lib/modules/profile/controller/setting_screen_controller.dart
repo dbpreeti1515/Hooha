@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
@@ -51,6 +53,35 @@ class SettingScreenController extends GetxController {
     }
   }
 
+  Future<void> deleteAccount(BuildContext context) async {
+    context.loaderOverlay.show();
+    try {
+      final response = await profileRepo.deleteAccount();
+
+      if (response['status'] == true) {
+        prefs.removeIsLoggedIn();
+        Get.deleteAll();
+        await prefs.setIsLoggedIn(false);
+        await prefs.clearAll();
+        Fluttertoast.showToast(
+          msg: response['message'] ?? 'Account deleted successfully!.',
+          backgroundColor: AppColors.chatBlueGrey,
+          textColor: AppColors.white,
+        );
+        context.go(AppRoutes.SIGNUP_SCREEN);
+      }
+    } catch (e, stackTrace) {
+      print('************************${stackTrace.toString()}');
+      Fluttertoast.showToast(
+        msg: e.toString().replaceAll("Error During Communication", '').trim(),
+        backgroundColor: AppColors.error,
+        textColor: Colors.white,
+      );
+    } finally {
+      context.loaderOverlay.hide();
+    }
+  }
+
 // ***************************** Gett Privacy Policy *****************************
   Future<void> fetchPrivacyPolicy() async {
     try {
@@ -60,7 +91,7 @@ class SettingScreenController extends GetxController {
 
       if (value.success == true && value.data != null) {
         final privacyPolicy = value.data!
-            .firstWhere((element) => element.title == "Privacy Policy");
+            .firstWhere((element) => element.title == "privacy-policy page");
 
         privacyPolicyTitle.value = privacyPolicy.title ?? '';
         privacyPolicyDescription.value = privacyPolicy.description ?? '';
@@ -72,7 +103,8 @@ class SettingScreenController extends GetxController {
 
         // 👉 You can now display privacyPolicy.description in your UI
       }
-    } catch (e) {
+    } catch (e , stackTrace) {
+      log(e.toString() + stackTrace.toString());
       Fluttertoast.showToast(
         msg: "Something went wrong: $e",
         backgroundColor: AppColors.error,

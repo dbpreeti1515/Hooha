@@ -1,108 +1,170 @@
-import 'dart:math' as Math;
+import 'dart:developer';
+import 'dart:math' as math;
 import 'dart:ui';
-
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
-import 'package:hooha/kits/call/call_page.dart';
+import 'package:go_router/go_router.dart';
+import 'package:hooha/modules/chat/models/gift_model.dart';
+import 'package:hooha/modules/call/controller/call_controller.dart';
 import 'package:hooha/modules/chat/widgets/chat_bubble.dart';
-import 'package:hooha/modules/chat/widgets/gift_bottomsheet.dart';
+import 'package:hooha/modules/chat/widgets/gift_card.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
+import 'package:hooha/routes/app_pages.dart';
+import 'package:hooha/utils/common/custom_elevated_button.dart';
 import 'package:hooha/utils/common/simple_app_bar.dart';
+import 'package:hooha/utils/components/dialogue/alert_dialogue.dart';
+import 'package:hooha/utils/components/tab_bar/custom_tab_bar.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_images.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/constants/app_svg.dart';
+import 'package:zego_uikit/zego_uikit.dart';
+import 'package:zego_uikit_prebuilt_call/zego_uikit_prebuilt_call.dart';
 import '../../../data/services/chat_services.dart';
-import '../../../kits/controller/call_controller.dart';
+import '../../../kits/service/zego_service.dart';
 import '../../../utils/customTexts/my_sf_text.dart';
-import '../controller/chat_controller.dart';
+import '../controller/chat_detail_controller.dart';
 import '../models/matched_user_model.dart';
 import '../models/message_response.dart';
+import 'package:visibility_detector/visibility_detector.dart';
 
 class ChatDetailScreen extends StatefulWidget {
   final UserInfoModel userInfo;
 
-  ChatDetailScreen({super.key, required this.userInfo});
+  const ChatDetailScreen({super.key, required this.userInfo});
 
   @override
   State<ChatDetailScreen> createState() => _ChatDetailScreenState();
 }
 
-class _ChatDetailScreenState extends State<ChatDetailScreen> {
+class _ChatDetailScreenState extends State<ChatDetailScreen>
+    with WidgetsBindingObserver {
   final ChatService chatService = ChatService();
   final CurrentUserController currentUserController = Get.find();
   final TextEditingController messageController = TextEditingController();
   final FocusNode _focusNode = FocusNode();
-  final ChatController chatController = Get.put(ChatController());
-  TextInputType _keyboardLockMode = TextInputType.text;
+  final ChatDetailController chatController = Get.put(ChatDetailController());
+  // TextInputType _keyboardLockMode = TextInputType.text;
 
-  final CallController callCtrl = Get.put(CallController());
+  final CallController callController = Get.put(CallController());
 
   @override
   void initState() {
     var currentId = currentUserController.userModel.value?.data?.userId ?? '';
     super.initState();
+
+    ZegoService().initializeSession();
+
+    // ✅ initialize socket & join chat
     chatService.initializeSocket(currentId);
     chatService.joinChat(widget.userInfo.id ?? '');
-    chatController.fetchAllMessages(currentId, widget.userInfo.id ?? '');
 
+    // ✅ listen for keyboard open/close (system metrics)
+    WidgetsBinding.instance.addObserver(this);
+
+    // ✅ fetch messages from API
+    chatController
+        .fetchAllMessages(currentId, widget.userInfo.id ?? '')
+        .then((_) {
+      // scroll to last message after messages are loaded
+      Future.delayed(const Duration(milliseconds: 200), scrollToBottom);
+    });
+
+    // ✅ focus listener (manual focus detection)
     _focusNode.addListener(() {
       if (_focusNode.hasFocus) {
-        print("📱 Keyboard OPEN");
+        debugPrint("📱 Keyboard OPEN (focus)");
       } else {
-        print("📴 Keyboard CLOSED");
+        debugPrint("📴 Keyboard CLOSED (focus)");
       }
       scrollToBottom();
     });
 
-    chatService.messagesStream.listen((msg) {
-      print("🔥 New message in Stream: $msg");
-      var messageId = msg['messageId'] ?? '';
-      var roomId = msg['roomId'] ?? '';
-      var sender = msg['senderId'] ?? '';
-      var receiver = msg['receiverId'] ?? '';
-      var message = msg['message'] ?? '';
-      var sentAt = msg['sentAt'] ?? '';
-      var status = msg['status'] ?? '';
-      var messageModel = MessageModel(
-        messageId: messageId,
-        roomId: roomId,
-        sender: sender,
-        receiver: receiver,
-        message: message,
-        sentAt: sentAt,
-        status: status,
-      );
-      // update message in list
-      // int index = chatController.messageResponse
-      //     .indexWhere((m) => m.messageId == messageId);
-      // if (index != -1) {
-      //   final oldMessage = chatController.messageResponse[index];
-      //   chatController.messageResponse[index] = MessageModel(
-      //     messageId: oldMessage.messageId,
-      //     roomId: oldMessage.roomId,
-      //     sender: oldMessage.sender,
-      //     receiver: oldMessage.receiver,
-      //     message: oldMessage.message,
-      //     sentAt: oldMessage.sentAt,
-      //     status: status,
-      //   );
-      chatController.messageResponse.add(messageModel);
-      chatController.messageResponse.refresh(); // trigger UI update
-      // }
+    // ✅ listen for status updates (delivered/read)
+    chatService.messagesStatusUpdateStream.listen((msg) {
+      final messageId = msg['messageId'] ?? '';
+      final status = msg['status'] ?? '';
+      final readAt = msg['readAt'] ?? "2025-08-29T10:40:09.139Z";
+      final deliveredAt = msg['deliveredAt'] ?? '2025-08-29T10:40:09.139Z';
 
-      scrollToBottom();
-      // UI ko update karo (Provider, GetX, Riverpod, etc)
+      final index = chatController.messageResponse.indexWhere(
+        (m) => m.messageId == messageId,
+      );
+
+      if (index != -1) {
+        final oldMessage = chatController.messageResponse[index];
+        final updatedMessage = MessageModel(
+          messageId: oldMessage.messageId,
+          roomId: oldMessage.roomId,
+          sender: oldMessage.sender,
+          receiver: oldMessage.receiver,
+          message: oldMessage.message,
+          type: oldMessage.type,
+          createdAt: oldMessage.createdAt,
+          status: status,
+          readAt: readAt,
+          deliveredAt: deliveredAt,
+        );
+        chatController.messageResponse[index] = updatedMessage;
+        chatController.messageResponse.refresh(); // 🔥 refresh UI
+      }
     });
 
-    // callCtrl.initZegoCallInvitationService();
+    // ✅ listen for new messages
+    chatService.messagesStream.listen((msg) {
+      debugPrint("🔥 New message in Stream: $msg");
+
+      final messageModel = MessageModel(
+        messageId: msg['messageId'] ?? '',
+        roomId: msg['roomId'] ?? '',
+        sender: msg['senderId'] ?? '',
+        receiver: msg['receiverId'] ?? '',
+        message: msg['message'] ?? '',
+        type: msg['type'] ?? '',
+        createdAt: msg['createdAt'] ?? DateTime.now().toIso8601String(),
+        status: msg['status'] ?? 'sent',
+        readAt: msg['readAt'] ?? '',
+        deliveredAt: msg['deliveredAt'] ?? '',
+      );
+
+      final currentId =
+          currentUserController.userModel.value?.data?.userId ?? '';
+      final isSender = messageModel.sender == currentId;
+
+      // mark as read if it's incoming
+      if (!isSender &&
+          (messageModel.status == "delivered" ||
+              messageModel.status == "sent")) {
+        chatService.messageRead(messageModel.messageId, messageModel.receiver);
+        messageModel.copyWith(status: "read");
+      }
+
+      chatController.messageResponse.add(messageModel);
+      chatController.messageResponse.refresh(); // 🔥 update UI
+      scrollToBottom();
+    });
+
+    // ✅ ensure on first build we scroll down
+    WidgetsBinding.instance.addPostFrameCallback((_) => scrollToBottom());
+  }
+
+// 👇 this will trigger on keyboard open/close
+  @override
+  void didChangeMetrics() {
+    final bottomInset = WidgetsBinding.instance.window.viewInsets.bottom;
+    final isKeyboardOpen = bottomInset > 0.0;
+
+    if (isKeyboardOpen) {
+      scrollToBottom();
+    }
+    super.didChangeMetrics(); 
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     chatService.dispose();
     _focusNode.dispose();
     super.dispose();
@@ -129,85 +191,137 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
         backgroundColor: AppColors.chatBackground,
         resizeToAvoidBottomInset: true,
         appBar: SimpleAppbar(
-          title: widget.userInfo.name ?? '',
-          videoTap: () async {
-            print(
-                "TAPPED ON VIDEO CALL\nwidget.userInfo.id.toString() ---->> ${widget.userInfo.id.toString()}\n"
-                "user name ---->> ${widget.userInfo.name}");
-            await callCtrl.callUser(
-              targetUserId: widget.userInfo.id.toString(),
-              isVideo: true,
-            );
-            // show toast based on ok
-
-            Fluttertoast.showToast(msg: "Video call started");
-          },
-          callTap: () async {
-            print(
-                "TAPPED ON AUDIO CALL\nwidget.userInfo.id.toString() ---->> ${widget.userInfo.id.toString()}\n"
-                "user name ---->> ${widget.userInfo.name}");
-            await callCtrl.callUser(
-              targetUserId: widget.userInfo.id.toString(),
-              isVideo: false,
-            );
-          },
-
-          // videoTap: () {
-          //   Navigator.push(
-          //     context,
-          //     MaterialPageRoute(
-          //       builder: (context) => CallPage(
-          //         callID: "vc_${currentUser?.userId}_${widget.userInfo.id}",
-          //         userID: currentUser?.userId ?? '',
-          //         userName: currentUser?.name ?? '',
-          //         isVideo: true,
-          //       ),
-          //     ),
-          //   );
-          // },
-          // callTap: () {
-          //   Navigator.push(
-          //     context,
-          //     MaterialPageRoute(
-          //       builder: (context) => CallPage(
-          //         callID: "call_${currentUser?.userId}_${widget.userInfo.id}",
-          //         userID: currentUser?.userId ?? '',
-          //         userName: currentUser?.name ?? '',
-          //         isVideo: false,
-          //       ),
-          //     ),
-          //   );
-          // },
-
+          title: widget.userInfo.name?.capitalize ?? '',
           leadingIcon: Icon(
             Icons.arrow_back_ios,
             color: Colors.white,
             size: AppRes.width * 0.049,
           ),
-          actionWidget1: SvgPicture.asset(AppSvg.videoCall,
-              colorFilter: ColorFilter.mode(AppColors.white, BlendMode.srcIn)),
-          actionWidget2: SvgPicture.asset(AppSvg.callIcon,
-              colorFilter: ColorFilter.mode(AppColors.white, BlendMode.srcIn)),
-          profileIcon: Container(
-            decoration: BoxDecoration(
-              border: Border.all(
-                color: Colors.white, // Change to your desired color
-                width: 1, // Change to your desired border width
-              ),
-              borderRadius: BorderRadius.circular(width * 0.1),
-            ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(width * 0.1),
-              child: Image.network(
-                widget.userInfo.image ?? '',
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) => Image.asset(
-                  AppImages.dummyProfile,
-                  fit: BoxFit.fitWidth,
-                ),
+          profileIcon: ClipRRect(
+            borderRadius: BorderRadius.circular(width * 0.1),
+            child: Image.network(
+              widget.userInfo.image ?? '',
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) => Image.asset(
+                AppImages.dummyProfile,
+                fit: BoxFit.fitWidth,
               ),
             ),
           ),
+          actions: [
+            SizedBox(
+              width: width * 0.15,
+              child: currentUserController.userModel.value?.data?.planName ==
+                      'Basic'
+                  ? InkWell(
+                      onTap: () {
+                        AlertMessege.showAlert(
+                          context,
+                            cancelTap: () {
+                              context.pop();
+                            },
+                            confirmTap: () {
+                              context.push(AppRoutes.SUBSCRIPTION_SCREEN);
+                              context.pop();
+
+                            },
+                            imageIcon: AppImages.membershipIcon,                            
+                            title: "Basic Plan",
+                            );
+                      },
+                      child: SvgPicture.asset(
+                        AppSvg.videoCall,
+                        colorFilter: ColorFilter.mode(
+                          AppColors.white,
+                          BlendMode.srcIn,
+                        ),
+                      ),
+                    )
+                  : ZegoSendCallInvitationButton(
+                      onPressed: (code, message, p2) {
+                        callController.startCall(
+                            "video", widget.userInfo.id.toString());
+                      },
+                      callID:
+                          "call_${currentUserController.userModel.value?.data?.userId}_${widget.userInfo.id}",
+                      isVideoCall: true,
+                      resourceID: "hooha_resource",
+                      timeoutSeconds: 30,
+                      invitees: [
+                        ZegoUIKitUser(
+                          id: widget.userInfo.id.toString(),
+                          name: widget.userInfo.name.toString(),
+                        ),
+                      ],
+                      icon: ButtonIcon(
+                        icon: SvgPicture.asset(
+                          AppSvg.videoCall,
+                          colorFilter: ColorFilter.mode(
+                            AppColors.white,
+                            BlendMode.srcIn,
+                          ),
+                        ),
+                      ),
+                      iconSize: Size(width * 0.08, width * 0.08),
+                    ),
+            ),
+            SizedBox(
+              width: width * 0.1,
+              child: currentUserController.userModel.value?.data?.planName ==
+                      'Basic'
+                  ? InkWell(
+                      onTap: () {
+                        AlertMessege.showAlert(
+                          context,
+                            cancelTap: () {
+                              context.pop();
+                            },
+                            confirmTap: () {
+                              context.push(AppRoutes.SUBSCRIPTION_SCREEN);
+                              context.pop();
+                            },
+                            imageIcon: AppImages.membershipIcon,
+                            title: "Basic Plan",
+                           );
+                      },
+                      child: SvgPicture.asset(
+                        AppSvg.callIcon,
+                        colorFilter: ColorFilter.mode(
+                          AppColors.white,
+                          BlendMode.srcIn,
+                        ),
+                      ),
+                    )
+                  : ZegoSendCallInvitationButton(
+                      onPressed: (code, message, p2) {
+                        callController.startCall(
+                            "audio", widget.userInfo.id.toString());
+                      },
+                      callID:
+                          "call_${currentUserController.userModel.value?.data?.userId}_${widget.userInfo.id}",
+                      isVideoCall: false,
+                      resourceID: "hooha_resource",
+                      timeoutSeconds: 30,
+                      invitees: [
+                        ZegoUIKitUser(
+                          id: widget.userInfo.id.toString(),
+                          name: widget.userInfo.name.toString(),
+                        ),
+                      ],
+                      icon: ButtonIcon(
+                        icon: SvgPicture.asset(
+                          AppSvg.callIcon,
+                          colorFilter: ColorFilter.mode(
+                            AppColors.white,
+                            BlendMode.srcIn,
+                          ),
+                        ),
+                      ),
+                      iconSize: Size(width * 0.07, width * 0.07),
+                    ),
+            ),
+            SizedBox(width: width * 0.035),
+          ],
         ),
         body: SafeArea(
           bottom: true,
@@ -218,15 +332,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
                   child: CircularProgressIndicator(),
                 );
               }
-              // if (chatController.messageResponse.isEmpty) {
-              //   return Center(
-              //     child: _TypingUserAnimation(
-              //       width: width,
-              //       height: height,
-              //       imageUrl: widget.userInfo.image ?? '',
-              //     ),
-              //   );
-              // }
+
               return Stack(
                 children: [
                   chatController.messageResponse.isEmpty
@@ -239,18 +345,21 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
                         )
                       : ListView.builder(
                           controller: chatController.scrollController,
-                          itemCount: chatController.messageResponse.length ?? 0,
+                          itemCount: chatController.messageResponse.length,
                           padding: EdgeInsets.only(
-                              top: height * 0.01, bottom: height * 0.12),
+                            top: height * 0.01,
+                            bottom: height * 0.12,
+                          ),
                           itemBuilder: (context, index) {
                             var message = chatController.messageResponse[index];
                             var currentId = currentUserController
                                     .userModel.value?.data?.userId ??
                                 '';
                             bool isSender = message.sender == currentId;
+
                             // Parse message date
                             DateTime messageDate =
-                                DateTime.tryParse(message.sentAt) ??
+                                DateTime.tryParse(message.createdAt) ??
                                     DateTime.now();
 
                             // Check if need to show date divider
@@ -261,7 +370,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
                               var prevMessage =
                                   chatController.messageResponse[index - 1];
                               DateTime prevDate =
-                                  DateTime.tryParse(prevMessage.sentAt) ??
+                                  DateTime.tryParse(prevMessage.createdAt) ??
                                       DateTime.now();
                               if (messageDate.day != prevDate.day ||
                                   messageDate.month != prevDate.month ||
@@ -270,41 +379,61 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
                               }
                             }
 
-                            return Column(
-                              children: [
-                                if (showDateDivider)
-                                  Padding(
-                                    padding: EdgeInsets.symmetric(
-                                        vertical: height * 0.01),
-                                    child: Container(
+                            return VisibilityDetector(
+                              key: Key("chat_item_$index"),
+                              onVisibilityChanged: (visibilityInfo) {
+                                if (visibilityInfo.visibleFraction > 0) {
+                                  if (!isSender) {
+                                    debugPrint(
+                                        "Sender message visible → index: $index");
+                                    if (message.status == "delivered" ||
+                                        message.status == "sent") {
+                                      chatService.messageRead(
+                                          message.messageId, message.receiver);
+                                    }
+                                  } else {
+                                    debugPrint(
+                                        "Receiver message visible → index: $index");
+                                  }
+                                }
+                              },
+                              child: Column(
+                                children: [
+                                  if (showDateDivider)
+                                    Padding(
                                       padding: EdgeInsets.symmetric(
-                                          horizontal: 12, vertical: 6),
-                                      decoration: BoxDecoration(
-                                        color: Colors.grey.shade300,
-                                        borderRadius: BorderRadius.circular(20),
-                                      ),
-                                      child: Text(
-                                        _formatDateDivider(messageDate),
-                                        style: TextStyle(
-                                            color: Colors.black87,
-                                            fontSize: 12),
+                                          vertical: height * 0.01),
+                                      child: Container(
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 12, vertical: 6),
+                                        decoration: BoxDecoration(
+                                          color: Colors.grey.shade300,
+                                          borderRadius:
+                                              BorderRadius.circular(20),
+                                        ),
+                                        child: Text(
+                                          _formatDateDivider(messageDate),
+                                          style: const TextStyle(
+                                              color: Colors.black87,
+                                              fontSize: 12),
+                                        ),
                                       ),
                                     ),
+
+                                  // Your chat bubble
+                                  ChatBubble(
+                                    isSender: isSender,
+                                    chatData: message,
                                   ),
-                                ChatBubble(
-                                  message: message.message,
-                                  isSender: isSender,
-                                  time: formatChatTime(
-                                      DateTime.parse(message.sentAt)),
-                                  status: message.status,
-                                ),
-                              ],
+                                ],
+                              ),
                             );
-                          }),
+                          },
+                        ),
                   Align(
                     alignment: Alignment.bottomCenter,
                     child: ClipRRect(
-                      borderRadius: BorderRadius.circular(40),
+                      // borderRadius: BorderRadius.circular(40),
                       child: BackdropFilter(
                         filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
                         child: Container(
@@ -339,8 +468,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
                                             messageController, // 👈 added
                                         focusNode:
                                             _focusNode, // 👈 attach focus node
-                                        // textInputAction:
-                                        // TextInputAction.newline,
+
                                         style: TextStyle(
                                           fontSize: width * 0.035,
                                           color: AppColors.secondary,
@@ -348,27 +476,18 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
                                         decoration: InputDecoration(
                                           hintText: 'Start typing...',
                                           border: InputBorder.none,
-                                          // prefixIcon: GestureDetector(
-                                          //   child: Icon(
-                                          //       Icons.emoji_emotions_outlined,
-                                          //       color: Colors.grey),
-                                          //   onTap: () {
-                                          //     print("Emoji icon tapped");
-                                          //   _keyboardLockMode = TextInputType.emoji;
-                                          //   },
-                                          // ),
-                                          // prefixIconConstraints: BoxConstraints(
-                                          //   minHeight: width * 0.035,
-                                          //   minWidth: width * 0.035,
-                                          // ),
                                           suffixIcon: GestureDetector(
                                             onTap: () {
                                               final text =
                                                   messageController.text.trim();
                                               if (text.isNotEmpty) {
-                                                chatService.sendMessage(text);
-                                                messageController
-                                                    .clear(); // 👈 clear after sending
+                                                chatService.sendMessage(
+                                                    text, "text", '');
+                                                messageController.clear();
+                                                Future.delayed(
+                                                    const Duration(
+                                                        milliseconds: 100),
+                                                    scrollToBottom);
                                               }
                                             },
                                             child: SvgPicture.asset(
@@ -392,7 +511,21 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
                                   SizedBox(width: width * 0.03),
                                   GestureDetector(
                                     onTap: () {
-                                      showGiftBottomSheet(context);
+                                      // showGiftBottomSheet(context);
+
+                                      showModalBottomSheet(
+                                        context: context,
+                                        isScrollControlled: true,
+                                        backgroundColor: AppColors.background,
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.vertical(
+                                            top: Radius.circular(width * .075),
+                                          ),
+                                        ),
+                                        builder: (context) {
+                                          return giftBottomSheet(context);
+                                        },
+                                      );
                                     },
                                     child: CircleAvatar(
                                       backgroundColor: AppColors.background,
@@ -405,7 +538,6 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
                                   ),
                                 ],
                               ),
-                              SizedBox(height: height * 0.005),
                             ],
                           ),
                         ),
@@ -432,6 +564,509 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
     } else {
       return "${date.day}-${date.month}-${date.year}"; // Or use intl for better format
     }
+  }
+
+  Widget giftBottomSheet(BuildContext context) {
+    final ChatDetailController controller = Get.put(ChatDetailController());
+
+    var normalGifts = controller.normalGifts;
+    var surpriseGifts = controller.surpriseGifts;
+
+    final gradient = LinearGradient(
+      begin: Alignment.centerLeft,
+      end: Alignment.centerRight,
+      stops: const [0.0, 0.29, 0.63, 1.0],
+      colors: const [
+        Color(0xFF5F3AFF),
+        Color(0xFFFC5E9B),
+        Color(0xFF5F3AFF),
+        Color(0xFFFC5E9B),
+      ],
+    );
+
+    final mq = MediaQuery.of(context).size;
+    List<String> tabs = ['Gifts', 'Surprise Gift'];
+
+    List<Widget> tabViews = [
+      Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
+        SizedBox(
+          height: mq.height * 0.32, // set bottom sheet height
+          child: Column(
+            children: [
+              // 🔹 Gift Grid
+              Expanded(
+                child: GridView.builder(
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    childAspectRatio: 0.75,
+                    crossAxisSpacing: mq.width * 0.005,
+                    mainAxisSpacing: mq.width * 0.01,
+                    crossAxisCount: 3,
+                  ),
+                  itemCount: normalGifts.length,
+                  itemBuilder: (context, index) {
+                    var normalGift = normalGifts[index];
+                    return Obx(() {
+                      bool isSelected = controller.selectedNormalGifts!
+                          .contains(normalGift.id.toString());
+
+                      return Column(
+                        children: [
+                          GestureDetector(
+                            onTap: () {
+                              controller.togglePreferenceForNormal(
+                                  normalGift.id.toString());
+                            },
+                            child: Container(
+                              decoration: BoxDecoration(
+                                gradient: isSelected ? gradient : null,
+                                borderRadius:
+                                    BorderRadius.circular(mq.width * .035),
+                              ),
+                              padding: EdgeInsets.all(mq.width * .005),
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  color: AppColors.chatBlueGrey,
+                                  borderRadius:
+                                      BorderRadius.circular(mq.width * .03),
+                                ),
+                                child: GiftCard(
+                                  imageUrl: normalGift.giftImage,
+                                  giftName: normalGift.giftTitle,
+                                  giftPrice: normalGift.price.toString(),
+                                  width: mq.width * 0.30,
+                                  height: mq.width * 0.35,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      );
+                    });
+                  },
+                ),
+              ),
+
+              Obx(() {
+                bool isSelected = controller.selectedNormalGifts!.isNotEmpty;
+                return isSelected
+                    ? CustomElevatedButton(
+                        onPressed: () {
+                          context.pop();
+                          // purchhase gift bottom sheet
+                          showModalBottomSheet(
+                            context: context,
+                            isScrollControlled: true,
+                            backgroundColor: AppColors.background,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.vertical(
+                                top: Radius.circular(20),
+                              ),
+                            ),
+                            builder: (context) {
+                              return Obx(() {
+                                final selectedItems = normalGifts
+                                    .where((gift) => controller
+                                        .selectedNormalGifts!
+                                        .contains(gift.id.toString()))
+                                    .toList();
+
+                                return SizedBox(
+                                  height: mq.height * 0.4,
+                                  child: Column(
+                                    children: [
+                                      SizedBox(
+                                        height: mq.height * 0.02,
+                                      ),
+                                      Container(
+                                        width: mq.width * .15,
+                                        height: mq.height * .005,
+                                        decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(
+                                              mq.width * .04),
+                                          color: AppColors.lightgrey,
+                                        ),
+                                      ),
+                                      SizedBox(height: mq.height * 0.02),
+                                      Row(
+                                        children: [
+                                          SizedBox(width: mq.width * 0.02),
+                                          Align(
+                                            alignment: Alignment.topLeft,
+                                            child: InkWell(
+                                              onTap: () => context.pop(),
+                                              child: Icon(
+                                                Icons
+                                                    .arrow_back_ios_new_rounded,
+                                                color: AppColors.white,
+                                              ),
+                                            ),
+                                          ),
+                                          SizedBox(width: mq.width * 0.23),
+                                          Align(
+                                            alignment: Alignment.topCenter,
+                                            child: MySFText(
+                                              text: 'Your Selected Gift',
+                                              color: AppColors.white,
+                                              fontWeight: FontWeight.w600,
+                                              fontSize: AppSizer.fontSize20,
+                                              textAlign: TextAlign.center,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      Expanded(
+                                        child: Center(
+                                          child: Obx(() {
+                                            final selectedId = controller
+                                                    .selectedNormalGifts!
+                                                    .isNotEmpty
+                                                ? controller
+                                                    .selectedNormalGifts!.value
+                                                : null;
+
+                                            final selectedGift =
+                                                normalGifts.firstWhere(
+                                              (gift) =>
+                                                  gift.id.toString() ==
+                                                  selectedId,
+                                              orElse: () => NormalGifts(
+                                                id: '',
+                                                giftTitle: '',
+                                                giftImage: '',
+                                                price: 0,
+                                              ),
+                                            );
+
+                                            return Container(
+                                              decoration: BoxDecoration(
+                                                gradient: isSelected
+                                                    ? gradient
+                                                    : null,
+                                                borderRadius:
+                                                    BorderRadius.circular(
+                                                        mq.width * .035),
+                                              ),
+                                              padding: EdgeInsets.all(
+                                                  mq.width * .005),
+                                              child: GiftCard(
+                                                imageUrl:
+                                                    selectedGift.giftImage,
+                                                giftName:
+                                                    selectedGift.giftTitle,
+                                                giftPrice: selectedGift.price
+                                                    .toString(),
+                                                width: mq.width * 0.35,
+                                                height: mq.width * 0.35,
+                                              ),
+                                            );
+                                          }),
+                                        ),
+                                      ),
+                                      ReusableButton(
+                                        onTap: controller.giftPurchased.value
+                                            ? () {
+                                                // Send Gift
+                                                if (selectedItems
+                                                            .first.giftImage !=
+                                                        null ||
+                                                    selectedItems
+                                                            .first.giftImage !=
+                                                        '') {
+                                                  chatService.sendMessage(
+                                                      selectedItems.first
+                                                              .giftImage ??
+                                                          "",
+                                                      "image",
+                                                      "");
+                                                }
+                                                context.pop();
+                                                controller.giftPurchased.value =
+                                                    false;
+                                              }
+                                            : () {
+                                                // purchase gift
+                                                final selectedGift =
+                                                    selectedItems.first;
+                                                controller.purchaseGift(
+                                                    context,
+                                                    selectedGift.id,
+                                                    selectedGift.price);
+
+                                                print(
+                                                    "Purchasing gifts: ${selectedGift.id} and ${selectedGift.price}");
+                                              },
+                                        text: controller.giftPurchased.value
+                                            ? "Send"
+                                            : "Proceed to Purchase",
+                                        backgroundColor: AppColors.primary,
+                                        textColor: AppColors.white,
+                                        width: mq.width * .75,
+                                        height: mq.width * .15,
+                                      ),
+                                      SizedBox(height: mq.height * .02)
+                                    ],
+                                  ),
+                                );
+                              });
+                            },
+                          );
+                        },
+                        text: 'Select Gift',
+                        buttonColor: AppColors.primary,
+                        textColor: AppColors.white,
+                        buttonWidth: mq.width * .9,
+                      )
+                    : const SizedBox.shrink();
+              }),
+            ],
+          ),
+        ),
+      ]),
+
+      // Surprise Gift Ui
+      Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
+        Obx(() {
+          final total = controller.totalSurpriseGiftPacksAvailable.value;
+          return Column(
+            children: [
+              Align(
+                alignment: Alignment.topRight,
+                child: Container(
+                  width: mq.width * .35,
+                  padding: EdgeInsets.all(mq.width * .01),
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: AppColors.chatBlueGrey,
+                    borderRadius: BorderRadius.circular(mq.width * .015),
+                  ),
+                  child: MySFText(
+                    text: "Boxes Left : $total",
+                    color: AppColors.white,
+                  ),
+                ),
+              ),
+              SizedBox(height: mq.height * .04),
+              total == 0
+                  ? SizedBox(
+                      height: mq.height * 0.253, // set bottom sheet height
+                      child: Column(
+                        children: [
+                          // 🔹 Gift Grid
+                          Expanded(
+                            child: GridView.builder(
+                              gridDelegate:
+                                  SliverGridDelegateWithFixedCrossAxisCount(
+                                childAspectRatio: 0.78,
+                                crossAxisSpacing: mq.width * 0.02,
+                                mainAxisSpacing: mq.width * 0.02,
+                                crossAxisCount: 3,
+                              ),
+                              itemCount: surpriseGifts.length,
+                              itemBuilder: (context, index) {
+                                var surpriseGift = surpriseGifts[index];
+                                return Obx(() {
+                                  bool isSelected =
+                                      controller.selectedSuperGift?.value ==
+                                          surpriseGift.id.toString();
+                                  return Column(
+                                    children: [
+                                      GestureDetector(
+                                        onTap: () {
+                                          controller.togglePreferenceForSuper(
+                                              surpriseGift.id.toString());
+                                        },
+                                        child: Container(
+                                          decoration: BoxDecoration(
+                                            gradient:
+                                                isSelected ? gradient : null,
+                                            borderRadius: BorderRadius.circular(
+                                                mq.width * .035),
+                                          ),
+                                          padding:
+                                              EdgeInsets.all(mq.width * .005),
+                                          child: Container(
+                                            decoration: BoxDecoration(
+                                              color: AppColors.chatBlueGrey,
+                                              borderRadius:
+                                                  BorderRadius.circular(
+                                                      mq.width * .03),
+                                            ),
+                                            child: GiftCard(
+                                              imageUrl: surpriseGift.giftImage,
+                                              giftName: surpriseGift.giftTitle,
+                                              giftPrice:
+                                                  surpriseGift.price.toString(),
+                                              giftPackOf: surpriseGift
+                                                  .giftPackOf
+                                                  .toString(),
+                                              width: mq.width * 0.28,
+                                              height: mq.width * 0.35,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  );
+                                });
+                              },
+                            ),
+                          ),
+                          // 🔹 Button at bottom
+                          Obx(() {
+                            bool isSelected = controller
+                                    .selectedSuperGift?.value.isNotEmpty ??
+                                false;
+
+                            final selectGift = surpriseGifts.firstWhere(
+                              (gift) =>
+                                  gift.id.toString() ==
+                                  controller.selectedSuperGift?.value,
+                              orElse: () => SurpriseGifts(
+                                id: '',
+                                giftTitle: '',
+                                giftImage: '',
+                                price: 0,
+                                giftPackOf: 0,
+                              ),
+                            );
+
+                            return ReusableButton(
+                              text: isSelected && selectGift.id!.isNotEmpty
+                                  ? controller.giftPurchased.value
+                                      ? 'Send'
+                                      : "Buy ${selectGift.giftPackOf} Boxes"
+                                  : "Select a surprise Box",
+                              onTap: isSelected
+                                  ? controller.giftPurchased.value
+                                      ? () {
+                                          // send button pressed
+                                          context.pop();
+                                          controller.giftPurchased.value =
+                                              false;
+                                        }
+                                      : () {
+                                          controller.purchaseGift(context,
+                                              selectGift.id, selectGift.price);
+                                        }
+                                  : () {},
+                              backgroundColor: isSelected
+                                  ? AppColors.primary
+                                  : AppColors.lightgrey,
+                              borderRadius: mq.width * .04,
+                              textColor: AppColors.white,
+                              width: mq.width * .9,
+                              height: mq.width * .15,
+                            );
+                          })
+                        ],
+                      ),
+                    )
+                  :
+                  // Obx(() {
+
+                  //     return
+                  Column(
+                      children: [
+                        Container(
+                          width: mq.width * .27,
+                          height: mq.width * .28,
+                          padding: EdgeInsets.all(mq.width * .025),
+                          decoration: BoxDecoration(
+                            color: AppColors.chatBlueGrey,
+                            borderRadius:
+                                BorderRadius.circular(mq.width * .035),
+                          ),
+                          child: SvgPicture.asset(
+                            AppSvg.giftBox,
+                            width: (mq.width * .3) * 0.5,
+                            fit: BoxFit.contain,
+                          ),
+                        ),
+                        SizedBox(height: mq.height * .03),
+                        total == 0
+                            ? CustomElevatedButton(
+                                text: 'Buy Gift',
+                                onPressed: () {
+                                  controller.isBuyGift.value = true;
+                                },
+                                buttonColor: AppColors.primary,
+                                borderRadius: mq.width * .04,
+                                textColor: AppColors.white,
+                                buttonWidth: mq.width * .8,
+                              )
+                            : CustomElevatedButton(
+                                text: 'Send',
+                                onPressed: () {
+                                  final availableGift =
+                                      controller.getAvailableSurpriseGift();
+
+                                  log("---->>> availableGift?.id ${availableGift?.id}");
+
+                                  if (availableGift != null &&
+                                      (availableGift.id?.isNotEmpty ?? false)) {
+                                    chatService.sendMessage(
+                                      availableGift.giftImage ?? "",
+                                      "image",
+                                      availableGift.id ?? "",
+                                    );
+
+                                    // decrement local count since 1 gift is sent
+                                    // availableGift.copyWith(
+                                    //   userRemainingGifts:
+                                    //       (availableGift.userRemainingGifts ??
+                                    //               1) -
+                                    //           1,
+                                    // );
+
+                                    controller.surpriseGifts.refresh();
+                                    controller.totalSurpriseGiftPacksAvailable
+                                        .refresh();
+                                    context.pop();
+                                  } else {
+                                    context.pop();
+                                    Fluttertoast.showToast(
+                                        msg: "No available gifts left!");
+                                  }
+                                },
+                                buttonColor: AppColors.primary,
+                                borderRadius: mq.width * .04,
+                                textColor: AppColors.white,
+                                buttonWidth: mq.width * .8,
+                              ),
+                      ],
+                    ),
+              //   }
+              // ),
+            ],
+          );
+        }),
+      ])
+    ];
+    return Container(
+      height: mq.height * .45,
+      padding: EdgeInsets.all(mq.width * .04),
+      child: Column(
+        children: [
+          Container(
+            width: mq.width * .15,
+            height: mq.height * .005,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(mq.width * .04),
+              color: AppColors.lightgrey,
+            ),
+          ),
+          SizedBox(height: mq.height * .02),
+
+          // Tab bar
+          Expanded(
+            child: CustomTabBar(
+              tabs: tabs,
+              tabViews: tabViews,
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }
 
@@ -472,11 +1107,11 @@ class _AnimatedChatBubbleState extends State<_AnimatedChatBubble>
           animation: _controller,
           builder: (context, child) {
             // Sine wave for smooth left-right movement
-            double offsetX = 30 * Math.sin(_controller.value * 2 * Math.pi);
+            double offsetX = 30 * math.sin(_controller.value * 2 * math.pi);
             return Transform.translate(
               offset: Offset(offsetX, 0),
               child: Transform.scale(
-                scale: 0.85 + 0.15 * Math.cos(_controller.value * 2 * Math.pi),
+                scale: 0.85 + 0.15 * math.cos(_controller.value * 2 * math.pi),
                 child: Text(
                   "💬",
                   style: TextStyle(fontSize: widget.width * 0.18),
@@ -552,7 +1187,7 @@ class _TypingUserAnimationState extends State<_TypingUserAnimation>
         AnimatedBuilder(
           animation: _controller,
           builder: (context, child) {
-            double offsetY = 10 * Math.sin(_controller.value * 2 * Math.pi);
+            double offsetY = 10 * math.sin(_controller.value * 2 * math.pi);
             return Transform.translate(
               offset: Offset(0, offsetY),
               child: Stack(

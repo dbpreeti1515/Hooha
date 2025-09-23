@@ -7,24 +7,26 @@ import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/utils/common/custom_app_bar.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 import 'package:image_picker/image_picker.dart';
+import '../../../../forDeployment/app_controller/app_status_controller.dart';
 import '../../../../utils/constants/app_colors.dart';
 import '../widgets/text_field_naviation.dart';
 
 class ProfileSettingScreen extends StatelessWidget {
   final CurrentUserController currentUserController =
       Get.put(CurrentUserController());
-
+  final AppStatusController appStatusController = Get.find();
   ProfileSettingScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     var width = MediaQuery.sizeOf(context).width;
     var height = MediaQuery.sizeOf(context).height;
+    final appStatus = appStatusController.appStatus.value?.data?.appStatus;
 
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: CustomAppBar(
-          title: "Profile Setting", isBackIcon: true, context: context),
+          title: "Profile Setting", isBackIcon: true, context: context, ),
       body: Center(
         child: SizedBox(
           width: width * 0.95,
@@ -86,16 +88,17 @@ class ProfileSettingScreen extends StatelessWidget {
                           onTap: () =>
                               context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
                         ),
-                        customTextFieldWithNavigation(
-                          title: "Preferences",
-                          subtitle: user?.data?.partnerPreferences!.gender!
-                                  .join(' , ') ??
-                              '',
-                          context: context,
-                          navigateToScreen: AppRoutes.UPDATE__GENDER_SCREEN,
-                          onTap: () =>
-                              context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
-                        ),
+                        if (appStatus == false) ...[
+                          customTextFieldWithNavigation(
+                            title: "Preferences",
+                            subtitle: "${user?.data?.partnerPreferences!.gender!
+                                    .join(' , ') }, ${user?.data?.partnerPreferences!.countries!.join(' , ')}",
+                            context: context,
+                            navigateToScreen: AppRoutes.UPDATE__GENDER_SCREEN,
+                            onTap: () =>
+                                context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
+                          ),
+                        ],
                         customTextFieldWithNavigation(
                           title: "Education Level",
                           subtitle: user?.data?.educationLevel.toString() ?? '',

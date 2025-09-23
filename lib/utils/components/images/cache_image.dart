@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:hooha/utils/constants/app_colors.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+// import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_images.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -46,21 +47,23 @@ class CacheImage extends StatelessWidget {
                 fit: fit,
                 imageUrl: image,
                 filterQuality: FilterQuality.high,
-                progressIndicatorBuilder: progressIndicatorBuilder ??
+              progressIndicatorBuilder: progressIndicatorBuilder ??
                     (context, url, progress) => Shimmer.fromColors(
-                          baseColor: AppColors.chatBlueGrey,
-                          highlightColor: AppColors.chatBlueGrey,
+                          baseColor: Colors.grey[300]!,
+                          highlightColor: Colors.grey[400]!,
                           child: Container(
                             width: width,
                             height: height,
                             decoration: BoxDecoration(
-                              color: AppColors.chatBlueGrey,
+                              color: Colors.white,
                               borderRadius: BorderRadius.circular(100),
                             ),
                           ),
                         ),
-                errorListener: (value) => const Icon(Icons.error),
-                errorWidget: (_, __, ___) => errorWidget ?? Icon(Icons.error),
+                errorListener: (value) =>
+                    SvgPicture.asset(AppImages.dummyProfile),
+                errorWidget: (_, __, ___) =>
+                    errorWidget ?? Image.asset(AppImages.dummyProfile),
                 // const Icon(Icons.error),
               )
             : emptyWidget ??

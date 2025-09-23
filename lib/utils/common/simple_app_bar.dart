@@ -7,14 +7,10 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
   final Widget? leadingIcon;
   final Widget? profileIcon;
-  final Widget? actionWidget1;
-  final Widget? actionWidget2;
   final double? leadingWidth;
   final bool? centerTitle;
   final bool? automaticallyImplyLeading;
-  final Function()? videoTap;
-  final Function()? callTap;
-  // final List<Widget>? actions;
+  final List<Widget>? actions;
 
   const SimpleAppbar({
     super.key,
@@ -23,12 +19,8 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
     this.leadingWidth,
     this.centerTitle,
     this.automaticallyImplyLeading,
-    this.actionWidget1,
-    this.videoTap,
-    this.actionWidget2,
-    this.callTap,
     this.profileIcon,
-    // this.actions,
+    this.actions,
   });
 
   @override
@@ -41,7 +33,6 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
       toolbarHeight: mq.height * .09,
       automaticallyImplyLeading: automaticallyImplyLeading ?? false,
       centerTitle: centerTitle ?? false,
-      // actionsPadding: EdgeInsets.only(right: mq.width * .05),
       title: Row(
         children: [
           leadingIcon != null
@@ -54,12 +45,20 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
               : SizedBox.shrink(),
           SizedBox(width: mq.width * .02),
           profileIcon != null
-              ? Container(
-                  width: mq.width * .09,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
+              ? ClipRRect(
+                  borderRadius: BorderRadius.circular(mq.width * .09),
+                  child: Container(
+                    width: mq.width * .09,
+                    height: mq.width * .09,
+                    decoration: BoxDecoration(
+                      border: Border.all(
+                        color: Colors.white, // Change to your desired color
+                        width: 1, // Change to your desired border width
+                      ),
+                      borderRadius: BorderRadius.circular(mq.width * 0.1),
+                    ),
+                    child: profileIcon,
                   ),
-                  child: profileIcon,
                 )
               : SizedBox.shrink(),
           SizedBox(width: mq.width * .02),
@@ -75,18 +74,8 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
         ],
       ),
       elevation: 1,
-      // actions: actions
-      actions: [
-        actionWidget1 != null
-            ? InkWell(onTap: videoTap, child: actionWidget1)
-            : SizedBox.shrink(),
-        actionWidget2 != null
-            ? Padding(
-                padding: EdgeInsets.all(mq.width * .05),
-                child: InkWell(onTap: callTap, child: actionWidget2),
-              )
-            : SizedBox.shrink(),
-     ],
+      actions: actions,
+      actionsPadding: EdgeInsets.zero,
     );
   }
 

@@ -1,8 +1,5 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/utils/common/custom_elevated_button.dart';
@@ -13,21 +10,22 @@ import '../../../../utils/constants/app_svg.dart';
 import '../../../../utils/customTexts/my_sf_text.dart';
 import '../../../../utils/customTexts/my_text.dart';
 
-void maxPhotoBottomSheet(BuildContext context) {
+void maxPhotoBottomSheet(BuildContext context,
+    {required String type, String? reason, String? message}) {
   final height = MediaQuery.of(context).size.height;
   final width = MediaQuery.of(context).size.width;
 
-  final gradient = LinearGradient(
-    begin: Alignment.centerLeft,
-    end: Alignment.centerRight,
-    stops: const [0.0, 0.29, 0.63, 1.0],
-    colors: const [
-      Color(0xFF5F3AFF),
-      Color(0xFFFC5E9B),
-      Color(0xFF5F3AFF),
-      Color(0xFFFC5E9B),
-    ],
-  );
+  // final gradient = LinearGradient(
+  //   begin: Alignment.centerLeft,
+  //   end: Alignment.centerRight,
+  //   stops: const [0.0, 0.29, 0.63, 1.0],
+  //   colors: const [
+  //     Color(0xFF5F3AFF),
+  //     Color(0xFFFC5E9B),
+  //     Color(0xFF5F3AFF),
+  //     Color(0xFFFC5E9B),
+  //   ],
+  // );
 
   showModalBottomSheet(
     context: context,
@@ -52,27 +50,27 @@ void maxPhotoBottomSheet(BuildContext context) {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                MyMarkoOneText(
-                  text: "That's a wrap!",
-                  fontSize: AppSizer.fontSize22,
-                  color: AppColors.white,
-                ),
-                SizedBox(width: AppSizer.horizontal10),
                 SvgPicture.asset(
                   AppSvg.ic_camera,
                   width: AppSizer.width * 0.03,
                   height: AppSizer.height * 0.03,
                 ),
+                SizedBox(width: AppSizer.horizontal10),
+                MyMarkoOneText(
+                  text: "That's a wrap!",
+                  fontSize: AppSizer.fontSize22,
+                  color: AppColors.white,
+                ),
               ],
             ),
             SizedBox(height: 20),
             MySFText(
-              text: "You've added 3 pics !",
+              text: "You've added 3 $type !",
               color: Colors.white,
               fontSize: AppSizer.fontSize16,
             ),
             MySFText(
-              text: "But you're more than just 3 good angles.",
+              text: reason ?? "But you're more than just 3 good angles.",
               color: Colors.white,
               fontSize: AppSizer.fontSize16,
             ),
@@ -88,7 +86,7 @@ void maxPhotoBottomSheet(BuildContext context) {
                   textAlign: TextAlign.center,
                 ),
                 MySFText(
-                  text: "to add more pics, get more matches",
+                  text: message ?? "to add more pics, get more matches",
                   color: Colors.white,
                   fontSize: AppSizer.fontSize16,
                 ),
@@ -108,9 +106,8 @@ void maxPhotoBottomSheet(BuildContext context) {
               ),
               child: ElevatedButton(
                 onPressed: () {
-                  // Add upgrade functionality here
-                  Navigator.of(context).pop();
-                  context.pushReplacement(AppRoutes.SUBSCRIPTION_SCREEN);
+                  context.pop();
+                  context.push(AppRoutes.SUBSCRIPTION_SCREEN);
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.transparent,
@@ -118,7 +115,6 @@ void maxPhotoBottomSheet(BuildContext context) {
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(width * 0.03),
                   ),
-
                 ),
                 child: MySFText(
                   text: "Tap to Upgrade and glow up your Profile",
@@ -129,12 +125,13 @@ void maxPhotoBottomSheet(BuildContext context) {
               ),
             ),
             SizedBox(height: 15),
-
             CustomElevatedButton(
                 text: "Not now, may be later!",
-                onPressed: () {},
+                onPressed: () {
+                  context.pop();
+                },
                 borderColor: AppColors.primary,
-                buttonColor : Colors.transparent,
+                buttonColor: Colors.transparent,
                 textColor: AppColors.white,
                 buttonWidth: width * 0.9),
             SizedBox(height: 10),

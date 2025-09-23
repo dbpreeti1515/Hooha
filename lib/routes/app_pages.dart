@@ -1,7 +1,9 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/auth/view/screen/confirm_email_screen.dart';
 import 'package:hooha/modules/auth/view/screen/create_password_screen.dart';
+import 'package:hooha/modules/auth/view/screen/email_verification.dart';
 import 'package:hooha/modules/auth/view/screen/password_changed_screen.dart';
 import 'package:hooha/modules/auth/view/screen/reset_password_screen.dart';
 import 'package:hooha/modules/auth/view/screen/signin_screen.dart';
@@ -9,6 +11,7 @@ import 'package:hooha/modules/auth/view/screen/signup_screen.dart';
 import 'package:hooha/modules/chat/view/chat_detail_screen.dart';
 import 'package:hooha/modules/dashboard/views/dashboard_view.dart';
 import 'package:hooha/modules/home/view/user_detail_screen.dart';
+import 'package:hooha/modules/horoscope/view/chat_bot_screen.dart';
 import 'package:hooha/modules/profile/view/screens/privacy_policy_screen.dart';
 import 'package:hooha/modules/profile/view/screens/setting_screen.dart';
 import 'package:hooha/modules/profile/view/screens/update_images_screen.dart';
@@ -16,11 +19,15 @@ import 'package:hooha/modules/profile/view/screens/update_job_screen.dart';
 import 'package:hooha/modules/profile/view/screens/update_personal_details_screen.dart';
 import 'package:hooha/modules/registrations/view/screen/bio_ed_job_screen.dart';
 import 'package:hooha/modules/registrations/view/screen/hobbies_screen.dart';
+import 'package:hooha/modules/registrations/view/screen/image_enhance_screen.dart';
 import 'package:hooha/modules/registrations/view/screen/profile_details_screen.dart';
 import 'package:hooha/modules/registrations/view/screen/subscription_screen.dart';
 import 'package:hooha/modules/profile/view/screens/update_gender_screen.dart';
 import 'package:hooha/modules/registrations/view/screen/upload_photos_screen.dart';
-import 'package:hooha/modules/testing_screen.dart';
+import 'package:hooha/modules/static/splash/view/screen/splash_screen.dart';
+import 'package:hooha/modules/registrations/view/screen/verrif_web_view.dart';
+import 'package:hooha/modules/testing_screen.dart'; 
+import 'package:hooha/stripe/view/checkout_screen.dart'; 
 import '../modules/auth/view/screen/forget_password_screen.dart';
 import '../modules/chat/models/matched_user_model.dart';
 import '../modules/notification/view/notification_screen.dart';
@@ -32,11 +39,15 @@ import '../modules/profile/view/screens/update_hobbies_screen.dart';
 import '../modules/registrations/view/screen/dob_screen.dart';
 import '../modules/registrations/view/screen/looking_for_partner.dart';
 import '../modules/static/onboarding/view/screen/onboarding.dart';
-import '../modules/static/splash/view/screen/splash_screen.dart';
 part 'app_routes.dart';
 
+final GlobalKey<NavigatorState> goRouterNavigatorKey =
+    GlobalKey<NavigatorState>();
+
 class AppGoRouter {
+  static final GlobalKey<NavigatorState> navigatorKey = goRouterNavigatorKey;
   static GoRouter router = GoRouter(
+    navigatorKey: goRouterNavigatorKey,
     routes: [
       GoRoute(
         path: '/',
@@ -52,7 +63,12 @@ class AppGoRouter {
       ),
       GoRoute(
         path: AppRoutes.SIGNUP_SCREEN,
-        builder: (context, state) => SignUpScreen(),
+        // builder: (context, state) => SignUpScreen(),
+        builder: (context, state) {
+          final data = state.extra as Map<String, dynamic>?;
+          final email = data?["email"] ?? "";
+          return SignUpScreen(email: email);
+        },
       ),
       GoRoute(
         path: AppRoutes.CREATE_PASSWORD_SCREEN,
@@ -60,7 +76,20 @@ class AppGoRouter {
       ),
       GoRoute(
         path: AppRoutes.FORGET_PASSWORD_SCREEN,
-        builder: (context, state) => ForgetPasswordScreen(),
+        builder: (context, state) {
+          final data = state.extra as Map<String, dynamic>?;
+          final email = data?["email"] ?? "";
+          return ForgetPasswordScreen(email: email);
+        },
+      ),
+
+      GoRoute(
+        path: AppRoutes.veriffWebViewScreen,
+        builder: (context, state) {
+          final data = state.extra as Map<String, dynamic>?;
+          final sessionUrl = data?["sessionUrl"] ?? "";
+          return VeriffWebViewScreen(sessionUrl: sessionUrl);
+        },
       ),
       GoRoute(
         path: AppRoutes.RESET_PASSWORD_SCREEN,
@@ -90,6 +119,13 @@ class AppGoRouter {
         },
       ),
       GoRoute(
+        path: AppRoutes.emailVerificationScreen,
+        builder: (context, state) {
+          final email = state.extra as String;
+          return EmailVerificationScreen(email: email);
+        },
+      ),
+      GoRoute(
         path: AppRoutes.LOOKING_FOR_PARTNER,
         builder: (context, state) => LookingForPartner(),
       ),
@@ -98,12 +134,40 @@ class AppGoRouter {
         builder: (context, state) => UploadPhotosScreen(),
       ),
       GoRoute(
+        path: AppRoutes.IMAGE_ENHANCE_SCREEN,
+        builder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>;
+          final initialImage = extra['initialImage'] as File;
+          final imageIndex = extra['imageIndex'] as int;
+          return ImageEnhanceScreen(
+            initialImage: initialImage,
+            imageIndex: imageIndex,
+          );
+        },
+      ),
+      GoRoute(
         path: AppRoutes.HOBBIES_SCREEN,
         builder: (context, state) => HobbiesScreen(),
       ),
       GoRoute(
         path: AppRoutes.SUBSCRIPTION_SCREEN,
         builder: (context, state) => SubscriptionScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.CHECKOUT_SCREEN,
+        builder: (context, state) { 
+          final extra = state.extra as Map<String, dynamic>;
+          final planName = extra['planName'] as String;
+          final price = extra['price'] as double;
+          final duration = extra['duration'] as int;
+          final planId = extra['planId'] as String;
+          return CheckoutScreen(
+            planName: planName,
+            price: price,
+            duration: duration,
+            planId: planId,
+          );
+        }
       ),
       GoRoute(
         path: AppRoutes.DASHBOARD_VIEW,
@@ -188,6 +252,10 @@ class AppGoRouter {
         path: AppRoutes.NOTIFICATION_SCREEN,
         builder: (context, state) => NotificationScreen(),
       ),
+      GoRoute(
+        path: AppRoutes.chatBotScreen,
+        builder: (context, state) => ChatBotScreen(),
+      ),
     ],
   );
 
@@ -271,27 +339,6 @@ class AppGoRouter {
 //       _createRoute(AppRoutes.NOTIFICATION_SCREEN, NotificationScreen()),
 //     ],
 //   );
-  static GoRoute _createRoute(String path, Widget child) {
-    return GoRoute(
-      path: path,
-      pageBuilder: (context, state) =>
-          _buildTransitionPage(context, state, child),
-    );
-  }
-
-  static Page _buildTransitionPage(
-      BuildContext context, GoRouterState state, Widget child) {
-    return CustomTransitionPage(
-      key: state.pageKey,
-      child: child,
-      transitionsBuilder: (context, animation, secondaryAnimation, child) {
-        return FadeTransition(
-          opacity: animation,
-          child: child,
-        );
-      },
-    );
-  }
 }
 
 // GoRoute(

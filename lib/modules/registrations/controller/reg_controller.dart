@@ -1,47 +1,36 @@
+import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/registrations/auth/registration_repo.dart';
+import 'package:hooha/modules/registrations/controller/dob_controller.dart';
+import 'package:hooha/services/gemini_services.dart';
 import 'package:hooha/utils/components/snackbar/app_snackbar.dart';
 import 'package:hooha/utils/constants/enum.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import '../../../data/datasources/local/user_prefrence.dart';
-import '../../../data/datasources/remote/network_api_service.dart';
 import '../../../routes/app_pages.dart';
 
 class RegController extends GetxController {
+  final DobController dobController = Get.put(DobController());
   final regRepo = RegistrationRepo();
+  final GeminiService _geminiService = GeminiService();
 
-  /// profile screen variables
-  //var firstNameController = TextEditingController();
-  //var lastNameController = TextEditingController();
   TextEditingController firstNameController = TextEditingController();
 
   TextEditingController lastNameController = TextEditingController();
   var selectedNationality = "Select".obs;
+  var selectedPartnerNationality = <String>[].obs;
   var isMale = false.obs;
   var isFemale = false.obs;
   var isOthers = false.obs;
   var selectedMonth = "Jan".obs;
   var selectedDate = "01".obs;
   var selectedYear = "1990".obs;
-
-  List<String> nationality = [
-    "Singapore",
-    "Malaysia",
-    "Thailand",
-    "Indonesia",
-    "China",
-    "India",
-    "Japan",
-    "South Korea",
-    "United States",
-    "United Kingdom"
-  ];
+  final isLoading = false.obs;
 
   /// bio_education_job_screen variables
   var selectedEducationLevel = ''.obs;
@@ -95,13 +84,17 @@ class RegController extends GetxController {
 
   // Function to check if all fields are filled and then navigate to another screen
   void checkProfileAndNavigate(BuildContext context) {
-    log("first name : ${firstNameController.text}");
-    log("last name : ${lastNameController.text}");
+    final firstName = firstNameController.text.trim();
+    final lastName = lastNameController.text.trim();
+
+    log("first name : $firstName");
+    log("last name : $lastName");
     log("gender : ${isMale.value}, ${isFemale.value}, ${isOthers.value}");
     log("nationality : ${selectedNationality.value}");
-    log("************************** logicsss ${firstNameController.text.isNotEmpty && lastNameController.text.isNotEmpty && (isMale.value || isFemale.value || isOthers.value) && selectedNationality.value != "Select"}");
-    if (firstNameController.text.isNotEmpty &&
-        lastNameController.text.isNotEmpty &&
+    log("************************** logicsss ${firstName.isNotEmpty && lastName.isNotEmpty && (isMale.value || isFemale.value || isOthers.value) && selectedNationality.value != "Select"}");
+
+    if (firstName.isNotEmpty &&
+        lastName.isNotEmpty &&
         (isMale.value || isFemale.value || isOthers.value) &&
         selectedNationality.value != "Select") {
       // All conditions met, navigate to the next screen
@@ -124,9 +117,11 @@ class RegController extends GetxController {
 
   // Check if all fields are valid and navigate
   void checkBioJobEdAndNavigate(BuildContext context) {
+    final userBio = bioController.text.trim();
+    final userJob = jobController.text.trim();
     log("************************** logicsss ${bioController.text.isNotEmpty && jobController.text.isNotEmpty && selectedEducationLevel.isNotEmpty}");
-    if (bioController.text.isNotEmpty &&
-        jobController.text.isNotEmpty &&
+    if (userBio.isNotEmpty &&
+        userJob.isNotEmpty &&
         selectedEducationLevel.isNotEmpty) {
       context.push(AppRoutes
           .LOOKING_FOR_PARTNER); // Replace '/nextScreen' with your desired route
@@ -161,11 +156,15 @@ class RegController extends GetxController {
     log("************************** male ${(maleSelected.value)}");
     log("************************** female ${(femaleSelected.value || othersSelected.value)}");
     log("************************** other ${(othersSelected.value)}");
-    if ((maleSelected.value || femaleSelected.value || othersSelected.value)) {
+    log("************************** partner nationality ${(selectedPartnerNationality)}");
+    if ((maleSelected.value ||
+        femaleSelected.value ||
+        othersSelected.value && selectedPartnerNationality.isNotEmpty)) {
       context.push(AppRoutes
           .UPLOAD_PHOTOS_SCREEN); // Replace '/nextScreen' with your desired route
     } else {
-      Fluttertoast.showToast(msg: "Please select at least one gender");
+      Fluttertoast.showToast(
+          msg: "Please select at least one gender or nationality");
     }
   }
 
@@ -190,17 +189,6 @@ class RegController extends GetxController {
       if (femaleSelected.value) partnerLookingFor.add("Female");
       if (othersSelected.value) partnerLookingFor.add("Others");
 
-      // Validate required fields
-      // if (selectedHobbies.isEmpty) {
-      //   AppSnackBar.showSnackbar(
-      //     context: context,
-      //     title: "Please select at least one hobby",
-      //     type: SnackbarType.error,
-      //   );
-      //   context.loaderOverlay.hide();
-      //   return;
-      // }
-
       // Prepare request body
       final body = <String, String>{
         'firstName': firstNameController.text,
@@ -210,23 +198,35 @@ class RegController extends GetxController {
         'bio': bioController.text,
         'educationLevel': selectedEducationLevel.value,
         'job': jobController.text,
-        'partnerGender': partnerLookingFor.join(","),
         'partnerAgeRange[min]': rangeValues.value.start.toInt().toString(),
         'partnerAgeRange[max]': rangeValues.value.end.toInt().toString(),
       };
 
       // final body = <String, String>{
-      //   'firstName': 'Fourth',
-      //   'lastName': 'User',
-      //   'gender': 'Female',
+      //   'firstName': 'Peter',
+      //   'lastName': 'Parker',
+      //   'gender': 'Male',
       //   'nationality': 'Indian',
-      //   'bio': 'Coding Vo-ding',
+      //   'bio': 'Like Science and Technology',
       //   'educationLevel': 'Bachelors',
       //   'job': 'Software Dev Eng',
-      //   'partnerGender': 'Male',
+      //   'partnerGender': 'Female',
       //   'partnerAgeRange[min]': '18',
       //   'partnerAgeRange[max]': '45',
       // };
+
+      for (int i = 0; i < partnerLookingFor.length; i++) {
+        body['partnerGender[$i]'] = partnerLookingFor[i];
+      }
+
+      // for (int i = 0; i < selectedPartnerNationality.length; i++) {
+      //   body['partnerCountries[$i]'] = selectedPartnerNationality[i];
+      // }
+
+      body['partnerCountries'] = jsonEncode(selectedPartnerNationality);
+
+      print(
+          "************************** partner nationality ${body['partnerCountries']}");
 
       for (int i = 0; i < selectedHobbies.length; i++) {
         body['hobbies[$i]'] = selectedHobbies[i];
@@ -237,9 +237,6 @@ class RegController extends GetxController {
       for (int i = 0; i < imageList.length; i++) {
         files.add({'images[$i]': imageList[i].path});
       }
-
-      // List<Map<String, String>> files =
-      //     imageList.map((file) => {'images': file.path}).toList();
 
       log("######### Images List: ");
       for (int i = 0; i < imageList.length; i++) {
@@ -257,6 +254,7 @@ class RegController extends GetxController {
           " \n partnerGender : ${partnerLookingFor.join(", ")}"
           " \n partnerAgeRangeMIN : ${rangeValues.value.start.toInt().toString()}"
           " \n partnerAgeRangeMAX : ${rangeValues.value.end.toInt().toString()}"
+          " \n partnerCountries : ${selectedPartnerNationality.join(", ")}"
           " \n hobbies : ${selectedHobbies.join(", ")}"
           " \n images count : ${imageList.map((file) => {
                 file.path
@@ -270,18 +268,23 @@ class RegController extends GetxController {
       log("----response : $response");
 
       if (response['status'] == true) {
+ 
         // setUser(newUser: User.fromJson(response['data'])); //  Set User Data
         // await prefs.setToken(response['data']['token']); // Save Token
         // await prefs.setUserId(response['data']['id']); //  Store User ID
         //await prefs.setIsLoggedIn(true);
-        AppSnackBar.showSnackbar(
-          context: context,
-          title: "Profile created successfully!",
-          type: SnackbarType.success,
-        );
+ 
+        if (context.mounted) {
+          Fluttertoast.showToast(msg: "Profile created successfully!");
+        } 
         await prefs.setIsLoggedIn(true);
-        // context.push(AppRoutes.SUBSCRIPTION_SCREEN);
-        context.go(AppRoutes.DASHBOARD_VIEW);
+        if (context.mounted) {
+          context.push(AppRoutes.DASHBOARD_VIEW);
+        } // Future.delayed(Duration(seconds: 2), () {
+        //   if (context.mounted) {
+        //     context.push(AppRoutes.DASHBOARD_VIEW);
+        //   }
+        // });
       } else {
         AppSnackBar.showSnackbar(
           context: context,
@@ -291,14 +294,42 @@ class RegController extends GetxController {
       }
     } catch (e, st) {
       log("Error creating profile: $e");
-      log(st.toString());
-      AppSnackBar.showSnackbar(
-        context: context,
-        title: "Failed to create profile",
-        type: SnackbarType.error,
-      );
+      log("***************************$st");
     } finally {
       context.loaderOverlay.hide();
+    }
+  }
+
+// for generate a bio by AI
+  Future<void> generateBio() async {
+    try {
+      isLoading.value = true;
+      String gender = isMale.value
+          ? "Male"
+          : isFemale.value
+              ? "Female"
+              : "Others";
+      // final prompt = "Generate a bio based on my details, "
+      //     "name: ${"${firstNameController.text} ${lastNameController.text}"}, zodiac: ${dobController.zodiacSign},$gender in 250 characters max. Note : Do not write He, His, write like writting forself";
+      final prompt = """
+Write a short and engaging self bio (first-person style, like I'm introducing myself). 
+Use these details: 
+- Name: ${firstNameController.text} ${lastNameController.text} ,
+- Zodiac sign: ${dobController.zodiacSign}
+- Gender: $gender
+Keep it friendly, authentic, and positive. 
+Length: max 250 characters. 
+Avoid using 'He', 'She', 'His', 'Her' — write as if I'm speaking about myself.
+""";
+
+      // Ask Gemini (only send user prompt, not chat history)
+      final result = await _geminiService.askGemini(prompt);
+
+      bioController.text = result;
+    } catch (e) {
+      bioController.text = "⚠️ Failed to generate bio";
+    } finally {
+      isLoading.value = false;
     }
   }
 }

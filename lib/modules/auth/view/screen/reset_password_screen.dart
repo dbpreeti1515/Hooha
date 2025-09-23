@@ -1,16 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 import 'package:hooha/validator/validator.dart';
-import '../../../../routes/app_pages.dart';
 import '../../../../utils/common/custom_elevated_button.dart';
 import '../../../../utils/common/my_text_field.dart';
 import '../../../../utils/constants/app_colors.dart';
 import '../../../../utils/constants/app_images.dart';
 import '../../../../utils/constants/app_sizer.dart'; // Import AppSizer
-import '../../../../utils/constants/app_svg.dart';
 import '../../../../utils/customTexts/my_text.dart';
 import '../../controller/auth_controller.dart'; // Import AppSvg for lock icon
 
@@ -18,11 +14,10 @@ class ResetPasswordScreen extends StatefulWidget {
   const ResetPasswordScreen({super.key});
 
   @override
-  _ResetPasswordScreenState createState() => _ResetPasswordScreenState();
+  State<ResetPasswordScreen> createState() => _ResetPasswordScreenState();
 }
 
 class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
-
   final controller = Get.put(AuthController()); // Get AuthController instance
   RxBool obscurePassword = true.obs;
   RxBool obscureConfirmPassword = true.obs;
@@ -31,7 +26,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
   Widget build(BuildContext context) {
     print("-----------------------build ddd");
     // Get height and width from AppSizer
-    var height = AppSizer.height;
+    // var height = AppSizer.height;
     var width = AppSizer.width;
     final formKey = GlobalKey<FormState>();
 
@@ -69,7 +64,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                       // Time to set password
                       MySFText(
                         text:
-                        "Forgot your password? No worries — it happens! Let’s get you a new one.",
+                            "Forgot your password? No worries — it happens! Let’s get you a new one.",
                         fontSize: AppSizer.fontSize14,
                         color: AppColors.white,
                       ),
@@ -83,12 +78,12 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                           title: "Password",
                           isPassword: true,
                           onTap: () {
-                            obscurePassword.value = !obscurePassword.value; // This won't trigger a full rebuild
+                            obscurePassword.value = !obscurePassword
+                                .value; // This won't trigger a full rebuild
                           },
                           validator: (value) {
                             return Validator.validatePassword(value);
-                          }
-                      ),
+                          }),
 
                       SizedBox(height: AppSizer.vertical15),
 
@@ -99,17 +94,19 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                           title: "Confirm password",
                           isPassword: true,
                           onTap: () {
-                            obscureConfirmPassword.value = !obscureConfirmPassword.value; // This won't trigger a full rebuild
+                            obscureConfirmPassword.value =
+                                !obscureConfirmPassword
+                                    .value; // This won't trigger a full rebuild
                           },
                           validator: (value) {
-                            if(value != controller.newPasswordController.text) {
+                            if (value !=
+                                controller.newPasswordController.text) {
                               return "Password does not match";
                             }
-                          }
-                      ),
+                            return null;
+                          }),
 
                       SizedBox(height: AppSizer.vertical30),
-
                     ],
                   ),
                 ),
@@ -121,7 +118,10 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
           Align(
             alignment: Alignment.bottomCenter,
             child: Padding(
-              padding: EdgeInsets.only(bottom: AppSizer.vertical30, left: AppSizer.horizontal15, right: AppSizer.horizontal15),
+              padding: EdgeInsets.only(
+                  bottom: AppSizer.vertical30,
+                  left: AppSizer.horizontal15,
+                  right: AppSizer.horizontal15),
               child: CustomElevatedButton(
                 text: "Reset My Password",
                 onPressed: () {
@@ -130,7 +130,6 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
               ),
             ),
           ),
-
         ],
       ),
     );

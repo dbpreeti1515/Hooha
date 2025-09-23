@@ -4,7 +4,7 @@ part of 'app_pages.dart';
 abstract class AppRoutes {
   AppRoutes._();
   static const HOME = '/home';
-  static const SPLASH_SCREEN = '/splash_screen';
+  // static const SPLASH_SCREEN = '/splash_screen';
   static const ONBOARDING_SCREEN = '/onboarding-screen';
   static const SIGNIN_SCREEN = '/signin_screen';
   static const SIGNUP_SCREEN = '/signup_screen';
@@ -18,6 +18,7 @@ abstract class AppRoutes {
   static const BIO_ED_JOB_SCREEN = '/bio_ed_job_screen';
   static const LOOKING_FOR_PARTNER = '/looking_for_partner';
   static const UPLOAD_PHOTOS_SCREEN = '/upload_photos_screen';
+  static const IMAGE_ENHANCE_SCREEN = '/image_enhance_screen';
   static const HOBBIES_SCREEN = '/hobbies_screen';
   static const SUBSCRIPTION_SCREEN = '/subscription_screen';
   static const PROFILE_DETAILS_SCREEN = '/profile_details_screen';
@@ -40,18 +41,18 @@ abstract class AppRoutes {
 
   // TUSHAR
   static const DASHBOARD_VIEW = '/dashboard_view';
-  // static const HOME_SCREEN = '/home_screen';
-  // static const LIKED_BY_SCREEN = '/liked_by_screen';
-  // static const HOROSCOPE_SCREEN = '/horoscope_screen';
-  // static const CHAT_SCREEN = '/chat_screen';
-  // static const PROFILE_SCREEN = '/profile_screen';
   static const CHAT_DETAIL_SCREEN = '/chat_detail_screen';
   static const USER_DETAIL_SCREEN = '/user_detail_screen';
   static const NOTIFICATION_SCREEN = '/notification_screen';
+  static const CHECKOUT_SCREEN = '/checkout_screen';
 
   // Prashant
   static const updatePersonalDetail = '/update_personal_detail_screen';
   static const updateImagesScreen = '/update_images_screen';
+  static const emailVerificationScreen = '/email_verification_screen';
+  static const chatBotScreen = '/chat_bot_screen';
+  static const veriffWebViewScreen = '/veriff_web_view_screen';
+
 
   // static Widget getScreenByRoute(String route) {
   //   switch (route) {

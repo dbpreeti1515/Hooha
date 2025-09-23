@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 
 class AppColors {
@@ -13,6 +11,7 @@ class AppColors {
   static const Color black = Color(0xFF000000);
   static const Color darkgrey = Color(0xFF1E1E1E);
   static const Color lightgrey = Color(0xFF8D8D8D);
+  static const Color greyButton = Color(0xFF858196);
   static const Color border = Color(0xFFD9D9D9);
   static const Color subheading = Color(0xFFB0B0B0);
   static const Color error = Color(0xFF9E1016);
