@@ -13,6 +13,7 @@ import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/constants/app_urls.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 import 'package:hooha/utils/customTexts/my_text.dart';
+import 'package:hooha/utils/subscription_manage_utils.dart';
 
 class UpdateImagesScreen extends StatelessWidget {
   UpdateImagesScreen({super.key});
@@ -190,21 +191,26 @@ class UpdateImagesScreen extends StatelessWidget {
             ),
           ),
         ),
-        floatingActionButton: CustomElevatedButton(
-            buttonWidth: width * .9,
-            text: "Upload Photos",
-            onPressed: () {
-              final totalSelectedImages = controller.images.length +
-                  currentUserController.userModel.value!.data!.images!.length;
-
-              if (totalSelectedImages > 3 && currentUserController.userModel.value?.data?.planName == 'Basic') {
-                maxPhotoBottomSheet(context, type: 'pics');
-              } else if (totalSelectedImages > 0) {
-                controller.updateUserImages(context);
-              } else {
-                Fluttertoast.showToast(msg: "Please select at least 1 image");
-              }
-            }),
+        floatingActionButton: SafeArea(
+          child: CustomElevatedButton(
+              buttonWidth: width * .9,
+              text: "Upload Photos",
+              onPressed: () {
+                final totalSelectedImages = controller.images.length +
+                    currentUserController.userModel.value!.data!.images!.length;
+                final planName =
+                    currentUserController.userModel.value?.data?.planName;
+                final maxAllowed = SubscriptionManageUtils.getMaxImages(planName);
+          
+                if (totalSelectedImages > maxAllowed) {
+                  maxPhotoBottomSheet(context, type: 'pics');
+                } else if (totalSelectedImages > 0) {
+                  controller.updateUserImages(context);
+                } else {
+                  Fluttertoast.showToast(msg: "Please select at least 1 image");
+                }
+              }),
+        ),
         floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
       ),
     );

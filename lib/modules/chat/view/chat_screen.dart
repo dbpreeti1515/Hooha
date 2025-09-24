@@ -5,6 +5,7 @@ import 'package:hooha/modules/chat/controller/chat_detail_controller.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
+import 'package:hooha/utils/customTexts/my_text.dart';
 import '../../../forDeployment/app_controller/app_status_controller.dart';
 import '../controller/chat_controller.dart';
 import '../widgets/chat_list.dart';
@@ -59,19 +60,26 @@ class _ChatScreenState extends State<ChatScreen> {
           SizedBox(height: height * 0.02),
           Obx(() {
             final calls =
-                  callController.callLogValue.value?.data ?? <dynamic>[];
+                callController.callLogValue.value?.data ?? <dynamic>[];
+            
+            // Show loading indicator when controller is loading
+            if (chatController.isLoading.value) {
+              return Expanded(
+                child: Center(
+                  child: CircularProgressIndicator(
+                    color: AppColors.primary,
+                    strokeWidth: 3.0,
+                  ),
+                ),
+              );
+            }
+            
             if (chatController.selectedTab.value == 0) {
-              // ---------------------------
-              // Messages Tab
-              // ---------------------------
-              if (chatController.matchedProfiles.value == null) {
-                return Center(child: CircularProgressIndicator());
-              }
 
               final matches =
                   chatController.matchedProfiles.value?.matches ?? <dynamic>[];
               final chats =
-                  chatController.matchedProfiles.value?.chats ?? <dynamic>[];                     
+                  chatController.matchedProfiles.value?.chats ?? <dynamic>[];
               return Expanded(
                 child: Padding(
                   padding: EdgeInsets.symmetric(horizontal: width * 0.05),
@@ -84,7 +92,6 @@ class _ChatScreenState extends State<ChatScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
- 
                         if (appStatus == true) ...[
                           //SizedBox(height: height * 0.02),
                           MySFText(
@@ -108,8 +115,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                 width: width,
                                 height: height,
                               ),
-                              ),
-
+                            ),
                         ] else ...[
                           MySFText(
                             text: "Your matches",
@@ -122,7 +128,11 @@ class _ChatScreenState extends State<ChatScreen> {
                             SizedBox(
                               height: height * 0.15,
                               child: Center(
-                                child: MySFText( text: "No matches found!", color: AppColors.white, fontSize: AppSizer.fontSize12,),
+                                child: MySFText(
+                                  text: "No matches found!",
+                                  color: AppColors.white,
+                                  fontSize: AppSizer.fontSize12,
+                                ),
                               ),
                             )
                           else
@@ -143,7 +153,21 @@ class _ChatScreenState extends State<ChatScreen> {
                             SizedBox(
                               height: height * 0.4,
                               child: Center(
-                                child: MySFText( text: "No chats found!" , color: AppColors.white, fontSize: AppSizer.fontSize18,),
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Text("🕵️‍♂️",
+                                        style:
+                                            TextStyle(fontSize: width * 0.18)),
+                                    SizedBox(height: height * 0.02),
+                                    MySFText(
+                                      text: 'No Chats found',
+                                      color: Colors.white,
+                                      fontSize: AppSizer.fontSize18,
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ],
+                                ),
                               ),
                             )
                           else
@@ -184,21 +208,32 @@ class _ChatScreenState extends State<ChatScreen> {
                         ),
                         SizedBox(height: height * 0.015),
                         if (calls.isEmpty)
-                          SizedBox(
-                            height: height * 0.4,
-                            child:  Center(
-                              child: MySFText(
-                                text: "No Calls found!", color: AppColors.white, fontSize: AppSizer.fontSize18,),
+                          Expanded(
+                          child: Center(
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text("🕵️‍♂️",
+                                    style: TextStyle(fontSize: width * 0.18)),
+                                SizedBox(height: height * 0.02),
+                                MyHeadingText(
+                                  text: 'No Call Logs found',
+                                  color: Colors.white,
+                                  fontSize: AppSizer.fontSize18,
+                                  textAlign: TextAlign.center,
+                                ),
+                              ],
                             ),
-                          )
-                        else
-                        Expanded(
-                          child: CallLogsTile(
-                            controller: callController,
-                            width: width,
-                            height: height,
                           ),
-                        ),
+                        )
+                        else
+                          Expanded(
+                            child: CallLogsTile(
+                              controller: callController,
+                              width: width,
+                              height: height,
+                            ),
+                          ),
                       ],
                     ),
                   ),

@@ -23,104 +23,106 @@ class ProfileSettingScreen extends StatelessWidget {
     var height = MediaQuery.sizeOf(context).height;
     final appStatus = appStatusController.appStatus.value?.data?.appStatus;
 
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: CustomAppBar(
-          title: "Profile Setting", isBackIcon: true, context: context, ),
-      body: Center(
-        child: SizedBox(
-          width: width * 0.95,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: SingleChildScrollView(
-                  child: Obx(() {
-                    final user = currentUserController.userModel.value;
-
-                    return Column(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        SizedBox(height: height * 0.021),
-                        // Profile fields
-                        customTextFieldWithNavigation(
-                          title: "Personal Details",
-                          subtitle: user?.data?.name.toString() ?? '',
-                          context: context,
-                          navigateToScreen: AppRoutes.updatePersonalDetail,
-                          onTap: () =>
-                              context.push(AppRoutes.updatePersonalDetail),
-                        ),
-                        customTextFieldWithNavigation(
-                          title: "Bio",
-                          subtitle: user?.data?.bio.toString() ?? '',
-                          context: context,
-                          navigateToScreen: AppRoutes.UPDATE_BIO_SCREEN,
-                          onTap: () =>
-                              context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
-                        ),
-                        customTextFieldWithNavigation(
-                          title: "Job",
-                          subtitle: user?.data?.job.toString() ?? '',
-                          context: context,
-                          navigateToScreen: AppRoutes.UPDATE_JOB_SCREEN,
-                          onTap: () =>
-                              context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
-                        ),
-                        customTextFieldWithNavigation(
-                          title: "Update Media",
-                          subtitle:
-                              "Uploaded Images : ${user?.data?.images?.length}",
-                          context: context,
-                          navigateToScreen: AppRoutes.updateImagesScreen,
-                          onTap: () =>
-                              context.push(AppRoutes.updatePersonalDetail),
-                        ),
-                        customTextFieldWithNavigation(
-                          title: "Hobbies",
-                          subtitle:
-                              user?.data?.hobbies?.join(", ") ?? "No hobbies",
-                          context: context,
-                          navigateToScreen: AppRoutes.UPDATE_HOBBIES_SCREEN,
-                          onTap: () =>
-                              context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
-                        ),
-                        if (appStatus == false) ...[
+    return SafeArea(
+      child: Scaffold(
+        backgroundColor: AppColors.background,
+        appBar: CustomAppBar(
+            title: "Profile Setting", isBackIcon: true, context: context, ),
+        body: Center(
+          child: SizedBox(
+            width: width * 0.95,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: Obx(() {
+                      final user = currentUserController.userModel.value;
+      
+                      return Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SizedBox(height: height * 0.021),
+                          // Profile fields
                           customTextFieldWithNavigation(
-                            title: "Preferences",
-                            subtitle: "${user?.data?.partnerPreferences!.gender!
-                                    .join(' , ') }, ${user?.data?.partnerPreferences!.countries!.join(' , ')}",
+                            title: "Personal Details",
+                            subtitle: user?.data?.name.toString() ?? '',
                             context: context,
-                            navigateToScreen: AppRoutes.UPDATE__GENDER_SCREEN,
+                            navigateToScreen: AppRoutes.updatePersonalDetail,
+                            onTap: () =>
+                                context.push(AppRoutes.updatePersonalDetail),
+                          ),
+                          customTextFieldWithNavigation(
+                            title: "Bio",
+                            subtitle: user?.data?.bio.toString() ?? '',
+                            context: context,
+                            navigateToScreen: AppRoutes.UPDATE_BIO_SCREEN,
                             onTap: () =>
                                 context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
                           ),
+                          customTextFieldWithNavigation(
+                            title: "Job",
+                            subtitle: user?.data?.job.toString() ?? '',
+                            context: context,
+                            navigateToScreen: AppRoutes.UPDATE_JOB_SCREEN,
+                            onTap: () =>
+                                context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
+                          ),
+                          customTextFieldWithNavigation(
+                            title: "Update Media",
+                            subtitle:
+                                "Uploaded Images : ${user?.data?.images?.length}",
+                            context: context,
+                            navigateToScreen: AppRoutes.updateImagesScreen,
+                            onTap: () =>
+                                context.push(AppRoutes.updatePersonalDetail),
+                          ),
+                          customTextFieldWithNavigation(
+                            title: "Hobbies",
+                            subtitle:
+                                user?.data?.hobbies?.join(", ") ?? "No hobbies",
+                            context: context,
+                            navigateToScreen: AppRoutes.UPDATE_HOBBIES_SCREEN,
+                            onTap: () =>
+                                context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
+                          ),
+                          if (appStatus == false) ...[
+                            customTextFieldWithNavigation(
+                              title: "Preferences",
+                              subtitle: "${user?.data?.partnerPreferences!.gender!
+                                      .join(' , ') }, ${user?.data?.partnerPreferences!.countries!.join(' , ')}",
+                              context: context,
+                              navigateToScreen: AppRoutes.UPDATE__GENDER_SCREEN,
+                              onTap: () =>
+                                  context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
+                            ),
+                          ],
+                          customTextFieldWithNavigation(
+                            title: "Education Level",
+                            subtitle: user?.data?.educationLevel.toString() ?? '',
+                            context: context,
+                            navigateToScreen: AppRoutes.UPDATE_EDUCATION_SCREEN,
+                            onTap: () =>
+                                context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
+                          ),
+                          // customTextFieldWithNavigation(
+                          //   title: "Date of Birth",
+                          //   subtitle: user?.data?.dob.toString() ?? '',
+                          //   context: context,
+                          //   navigateToScreen: AppRoutes.UPDATE_DOB_SCREEN,
+                          //   onTap: () =>
+                          //       context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
+                          // ),
+                          SizedBox(height: height * 0.01),
                         ],
-                        customTextFieldWithNavigation(
-                          title: "Education Level",
-                          subtitle: user?.data?.educationLevel.toString() ?? '',
-                          context: context,
-                          navigateToScreen: AppRoutes.UPDATE_EDUCATION_SCREEN,
-                          onTap: () =>
-                              context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
-                        ),
-                        // customTextFieldWithNavigation(
-                        //   title: "Date of Birth",
-                        //   subtitle: user?.data?.dob.toString() ?? '',
-                        //   context: context,
-                        //   navigateToScreen: AppRoutes.UPDATE_DOB_SCREEN,
-                        //   onTap: () =>
-                        //       context.push(AppRoutes.PERSONAL_DETAIL_SCREEN),
-                        // ),
-                        SizedBox(height: height * 0.01),
-                      ],
-                    );
-                  }),
+                      );
+                    }),
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

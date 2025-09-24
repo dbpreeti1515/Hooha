@@ -5,7 +5,6 @@ import 'package:hooha/modules/chat/models/buy_gift_model.dart';
 import 'package:hooha/modules/chat/models/gift_model.dart';
 import 'package:hooha/modules/chat/models/message_response.dart';
 import 'package:hooha/modules/chat/repo/chat_repository.dart';
-import 'package:loader_overlay/loader_overlay.dart';
 
 class ChatDetailController extends GetxController {
   // ----------------Dependency Injection-----------------
@@ -60,7 +59,6 @@ class ChatDetailController extends GetxController {
   // ---------------Api Calling-----------------
   Future<void> fetchAllGifts() async {
     try {
-      isLoading.value = true;
       final response = await chatRepo.getAllGift();
       final value = GiftModel.fromJson(response);
       totalSurpriseGiftPacksAvailable.value =
@@ -71,8 +69,6 @@ class ChatDetailController extends GetxController {
       }
     } catch (e) {
       Fluttertoast.showToast(msg: e.toString());
-    } finally {
-      isLoading.value = false;
     }
   }
 
@@ -80,7 +76,6 @@ class ChatDetailController extends GetxController {
       BuildContext context, String? giftId, int? ammount) async {
     if (giftId == null) return;
     try {
-      context.loaderOverlay.show();
       final body = {
         "transactionId": "txn_${DateTime.now().millisecondsSinceEpoch}",
         "giftId": giftId,
@@ -98,16 +93,12 @@ class ChatDetailController extends GetxController {
         giftPurchased.value = true;
 
         await fetchAllGifts();
-        // print(value.data?.giftId);
-        // print('*****************************$giftPurchased');
         Fluttertoast.showToast(
             msg: value.message ?? 'Gift Purchased Successfully');
       }
     } catch (e) {
       Fluttertoast.showToast(msg: e.toString());
       return;
-    } finally {
-      context.loaderOverlay.hide();
     }
   }
 
@@ -139,19 +130,25 @@ class ChatDetailController extends GetxController {
     // log("---->>> Room ID: $roomId");
 
     try {
-      isLoading.value = true;
       final response = await chatRepo.getAllMessages(roomId);
       final value = MessageResponse.fromJson(response);
       if (value.status == true) {
-        // messageResponse.value = value.data ?? [];
-        messageResponse.value = value.data;
+        // Sort messages by creation time (oldest first)
+        final sortedMessages = value.data.toList()
+          ..sort((a, b) {
+            final dateA = DateTime.tryParse(a.createdAt) ?? DateTime(1970);
+            final dateB = DateTime.tryParse(b.createdAt) ?? DateTime(1970);
+            return dateA.compareTo(dateB); // Ascending order (oldest first)
+          });
+
+        // Clear existing messages to prevent duplicates
+        messageResponse.clear();
+        messageResponse.value = sortedMessages;
         print("---->>> Messages: ${messageResponse.length}");
         scrollWithoutAnimationBottom();
       }
     } catch (e) {
       Fluttertoast.showToast(msg: e.toString());
-    } finally {
-      isLoading.value = false;
     }
   }
 

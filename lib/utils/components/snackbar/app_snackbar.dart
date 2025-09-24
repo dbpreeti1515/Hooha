@@ -46,7 +46,6 @@ class AppSnackBar {
     }
 
     final snackBar = SnackBar(
-        
       content: IntrinsicHeight(
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -56,8 +55,7 @@ class AppSnackBar {
             Container(
               width: width * 0.028,
               constraints: BoxConstraints(
-                minHeight: AppSizer.height *
-                    0.08, // Set your minimum height here (e.g., 50)
+                minHeight: AppSizer.height * 0.08,
               ),
               decoration: BoxDecoration(
                 borderRadius: const BorderRadius.only(
@@ -117,7 +115,6 @@ class AppSnackBar {
       ),
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 120),
       padding: EdgeInsets.zero,
-      
       elevation: 6,
     );
 
@@ -137,8 +134,6 @@ class AppSnackBar {
         toastLength: Toast.LENGTH_SHORT,
         gravity: ToastGravity.BOTTOM,
         timeInSecForIosWeb: 1,
-        // backgroundColor: Colors.grey.shade900,
-        // textColor: Colors.white,
         backgroundColor: Colors.white,
         textColor: Colors.black,
         fontSize: AppSizer.width * 0.03,
