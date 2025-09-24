@@ -197,7 +197,7 @@ class UpdateImagesScreen extends StatelessWidget {
               final totalSelectedImages = controller.images.length +
                   currentUserController.userModel.value!.data!.images!.length;
 
-              if (totalSelectedImages > 3) {
+              if (totalSelectedImages > 3 && currentUserController.userModel.value?.data?.planName == 'Basic') {
                 maxPhotoBottomSheet(context, type: 'pics');
               } else if (totalSelectedImages > 0) {
                 controller.updateUserImages(context);

@@ -3,6 +3,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
+import 'package:hooha/modules/home/model/user_model.dart';
 import 'package:hooha/modules/profile/repositories/profile_repo.dart';
 import 'package:hooha/services/gemini_services.dart';
 import 'package:loader_overlay/loader_overlay.dart';
@@ -333,19 +334,27 @@ class UpdateProfileController extends GetxController {
       final response = await profileRepo.updateHobbies(body);
 
       if (response['status'] == true) {
-        currentUserController.userModel.refresh();
+        // Update local user data with new hobbies
+        currentUserController.userModel.update((user) {
+          if (user != null) {
+            user.data?.hobbies = List<String>.from(selectedHobbies);
+          }
+        });
+
+        // Refresh user data from API
+        await currentUserController.getCurrentUser();
+
         if (context.mounted) {
           context.pop();
           Fluttertoast.showToast(msg: response['message']);
         }
 
         print('Hobbies updated successfully: ${response['message']}');
+      } else {
+        if (context.mounted) {
+          Fluttertoast.showToast(msg: response['message'] ?? "Update failed");
+        }
       }
-      // else {
-      // if (context.mounted) {
-      //   Fluttertoast.showToast(msg: response['message'] ?? "Update failed");
-      // }
-      // }
     } catch (e) {
       if (context.mounted) {
         Fluttertoast.showToast(msg: "Error: $e");
@@ -370,8 +379,30 @@ class UpdateProfileController extends GetxController {
       final response = await profileRepo.updateUserPreferences(body);
 
       if (response['status'] == true) {
+        // Update local user data immediately
+        currentUserController.userModel.update((user) {
+          if (user != null) {
+            // Create new PartnerPreferences object with updated values
+            user.data?.partnerPreferences = PartnerPreferences(
+              ageRange: AgeRange(
+                min: int.tryParse(minController.text) ?? 18,
+                max: int.tryParse(maxController.text) ?? 100,
+              ),
+              gender: List<String>.from(selectedGenders),
+              countries: List<String>.from(selectedPartnerNationality),
+            );
+          }
+        });
+
+        // Refresh user data from API
         await currentUserController.getCurrentUser();
+        
+        // Add a small delay to ensure user model is updated
+        await Future.delayed(const Duration(milliseconds: 500));
+        
+        // Refresh matched profiles with updated preferences
         await homeController.fetchMatchedProfiles();
+        
         if (context.mounted) {
           context.pop();
           Fluttertoast.showToast(msg: response['message']);

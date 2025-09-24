@@ -25,8 +25,8 @@ class LikedByScreen extends StatelessWidget {
     var height = MediaQuery.sizeOf(context).height;
     var width = MediaQuery.sizeOf(context).width;
     final CurrentUserController currentUserController = Get.find();
-    var users = controller.likedByUsers.value!.data;
-    var friends = controller.friendFinder.value!.data;
+    // var users = controller.likedByUsers.value!.data;
+    // var friends = controller.friendFinder.value!.data;
     var planName = currentUserController.userModel.value?.data?.planName ?? '';
     var appStatus = appStatusController.appStatus.value?.data?.appStatus;
 

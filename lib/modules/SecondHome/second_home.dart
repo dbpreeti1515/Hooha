@@ -17,25 +17,38 @@ class SecondHome extends StatelessWidget {
     homeController.fetchMatchedProfiles();
     return Padding(
       padding: const EdgeInsets.only(right: 10, left: 10),
-      child: GridView.builder(
-        gridDelegate: gridDelegate,
-        itemCount: homeController.profileModel.length,
-        itemBuilder: itemBuilder,
-      ),
+      child: homeController.profileModel.isEmpty
+          ? const Center(
+              child: Text(
+                "No profiles found",
+                style: TextStyle(color: Colors.white),
+              ),
+            )
+          : GridView.builder(
+              gridDelegate: gridDelegate,
+              itemCount: homeController.profileModel.length,
+              itemBuilder: itemBuilder,
+            ),
     );
   }
 
   SliverGridDelegate gridDelegate =
       const SliverGridDelegateWithFixedCrossAxisCount(
     crossAxisCount: 2,
-    childAspectRatio: 0.78,
-    mainAxisSpacing: 10,
-    crossAxisSpacing: 10,
+    childAspectRatio: 0.75, // Slightly adjusted for better fit
+    mainAxisSpacing: 8,
+    crossAxisSpacing: 8,
   );
 
   SecondHome({super.key});
   Widget itemBuilder(BuildContext context, int index) {
     var width = MediaQuery.sizeOf(context).width;
+    
+    // Safety check to prevent index out of bounds
+    if (index >= homeController.profileModel.length) {
+      return const SizedBox.shrink();
+    }
+    
     return GestureDetector(
       onTap: () {
         var user = homeController.profileModel[index];
@@ -67,52 +80,55 @@ class SecondHome extends StatelessWidget {
                     width: double.infinity),
               ),
             ),
-            Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                MySFText(
-                    text: homeController.profileModel[index].name,
-                    color: Colors.white),
-                MySFText(
-                    text:
-                        "Age: ${homeController.profileModel[index].age.toString()}",
-                    color: Colors.white),
-                CustomElevatedButton(
-                    text: "Send Requrest",
-                    buttonHeight: width * 0.008,
-                    buttonWidth: width / 2 - 30,
-                    buttonColor: AppColors.primary,
-                    textColor: AppColors.white,
-                    borderRadius: width / 2,
-                    borderColor: AppColors.primary,
-                    onPressed: () {
-                      homeController
-                          .likeUser(homeController.profileModel[index].id);
-                      // homeController.showHearts();
-                    })
-              ],
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    // Name with overflow protection
+                    Flexible(
+                      child: MySFText(
+                        text: homeController.profileModel[index].name,
+                        color: Colors.white,
+                        fontSize: 14,
+                        maxLines: 1,
+                      ),
+                    ),
+                    // Age with overflow protection
+                    Flexible(
+                      child: MySFText(
+                        text: "Age: ${homeController.profileModel[index].age.toString()}",
+                        color: Colors.white,
+                        fontSize: 12,
+                        maxLines: 1,
+                      ),
+                    ),
+                    // Button with proper sizing
+                    SizedBox(
+                      height: 32,
+                      width: double.infinity,
+                      child: CustomElevatedButton(
+                        text: "Send Request",
+                        buttonHeight: 32,
+                        buttonWidth: double.infinity,
+                        buttonColor: AppColors.primary,
+                        textColor: AppColors.white,
+                        borderRadius: 16,
+                        borderColor: AppColors.primary,
+                        // fontSize: 12,
+                        onPressed: () {
+                          homeController
+                              .likeUser(homeController.profileModel[index].id);
+                          // homeController.showHearts();
+                        }
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ),
-            // Row(
-            //   mainAxisAlignment: MainAxisAlignment.center,
-            //   children: [
-            //     MyIconButton(
-            //       width: width,
-            //       iconImg: AppImages.dislikeIcon,
-            //       onTap: () {
-            //         homeController.matchEngine.currentItem?.nope();
-            //       },
-            //     ),
-            //     SizedBox(width: width * 0.065),
-            //     MyIconButton(
-            //       width: width,
-            //       iconImg: AppImages.likeIcon,
-            //       onTap: () {
-            //         homeController.matchEngine.currentItem?.like();
-            //         homeController.showHearts();
-            //       },
-            //     ),
-            //   ],
-            // ),
+
           ],
         ),
       ),
