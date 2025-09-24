@@ -11,13 +11,12 @@ import 'data/datasources/local/storage_utility.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:flutter/services.dart';
 import 'firebase_options.dart';
-import 'package:cloudinary_url_gen/cloudinary.dart';
 
 
 Future<void> main() async {
   await AppLocalStorage.init("user_pref");
-  Cloudinary.fromCloudName(
-      cloudName: 'dizy0rjub', apiKey: 'xr7o5eC-sD_fsx5iHH0sKpess6E');
+  // Cloudinary.fromCloudName(
+  //     cloudName: 'dizy0rjub', apiKey: 'xr7o5eC-sD_fsx5iHH0sKpess6E');
   WidgetsFlutterBinding.ensureInitialized();
 
   ZegoUIKitPrebuiltCallInvitationService()

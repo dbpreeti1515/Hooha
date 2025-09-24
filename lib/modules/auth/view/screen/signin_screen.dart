@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import 'package:video_player/video_player.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 import '../../../../utils/common/custom_elevated_button.dart';
@@ -226,31 +227,37 @@ class _SignInScreenState extends State<SignInScreen> {
                             ),
                           ),
                           SizedBox(width: AppSizer.horizontal20),
-                          Platform.isAndroid
+                           
+                              // GestureDetector(
+                              //     onTap: () {
+                              //       // Handle Apple sign-in
+                              //       // log("************ Apple sign-in clicked");
+                              //       signInController
+                              //           .appleSignInRequrest(context);
+                              //     },
+                              //     child: SvgPicture.asset(
+                              //       'assets/svgs/ic_apple.svg', // Apple icon path
+                              //       width: width * 0.05,
+                              //       height: height * 0.04,
+                              //     ),
+                              //   ),
+                        ],
+                      ),
+                      // SizedBox(
+                      //   height: height * 0.1,
+                      // ),
+                      Platform.isAndroid
                               ? SizedBox.shrink()
                               : 
 
-
-                              
-                              
-                              GestureDetector(
-                                  onTap: () {
-                                    // Handle Apple sign-in
-                                    // log("************ Apple sign-in clicked");
-                                    signInController
-                                        .appleSignInRequrest(context);
-                                  },
-                                  child: SvgPicture.asset(
-                                    'assets/svgs/ic_apple.svg', // Apple icon path
-                                    width: width * 0.05,
-                                    height: height * 0.04,
-                                  ),
-                                ),
-                        ],
-                      ),
-                      SizedBox(
-                        height: height * 0.1,
-                      )
+                              SignInWithAppleButton(
+                                onPressed: () async {
+                                  await signInController.appleSignInRequrest(context);
+                                },
+                                style: SignInWithAppleButtonStyle.white,  
+                                // cornerRadius: 8.0,
+                                height: height * 0.04,
+                              )
                     ],
                   ),
                 ),
