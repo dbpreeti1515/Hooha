@@ -15,6 +15,7 @@ import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/utils/common/custom_elevated_button.dart';
 import 'package:hooha/utils/common/simple_app_bar.dart';
 import 'package:hooha/utils/components/dialogue/alert_dialogue.dart';
+import 'package:hooha/utils/components/images/cache_image.dart';
 import 'package:hooha/utils/components/tab_bar/custom_tab_bar.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_images.dart';
@@ -199,14 +200,20 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
           ),
           profileIcon: ClipRRect(
             borderRadius: BorderRadius.circular(width * 0.1),
-            child: Image.network(
-              widget.userInfo.image ?? '',
+            child: CacheImage(
+              image: widget.userInfo.image ?? '',
               fit: BoxFit.cover,
-              errorBuilder: (context, error, stackTrace) => Image.asset(
-                AppImages.dummyProfile,
-                fit: BoxFit.fitWidth,
-              ),
+              emptyImage: AppImages.dummyProfile,
+              emptyWidget: Image.asset(AppImages.dummyProfile),
             ),
+            // child: Image.network(
+            //   widget.userInfo.image ?? '',
+            //   fit: BoxFit.cover,
+            //   errorBuilder: (context, error, stackTrace) => Image.asset(
+            //     AppImages.dummyProfile,
+            //     fit: BoxFit.fitWidth,
+            //   ),
+            // ),
           ),
           actions: [
             SizedBox(

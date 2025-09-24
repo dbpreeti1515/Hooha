@@ -99,7 +99,7 @@ class AppImages {
   static const String dummyUserOne = 'assets/images/dummy_user_one.png';
   static const String dummyUserTwo = 'assets/images/dummy_user_two.png';
   static const String dummyUserThree = 'assets/images/dummy_user_three.png';
-  static const String dummyProfile = 'assets/images/dummy_user_profile.png';
+  static const String dummyProfile = 'assets/images/user.png';
 
   // Horoscope
   static const String ariesIcon = 'assets/svgs/ic_aries.svg';

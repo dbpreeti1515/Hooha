@@ -11,7 +11,6 @@ class AppStatusController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-
     // appStatus.value = AppStatusModel(data: Data(appStatus: false));
     getAppStatus();
   }
