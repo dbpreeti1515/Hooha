@@ -228,7 +228,12 @@ class _SignInScreenState extends State<SignInScreen> {
                           SizedBox(width: AppSizer.horizontal20),
                           Platform.isAndroid
                               ? SizedBox.shrink()
-                              : GestureDetector(
+                              : 
+
+
+                              
+                              
+                              GestureDetector(
                                   onTap: () {
                                     // Handle Apple sign-in
                                     // log("************ Apple sign-in clicked");

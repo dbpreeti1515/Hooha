@@ -45,9 +45,11 @@ class SignInController extends GetxController {
     // Show loader
     context.loaderOverlay.show();
 
-    final token = await firebaseMessaging.getToken();
+    // final token = await firebaseMessaging.getToken();
 
-    print("********** token: $token");
+    // print("********** token: $token");
+
+    String token = "Token@123";
 
     try {
       context.loaderOverlay.show();
