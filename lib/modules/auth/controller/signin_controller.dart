@@ -126,6 +126,9 @@ class SignInController extends GetxController {
           AppleIDAuthorizationScopes.fullName,
         ],
       );
+
+      // final token = await firebaseMessaging.getToken();
+      String token = "1234567890";
       log("********** apple credential: $credential");
       log("********** apple userIdentifier: ${credential.userIdentifier}");
       log("********** apple email: ${credential.email}");
@@ -144,7 +147,7 @@ class SignInController extends GetxController {
           "email": credential.email ?? '',
           "socialId": credential.userIdentifier ?? '',
           "socialType": "apple",
-          "deviceToken": "1234567890",
+          "deviceToken": token.toString(),
         };
 
         final response = await authRepo.socialLogin(body);
@@ -166,6 +169,7 @@ class SignInController extends GetxController {
               //  setUser(newUser: User.fromJson(response['data'])); //
               userDetail.firstNameController.text = firstName;
               userDetail.lastNameController.text = lastName;
+              userDetail.isSocialLogin.value = true;
               context.push(AppRoutes.DOB_SCREEN);
             }
             clearControllers();
@@ -178,8 +182,9 @@ class SignInController extends GetxController {
         }
         ErrorHandler().onErrorHandler(error, stackTrace);
       }
-    } catch (e) {
+    } catch (e, s) {
       log("********** Apple Sign-In Error: $e");
+      log("********** Apple Sign-In Error StackTrace: $s");
     }
   }
 
@@ -218,6 +223,10 @@ class SignInController extends GetxController {
       log("---------------------------------------------");
       var firstName = googleUser.displayName!.split(' ').first;
       var lastName = googleUser.displayName!.split(' ').sublist(1).join('');
+      
+
+      // final token = await firebaseMessaging.getToken();
+      String token = "1234567890";
       try {
         final body = {
           "firstName": firstName,
@@ -225,7 +234,7 @@ class SignInController extends GetxController {
           "email": googleUser.email,
           "socialId": googleUser.id,
           "socialType": "google",
-          "deviceToken": "1234567890",
+          "deviceToken": token.toString(),
         };
 
         final response = await authRepo.socialLogin(body);
@@ -246,7 +255,7 @@ class SignInController extends GetxController {
               //  setUser(newUser: User.fromJson(response['data'])); //
               userDetail.firstNameController.text = firstName;
               userDetail.lastNameController.text = lastName;
-
+              userDetail.isSocialLogin.value = true;
               context.push(AppRoutes.DOB_SCREEN);
             }
             clearControllers();

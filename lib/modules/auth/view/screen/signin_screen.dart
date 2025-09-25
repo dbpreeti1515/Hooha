@@ -204,60 +204,49 @@ class _SignInScreenState extends State<SignInScreen> {
                       ),
                       SizedBox(height: AppSizer.vertical20),
 
-                      MySFText(
-                        text: AppText.continueWith,
-                        fontSize:
-                            AppSizer.fontSize13, // Use AppSizer for font size
-                        color: AppColors.white,
-                      ),
-                      SizedBox(height: AppSizer.vertical5),
-                      // Social Media Buttons (Apple, Google)
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          GestureDetector(
+                      Platform.isAndroid
+                          ? SizedBox.shrink()
+                          : SignInWithAppleButton(
+                              onPressed: () async {
+                                await signInController
+                                    .appleSignInRequrest(context);
+                              },
+                              style: SignInWithAppleButtonStyle.white,
+                              height: height * 0.05,
+                            ),
+
+                      SizedBox(height: AppSizer.vertical10),
+
+                      Container(
+                        width: width,
+                        height: height * 0.048,
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(width * 0.02),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                             GestureDetector(
                             onTap: () {
                               log("************ Google sign-in clicked");
-                              signInController.googleSignInRequest(context);
+                              signInController.googleSignInRequest(context); 
                             },
                             child: SvgPicture.asset(
-                              'assets/svgs/ic_google.svg', // Google icon path
-                              width: width * 0.05,
-                              height: height * 0.04,
+                              'assets/svgs/ic_google.svg',  
+                              height: height * 0.035,
                             ),
                           ),
-                          SizedBox(width: AppSizer.horizontal20),
-                           
-                              // GestureDetector(
-                              //     onTap: () {
-                              //       // Handle Apple sign-in
-                              //       // log("************ Apple sign-in clicked");
-                              //       signInController
-                              //           .appleSignInRequrest(context);
-                              //     },
-                              //     child: SvgPicture.asset(
-                              //       'assets/svgs/ic_apple.svg', // Apple icon path
-                              //       width: width * 0.05,
-                              //       height: height * 0.04,
-                              //     ),
-                              //   ),
-                        ],
+                            SizedBox(width: AppSizer.horizontal10),
+                            MySFText(
+                              text: "Sign in with Google",
+                              fontSize: AppSizer.fontSize17,
+                              color: AppColors.black,
+                            ),
+                            SizedBox(width: AppSizer.horizontal10),
+                          ],
+                        ),
                       ),
-                      // SizedBox(
-                      //   height: height * 0.1,
-                      // ),
-                      Platform.isAndroid
-                              ? SizedBox.shrink()
-                              : 
-
-                              SignInWithAppleButton(
-                                onPressed: () async {
-                                  await signInController.appleSignInRequrest(context);
-                                },
-                                style: SignInWithAppleButtonStyle.white,  
-                                // cornerRadius: 8.0,
-                                height: height * 0.04,
-                              )
                     ],
                   ),
                 ),

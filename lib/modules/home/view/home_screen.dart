@@ -53,12 +53,15 @@ class _HomeScreenState extends State<HomeScreen> {
                               plan.superLike == true) ??
                       false;
                   if (homeController.isLoading.value) {
-                    return appStatus == true ? CircularProgressIndicator() : Center(
-                      child: shimmerCard(
-                          cardWidth: width * 0.82,
-                          imageHeight: height * 0.62,
-                          borderRadius: BorderRadius.circular(width * 0.05)),
-                    );
+                    return appStatus == true
+                        ? const Center(child: CircularProgressIndicator())
+                        : Center(
+                            child: shimmerCard(
+                                cardWidth: width * 0.82,
+                                imageHeight: height * 0.62,
+                                borderRadius:
+                                    BorderRadius.circular(width * 0.05)),
+                          );
                   }
 
                   return homeController.profileModel.isNotEmpty

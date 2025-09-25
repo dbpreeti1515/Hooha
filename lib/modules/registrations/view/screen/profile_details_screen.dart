@@ -72,31 +72,35 @@ class PersonalDetailsScreen extends StatelessWidget {
 
               // First Name TextField
               // if (regController.firstNameController.text.isEmpty) ...[
-              SizedBox(height: AppSizer.vertical10),
-              MyTextFiled(
-                controller: regController.firstNameController,
-                hintText: "Your first name",
-                title: "First name",
-                onChanged: (value) {
-                  print("first name value $value");
-                  regController.firstNameController.text = value;
-                },
-              ),
-              // ],
-
-              // if (regController.lastNameController.text.isEmpty) ...[
-              // Last Name TextField
-              SizedBox(height: AppSizer.vertical10),
-              MyTextFiled(
-                controller: regController.lastNameController,
-                hintText: "Your last name",
-                title: "Last name",
-                onChanged: (value) {
-                  print("last name value $value");
-                  regController.lastNameController.text = value;
-                },
-              ),
-              // ],
+             regController.isSocialLogin.value ?  SizedBox.shrink() : SizedBox(height: AppSizer.vertical10) ,
+              // First & Last Name (only if NOT social login)
+              Obx(() {
+                if (regController.isSocialLogin.value) {
+                  return SizedBox.shrink(); // hide
+                } 
+                return Column(
+                  children: [
+                    SizedBox(height: AppSizer.vertical10),
+                    MyTextFiled(
+                      controller: regController.firstNameController,
+                      hintText: "Your first name",
+                      title: "First name",
+                      onChanged: (value) {
+                        regController.firstNameController.text = value;
+                      },
+                    ),
+                    SizedBox(height: AppSizer.vertical10),
+                    MyTextFiled(
+                      controller: regController.lastNameController,
+                      hintText: "Your last name",
+                      title: "Last name",
+                      onChanged: (value) {
+                        regController.lastNameController.text = value;
+                      },
+                    ),
+                  ],
+                );
+              }),
 
               // Gender Selection using GetX Checkbox
               SizedBox(height: AppSizer.vertical10),
@@ -148,7 +152,8 @@ class PersonalDetailsScreen extends StatelessWidget {
                 regController.selectedNationality.value;
                 return CustomeDropDownWidget(
                   list: AppList.nationality
-                      .map((nationality) => CustomDropdownModel(text: nationality))
+                      .map((nationality) =>
+                          CustomDropdownModel(text: nationality))
                       .toList(),
                   hint: "Select Nationality",
                   onSelected: (value, icon) {

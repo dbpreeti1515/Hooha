@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooha/forDeployment/app_controller/app_status_controller.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 import '../../../../routes/app_pages.dart';
 import '../../../../utils/common/custom_elevated_button.dart';
@@ -25,6 +26,8 @@ class UploadPhotosScreen extends StatefulWidget {
 
 class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
   final UploadPhotosController controller = Get.put(UploadPhotosController());
+
+  final AppStatusController appStatusController = Get.find();
 
   final RegController regController = Get.find();
 
@@ -54,6 +57,7 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
   Widget build(BuildContext context) {
     var width = MediaQuery.sizeOf(context).width;
     var height = MediaQuery.sizeOf(context).height;
+    final appStatus = appStatusController.appStatus.value?.data?.appStatus;
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: CommonAppBar(title: " ", showBack: true),
@@ -158,8 +162,13 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
                                       controller.selectedImagesList.length <=
                                           2) {
                                     context.push(AppRoutes.HOBBIES_SCREEN);
+                                  } else if (appStatus == true) {
+                                    context.push(AppRoutes.HOBBIES_SCREEN);
                                   } else {
-                                    maxPhotoBottomSheet(context , type: 'pics' ,); 
+                                    maxPhotoBottomSheet(
+                                      context,
+                                      type: 'pics',
+                                    );
                                   }
                                 },
                               ),

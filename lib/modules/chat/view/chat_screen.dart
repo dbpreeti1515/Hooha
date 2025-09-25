@@ -96,9 +96,9 @@ class _ChatScreenState extends State<ChatScreen> {
                           SizedBox(height: height * 0.01),
                           if (chats.isEmpty)
                             SizedBox(
-                              height: height * 0.4,
+                              height: height * 0.6,
                               child: Center(
-                                child: Text("No chats found!"),
+                                child: MySFText( text: "No chats found!" , color: AppColors.white, fontSize: AppSizer.fontSize18,),
                               ),
                             )
                           else
@@ -185,7 +185,7 @@ class _ChatScreenState extends State<ChatScreen> {
                         SizedBox(height: height * 0.015),
                         if (calls.isEmpty)
                           SizedBox(
-                            height: height * 0.4,
+                            height: height * 0.6,
                             child:  Center(
                               child: MySFText(
                                 text: "No Calls found!", color: AppColors.white, fontSize: AppSizer.fontSize18,),

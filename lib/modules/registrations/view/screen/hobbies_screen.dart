@@ -106,6 +106,9 @@ class HobbiesScreen extends StatelessWidget {
                 title: "Please select at least one hobby",
                 type: SnackbarType.error,
               );
+            } else if (appStatusController.appStatus.value?.data?.appStatus ==
+                true ) {
+              await controller.submitProfile(context);
             } else if (count > 3) {
               maxPhotoBottomSheet(context,
                   type: 'Hobbies',

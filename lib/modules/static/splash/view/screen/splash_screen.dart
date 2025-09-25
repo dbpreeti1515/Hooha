@@ -90,16 +90,21 @@ class _SplashScreenState extends State<SplashScreen>
       });
     });
 
-    Future.delayed(const Duration(seconds: 6), () {
-      WidgetsBinding.instance.addPostFrameCallback((_) async {
-        if (context.mounted) {
+
+    Future.delayed(const Duration(seconds: 5), () async{ 
+       if (context.mounted) {
           final prefs = UserPreferences();
           bool isFirstTime = await prefs.getIsFirstTime();
 
           print('---------------isFirstTime---$isFirstTime');
+          
 
           if (isFirstTime) {
+            if(appStatusController.appStatus.value?.data?.appStatus == true){ 
+              context.go(AppRoutes.SIGNUP_SCREEN);
+            } else{ 
             context.go(AppRoutes.ONBOARDING_SCREEN);
+            }
             await prefs.setIsFirstTimeFalse();
           } else {
             bool isLoggedIn = await prefs.getIsLoggedIn();
@@ -110,8 +115,13 @@ class _SplashScreenState extends State<SplashScreen>
             }
           }
         }
-      });
+        
+      // WidgetsBinding.instance.addPostFrameCallback((_) async {
+      //   print('---------------context.mounted---$context.mounted');  
+      // });
+
     });
+ 
   }
 
   @override

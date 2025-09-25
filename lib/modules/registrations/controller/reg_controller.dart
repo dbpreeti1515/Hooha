@@ -32,6 +32,9 @@ class RegController extends GetxController {
   var selectedYear = "1990".obs;
   final isLoading = false.obs;
 
+  // social login management
+    var isSocialLogin = false.obs;
+
   /// bio_education_job_screen variables
   var selectedEducationLevel = ''.obs;
   TextEditingController bioController = TextEditingController();
@@ -191,8 +194,8 @@ class RegController extends GetxController {
 
       // Prepare request body
       final body = <String, String>{
-        'firstName': firstNameController.text,
-        'lastName': lastNameController.text,
+        'firstName': firstNameController.text.capitalize.toString(),
+        'lastName': lastNameController.text.capitalize.toString(),
         'gender': gender,
         'nationality': selectedNationality.value,
         'bio': bioController.text,
@@ -333,3 +336,7 @@ Avoid using 'He', 'She', 'His', 'Her' — write as if I'm speaking about myself.
     }
   }
 }
+
+
+
+
