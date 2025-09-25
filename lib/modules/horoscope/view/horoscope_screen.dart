@@ -90,12 +90,12 @@ class HoroscopeScreen extends StatelessWidget {
                               image:
                                   controller.horoScopeData.value?.data?.image ??
                                       '',
-                              height: height * 0.2,
-                              width: height * 0.2,
+                              height: height * 0.17,
+                              width: height * 0.17,
                             ),
                           ),
                         ),
-                        SizedBox(height: height * 0.01),
+                        SizedBox(height: width * 0.05),
                         MySFText(
                           text:
                               controller.horoScopeData.value?.data?.name ?? '',
@@ -110,8 +110,8 @@ class HoroscopeScreen extends StatelessWidget {
                         Container(
                           width: double.infinity,
                           padding: EdgeInsets.symmetric(
-                            horizontal: width * 0.05,
-                            vertical: height * 0.025,
+                            horizontal: width * 0.02,
+                            vertical: height * 0.01,
                           ),
                           decoration: BoxDecoration(
                             color: const Color(0xFF231942),

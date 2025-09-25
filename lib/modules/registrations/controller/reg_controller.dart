@@ -13,6 +13,7 @@ import '../../../data/datasources/local/user_prefrence.dart';
 import '../../../routes/app_pages.dart';
 
 class RegController extends GetxController {
+
   final DobController dobController = Get.put(DobController());
   final regRepo = RegistrationRepo();
   final GeminiService _geminiService = GeminiService();
@@ -28,6 +29,7 @@ class RegController extends GetxController {
   var selectedMonth = "Jan".obs;
   var selectedDate = "01".obs;
   var selectedYear = "1990".obs;
+  var isProfileCreated = false.obs;
   final isLoading = false.obs;
 
   // social login management
@@ -203,19 +205,6 @@ class RegController extends GetxController {
         'partnerAgeRange[max]': rangeValues.value.end.toInt().toString(),
       };
 
-      // final body = <String, String>{
-      //   'firstName': 'Peter',
-      //   'lastName': 'Parker',
-      //   'gender': 'Male',
-      //   'nationality': 'Indian',
-      //   'bio': 'Like Science and Technology',
-      //   'educationLevel': 'Bachelors',
-      //   'job': 'Software Dev Eng',
-      //   'partnerGender': 'Female',
-      //   'partnerAgeRange[min]': '18',
-      //   'partnerAgeRange[max]': '45',
-      // };
-
       for (int i = 0; i < partnerLookingFor.length; i++) {
         body['partnerGender[$i]'] = partnerLookingFor[i];
       }
@@ -280,6 +269,7 @@ class RegController extends GetxController {
         await prefs.setIsLoggedIn(true);
         if (context.mounted) {
           context.push(AppRoutes.DASHBOARD_VIEW);
+          isProfileCreated.value = true;
         }
       }
     } catch (e, st) {

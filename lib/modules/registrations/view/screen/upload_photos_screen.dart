@@ -63,137 +63,142 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
     var width = MediaQuery.sizeOf(context).width;
     var height = MediaQuery.sizeOf(context).height;
     final appStatus = appStatusController.appStatus.value?.data?.appStatus;
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: CommonAppBar(title: " ", showBack: true),
-      body: Center(
-        child: SizedBox(
-          width: width * 0.9,
-          child: Column(
-            children: [
-              Row(
-                children: [
-                  MyMarkoOneText(
-                    text: "Say Cheese!",
-                    fontSize: AppSizer.fontSize22,
+    return SafeArea(
+      child: Scaffold(
+        backgroundColor: AppColors.background,
+        appBar: CommonAppBar(title: " ", showBack: true),
+        body: Center(
+          child: SizedBox(
+            width: width * 0.9,
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    MyMarkoOneText(
+                      text: "Say Cheese!",
+                      fontSize: AppSizer.fontSize22,
+                      color: AppColors.white,
+                    ),
+                    SizedBox(width: AppSizer.horizontal10),
+                    SvgPicture.asset(
+                      AppSvg.ic_camera,
+                      width: AppSizer.width * 0.03,
+                      height: AppSizer.height * 0.03,
+                    ),
+                  ],
+                ),
+                // SizedBox(height: AppSizer.vertical5),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: MySFText(
+                    text:
+                        "Add a photo so people know it’s really you — it only takes a sec!",
+                    fontSize: AppSizer.fontSize14,
                     color: AppColors.white,
                   ),
-                  SizedBox(width: AppSizer.horizontal10),
-                  SvgPicture.asset(
-                    AppSvg.ic_camera,
-                    width: AppSizer.width * 0.03,
-                    height: AppSizer.height * 0.03,
-                  ),
-                ],
-              ),
-              SizedBox(height: AppSizer.vertical5),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: MySFText(
-                  text:
-                      "Add a photo so people know it’s really you — it only takes a sec!",
-                  fontSize: AppSizer.fontSize14,
-                  color: AppColors.white,
                 ),
-              ),
-              SizedBox(height: AppSizer.vertical20),
-              Expanded(
-                child: SingleChildScrollView(
-                  child: Obx(
-                    () => controller.imageList.isEmpty
-                        ? InkWell(
-                            onTap: () => controller.pickMultipleImages(),
-                            child: ChoosePhotoTile(height, width),
-                          )
-                        : Column(
-                            children: [
-                              SizedBox(
-                                height: height * 0.65,
-                                // width: double.infinity,
-                                child: GridView.builder(
-                                  padding: EdgeInsets.zero,
-                                  physics: NeverScrollableScrollPhysics(),
-                                  gridDelegate:
-                                      SliverGridDelegateWithFixedCrossAxisCount(
-                                    childAspectRatio: width * 0.0017,
-                                    crossAxisSpacing: width * 0.05,
-                                    mainAxisSpacing: width * 0.05,
-                                    crossAxisCount: 3,
+                SizedBox(height: AppSizer.vertical10),
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: Obx(
+                      () => controller.imageList.isEmpty
+                          ? InkWell(
+                              onTap: () => controller.pickMultipleImages(),
+                              child: ChoosePhotoTile(height, width),
+                            )
+                          : Column(
+                              children: [
+                                SizedBox(
+                                  height: height * 0.65,
+                                  // width: double.infinity,
+                                  child: GridView.builder(
+                                    padding: EdgeInsets.zero,
+                                    physics: NeverScrollableScrollPhysics(),
+                                    gridDelegate:
+                                        SliverGridDelegateWithFixedCrossAxisCount(
+                                      childAspectRatio: width * 0.0017,
+                                      crossAxisSpacing: width * 0.05,
+                                      mainAxisSpacing: width * 0.05,
+                                      crossAxisCount: 3,
+                                    ),
+                                    itemCount: 9,
+                                    itemBuilder: (context, index) {
+                                      return Obx(() {
+                                        if (index <
+                                            controller.imageList.length) {
+                                          return InkWell(
+                                            onTap: () {
+                                              context.push(
+                                                  AppRoutes
+                                                      .IMAGE_ENHANCE_SCREEN,
+                                                  extra: {
+                                                    "initialImage": controller
+                                                        .imageList[index],
+                                                    "imageIndex": index
+                                                  });
+                                            },
+                                            child:
+                                                CustomePhotoContainerWithImage(
+                                                    height, width, index),
+                                          );
+                                        } else {
+                                          return InkWell(
+                                            onTap: () {
+                                              controller.pickMultipleImages();
+                                            },
+                                            child: CustomePhotoContainer(
+                                                height, width),
+                                          );
+                                        }
+                                      });
+                                    },
                                   ),
-                                  itemCount: 9,
-                                  itemBuilder: (context, index) {
-                                    return Obx(() {
-                                      if (index < controller.imageList.length) {
-                                        return InkWell(
-                                          onTap: () {
-                                            context.push(
-                                                AppRoutes.IMAGE_ENHANCE_SCREEN,
-                                                extra: {
-                                                  "initialImage": controller
-                                                      .imageList[index],
-                                                  "imageIndex": index
-                                                });
-                                          },
-                                          child: CustomePhotoContainerWithImage(
-                                              height, width, index),
-                                        );
-                                      } else {
-                                        return InkWell(
-                                          onTap: () {
-                                            controller.pickMultipleImages();
-                                          },
-                                          child: CustomePhotoContainer(
-                                              height, width),
-                                        );
-                                      }
-                                    });
-                                  },
                                 ),
-                              ),
-                              // SizedBox(height: height * 0.02),
-                              CustomElevatedButton(
-                                text: 'Upload Photos',
-                                onPressed: () {
-                                  regController.imageList =
-                                      controller.selectedImagesList;
-
-                                  final planName = currentUserController
-                                      .userModel.value?.data?.planName;
-                                  final maxAllowed =
-                                      SubscriptionManageUtils.getMaxImages(
-                                          planName);
-
-                                  log("first name : ${regController.firstNameController.text}");
-                                  log("last name : ${regController.lastNameController.text}");
-                                  log("gender : ${regController.isMale.value}, ${regController.isFemale.value}, ${regController.isOthers.value}");
-                                  log("nationality : ${regController.selectedNationality.value}");
-
-                                  // Validate based on plan
-                                  if (controller.imageList.isEmpty) {
-                                    Fluttertoast.showToast(
-                                        msg: "Please select at least 1 image");
-                                  } else if (controller
-                                          .selectedImagesList.length <=
-                                      maxAllowed) {
-                                    context.push(AppRoutes.HOBBIES_SCREEN);
-                                  } else if (appStatus == true) {
-                                    context.push(AppRoutes.HOBBIES_SCREEN);
-                                  } else {
-                                    maxPhotoBottomSheet(
-                                      context,
-                                      type: 'pics',
-                                    );
-                                  }
-                                },
-                              ),
-
-                              SizedBox(height: height * 0.1),
-                            ],
-                          ),
+                                // SizedBox(height: height * 0.02),
+                              ],
+                            ),
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
+          ),
+        ),
+        bottomNavigationBar: SafeArea(
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: width * 0.05,
+            ),
+            child: CustomElevatedButton(
+              text: 'Upload Photos',
+              onPressed: () {
+                regController.imageList = controller.selectedImagesList;
+
+                final planName =
+                    currentUserController.userModel.value?.data?.planName;
+                final maxAllowed =
+                    SubscriptionManageUtils.getMaxImages(planName);
+
+                log("first name : ${regController.firstNameController.text}");
+                log("last name : ${regController.lastNameController.text}");
+                log("gender : ${regController.isMale.value}, ${regController.isFemale.value}, ${regController.isOthers.value}");
+                log("nationality : ${regController.selectedNationality.value}");
+
+                // Validate based on plan
+                if (controller.imageList.isEmpty) {
+                  Fluttertoast.showToast(msg: "Please select at least 1 image");
+                } else if (controller.selectedImagesList.length <= maxAllowed) {
+                  context.push(AppRoutes.HOBBIES_SCREEN);
+                } else if (appStatus == true) {
+                  context.push(AppRoutes.HOBBIES_SCREEN);
+                } else {
+                  maxPhotoBottomSheet(
+                    context,
+                    type: 'pics',
+                  );
+                }
+              },
+            ),
           ),
         ),
       ),
