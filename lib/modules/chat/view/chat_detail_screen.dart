@@ -136,7 +136,15 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
           (messageModel.status == "delivered" ||
               messageModel.status == "sent")) {
         chatService.messageRead(messageModel.messageId, messageModel.receiver);
-        messageModel.copyWith(status: "read");
+        // Update the message status to read
+        final updatedMessage = messageModel.copyWith(status: "read");
+        // Update the message in the list
+        final messageIndex = chatController.messageResponse.indexWhere(
+          (m) => m.messageId == messageModel.messageId,
+        );
+        if (messageIndex != -1) {
+          chatController.messageResponse[messageIndex] = updatedMessage;
+        }
       }
 
       // Insert message in correct chronological position
@@ -189,7 +197,13 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
     );
     
     if (existingMessageIndex != -1) {
-      print("Message already exists, skipping duplicate: ${newMessage.messageId}");
+      debugPrint("Message already exists, skipping duplicate: ${newMessage.messageId}");
+      return;
+    }
+    
+    // Validate messageId is not empty
+    if (newMessage.messageId.isEmpty) {
+      debugPrint("Skipping message with empty messageId");
       return;
     }
     
@@ -208,6 +222,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
     
     // Insert the message at the correct position
     chatController.messageResponse.insert(insertIndex, newMessage);
+    debugPrint("Inserted message at index $insertIndex: ${newMessage.messageId}");
   }
 
   @override
@@ -738,8 +753,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                                         child: Center(
                                           child: Obx(() {
                                             final selectedId = controller
-                                                    .selectedNormalGifts!
-                                                    .isNotEmpty
+                                                    .selectedNormalGifts?.value.isNotEmpty == true
                                                 ? controller
                                                     .selectedNormalGifts!.value
                                                 : null;

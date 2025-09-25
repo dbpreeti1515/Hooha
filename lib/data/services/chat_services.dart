@@ -126,6 +126,9 @@ class ChatService {
   void dispose() {
     socket.disconnect();
     socket.dispose();
+    // Close stream controllers to prevent memory leaks
+    _messageController.close();
+    _statusUpdateController.close();
   }
 }
 

@@ -37,10 +37,10 @@ class ChatDetailController extends GetxController {
   }
 
   void togglePreferenceForNormal(String giftId) {
-    if (selectedNormalGifts!.value == giftId) {
-      selectedNormalGifts!.value = '';
+    if (selectedNormalGifts?.value == giftId) {
+      selectedNormalGifts?.value = '';
     } else {
-      selectedNormalGifts!.value = giftId;
+      selectedNormalGifts?.value = giftId;
     }
     // Reset purchase flag when user changes selection
     giftPurchased.value = false;
