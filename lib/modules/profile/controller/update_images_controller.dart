@@ -186,4 +186,5 @@ class UpdateImagesController extends GetxController {
       if (context.mounted) context.loaderOverlay.hide();
     }
   }
-}
+
+ }

@@ -36,106 +36,108 @@ void maxPhotoBottomSheet(BuildContext context,
       borderRadius: BorderRadius.vertical(top: Radius.circular(40)),
     ),
     builder: (BuildContext context) {
-      return Container(
-        padding: EdgeInsets.all(20),
-        decoration: BoxDecoration(
-          color: Color(0xFF1C1C3D),
-          borderRadius: BorderRadius.vertical(top: Radius.circular(40)),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            SizedBox(height: height * 0.01),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                SvgPicture.asset(
-                  AppSvg.ic_camera,
-                  width: AppSizer.width * 0.03,
-                  height: AppSizer.height * 0.03,
-                ),
-                SizedBox(width: AppSizer.horizontal10),
-                MyMarkoOneText(
-                  text: "That's a wrap!",
-                  fontSize: AppSizer.fontSize22,
-                  color: AppColors.white,
-                ),
-              ],
-            ),
-            SizedBox(height: 20),
-            MySFText(
-              text: "You've added 3 $type !",
-              color: Colors.white,
-              fontSize: AppSizer.fontSize16,
-            ),
-            MySFText(
-              text: reason ?? "But you're more than just 3 good angles.",
-              color: Colors.white,
-              fontSize: AppSizer.fontSize16,
-            ),
-            SizedBox(height: 20),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                MySFText(
-                  text: "Upgrade  ",
-                  color: AppColors.pink,
-                  fontSize: AppSizer.fontSize16,
-                  textAlign: TextAlign.center,
-                ),
-                MySFText(
-                  text: message ?? "to add more pics, get more matches",
-                  color: Colors.white,
-                  fontSize: AppSizer.fontSize16,
-                ),
-              ],
-            ),
-            SizedBox(height: 20),
-            Container(
-              width: width * 0.9,
-              height: 50,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [Color(0xFFB24BF3), Color(0xFFF666A1)],
-                  begin: Alignment.centerLeft,
-                  end: Alignment.centerRight,
-                ),
-                borderRadius: BorderRadius.circular(width * 0.03),
+      return SafeArea(
+        child: Container(
+          padding: EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            color: Color(0xFF1C1C3D),
+            borderRadius: BorderRadius.vertical(top: Radius.circular(40)),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox(height: height * 0.01),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  SvgPicture.asset(
+                    AppSvg.ic_camera,
+                    width: AppSizer.width * 0.03,
+                    height: AppSizer.height * 0.03,
+                  ),
+                  SizedBox(width: AppSizer.horizontal10),
+                  MyMarkoOneText(
+                    text: "That's a wrap!",
+                    fontSize: AppSizer.fontSize22,
+                    color: AppColors.white,
+                  ),
+                ],
               ),
-              child: ElevatedButton(
-                onPressed: () {
-                  context.pop();
-                  context.push(AppRoutes.SUBSCRIPTION_SCREEN);
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.transparent,
-                  shadowColor: Colors.transparent,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(width * 0.03),
+              SizedBox(height: 20),
+              MySFText(
+                text: "You've added 3 $type !",
+                color: Colors.white,
+                fontSize: AppSizer.fontSize16,
+              ),
+              MySFText(
+                text: reason ?? "But you're more than just 3 good angles.",
+                color: Colors.white,
+                fontSize: AppSizer.fontSize16,
+              ),
+              SizedBox(height: 20),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  MySFText(
+                    text: "Upgrade  ",
+                    color: AppColors.pink,
+                    fontSize: AppSizer.fontSize16,
+                    textAlign: TextAlign.center,
+                  ),
+                  MySFText(
+                    text: message ?? "to add more pics, get more matches",
+                    color: Colors.white,
+                    fontSize: AppSizer.fontSize16,
+                  ),
+                ],
+              ),
+              SizedBox(height: 20),
+              Container(
+                width: width * 0.9,
+                height: 50,
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [Color(0xFFB24BF3), Color(0xFFF666A1)],
+                    begin: Alignment.centerLeft,
+                    end: Alignment.centerRight,
+                  ),
+                  borderRadius: BorderRadius.circular(width * 0.03),
+                ),
+                child: ElevatedButton(
+                  onPressed: () {
+                    context.pop();
+                    context.push(AppRoutes.SUBSCRIPTION_SCREEN);
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.transparent,
+                    shadowColor: Colors.transparent,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(width * 0.03),
+                    ),
+                  ),
+                  child: MySFText(
+                    text: "Tap to Upgrade and glow up your Profile",
+                    color: Colors.white,
+                    fontSize: AppSizer.fontSize16,
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
-                child: MySFText(
-                  text: "Tap to Upgrade and glow up your Profile",
-                  color: Colors.white,
-                  fontSize: AppSizer.fontSize16,
-                  fontWeight: FontWeight.bold,
-                ),
               ),
-            ),
-            SizedBox(height: 15),
-            CustomElevatedButton(
-                text: "Not now, may be later!",
-                onPressed: () {
-                  context.pop();
-                },
-                borderColor: AppColors.primary,
-                buttonColor: Colors.transparent,
-                textColor: AppColors.white,
-                buttonWidth: width * 0.9),
-            SizedBox(height: 10),
-          ],
+              SizedBox(height: 15),
+              CustomElevatedButton(
+                  text: "Not now, may be later!",
+                  onPressed: () {
+                    context.pop();
+                  },
+                  borderColor: AppColors.primary,
+                  buttonColor: Colors.transparent,
+                  textColor: AppColors.white,
+                  buttonWidth: width * 0.9),
+              SizedBox(height: 10),
+            ],
+          ),
         ),
       );
     },

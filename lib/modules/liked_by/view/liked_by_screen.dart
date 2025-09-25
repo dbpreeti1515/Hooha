@@ -37,6 +37,7 @@ class LikedByScreen extends StatelessWidget {
               onRefresh: () async {
                 await Future.wait([
                   controller.getLikedByUsers(),
+                  controller.getFindsFriends(),
                   currentUserController.getCurrentUser(),
                 ]);
               },

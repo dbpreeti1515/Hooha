@@ -2,9 +2,12 @@ import 'dart:io';
 import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooha/modules/home/controller/current_user_controller.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
+import 'package:hooha/utils/subscription_manage_utils.dart';
 import '../../../../routes/app_pages.dart';
 import '../../../../utils/common/custom_elevated_button.dart';
 import '../../../../utils/components/AppBar/common_app_bar.dart';
@@ -25,8 +28,9 @@ class UploadPhotosScreen extends StatefulWidget {
 
 class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
   final UploadPhotosController controller = Get.put(UploadPhotosController());
-
   final RegController regController = Get.find();
+  final CurrentUserController currentUserController =
+      Get.put(CurrentUserController());
 
   // this is for verrif
 //  @override
@@ -148,21 +152,31 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
                                   regController.imageList =
                                       controller.selectedImagesList;
 
+                                  final planName = currentUserController
+                                      .userModel.value?.data?.planName;
+                                  final maxAllowed =
+                                      SubscriptionManageUtils.getMaxImages(
+                                          planName);
+
                                   log("first name : ${regController.firstNameController.text}");
                                   log("last name : ${regController.lastNameController.text}");
                                   log("gender : ${regController.isMale.value}, ${regController.isFemale.value}, ${regController.isOthers.value}");
                                   log("nationality : ${regController.selectedNationality.value}");
 
-                                  // log("----------------Image List: ${controller.selectedImagesList.length}");
-                                  if (controller.imageList.isNotEmpty &&
-                                      controller.selectedImagesList.length <=
-                                          2) {
+                                  // Validate based on plan
+                                  if (controller.imageList.isEmpty) {
+                                    Fluttertoast.showToast(
+                                        msg: "Please select at least 1 image");
+                                  } else if (controller
+                                          .selectedImagesList.length <=
+                                      maxAllowed) {
                                     context.push(AppRoutes.HOBBIES_SCREEN);
                                   } else {
-                                    maxPhotoBottomSheet(context , type: 'pics' ,); 
+                                    maxPhotoBottomSheet(context, type: 'pics');
                                   }
                                 },
                               ),
+
                               SizedBox(height: height * 0.1),
                             ],
                           ),
