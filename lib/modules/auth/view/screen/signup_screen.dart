@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -7,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/auth/controller/auth_controller.dart';
 import 'package:hooha/modules/auth/controller/signup_controller.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import 'package:video_player/video_player.dart';
 import '../../../../routes/app_pages.dart';
 import '../../../../utils/common/custom_elevated_button.dart';
@@ -195,48 +197,52 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           ),
                         ],
                       ),
+                      SizedBox(height: AppSizer.vertical20),
+
+                      Platform.isAndroid
+                          ? SizedBox.shrink()
+                          : SignInWithAppleButton(
+                              onPressed: () async {
+                                await signInController
+                                    .appleSignInRequrest(context);
+                              },
+                              style: SignInWithAppleButtonStyle.white,
+                              height: height * 0.05,
+                            ),
+
                       SizedBox(height: AppSizer.vertical10),
-                      MySFText(
-                        text: AppText.continueWith,
-                        fontSize:
-                            AppSizer.fontSize13, // Use AppSizer for font size
-                        color: AppColors.white,
-                      ),
-                      SizedBox(height: AppSizer.vertical5),
-                      // Social Media Buttons (Apple, Google)
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          GestureDetector(
+
+                      Container(
+                        width: width,
+                        height: height * 0.048,
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(width * 0.02),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                             GestureDetector(
                             onTap: () {
-                              // Handle Google sign-in
-                              // log("************ Google sign-in clicked");
+                              log("************ Google sign-in clicked");
                               signInController.googleSignInRequest(context);
                             },
                             child: SvgPicture.asset(
-                              'assets/svgs/ic_google.svg', // Google icon path
-                              width: width * 0.05,
-                              height: height * 0.04,
-                            ),
+                              'assets/svgs/ic_google.svg',  
+                              height: height * 0.035,
+                            ), 
                           ),
-                          SizedBox(width: AppSizer.horizontal20),
-                          Platform.isAndroid
-                              ? SizedBox.shrink()
-                              : GestureDetector(
-                                  onTap: () {
-                                    // Handle Apple sign-in
-                                    // log("************ Apple sign-in clicked");
-                                    signInController
-                                        .appleSignInRequrest(context);
-                                  },
-                                  child: SvgPicture.asset(
-                                    'assets/svgs/ic_apple.svg', // Apple icon path
-                                    width: width * 0.05,
-                                    height: height * 0.04,
-                                  ),
-                                ),
-                        ],
+                            SizedBox(width: AppSizer.horizontal10),
+                            MySFText(
+                              text: "Sign in with Google",
+                              fontSize: AppSizer.fontSize17,
+                              color: AppColors.black,
+                            ),
+                            SizedBox(width: AppSizer.horizontal10),
+                          ],
+                        ),
                       ),
+                      
                       SizedBox(
                         height: height * 0.021,
                       )

@@ -5,6 +5,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooha/forDeployment/app_controller/app_status_controller.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 import 'package:hooha/utils/subscription_manage_utils.dart';
@@ -28,6 +29,9 @@ class UploadPhotosScreen extends StatefulWidget {
 
 class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
   final UploadPhotosController controller = Get.put(UploadPhotosController());
+
+  final AppStatusController appStatusController = Get.find();
+
   final RegController regController = Get.find();
   final CurrentUserController currentUserController =
       Get.put(CurrentUserController());
@@ -58,6 +62,7 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
   Widget build(BuildContext context) {
     var width = MediaQuery.sizeOf(context).width;
     var height = MediaQuery.sizeOf(context).height;
+    final appStatus = appStatusController.appStatus.value?.data?.appStatus;
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: CommonAppBar(title: " ", showBack: true),
@@ -171,8 +176,13 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
                                           .selectedImagesList.length <=
                                       maxAllowed) {
                                     context.push(AppRoutes.HOBBIES_SCREEN);
+                                  } else if (appStatus == true) {
+                                    context.push(AppRoutes.HOBBIES_SCREEN);
                                   } else {
-                                    maxPhotoBottomSheet(context, type: 'pics');
+                                    maxPhotoBottomSheet(
+                                      context,
+                                      type: 'pics',
+                                    );
                                   }
                                 },
                               ),

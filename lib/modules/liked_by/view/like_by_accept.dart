@@ -38,14 +38,20 @@ class LikeByAccept extends StatelessWidget {
               ],
             ),
             SizedBox(height: height * 0.01),
-            if (users.isEmpty)
-              Expanded(
-                child: GridView.builder(
-                  gridDelegate: gridDelegate,
-                  itemBuilder: itemBuilders,
-                  itemCount: users.length,
-                ),
-              ),
+            users.isEmpty
+                ? SizedBox(  
+                  height: height * 0.6,
+                    child: Center(
+                      child: MySFText(
+                          text: 'No users found', color: AppColors.white, fontSize: height * 0.026,),
+                    ))
+                : Expanded(
+                    child: GridView.builder(
+                      gridDelegate: gridDelegate,
+                      itemBuilder: itemBuilders,
+                      itemCount: users.length,
+                    ),
+                  ),
           ],
         ),
       ),

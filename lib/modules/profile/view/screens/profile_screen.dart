@@ -62,7 +62,7 @@ class ProfileScreen extends StatelessWidget {
                       emptyWidget: Image.asset(AppImages.dummyProfile),
                     ),
                   ),
-                  Positioned(
+                appStatus == true ?  SizedBox.shrink() :Positioned(
                     bottom: 2,
                     child: Container(
                       padding: EdgeInsets.symmetric(
@@ -167,14 +167,15 @@ class ProfileScreen extends StatelessWidget {
 
             // Preferences Row
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              mainAxisAlignment: appStatus == true ? MainAxisAlignment.center : MainAxisAlignment.spaceBetween,
               children: [
-                PreferenceCard(
+                appStatus == true ? SizedBox.shrink() : PreferenceCard(
                     imageUrl: AppSvg.basic, title: user.data?.planName ?? ''),
                 PreferenceCard(
                     imageUrl: appStatus == true ? AppSvg.likes : AppSvg.likes,
                     title:
-                        '${user.data?.likedProfilesCount ?? 0} ${appStatus == true ? 'Accepted' : 'Likes'}'),
+                        '${user.data?.likedProfilesCount ?? 0} ${appStatus == true ? 'Accepted' : 'Likes'}'), 
+                    appStatus == true ? SizedBox(width: width * 0.05) : SizedBox.shrink(),
                 PreferenceCard(title: user.data?.zodiacSign ?? ''),
               ],
             ),

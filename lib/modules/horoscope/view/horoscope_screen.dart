@@ -3,6 +3,7 @@ import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooha/forDeployment/app_controller/app_status_controller.dart';
 import 'package:hooha/modules/horoscope/controllers/horoscope_screen_controller.dart';
 import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/utils/components/images/cache_image.dart';
@@ -15,6 +16,7 @@ class HoroscopeScreen extends StatelessWidget {
   HoroscopeScreen({super.key});
   final HoroscopeScreenController controller =
       Get.put(HoroscopeScreenController());
+  final AppStatusController appStatusController = Get.find();
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
@@ -22,7 +24,7 @@ class HoroscopeScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.background,
-      floatingActionButton: Column(
+      floatingActionButton: appStatusController.appStatus.value?.data?.appStatus == true ? SizedBox.shrink() : Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           FloatingActionButton(

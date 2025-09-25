@@ -30,6 +30,9 @@ class RegController extends GetxController {
   var selectedYear = "1990".obs;
   final isLoading = false.obs;
 
+  // social login management
+    var isSocialLogin = false.obs;
+
   /// bio_education_job_screen variables
   var selectedEducationLevel = ''.obs;
   TextEditingController bioController = TextEditingController();
@@ -320,3 +323,7 @@ Avoid using 'He', 'She', 'His', 'Her' — write as if I'm speaking about myself.
     }
   }
 }
+
+
+
+

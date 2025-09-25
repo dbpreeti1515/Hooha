@@ -98,14 +98,18 @@ class HobbiesScreen extends StatelessWidget {
         floatingActionButton: CustomFloatingActionButton(
           context: context,
           onPressed: () async {
-            // final count = controller.selectedHobbies.length;
+//             final count = controller.selectedHobbies.length;
 
             final planName =
                 currentUserController.userModel.value?.data?.planName;
             final maxAllowed = SubscriptionManageUtils.getMaxHobbies(planName);
 
+
             if (controller.selectedHobbies.isEmpty) {
               Fluttertoast.showToast(msg: "Select at least one hobby");
+            }  else if (appStatusController.appStatus.value?.data?.appStatus ==
+                true ) {
+              await controller.submitProfile(context);
             } else if (maxAllowed != null &&
                 controller.selectedHobbies.length > maxAllowed) {
               maxPhotoBottomSheet(context,

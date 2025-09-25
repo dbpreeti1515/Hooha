@@ -56,7 +56,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       false;
                   if (homeController.isLoading.value) {
                     return appStatus == true
-                        ? CircularProgressIndicator()
+                        ? const Center(child: CircularProgressIndicator())
                         : Center(
                             child: shimmerCard(
                                 cardWidth: width * 0.82,

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooha/forDeployment/app_controller/app_status_controller.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
 import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/utils/utils.dart';
@@ -22,6 +23,8 @@ class DashboardAppBar extends StatelessWidget implements PreferredSizeWidget {
   final controller = NavigationMenuController.instance;
   final CurrentUserController currentUserController =
       Get.find<CurrentUserController>();
+
+      final AppStatusController appStatusController = Get.find<AppStatusController>();
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +48,7 @@ class DashboardAppBar extends StatelessWidget implements PreferredSizeWidget {
               height: height * 0.03,
             ),
             SizedBox(width: width * 0.02),
-            if (index != 4)
+            if (index != 4 && appStatusController.appStatus.value?.data?.appStatus == false)
               // SvgPicture.asset(AppImages.basicPlanIcon),
               MembershipUtils.getMembershipIcon(
                   currentUserController.userModel.value?.data?.planName ??
@@ -91,7 +94,7 @@ class DashboardAppBar extends StatelessWidget implements PreferredSizeWidget {
               if (index == 4) SizedBox(width: width * 0.025),
 
               /// Membership Icon (Only Profile screen)
-              if (index == 4)
+              if (index == 4 && appStatusController.appStatus.value?.data?.appStatus == false)
                 InkWell(
                   onTap: () {
                     context.push(AppRoutes.SUBSCRIPTION_SCREEN);
