@@ -14,6 +14,7 @@ import 'package:hooha/utils/constants/app_images.dart';
 import 'package:hooha/utils/constants/app_list.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
+import 'package:hooha/utils/subscription_manage_utils.dart';
 
 class HobbiesUpdateScreen extends StatelessWidget {
   final UpdateProfileController controller = Get.put(UpdateProfileController());
@@ -132,15 +133,20 @@ class HobbiesUpdateScreen extends StatelessWidget {
                     onPressed: () {
                       print(
                           '*********************************************${controller.selectedHobbies}');
+                      final planName =
+                          currentUserController.userModel.value?.data?.planName;
+                      final maxAllowed =
+                          SubscriptionManageUtils.getMaxHobbies(planName);
+
                       if (controller.selectedHobbies.isEmpty) {
                         Fluttertoast.showToast(
                             msg: "Select at least one hobby");
-                      } 
-                      else if (controller.selectedHobbies.length > 3 && currentUserController.userModel.value?.data?.planName == 'Basic') {
+                      } else if (maxAllowed != null &&
+                          controller.selectedHobbies.length > maxAllowed) {
                         AlertMessege.showAlert(
                           context,
                           imageIcon: AppImages.membershipIcon,
-                          title: "Basic Plan",
+                          title: "$planName Plan",
                           cancelTap: () {
                             context.pop();
                           },
@@ -152,7 +158,6 @@ class HobbiesUpdateScreen extends StatelessWidget {
                       } else {
                         controller.updateUserHobbies(context);
                       }
-                      // Navigator.pop(context);
                     }),
                 SizedBox(height: AppSizer.vertical40)
               ],

@@ -7,7 +7,9 @@ import 'package:hooha/modules/SecondHome/second_home.dart';
 import 'package:hooha/modules/registrations/controller/subscription_screen_controller.dart';
 import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
+import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/constants/app_svg.dart';
+import 'package:hooha/utils/customTexts/my_text.dart';
 import 'package:lottie/lottie.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:swipe_cards/swipe_cards.dart';
@@ -108,7 +110,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                     print(
                                         '🌀 Swiped to user: ${user.name} (${user.id})');
                                   },
-                                  upSwipeAllowed: false,
+                                  upSwipeAllowed:
+                                      true, // Enable up swipe for super like
                                   fillSpace: false,
                                 ),
                                 homeController.matchEngine.currentItem != null
@@ -122,9 +125,18 @@ class _HomeScreenState extends State<HomeScreen> {
                                               width: width,
                                               iconImg: AppImages.dislikeIcon,
                                               onTap: () {
-                                                homeController
-                                                    .matchEngine.currentItem
-                                                    ?.nope();
+                                                final currentUser =
+                                                    homeController
+                                                            .matchEngine
+                                                            .currentItem
+                                                            ?.content
+                                                        as ProfileModel?;
+                                                if (currentUser != null) {
+                                                  homeController
+                                                      .handleManualSwipe(
+                                                          currentUser.id,
+                                                          false);
+                                                }
                                                 setState(() {});
                                               },
                                             ),
@@ -133,10 +145,17 @@ class _HomeScreenState extends State<HomeScreen> {
                                               width: width,
                                               iconImg: AppImages.likeIcon,
                                               onTap: () {
-                                                homeController
-                                                    .matchEngine.currentItem
-                                                    ?.like();
-                                                homeController.showHearts();
+                                                final currentUser =
+                                                    homeController
+                                                            .matchEngine
+                                                            .currentItem
+                                                            ?.content
+                                                        as ProfileModel?;
+                                                if (currentUser != null) {
+                                                  homeController
+                                                      .handleManualSwipe(
+                                                          currentUser.id, true);
+                                                }
                                                 setState(() {});
                                               },
                                             ),
@@ -146,13 +165,22 @@ class _HomeScreenState extends State<HomeScreen> {
                                                     width: width,
                                                     iconImg: AppSvg.icSuperLike,
                                                     onTap: () {
-                                                      homeController.isSuperLike
-                                                          .value = true;
-                                                      homeController.matchEngine
-                                                          .currentItem
-                                                          ?.like();
-                                                      homeController
-                                                          .showHearts();
+                                                      final currentUser =
+                                                          homeController
+                                                                  .matchEngine
+                                                                  .currentItem
+                                                                  ?.content
+                                                              as ProfileModel?;
+                                                      if (currentUser != null) {
+                                                        homeController
+                                                            .isSuperLike
+                                                            .value = true;
+
+                                                        homeController
+                                                            .handleManualSwipe(
+                                                                currentUser.id,
+                                                                true);
+                                                      }
                                                       setState(() {});
                                                     },
                                                   )
@@ -170,17 +198,25 @@ class _HomeScreenState extends State<HomeScreen> {
                                           ),
                                         ),
                                       ),
-                                _buildHeartsAnimation(height, width)
+                                _buildHeartsAnimation(height, width),
+                                // Super like swipe indicator
+                                // _buildSuperLikeIndicator(height, width, hasSuperLikePlan)
                               ],
                             )
                       : Center(
-                          child: Text(
-                            'No matches found',
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 20,
-                              fontWeight: FontWeight.bold,
-                            ),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text("🕵️‍♂️",
+                                  style: TextStyle(fontSize: width * 0.18)),
+                              SizedBox(height: height * 0.02),
+                              MyHeadingText(
+                                text: 'No matches found',
+                                color: Colors.white,
+                                fontSize: AppSizer.fontSize18,
+                                textAlign: TextAlign.center,
+                              ),
+                            ],
                           ),
                         );
                 },

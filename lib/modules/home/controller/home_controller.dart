@@ -1,11 +1,13 @@
 // ignore_for_file: invalid_use_of_protected_member
 import 'dart:developer';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:hooha/kits/service/zego_service.dart';
 import 'package:hooha/modules/call/controller/call_controller.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
-import 'package:swipe_cards/swipe_cards.dart'; 
+import 'package:hooha/modules/registrations/controller/subscription_screen_controller.dart';
+import 'package:swipe_cards/swipe_cards.dart';
 import '../../../models/profile_model.dart';
 import '../repo/home_repo.dart';
 
@@ -13,6 +15,8 @@ class HomeController extends GetxController {
   final HomeRepo homeRepo = HomeRepo();
   final CurrentUserController currentUserController =
       Get.put(CurrentUserController());
+  final SubscriptionScreenController subscriptionController =
+      Get.put(SubscriptionScreenController());
 
   // PageController for the Profile Images
   final PageController imageController = PageController();
@@ -45,12 +49,12 @@ class HomeController extends GetxController {
     fetchMatchedProfiles();
     Get.put(CallController());
     // callController.initZegoCallInvitationService();
- 
+
     isLoading.value = false;
 
     Future.microtask(() {
       ZegoService().initializeSession();
-    }); 
+    });
   }
 
   // -- FOR Image swiping logic
@@ -82,7 +86,7 @@ class HomeController extends GetxController {
         SwipeItem(
           content: user,
           likeAction: () async {
-            await likeUser(user.id );
+            await likeUser(user.id);
             showHearts();
             print("Liked ${user.name}");
           },
@@ -90,9 +94,10 @@ class HomeController extends GetxController {
             await dislikeApi(user.id);
             print("Nope ${user.name}");
           },
-          // onSlideUpdate: (region) {
-          //   // Optionally show overlay text
-          // },
+          superlikeAction: () async {
+            await handleSuperLikeSwipe(user.id);
+            print("Super liked ${user.name}");
+          },
         ),
       );
     }
@@ -139,15 +144,17 @@ class HomeController extends GetxController {
 
         print("=== FETCHING MATCHED PROFILES ===");
         print("User model: ${user?.data?.userId}");
-        print("fromYear: $fromYear, toYear: $toYear --- DOB : ${user?.data?.dob}");
-        print("user's preferences: ${user?.data?.partnerPreferences?.gender} & min age: ${user?.data?.partnerPreferences?.ageRange?.min} & max age: ${user?.data?.partnerPreferences?.ageRange?.max}");
+        print(
+            "fromYear: $fromYear, toYear: $toYear --- DOB : ${user?.data?.dob}");
+        print(
+            "user's preferences: ${user?.data?.partnerPreferences?.gender} & min age: ${user?.data?.partnerPreferences?.ageRange?.min} & max age: ${user?.data?.partnerPreferences?.ageRange?.max}");
 
         // queryParameters = {
         //   'gender': user?.data?.partnerPreferences?.gender,
         //   'fromYear': fromYear?.toString(),
         //   'toYear': toYear?.toString(),
         // };
-        
+
         print("Query parameters being sent: $queryParameters");
       }
       log("************************** Query Parameters $queryParameters");
@@ -163,7 +170,7 @@ class HomeController extends GetxController {
       if (response['status'] == true) {
         List<dynamic> data = response['data'] ?? [];
         print("Data length: ${data.length}");
-        
+
         if (data.isEmpty) {
           print("No matched profiles found - data is empty");
           // Clear existing profiles when no matches found
@@ -220,32 +227,83 @@ class HomeController extends GetxController {
   }
 
   // Like user
-Future<void> likeUser(String userId) async {
-  try {
-    profileModel.removeWhere((user) => user.id == userId);
-    initializeSwipeItems(); 
+  Future<void> likeUser(String userId) async {
+    try {
+      // Make API call first
+      final body = {'likedUserId': userId, "superlike": isSuperLike.value};
+      final response = await homeRepo.likeApiCall(body);
 
-    final body = {'likedUserId': userId, "superlike": isSuperLike.value};
-    await homeRepo.likeApiCall(body);
+      // Check if API call was successful
+      if (response['status'] == true) {
+        // Only remove user from UI if API call was successful
+        profileModel.removeWhere((user) => user.id == userId);
 
-    showHearts();
-  } catch (e) {
-    print("Error liking user: $e");
+        // Update swipe items and match engine
+        swipeItems
+            .removeWhere((item) => (item.content as ProfileModel).id == userId);
+        matchEngine = MatchEngine(swipeItems: swipeItems);
+
+        // Reset super like flag
+        isSuperLike.value = false;
+        showHearts();
+
+        // Show success message if needed
+        if (response['message'] != null) {
+          Fluttertoast.showToast(msg: response['message']);
+        }
+      } else {
+        // API call failed, show error message
+        Fluttertoast.showToast(
+          msg: response['message'] ?? "Failed to like user. Please try again.",
+          toastLength: Toast.LENGTH_LONG,
+        );
+      }
+    } catch (e) {
+      print("Error liking user: $e");
+      Fluttertoast.showToast(
+        msg: "Network error. Please check your connection and try again.",
+        toastLength: Toast.LENGTH_LONG,
+      );
+    }
   }
-}
 
 // Dislike user
-Future<void> dislikeApi(String userId) async {
-  try {
-    // 🔹 Optimistic removal
-    profileModel.removeWhere((user) => user.id == userId);
-    initializeSwipeItems(); 
-    final body = {'dislikedUserId': userId};
-    await homeRepo.dislikeApiCall(body);
-  } catch (e) {
-    print("Error disliking user: $e");
+  Future<void> dislikeApi(String userId) async {
+    try {
+      // Make API call first
+      final body = {'dislikedUserId': userId};
+      final response = await homeRepo.dislikeApiCall(body);
+
+      // Check if API call was successful
+      if (response['status'] == true) {
+        // Only remove user from UI if API call was successful
+        profileModel.removeWhere((user) => user.id == userId);
+
+        // Update swipe items and match engine
+        swipeItems
+            .removeWhere((item) => (item.content as ProfileModel).id == userId);
+        matchEngine = MatchEngine(swipeItems: swipeItems);
+
+        // Show success message if needed
+        if (response['message'] != null) {
+          Fluttertoast.showToast(msg: response['message']);
+        }
+      } else {
+        // API call failed, show error message
+        Fluttertoast.showToast(
+          msg: response['message'] ??
+              "Failed to dislike user. Please try again.",
+          toastLength: Toast.LENGTH_LONG,
+        );
+      }
+    } catch (e) {
+      print("Error disliking user: $e");
+      Fluttertoast.showToast(
+        msg: "Network error. Please check your connection and try again.",
+        toastLength: Toast.LENGTH_LONG,
+      );
+    }
   }
-}
 
   // Show hearts
   void showHearts() {
@@ -253,6 +311,120 @@ Future<void> dislikeApi(String userId) async {
     Future.delayed(const Duration(seconds: 2), () {
       showingHearts.value = false;
     });
+  }
+
+  // Handle manual swipe with animation
+  void handleManualSwipe(String userId, bool isLike) async {
+    try {
+      bool apiSuccess = false;
+
+      if (isLike) {
+        // Store original state for rollback if needed
+        final originalProfileModel = List<ProfileModel>.from(profileModel);
+        final originalSwipeItems = List<SwipeItem>.from(swipeItems);
+
+        await likeUser(userId);
+
+        // Check if the user was actually removed (API success)
+        apiSuccess = !profileModel.any((user) => user.id == userId);
+
+        if (!apiSuccess) {
+          // API failed, restore original state
+          profileModel.value = originalProfileModel;
+          swipeItems.clear();
+          swipeItems.addAll(originalSwipeItems);
+          matchEngine = MatchEngine(swipeItems: swipeItems);
+        }
+      } else {
+        // Store original state for rollback if needed
+        final originalProfileModel = List<ProfileModel>.from(profileModel);
+        final originalSwipeItems = List<SwipeItem>.from(swipeItems);
+
+        await dislikeApi(userId);
+
+        // Check if the user was actually removed (API success)
+        apiSuccess = !profileModel.any((user) => user.id == userId);
+
+        if (!apiSuccess) {
+          // API failed, restore original state
+          profileModel.value = originalProfileModel;
+          swipeItems.clear();
+          swipeItems.addAll(originalSwipeItems);
+          matchEngine = MatchEngine(swipeItems: swipeItems);
+        }
+      }
+
+      // Only trigger visual swipe animation if API was successful
+      if (apiSuccess) {
+        if (isLike) {
+          matchEngine.currentItem?.like();
+        } else {
+          matchEngine.currentItem?.nope();
+        }
+      }
+    } catch (e) {
+      print("Error handling manual swipe: $e");
+      Fluttertoast.showToast(
+        msg: "Something went wrong. Please try again.",
+        toastLength: Toast.LENGTH_LONG,
+      );
+    }
+  }
+
+  // Handle super like swipe with validation
+  Future<void> handleSuperLikeSwipe(String userId) async {
+    try {
+      if (await hasSuperLikeSubscription()) {
+        final originalProfileModel = List<ProfileModel>.from(profileModel);
+        final originalSwipeItems = List<SwipeItem>.from(swipeItems);
+
+        isSuperLike.value = true;
+        await likeUser(userId);
+
+        final apiSuccess = !profileModel.any((user) => user.id == userId);
+
+        if (apiSuccess) {
+          print("************************* Super Like Success");
+          showHearts();
+        } else {
+          print("************************* Super Like Failed");
+          profileModel.value = originalProfileModel;
+          swipeItems.clear();
+          swipeItems.addAll(originalSwipeItems);
+          matchEngine = MatchEngine(swipeItems: swipeItems);
+          isSuperLike.value = false; // Reset super like flag
+        }
+      } else {
+        Fluttertoast.showToast(
+          msg:
+              "Super like is only available for premium users. Upgrade to premium to use super like!",
+          toastLength: Toast.LENGTH_LONG,
+          gravity: ToastGravity.BOTTOM,
+        );
+      }
+    } catch (e) {
+      print("Error handling super like swipe: $e");
+      Fluttertoast.showToast(
+        msg: "Something went wrong. Please try again.",
+        toastLength: Toast.LENGTH_LONG,
+      );
+    }
+  }
+
+  // Check if user has super like subscription
+  Future<bool> hasSuperLikeSubscription() async {
+    try {
+      // Check if user has an active subscription with super like feature
+      final hasSuperLikePlan =
+          subscriptionController.subscriptionplan.value?.data?.any(
+                  (plan) => plan.isActive == true && plan.superLike == true) ??
+              false;
+
+      return hasSuperLikePlan;
+    } catch (e) {
+      print("Error checking super like subscription: $e");
+      return false;
+    }
   }
 
   // Clear all profiles and reset state

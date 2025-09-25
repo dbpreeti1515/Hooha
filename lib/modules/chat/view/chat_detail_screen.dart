@@ -47,8 +47,6 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
   final TextEditingController messageController = TextEditingController();
   final FocusNode _focusNode = FocusNode();
   final ChatDetailController chatController = Get.put(ChatDetailController());
-  // TextInputType _keyboardLockMode = TextInputType.text;
-
   final CallController callController = Get.put(CallController());
 
   @override
@@ -69,7 +67,6 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
     chatController
         .fetchAllMessages(currentId, widget.userInfo.id ?? '')
         .then((_) {
-      // scroll to last message after messages are loaded
       Future.delayed(const Duration(milliseconds: 200), scrollToBottom);
     });
 
@@ -109,7 +106,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
           deliveredAt: deliveredAt,
         );
         chatController.messageResponse[index] = updatedMessage;
-        chatController.messageResponse.refresh(); // 🔥 refresh UI
+        chatController.messageResponse.refresh();
       }
     });
 
@@ -139,10 +136,19 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
           (messageModel.status == "delivered" ||
               messageModel.status == "sent")) {
         chatService.messageRead(messageModel.messageId, messageModel.receiver);
-        messageModel.copyWith(status: "read");
+        // Update the message status to read
+        final updatedMessage = messageModel.copyWith(status: "read");
+        // Update the message in the list
+        final messageIndex = chatController.messageResponse.indexWhere(
+          (m) => m.messageId == messageModel.messageId,
+        );
+        if (messageIndex != -1) {
+          chatController.messageResponse[messageIndex] = updatedMessage;
+        }
       }
 
-      chatController.messageResponse.add(messageModel);
+      // Insert message in correct chronological position
+      _insertMessageInOrder(messageModel);
       chatController.messageResponse.refresh(); // 🔥 update UI
       scrollToBottom();
     });
@@ -183,6 +189,42 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
     });
   }
 
+  // Insert message in correct chronological order
+  void _insertMessageInOrder(MessageModel newMessage) {
+    // Check if message already exists to prevent duplicates
+    final existingMessageIndex = chatController.messageResponse.indexWhere(
+      (msg) => msg.messageId == newMessage.messageId,
+    );
+    
+    if (existingMessageIndex != -1) {
+      debugPrint("Message already exists, skipping duplicate: ${newMessage.messageId}");
+      return;
+    }
+    
+    // Validate messageId is not empty
+    if (newMessage.messageId.isEmpty) {
+      debugPrint("Skipping message with empty messageId");
+      return;
+    }
+    
+    final messageDate = DateTime.tryParse(newMessage.createdAt) ?? DateTime.now();
+    
+    // Find the correct position to insert the message
+    int insertIndex = chatController.messageResponse.length;
+    
+    for (int i = 0; i < chatController.messageResponse.length; i++) {
+      final existingDate = DateTime.tryParse(chatController.messageResponse[i].createdAt) ?? DateTime(1970);
+      if (messageDate.isBefore(existingDate)) {
+        insertIndex = i;
+        break;
+      }
+    }
+    
+    // Insert the message at the correct position
+    chatController.messageResponse.insert(insertIndex, newMessage);
+    debugPrint("Inserted message at index $insertIndex: ${newMessage.messageId}");
+  }
+
   @override
   Widget build(BuildContext context) {
     var height = MediaQuery.of(context).size.height;
@@ -206,14 +248,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
               emptyImage: AppImages.dummyProfile,
               emptyWidget: Image.asset(AppImages.dummyProfile),
             ),
-            // child: Image.network(
-            //   widget.userInfo.image ?? '',
-            //   fit: BoxFit.cover,
-            //   errorBuilder: (context, error, stackTrace) => Image.asset(
-            //     AppImages.dummyProfile,
-            //     fit: BoxFit.fitWidth,
-            //   ),
-            // ),
+
           ),
           actions: [
             SizedBox(
@@ -275,32 +310,32 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
             SizedBox(
               width: width * 0.1,
               child: 
-              // currentUserController.userModel.value?.data?.planName ==
-              //         'Basic'
-              //     ? InkWell(
-              //         onTap: () {
-              //           AlertMessege.showAlert(
-              //             context,
-              //               cancelTap: () {
-              //                 context.pop();
-              //               },
-              //               confirmTap: () {
-              //                 context.push(AppRoutes.SUBSCRIPTION_SCREEN);
-              //                 context.pop();
-              //               },
-              //               imageIcon: AppImages.membershipIcon,
-              //               title: "Basic Plan",
-              //              );
-              //         },
-              //         child: SvgPicture.asset(
-              //           AppSvg.callIcon,
-              //           colorFilter: ColorFilter.mode(
-              //             AppColors.white,
-              //             BlendMode.srcIn,
-              //           ),
-              //         ),
-              //       )
-              //     : 
+              currentUserController.userModel.value?.data?.planName ==
+                      'Basic'
+                  ? InkWell(
+                      onTap: () {
+                        AlertMessege.showAlert(
+                          context,
+                            cancelTap: () {
+                              context.pop();
+                            },
+                            confirmTap: () {
+                              context.push(AppRoutes.SUBSCRIPTION_SCREEN);
+                              context.pop();
+                            },
+                            imageIcon: AppImages.membershipIcon,
+                            title: "Basic Plan",
+                           );
+                      },
+                      child: SvgPicture.asset(
+                        AppSvg.callIcon,
+                        colorFilter: ColorFilter.mode(
+                          AppColors.white,
+                          BlendMode.srcIn,
+                        ),
+                      ),
+                    )
+                  : 
                   ZegoSendCallInvitationButton(
                       onPressed: (code, message, p2) {
                         callController.startCall(
@@ -336,12 +371,6 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
           bottom: true,
           child: Obx(
             () {
-              if (chatController.isLoading.value) {
-                return const Center(
-                  child: CircularProgressIndicator(),
-                );
-              }
-
               return Stack(
                 children: [
                   chatController.messageResponse.isEmpty
@@ -520,8 +549,6 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                                   SizedBox(width: width * 0.03),
                                   GestureDetector(
                                     onTap: () {
-                                      // showGiftBottomSheet(context);
-
                                       showModalBottomSheet(
                                         context: context,
                                         isScrollControlled: true,
@@ -660,8 +687,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                 return isSelected
                     ? CustomElevatedButton(
                         onPressed: () {
-                          context.pop();
-                          // purchhase gift bottom sheet
+                          context.pop();                          
                           showModalBottomSheet(
                             context: context,
                             isScrollControlled: true,
@@ -727,8 +753,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                                         child: Center(
                                           child: Obx(() {
                                             final selectedId = controller
-                                                    .selectedNormalGifts!
-                                                    .isNotEmpty
+                                                    .selectedNormalGifts?.value.isNotEmpty == true
                                                 ? controller
                                                     .selectedNormalGifts!.value
                                                 : null;
@@ -831,7 +856,6 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
           ),
         ),
       ]),
-
       // Surprise Gift Ui
       Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
         Obx(() {
@@ -1053,29 +1077,31 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
         }),
       ])
     ];
-    return Container(
-      height: mq.height * .45,
-      padding: EdgeInsets.all(mq.width * .04),
-      child: Column(
-        children: [
-          Container(
-            width: mq.width * .15,
-            height: mq.height * .005,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(mq.width * .04),
-              color: AppColors.lightgrey,
+    return SafeArea(
+      child: Container(
+        height: mq.height * .45,
+        padding: EdgeInsets.all(mq.width * .04),
+        child: Column(
+          children: [
+            Container(
+              width: mq.width * .15,
+              height: mq.height * .005,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(mq.width * .04),
+                color: AppColors.lightgrey,
+              ),
             ),
-          ),
-          SizedBox(height: mq.height * .02),
-
-          // Tab bar
-          Expanded(
-            child: CustomTabBar(
-              tabs: tabs,
-              tabViews: tabViews,
+            SizedBox(height: mq.height * .02),
+      
+            // Tab bar
+            Expanded(
+              child: CustomTabBar(
+                tabs: tabs,
+                tabViews: tabViews,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

@@ -8,8 +8,6 @@ import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/registrations/auth/registration_repo.dart';
 import 'package:hooha/modules/registrations/controller/dob_controller.dart';
 import 'package:hooha/services/gemini_services.dart';
-import 'package:hooha/utils/components/snackbar/app_snackbar.dart';
-import 'package:hooha/utils/constants/enum.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import '../../../data/datasources/local/user_prefrence.dart';
 import '../../../routes/app_pages.dart';
@@ -271,29 +269,18 @@ class RegController extends GetxController {
       log("----response : $response");
 
       if (response['status'] == true) {
- 
         // setUser(newUser: User.fromJson(response['data'])); //  Set User Data
         // await prefs.setToken(response['data']['token']); // Save Token
         // await prefs.setUserId(response['data']['id']); //  Store User ID
         //await prefs.setIsLoggedIn(true);
- 
+
         if (context.mounted) {
           Fluttertoast.showToast(msg: "Profile created successfully!");
-        } 
+        }
         await prefs.setIsLoggedIn(true);
         if (context.mounted) {
           context.push(AppRoutes.DASHBOARD_VIEW);
-        } // Future.delayed(Duration(seconds: 2), () {
-        //   if (context.mounted) {
-        //     context.push(AppRoutes.DASHBOARD_VIEW);
-        //   }
-        // });
-      } else {
-        AppSnackBar.showSnackbar(
-          context: context,
-          title: response['message'] ?? "Something went wrong",
-          type: SnackbarType.error,
-        );
+        }
       }
     } catch (e, st) {
       log("Error creating profile: $e");

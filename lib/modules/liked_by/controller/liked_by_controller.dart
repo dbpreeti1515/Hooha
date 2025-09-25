@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/liked_by/model/find_friends_model.dart';
@@ -96,6 +97,7 @@ class LikedByController extends GetxController {
                 context: context,
                 title: "Request Sent!",
                 message: "You have liked this user.",
+                
                 type: SnackbarType.success);
             // 👇 Delay before popping
             Future.delayed(const Duration(seconds: 2), () {
@@ -108,6 +110,7 @@ class LikedByController extends GetxController {
       }
     } catch (e) {
       print("Error liking user: $e");
+      Fluttertoast.showToast(msg: "Something went wrong. Please try again.");
     } finally {
       context.loaderOverlay.hide();
     }
