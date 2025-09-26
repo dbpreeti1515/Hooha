@@ -197,11 +197,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           ),
                         ],
                       ),
-                      SizedBox(height: AppSizer.vertical20),
+                      SizedBox(height: AppSizer.vertical10),
 
                       Platform.isAndroid
                           ? SizedBox.shrink()
-                          : SignInWithAppleButton(
+                          :   SignInWithAppleButton(
                               onPressed: () async {
                                 await signInController
                                     .appleSignInRequrest(context);
@@ -212,34 +212,34 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
                       SizedBox(height: AppSizer.vertical10),
 
-                      Container(
-                        width: width,
-                        height: height * 0.048,
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(width * 0.02),
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                             GestureDetector(
-                            onTap: () {
+                      GestureDetector(
+                        onTap: () {
                               log("************ Google sign-in clicked");
-                              signInController.googleSignInRequest(context);
+                              signInController.googleSignInRequest(context); 
                             },
-                            child: SvgPicture.asset(
-                              'assets/svgs/ic_google.svg',  
-                              height: height * 0.035,
-                            ), 
+                        child: Container(
+                          width: width,
+                          height: height * 0.048,
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(width * 0.02),
                           ),
-                            SizedBox(width: AppSizer.horizontal10),
-                            MySFText(
-                              text: "Sign in with Google",
-                              fontSize: AppSizer.fontSize17,
-                              color: AppColors.black,
-                            ),
-                            SizedBox(width: AppSizer.horizontal10),
-                          ],
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                               SvgPicture.asset(
+                                 'assets/svgs/ic_google.svg',  
+                                 height: height * 0.035,
+                               ),
+                              SizedBox(width: AppSizer.horizontal10),
+                              MySFText(
+                                text: "Sign in with Google",
+                                fontSize: AppSizer.fontSize17,
+                                color: AppColors.black,
+                              ),
+                              SizedBox(width: AppSizer.horizontal10),
+                            ],
+                          ),
                         ),
                       ),
                       

@@ -94,7 +94,11 @@ class RegController extends GetxController {
     log("nationality : ${selectedNationality.value}");
     log("************************** logicsss ${firstName.isNotEmpty && lastName.isNotEmpty && (isMale.value || isFemale.value || isOthers.value) && selectedNationality.value != "Select"}");
 
-    if (firstName.isNotEmpty &&
+    if(isSocialLogin.value && (isMale.value || isFemale.value || isOthers.value) &&
+        selectedNationality.value != "Select") {
+      context.push(AppRoutes.BIO_ED_JOB_SCREEN);
+    } 
+    else if (firstName.isNotEmpty &&
         lastName.isNotEmpty &&
         (isMale.value || isFemale.value || isOthers.value) &&
         selectedNationality.value != "Select") {

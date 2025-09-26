@@ -56,7 +56,25 @@ class _HomeScreenState extends State<HomeScreen> {
                       false;
                   if (homeController.isLoading.value) {
                     return appStatus == true
-                        ? const Center(child: CircularProgressIndicator())
+                        ? Padding(
+                            padding: const EdgeInsets.only(left: 10),
+                            child: GridView.builder(
+                              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 2,
+                                mainAxisSpacing: 20,
+                                crossAxisSpacing: 12,
+                                childAspectRatio: 0.75,
+                              ), 
+                              itemCount: 4,
+                              itemBuilder: (context, index) {
+                                return shimmerCard(
+                                  cardWidth: width * 0.42,
+                                  imageHeight: height * 0.28,
+                                  borderRadius: BorderRadius.circular(width * 0.05),
+                                );
+                              },
+                            ),
+                          )
                         : Center(
                             child: shimmerCard(
                                 cardWidth: width * 0.82,
@@ -68,7 +86,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
                   return homeController.profileModel.isNotEmpty
                       ? appStatus == true
-                          ? SecondHome()
+                          ? SecondHome() 
                           : Stack(
                               alignment: Alignment.topCenter,
                               children: [
@@ -261,8 +279,8 @@ class _HomeScreenState extends State<HomeScreen> {
               borderRadius: borderRadius,
             ),
           ),
-          SizedBox(height: mq.width * .01),
-          Container(
+       appStatusController.appStatus.value?.data?.appStatus == true ? SizedBox.shrink() : SizedBox(height: mq.width * .01),
+       appStatusController.appStatus.value?.data?.appStatus == true ? SizedBox.shrink() :   Container(
             height: mq.width * 0.014,
             width: cardWidth * 0.5,
             decoration: BoxDecoration(

@@ -280,7 +280,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                             MySFText(
                               text:
                                   "${(userDetailController.userModel.value?.data?.partnerPreferences?.gender ?? []).join(', ')} , ${userDetailController.userModel.value?.data?.partnerPreferences?.ageRange?.min}",
-                                  // -${userDetailController.userModel.value?.data?.partnerPreferences?.ageRange?.max}",
+                              // -${userDetailController.userModel.value?.data?.partnerPreferences?.ageRange?.max}",
                               fontSize: width * 0.04,
                               fontWeight: FontWeight.w500,
                               color: AppColors.white,
@@ -315,14 +315,15 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                           ),
                           SizedBox(height: height * 0.01),
                           Wrap(
-                            spacing: width * 0.025,
-                            runSpacing: height * 0.01,
-                            children: (userDetailController
-                                        .userModel.value?.data?.commonHobbies ??
-                                    [])
-                                .map((hobby) => CommonSelectWidget(text: hobby))
-                                .toList(),
-                          ),
+                                  spacing: width * 0.025,
+                                  runSpacing: height * 0.01,
+                                  children: (userDetailController.userModel
+                                              .value?.data?.commonHobbies ??
+                                          [])
+                                      .map((hobby) =>
+                                          CommonSelectWidget(text: hobby))
+                                      .toList(),
+                                ),
 
                           SizedBox(height: height * 0.01),
                           MySFText(

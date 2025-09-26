@@ -43,7 +43,7 @@ class LikeByAccept extends StatelessWidget {
                   height: height * 0.6,
                     child: Center(
                       child: MySFText(
-                          text: 'No users found', color: AppColors.white, fontSize: height * 0.026,),
+                          text: 'No Users Yet!', color: AppColors.white, fontSize: height * 0.026,),
                     ))
                 : Expanded(
                     child: GridView.builder(

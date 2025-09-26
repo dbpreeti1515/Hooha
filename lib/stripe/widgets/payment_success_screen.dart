@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hooha/modules/dashboard/controllers/bottomNavigationBarController.dart'; 
+import 'package:hooha/modules/dashboard/controllers/bottomNavigationBarController.dart';
+import 'package:hooha/modules/home/controller/current_user_controller.dart'; 
 import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
@@ -11,17 +12,20 @@ import '../../../../utils/constants/app_colors.dart';
 
 
 class PaymentSuccessScreen extends StatelessWidget {
-  final String payment;
+  final double payment;
   final String plan;
-  const PaymentSuccessScreen({super.key, required this.payment, required this.plan});
+  PaymentSuccessScreen({super.key, required this.payment, required this.plan});
+
+  final CurrentUserController currentUserController = Get.find<CurrentUserController>();
 
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
 
-    Future.delayed(Duration(seconds: 4), () {
+    Future.delayed(Duration(seconds: 5), () {
       Get.delete<NavigationMenuController>();
+      currentUserController.getCurrentUser();
       context.go(AppRoutes.DASHBOARD_VIEW);
     });
 
@@ -46,7 +50,7 @@ class PaymentSuccessScreen extends StatelessWidget {
                 const SizedBox(height: AppSizer.spaceBtwItems),
                 MySFText(
                   text:
-                      "$plan Plan Purchased successfully of {S\$ $payment}, Now you can enjoy the features of the plan.",
+                      "$plan Plan Purchased successfully of S\$ ${payment.toString()}, Now you can enjoy the features of the plan.",
                   fontSize: width * 0.04,
                   fontWeight: FontWeight.w500,
                   maxLines: 5,
@@ -64,3 +68,6 @@ class PaymentSuccessScreen extends StatelessWidget {
     );
   }
 }
+
+
+

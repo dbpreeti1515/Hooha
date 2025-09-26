@@ -51,7 +51,7 @@ class HobbiesScreen extends StatelessWidget {
                 ),
                 SizedBox(height: AppSizer.vertical5),
                 MySFText(
-                  text: "Pick your top hobbies – we’ll match the vibe!",
+                  text: appStatusController.appStatus.value?.data?.appStatus == true ? "Pick your top hobbies" : "Pick your top hobbies – we’ll match the vibe!",
                   fontSize: AppSizer.fontSize14,
                   color: AppColors.white,
                 ),

@@ -26,7 +26,8 @@ import 'package:hooha/modules/profile/view/screens/update_gender_screen.dart';
 import 'package:hooha/modules/registrations/view/screen/upload_photos_screen.dart';
 import 'package:hooha/modules/static/splash/view/screen/splash_screen.dart';
 import 'package:hooha/modules/registrations/view/screen/verrif_web_view.dart';
-import 'package:hooha/modules/testing_screen.dart'; 
+import 'package:hooha/modules/testing_screen.dart';
+// import 'package:hooha/stripe/view/checkout_screen.dart'; 
 import 'package:hooha/stripe/widgets/payment_success_screen.dart';
 import '../modules/auth/view/screen/forget_password_screen.dart';
 import '../modules/chat/models/matched_user_model.dart';
@@ -172,7 +173,7 @@ class AppGoRouter {
           path: AppRoutes.PAYMENT_SUCCESS_SCREEN,
           builder: (context, state) {
             final extra = state.extra as Map<String, dynamic>;
-            final payment = extra['payment'] as String;
+            final payment = extra['payment'] as double;
             final plan = extra['plan'] as String;
             return PaymentSuccessScreen(
               payment: payment,

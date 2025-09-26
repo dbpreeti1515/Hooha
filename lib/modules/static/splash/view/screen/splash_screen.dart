@@ -18,7 +18,7 @@ class _SplashScreenState extends State<SplashScreen>
   late VideoPlayerController _controller;
 
   final AppStatusController appStatusController =
-      Get.put(AppStatusController());
+      Get.put(AppStatusController(), permanent: true);
 
   // Animation Controllers for rotation and opacity
   late AnimationController _logoController;

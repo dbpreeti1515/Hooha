@@ -74,25 +74,34 @@
 //       String paymentStatus = '';
 
 //       if (status == "Succeeded") {
-//         purchaseStatus = PurchasePlanStatus.succeeded.name;
-//         paymentStatus = PaymentStatus.completed.name;
+//         purchaseStatus = PurchasePlanStatus.completed.name;
+//         paymentStatus = PaymentStatus.succeeded.name;
 //       } else if (status == "RequiresPaymentMethod") {
-//         purchaseStatus = PurchasePlanStatus.requires_payment_method.name;
-//         paymentStatus = PaymentStatus.pending.name;
+//         purchaseStatus = PurchasePlanStatus.pending.name;
+//         paymentStatus = PaymentStatus.requires_payment_method.name;
 //       } else if (status == "Canceled") {
-//         purchaseStatus = PurchasePlanStatus.canceled.name;
-//         paymentStatus = PaymentStatus.failed.name;
+//         purchaseStatus = PurchasePlanStatus.failed.name;
+//         paymentStatus = PaymentStatus.canceled.name;
 //       } else if (status == "Processing") {
-//         purchaseStatus = PurchasePlanStatus.processing.name;
+//         purchaseStatus = PurchasePlanStatus.pending.name;
+//         purchaseStatus = PaymentStatus.processing.name;
 //       } else if (status == "Unknown") {
 //         purchaseStatus = PurchasePlanStatus.failed.name;
 //         paymentStatus = PaymentStatus.failed.name;
 //       }
 
+//       // Handle singular/plural for duration string
+//       String durationString;
+//       if (duration == 1) {
+//         durationString = "1 month";
+//       } else {
+//         durationString = "$duration months";
+//       }
+
 //       // If successful → call purchase API
 //       await purchasePlan(
 //           transactionId ?? '',
-//           "${duration.toString()} month",
+//           durationString,
 //           couponCode,
 //           planId,
 //           finalPrice.value == 0 ? originalPrice.value : finalPrice.value,
@@ -102,6 +111,9 @@
 //       // Update payment status API
 //       await updatedPaymentStatus(
 //           paymentIntentId, transactionId ?? '', paymentStatus);
+
+//       log("purchaseStatus: $purchaseStatus");
+//       log("paymentStatus: $paymentStatus");
 
 //       context.go(AppRoutes.PAYMENT_SUCCESS_SCREEN, extra: {
 //         "payment": finalPrice.value,
@@ -211,7 +223,7 @@
 // }
 
 // // Purchase plan enums
-// enum PurchasePlanStatus {
+// enum PaymentStatus {
 //   succeeded,
 //   processing,
 //   failed,
@@ -220,7 +232,7 @@
 // }
 
 // // Payment status enums
-// enum PaymentStatus {
+// enum PurchasePlanStatus {
 //   completed,
 //   pending,
 //   failed,

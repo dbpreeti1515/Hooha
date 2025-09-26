@@ -13,23 +13,24 @@ import '../home/controller/home_controller.dart';
 class SecondHome extends StatelessWidget {
   final HomeController homeController = Get.find();
   @override
-  Widget build(BuildContext context) {
-    homeController.fetchMatchedProfiles();
-    return Padding(
-      padding: const EdgeInsets.only(right: 10, left: 10),
-      child: homeController.profileModel.isEmpty
-          ? const Center(
-              child: Text(
-                "No profiles found",
-                style: TextStyle(color: Colors.white),
+  Widget build(BuildContext context) { 
+    return Obx(() {
+      return Padding(
+        padding: const EdgeInsets.only(right: 10, left: 10),
+        child: homeController.profileModel.isEmpty
+            ? const Center(
+                child: Text(
+                  "No profiles found",
+                  style: TextStyle(color: Colors.white),
+                ),
+              )
+            : GridView.builder(
+                gridDelegate: gridDelegate,
+                itemCount: homeController.profileModel.length,
+                itemBuilder: itemBuilder,
               ),
-            )
-          : GridView.builder(
-              gridDelegate: gridDelegate,
-              itemCount: homeController.profileModel.length,
-              itemBuilder: itemBuilder,
-            ),
-    );
+      );
+    });
   }
 
   SliverGridDelegate gridDelegate =
