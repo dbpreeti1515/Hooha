@@ -13,11 +13,9 @@ import '../../../data/datasources/local/user_prefrence.dart';
 import '../../../routes/app_pages.dart';
 
 class RegController extends GetxController {
-
   final DobController dobController = Get.put(DobController());
   final regRepo = RegistrationRepo();
   final GeminiService _geminiService = GeminiService();
-
   TextEditingController firstNameController = TextEditingController();
 
   TextEditingController lastNameController = TextEditingController();

@@ -130,7 +130,7 @@ class HobbiesScreen extends StatelessWidget {
                         true) {
                   log("************************** isProfileCreated.value ${controller.isProfileCreated.value}");
 
-                  Future.delayed(const Duration(milliseconds: 300), () {
+                  Future.delayed(const Duration(milliseconds: 500), () {
                     log("************************** isProfileCreated.value ${controller.isProfileCreated.value}");
 
                     AlertMessege.congratulationsDialogue(
