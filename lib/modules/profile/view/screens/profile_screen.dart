@@ -6,6 +6,7 @@ import 'package:hooha/modules/home/controller/current_user_controller.dart';
 import 'package:hooha/modules/profile/view/widgets/preference_card.dart';
 import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/utils/common/custom_elevated_button.dart';
+import 'package:hooha/utils/components/dialogue/alert_dialogue.dart';
 import 'package:hooha/utils/components/images/cache_image.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
@@ -156,22 +157,26 @@ class ProfileScreen extends StatelessWidget {
                 SizedBox(width: width * 0.05),
                 ReusableButton(
                     onTap: () {
-                      appStatusController.isFriendFinder.value =
-                          !appStatusController.isFriendFinder.value;
+                      AlertMessege.showAlert(context,
+                          imageIcon: AppImages.membershipIcon,
+                          title: "Boost Profile", cancelTap: () {
+                        context.pop();
+                      }, confirmTap: () {
+                        context.push(AppRoutes.SUBSCRIPTION_SCREEN);
+                      }, message: ""
+                      );
                     },
-                    text: 'Friend Finder',
+                    text: 'Boost Profile',
                     height: height * 0.05,
                     width: width * 0.4,
                     imageUrl: SvgPicture.asset(
                       AppSvg.aiBot,
                       width: width * 0.05,
                     ),
-                    backgroundColor: appStatusController.isFriendFinder.value
-                        ? AppColors.greyButton
-                        : AppColors.white,
-                    textColor: appStatusController.isFriendFinder.value
-                        ? AppColors.white
-                        : AppColors.black),
+                    backgroundColor: AppColors
+                        .white, // backgroundColor: appStatusController.isFriendFinder.value ? AppColors.greyButton : AppColors.white,
+                    textColor: AppColors
+                        .black), //  textColor:appStatusController.isFriendFinder.value? AppColors.white : AppColors.black),
               ],
             ),
 
@@ -179,19 +184,28 @@ class ProfileScreen extends StatelessWidget {
 
             // Preferences Row
             Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              spacing: width * 0.05,
+              mainAxisAlignment: appStatus == true
+                  ? MainAxisAlignment.center
+                  : MainAxisAlignment.spaceBetween,
+
               children: [
                 appStatus == true
                     ? SizedBox.shrink()
                     : PreferenceCard(
                         imageUrl: AppSvg.basic,
                         title: user.data?.planName ?? ''),
+
+                appStatus == true
+                    ? SizedBox.shrink()
+                    : SizedBox(width: width * 0.01),
+
                 PreferenceCard(
                     imageUrl:  AppSvg.likes,
                     title:
-                        '${user.data?.likedProfilesCount ?? 0} ${appStatus == true ? 'Accepted' : 'Likes'}'),              
+                        '${user.data?.likedProfilesCount ?? 0} ${appStatus == true ? 'Accepted' : 'Likes'}'),
+                appStatus == true
+                    ? SizedBox(width: width * 0.05)
+                    : SizedBox.shrink(),
                 PreferenceCard(title: user.data?.zodiacSign ?? ''),
               ],
             ),

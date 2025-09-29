@@ -18,7 +18,7 @@ class _SplashScreenState extends State<SplashScreen>
   late VideoPlayerController _controller;
 
   final AppStatusController appStatusController =
-      Get.put(AppStatusController());
+      Get.put(AppStatusController(), permanent: true);
 
   // Animation Controllers for rotation and opacity
   late AnimationController _logoController;
@@ -96,8 +96,7 @@ class _SplashScreenState extends State<SplashScreen>
           final prefs = UserPreferences();
           bool isFirstTime = await prefs.getIsFirstTime();
 
-          print('---------------isFirstTime---$isFirstTime');
-          
+          print('---------------isFirstTime---$isFirstTime'); 
 
           if (isFirstTime) {
             if(appStatusController.appStatus.value?.data?.appStatus == true){ 
