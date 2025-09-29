@@ -60,7 +60,7 @@ class LikedByScreen extends StatelessWidget {
                       ],
                     ),
                   ),
-
+    
                   Expanded(
                     child: Padding(
                       padding: EdgeInsets.symmetric(horizontal: width * .02),
@@ -219,7 +219,7 @@ class LikedByScreen extends StatelessWidget {
                                 },
                               );
                             }),
-
+    
                           // Second index of Tab Index
                           // if (friends!.isEmpty)
                           //   SingleChildScrollView(
@@ -300,7 +300,7 @@ class LikedByScreen extends StatelessWidget {
                                     SliverGridDelegateWithFixedCrossAxisCount(
                                   childAspectRatio: width * 0.001623,
                                   crossAxisSpacing: width * 0.06,
-                                  mainAxisSpacing: width * 0.02,
+                                  mainAxisSpacing: width * 0.005,
                                   crossAxisCount: 2,
                                 ),
                                 itemCount: () {

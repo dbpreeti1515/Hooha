@@ -19,7 +19,7 @@ class ChatScreen extends StatefulWidget {
   State<ChatScreen> createState() => _ChatScreenState();
 }
 
-class _ChatScreenState extends State<ChatScreen> {
+class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
   final ChatController chatController = Get.put(ChatController());
   final CallController callController = Get.put(CallController());
   final ChatDetailController chatDetailController =
@@ -29,7 +29,23 @@ class _ChatScreenState extends State<ChatScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     chatController.getMatchedProfiles();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    super.didChangeAppLifecycleState(state);
+    // Refresh chat list when app becomes active (returning from chat detail)
+    if (state == AppLifecycleState.resumed) {
+      chatController.getMatchedProfiles();
+    }
   }
 
   @override

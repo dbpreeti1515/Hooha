@@ -240,15 +240,26 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
             color: Colors.white,
             size: AppRes.width * 0.049,
           ),
-          profileIcon: ClipRRect(
-            borderRadius: BorderRadius.circular(width * 0.1),
-            child: CacheImage(
-              image: widget.userInfo.image ?? '',
-              fit: BoxFit.cover,
-              emptyImage: AppImages.dummyProfile,
-              emptyWidget: Image.asset(AppImages.dummyProfile),
+          profileIcon: InkWell(
+            onTap: () {
+              // Use the current chat user's ID directly
+              context.push(
+                AppRoutes.USER_DETAIL_SCREEN,
+                extra: {
+                  "userId": widget.userInfo.id,
+                  "origin": "chat"
+                }
+              );
+            },
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(width * 0.1),
+              child: CacheImage(
+                image: widget.userInfo.image ?? '',
+                fit: BoxFit.cover,
+                emptyImage: AppImages.dummyProfile,
+                emptyWidget: Image.asset(AppImages.dummyProfile),
+              ),
             ),
-
           ),
           actions: [
             SizedBox(
@@ -268,7 +279,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
 
                             },
                             imageIcon: AppImages.membershipIcon,                            
-                            title: "Basic Plan",
+                            title: currentUserController.userModel.value?.data?.planName ?? 'Basic',
                             );
                       },
                       child: SvgPicture.asset(
@@ -324,7 +335,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                               context.pop();
                             },
                             imageIcon: AppImages.membershipIcon,
-                            title: "Basic Plan",
+                            title: currentUserController.userModel.value?.data?.planName ?? 'Basic',
                            );
                       },
                       child: SvgPicture.asset(

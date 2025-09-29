@@ -81,7 +81,7 @@ class UpdateBioScreen extends StatelessWidget {
                             ? () {
                                 AlertMessege.showAlert(
                                   context,
-                                  title: "Basic Plan",
+                                  title: currentUserController.userModel.value?.data?.planName ?? 'Basic',
                                   cancelTap: () {
                                     context.pop();
                                   },

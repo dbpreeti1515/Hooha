@@ -83,7 +83,7 @@ class ProfileScreen extends StatelessWidget {
               ),
             ),
 
-            SizedBox(height: width * 0.01),
+            SizedBox(height: width * 0.010),
 
             // Name (no inner Obx)
             MySFText(
@@ -125,7 +125,7 @@ class ProfileScreen extends StatelessWidget {
               ],
             ),
 
-            SizedBox(height: width * 0.035),
+            SizedBox(height: width * 0.015),
 
             // Bio (no inner Obx)
             MySFText(
@@ -137,11 +137,11 @@ class ProfileScreen extends StatelessWidget {
               maxLines: 3,
             ),
 
-            SizedBox(height: height * 0.01),
+            SizedBox(height: height * 0.02),
 
             // Edit Profile Button
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 ReusableButton(
@@ -154,6 +154,7 @@ class ProfileScreen extends StatelessWidget {
                     imageUrl: Image.asset(AppImages.ic_edit_w_bar),
                     backgroundColor: AppColors.greyButton,
                     textColor: AppColors.white),
+                SizedBox(width: width * 0.05),
                 ReusableButton(
                     onTap: () {
                       AlertMessege.showAlert(context,
@@ -186,17 +187,20 @@ class ProfileScreen extends StatelessWidget {
               mainAxisAlignment: appStatus == true
                   ? MainAxisAlignment.center
                   : MainAxisAlignment.spaceBetween,
+
               children: [
                 appStatus == true
                     ? SizedBox.shrink()
                     : PreferenceCard(
                         imageUrl: AppSvg.basic,
                         title: user.data?.planName ?? ''),
+
                 appStatus == true
                     ? SizedBox.shrink()
                     : SizedBox(width: width * 0.01),
+
                 PreferenceCard(
-                    imageUrl: appStatus == true ? AppSvg.likes : AppSvg.likes,
+                    imageUrl:  AppSvg.likes,
                     title:
                         '${user.data?.likedProfilesCount ?? 0} ${appStatus == true ? 'Accepted' : 'Likes'}'),
                 appStatus == true

@@ -61,9 +61,9 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
     var height = MediaQuery.sizeOf(context).height;
     var width = MediaQuery.sizeOf(context).width;
     var appStatus = appStatusController.appStatus.value?.data?.appStatus;
-    return Scaffold(
-      body: SafeArea(
-        child: Obx(() {
+    return SafeArea(
+      child: Scaffold(
+        body: Obx(() {
           if (userDetailController.isLoading.value) {
             return const Center(
               child: CircularProgressIndicator(),
@@ -108,7 +108,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                   },
                 ),
               ),
-
+        
               /// Blur overlay
               Positioned.fill(
                 child: AnimatedOpacity(
@@ -266,7 +266,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                                 '',
                             color: AppColors.white,
                           ),
-
+        
                           SizedBox(height: height * 0.01),
                           if (appStatus == false) ...[
                             MySFText(
@@ -276,7 +276,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                               color: AppColors.pink,
                             ),
                             // SizedBox(height: height * 0.01),
-
+        
                             MySFText(
                               text:
                                   "${(userDetailController.userModel.value?.data?.partnerPreferences?.gender ?? []).join(', ')} , ${userDetailController.userModel.value?.data?.partnerPreferences?.ageRange?.min}",
@@ -287,9 +287,9 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                             ),
                           ],
                           // Interests
-
+        
                           SizedBox(height: height * 0.01),
-
+        
                           MySFText(
                             text: 'Job',
                             color: AppColors.pink,
@@ -297,16 +297,16 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                             fontWeight: FontWeight.w500,
                           ),
                           // SizedBox(height: height * 0.01),
-
+        
                           MySFText(
                             text: userDetailController
                                     .userModel.value?.data?.job ??
                                 '',
                             color: AppColors.white,
                           ),
-
+        
                           SizedBox(height: height * 0.01),
-
+        
                           MySFText(
                             text: 'Common Hobbies',
                             color: AppColors.pink,
@@ -323,7 +323,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                                 .map((hobby) => CommonSelectWidget(text: hobby))
                                 .toList(),
                           ),
-
+        
                           SizedBox(height: height * 0.01),
                           MySFText(
                             text: 'Hobbies',
@@ -341,7 +341,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                                 .map((hobby) => CommonSelectWidget(text: hobby))
                                 .toList(),
                           ),
-
+        
                           SizedBox(
                             height: height * 0.1,
                           ),
@@ -374,7 +374,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                         ),
                       ),
                       SizedBox(width: width * 0.28),
-
+        
                       userDetailController
                                   .userModel.value?.data?.images?.length ==
                               1

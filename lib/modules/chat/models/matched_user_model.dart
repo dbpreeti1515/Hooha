@@ -100,4 +100,30 @@ class UserInfoModel {
       'sentOrDeliveredCount': sentOrDeliveredCount,
     };
   }
+
+  UserInfoModel copyWith({
+    String? id,
+    String? name,
+    String? image,
+    String? lastMessage,
+    String? time,
+    String? status,
+    String? readAt,
+    String? deliveredAt,
+    String? createdAt,
+    String? sentOrDeliveredCount,
+  }) {
+    return UserInfoModel(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      image: image ?? this.image,
+      lastMessage: lastMessage ?? this.lastMessage,
+      time: time ?? this.time,
+      status: status ?? this.status,
+      readAt: readAt ?? this.readAt,
+      deliveredAt: deliveredAt ?? this.deliveredAt,
+      createdAt: createdAt ?? this.createdAt,
+      sentOrDeliveredCount: sentOrDeliveredCount ?? this.sentOrDeliveredCount,
+    );
+  }
 }
