@@ -10,19 +10,17 @@ import '../../../utils/customTexts/my_sf_text.dart';
 import '../controller/liked_by_controller.dart';
 
 class LikeByAccept extends StatelessWidget {
-  // List<LikedByData> users = [];
-
   LikeByAccept({
     super.key,
-  }); // required this.users
+  });
 
   final LikedByController controller = Get.put(LikedByController());
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) { 
     controller.getLikedByUsers();
     var users = controller.likedByUsers.value?.data ?? [];
-    var height = MediaQuery.sizeOf(context).height;
+    var height = MediaQuery.sizeOf(context).height; 
     return Scaffold(
       body: Padding(
         padding: const EdgeInsets.all(10.0),
@@ -39,11 +37,14 @@ class LikeByAccept extends StatelessWidget {
             ),
             SizedBox(height: height * 0.01),
             users.isEmpty
-                ? SizedBox(  
-                  height: height * 0.6,
+                ? SizedBox(
+                    height: height * 0.6,
                     child: Center(
                       child: MySFText(
-                          text: 'No Users Yet!', color: AppColors.white, fontSize: height * 0.026,),
+                        text: 'No Users Yet!',
+                        color: AppColors.white,
+                        fontSize: height * 0.026,
+                      ),
                     ))
                 : Expanded(
                     child: GridView.builder(
@@ -93,7 +94,7 @@ class LikeByAccept extends StatelessWidget {
                 height: width * 0.35,
                 width: double.infinity,
                 errorBuilder: (context, error, stackTrace) => Image.asset(
-                    AppImages.appLogo,
+                    AppImages.dummyProfile,
                     height: width * 0.35,
                     width: double.infinity),
               ),
@@ -114,7 +115,7 @@ class LikeByAccept extends StatelessWidget {
                     borderRadius: width / 2,
                     borderColor: AppColors.primary,
                     onPressed: () {
-                      // homeController.showHearts();
+                      controller.likeUser(context, user?.id ?? '');
                     })
               ],
             ),

@@ -132,7 +132,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                     if (appStatus == true) ...[
                       if (widget.origin.trim() == 'home') ...[
                         CustomElevatedButton(
-                            text: "Send Requrest",
+                            text: "Send Request",
                             buttonHeight: width * 0.12,
                             buttonWidth: width - 40,
                             buttonColor: AppColors.primary,

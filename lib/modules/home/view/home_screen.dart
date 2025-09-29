@@ -125,8 +125,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     homeController.currentIndex.value = index;
 
                                     final user = item.content as ProfileModel;
-                                    print(
-                                        '🌀 Swiped to user: ${user.name} (${user.id})');
+                                    print('🌀 Swiped to user: ${user.name} (${user.id})');
                                   },
                                   upSwipeAllowed:
                                       true, // Enable up swipe for super like

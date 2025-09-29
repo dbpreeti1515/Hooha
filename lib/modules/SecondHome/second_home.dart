@@ -71,12 +71,12 @@ class SecondHome extends StatelessWidget {
                   topLeft: Radius.circular(10), topRight: Radius.circular(10)),
               clipBehavior: Clip.hardEdge,
               child: Image.network(
-                homeController.profileModel[index].profilePicture,
+                homeController.profileModel[index].zodiacImage,
                 fit: BoxFit.cover,
                 height: width * 0.35,
                 width: double.infinity,
                 errorBuilder: (context, error, stackTrace) => Image.asset(
-                    AppImages.appLogo,
+                    AppImages.dummyProfile, 
                     height: width * 0.35,
                     width: double.infinity),
               ),
