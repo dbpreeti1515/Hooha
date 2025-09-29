@@ -37,9 +37,13 @@ class ChatList extends StatelessWidget {
           highlightColor: Colors.transparent,
           hoverColor: Colors.transparent,
           splashColor: Colors.transparent,
-          onTap: () {
+          onTap: () async {
             var json = userData as Object;
-            context.push(AppRoutes.CHAT_DETAIL_SCREEN, extra: json);
+            // Clear unread count when opening chat
+            controller.clearUnreadCount(userData?.id ?? '');
+            await context.push(AppRoutes.CHAT_DETAIL_SCREEN, extra: json);
+            // Refresh chat list when returning from chat detail
+            controller.getMatchedProfiles();
           },
           child: SizedBox(
             width: width,
@@ -85,9 +89,7 @@ class ChatList extends StatelessWidget {
                                   fontWeight: FontWeight.w600,
                                   maxLines: 1),
                               Spacer(),
-                              // ✅ Unread Count Badge
-
-                              // Safely parse sentOrDeliveredCount to int
+                              // ✅ Unread Count Badge - Show only for unread messages
                               if (sentOrDelivered > 0)
                                 Container(
                                   padding: const EdgeInsets.symmetric(
@@ -97,7 +99,7 @@ class ChatList extends StatelessWidget {
                                     shape: BoxShape.circle,
                                   ),
                                   child: Text(
-                                    "${userData?.sentOrDeliveredCount}",
+                                    sentOrDelivered > 99 ? "99+" : "$sentOrDelivered",
                                     style: TextStyle(
                                       color: Colors.white,
                                       fontSize: width * 0.03,
@@ -141,9 +143,7 @@ class ChatList extends StatelessWidget {
                                     //  SizedBox.expand(),
                                     if (userData?.status == "sent") ...[
                                       MySFText(
-                                        text: formatChatTime(DateTime.parse(
-                                            userData?.time ??
-                                                "2025-08-29T10:40:09.139Z")),
+                                        text: safeFormatChatTime(userData?.time),
                                         color: Colors.white,
                                         fontSize: width * 0.03,
                                         fontWeight: FontWeight.w400,
@@ -153,9 +153,7 @@ class ChatList extends StatelessWidget {
                                     ],
                                     if (userData?.status == "delivered") ...[
                                       MySFText(
-                                        text: formatChatTime(DateTime.parse(
-                                            userData?.deliveredAt ??
-                                                "2025-08-29T10:40:09.139Z")),
+                                        text: safeFormatChatTime(userData?.deliveredAt),
                                         color: Colors.white,
                                         fontSize: width * 0.03,
                                         fontWeight: FontWeight.w400,
@@ -165,9 +163,7 @@ class ChatList extends StatelessWidget {
                                     ],
                                     if (userData?.status == "read") ...[
                                       MySFText(
-                                        text: formatChatTime(DateTime.parse(
-                                            userData?.readAt ??
-                                                "2025-08-29T10:40:09.139Z")),
+                                        text: safeFormatChatTime(userData?.readAt),
                                         color: Colors.white,
                                         fontSize: width * 0.03,
                                         fontWeight: FontWeight.w400,

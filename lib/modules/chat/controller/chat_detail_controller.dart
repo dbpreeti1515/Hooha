@@ -93,8 +93,8 @@ class ChatDetailController extends GetxController {
         giftPurchased.value = true;
 
         await fetchAllGifts();
-        Fluttertoast.showToast(
-            msg: value.message ?? 'Gift Purchased Successfully');
+        // Fluttertoast.showToast(
+        //     msg: value.message ?? 'Gift Purchased Successfully');
       }
     } catch (e) {
       Fluttertoast.showToast(msg: e.toString());

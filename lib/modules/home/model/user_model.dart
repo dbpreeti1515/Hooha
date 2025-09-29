@@ -42,6 +42,7 @@ class UserData {
   int? likedProfilesCount;
   String? planName;
   int? credits;
+  bool? isFreePlusPlan;
 
   UserData({
     this.userId,
@@ -63,6 +64,7 @@ class UserData {
     this.likedProfilesCount,
     this.planName,
     this.credits,
+    this.isFreePlusPlan,
   });
 
   UserData.fromJson(Map<String, dynamic> json) {
@@ -73,6 +75,7 @@ class UserData {
     email = json['email'];
     job = json['job'];
     profilePicture = json['profilePicture'];
+    isFreePlusPlan = json['isFreePlusPlan'];
 
     partnerPreferences = json['partnerPreferences'] != null
         ? PartnerPreferences.fromJson(json['partnerPreferences'])
@@ -119,6 +122,7 @@ class UserData {
     map['email'] = email;
     map['job'] = job;
     map['profilePicture'] = profilePicture;
+    map['isFreePlusPlan'] = isFreePlusPlan;
     if (partnerPreferences != null) {
       map['partnerPreferences'] = partnerPreferences!.toJson();
     }

@@ -86,6 +86,26 @@ class MessageModel {
   }
 }
 
+// Safe date parsing utility
+DateTime? safeParseDateTime(String? dateString) {
+  if (dateString == null || dateString.isEmpty) {
+    return null;
+  }
+  
+  try {
+    return DateTime.parse(dateString);
+  } catch (e) {
+    print("⚠️ Invalid date format: $dateString");
+    return null;
+  }
+}
+
+// Safe date parsing with fallback
+DateTime safeParseDateTimeWithFallback(String? dateString, {DateTime? fallback}) {
+  final parsed = safeParseDateTime(dateString);
+  return parsed ?? fallback ?? DateTime.now();
+}
+
 String formatChatTime(DateTime dateTime) {
   final now = DateTime.now();
   final diff = now.difference(dateTime);
@@ -106,6 +126,12 @@ String formatChatTime(DateTime dateTime) {
     return DateFormat('dd MMM, h:mm a').format(dateTime);
     // "26 Aug, 5:50 PM"
   }
+}
+
+// Safe format chat time with fallback
+String safeFormatChatTime(String? dateString) {
+  final dateTime = safeParseDateTimeWithFallback(dateString);
+  return formatChatTime(dateTime);
 }
 
 enum MessageStatus {
