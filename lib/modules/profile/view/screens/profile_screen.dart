@@ -6,6 +6,7 @@ import 'package:hooha/modules/home/controller/current_user_controller.dart';
 import 'package:hooha/modules/profile/view/widgets/preference_card.dart';
 import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/utils/common/custom_elevated_button.dart';
+import 'package:hooha/utils/components/dialogue/alert_dialogue.dart';
 import 'package:hooha/utils/components/images/cache_image.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
@@ -29,7 +30,7 @@ class ProfileScreen extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     final appStatus = appStatusController.appStatus.value?.data?.appStatus;
     return Obx(() {
-      final user = currentUserController.userModel.value; 
+      final user = currentUserController.userModel.value;
 
       if (currentUserController.isLoading.value) {
         return const Center(
@@ -62,19 +63,22 @@ class ProfileScreen extends StatelessWidget {
                       emptyWidget: Image.asset(AppImages.dummyProfile),
                     ),
                   ),
-                appStatus == true ?  SizedBox.shrink() :Positioned(
-                    bottom: 2,
-                    child: Container(
-                      padding: EdgeInsets.symmetric(
-                          horizontal: width * 0.015, vertical: width * 0.005),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(4),
-                        color: AppColors.white,
-                      ),
-                      child: MembershipUtils.getMembershipIcon(
-                          user.data?.planName?.toString() ?? ''),
-                    ),
-                  ),
+                  appStatus == true
+                      ? SizedBox.shrink()
+                      : Positioned(
+                          bottom: 2,
+                          child: Container(
+                            padding: EdgeInsets.symmetric(
+                                horizontal: width * 0.015,
+                                vertical: width * 0.005),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(4),
+                              color: AppColors.white,
+                            ),
+                            child: MembershipUtils.getMembershipIcon(
+                                user.data?.planName?.toString() ?? ''),
+                          ),
+                        ),
                 ],
               ),
             ),
@@ -145,21 +149,33 @@ class ProfileScreen extends StatelessWidget {
                       context.push(AppRoutes.PROFILE_DETAILS_SCREEN);
                     },
                     text: 'Edit Profile',
-                    height: height * 0.05,            
+                    height: height * 0.05,
                     width: width * 0.35,
                     imageUrl: Image.asset(AppImages.ic_edit_w_bar),
                     backgroundColor: AppColors.greyButton,
                     textColor: AppColors.white),
                 ReusableButton(
                     onTap: () {
-                     appStatusController.isFriendFinder.value = !appStatusController.isFriendFinder.value;
+                      AlertMessege.showAlert(context,
+                          imageIcon: AppImages.membershipIcon,
+                          title: "Boost Profile", cancelTap: () {
+                        context.pop();
+                      }, confirmTap: () {
+                        context.push(AppRoutes.SUBSCRIPTION_SCREEN);
+                      }, message: ""
+                      );
                     },
-                    text: 'Friend Finder',
-                    height: height * 0.05,            
+                    text: 'Boost Profile',
+                    height: height * 0.05,
                     width: width * 0.4,
-                    imageUrl: SvgPicture.asset(AppSvg.aiBot , width: width * 0.05,),
-                    backgroundColor: appStatusController.isFriendFinder.value ? AppColors.greyButton : AppColors.white,
-                    textColor:appStatusController.isFriendFinder.value? AppColors.white : AppColors.black),
+                    imageUrl: SvgPicture.asset(
+                      AppSvg.aiBot,
+                      width: width * 0.05,
+                    ),
+                    backgroundColor: AppColors
+                        .white, // backgroundColor: appStatusController.isFriendFinder.value ? AppColors.greyButton : AppColors.white,
+                    textColor: AppColors
+                        .black), //  textColor:appStatusController.isFriendFinder.value? AppColors.white : AppColors.black),
               ],
             ),
 
@@ -167,15 +183,25 @@ class ProfileScreen extends StatelessWidget {
 
             // Preferences Row
             Row(
-              mainAxisAlignment: appStatus == true ? MainAxisAlignment.center : MainAxisAlignment.spaceBetween,
+              mainAxisAlignment: appStatus == true
+                  ? MainAxisAlignment.center
+                  : MainAxisAlignment.spaceBetween,
               children: [
-                appStatus == true ? SizedBox.shrink() : PreferenceCard(
-                    imageUrl: AppSvg.basic, title: user.data?.planName ?? ''),
+                appStatus == true
+                    ? SizedBox.shrink()
+                    : PreferenceCard(
+                        imageUrl: AppSvg.basic,
+                        title: user.data?.planName ?? ''),
+                appStatus == true
+                    ? SizedBox.shrink()
+                    : SizedBox(width: width * 0.01),
                 PreferenceCard(
                     imageUrl: appStatus == true ? AppSvg.likes : AppSvg.likes,
                     title:
-                        '${user.data?.likedProfilesCount ?? 0} ${appStatus == true ? 'Accepted' : 'Likes'}'), 
-                    appStatus == true ? SizedBox(width: width * 0.05) : SizedBox.shrink(),
+                        '${user.data?.likedProfilesCount ?? 0} ${appStatus == true ? 'Accepted' : 'Likes'}'),
+                appStatus == true
+                    ? SizedBox(width: width * 0.05)
+                    : SizedBox.shrink(),
                 PreferenceCard(title: user.data?.zodiacSign ?? ''),
               ],
             ),
