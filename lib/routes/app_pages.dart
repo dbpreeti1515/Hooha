@@ -26,6 +26,7 @@ import 'package:hooha/modules/profile/view/screens/update_gender_screen.dart';
 import 'package:hooha/modules/registrations/view/screen/upload_photos_screen.dart';
 import 'package:hooha/modules/static/splash/view/screen/splash_screen.dart';
 import 'package:hooha/modules/registrations/view/screen/verrif_web_view.dart';
+import 'package:hooha/modules/static/welcome_screen/view/welcome_screen.dart';
 import 'package:hooha/modules/testing_screen.dart';
 // import 'package:hooha/stripe/view/checkout_screen.dart'; 
 import 'package:hooha/stripe/widgets/payment_success_screen.dart';
@@ -54,9 +55,13 @@ class AppGoRouter {
         path: '/',
         builder: (context, state) => SplashScreen(),
       ),
-      GoRoute(
-        path: AppRoutes.ONBOARDING_SCREEN,
-        builder: (context, state) => OnboardingScreen(),
+        GoRoute(
+          path: AppRoutes.ONBOARDING_SCREEN,
+          builder: (context, state) => OnboardingScreen(),
+        ),
+        GoRoute(
+        path: AppRoutes.WELCOME_SCREEN,
+        builder: (context, state) => WelcomeScreenView(),
       ),
       GoRoute(
         path: AppRoutes.SIGNIN_SCREEN,
@@ -230,7 +235,10 @@ class AppGoRouter {
       ),
       GoRoute(
         path: AppRoutes.PRIVACY_POLICY_SCREEN,
-        builder: (context, state) => PrivacyPolicyScreen(),
+        builder: (context, state) {
+          final pageType = state.extra as String? ?? "Privacy Policy";
+          return PrivacyPolicyScreen(pageType: pageType);
+        },
       ),
       GoRoute(
         path: AppRoutes.updateImagesScreen,

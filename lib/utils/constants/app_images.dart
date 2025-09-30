@@ -53,17 +53,13 @@ class AppImages {
   static const String ic_privacy_policy =
       "assets/images/settings/ic_privacy_policy.png";
   static const String logout = "assets/images/settings/logout.png";
+  static const String deleteAccount = "assets/svgs/ic_delete.svg";
   static const String notification_status =
       "assets/images/settings/notification_status.png";
 
   /// Svgs
   // icons
   static const String mailIcon = 'assets/images/mail_icon.svg';
-  static const String lockIcon = 'assets/svg/icons/lock_icon.svg';
-  static const String personIcon = 'assets/svg/icons/person.svg';
-  static const String phoneIcon = 'assets/svg/icons/phone.svg';
-  static const String eyeToggleIcon = 'assets/svg/icons/eye_toggle.svg';
-  static const String eyeToggle2Icon = 'assets/svg/icons/eye_toggle2.svg';
 
   // Bottom Nav -- Tushar
   static const String homeSelectedIcon = 'assets/svgs/ic_home_selected.svg';

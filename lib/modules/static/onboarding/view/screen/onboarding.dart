@@ -50,7 +50,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   void _goToHome() {
     // Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => HomeScreen()));
-    context.push(AppRoutes.SIGNUP_SCREEN);
+    context.push(AppRoutes.WELCOME_SCREEN);
   }
 
   @override

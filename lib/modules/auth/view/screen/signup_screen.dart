@@ -1,12 +1,12 @@
 import 'dart:developer';
 import 'dart:io';
-
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter_svg/flutter_svg.dart'; 
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/auth/controller/auth_controller.dart';
 import 'package:hooha/modules/auth/controller/signup_controller.dart';
+import 'package:hooha/modules/profile/controller/cms_controller.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import 'package:video_player/video_player.dart';
@@ -35,6 +35,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
   final SignUpController signupController = Get.put(SignUpController());
   final AuthController authController = Get.put(AuthController());
   final formKey = GlobalKey<FormState>();
+
+  final CmsController cmsController = Get.put(CmsController());
 
   @override
   void initState() {
@@ -94,7 +96,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     children: [
                       SizedBox(
                           height:
-                              AppSizer.vertical20), // Use AppSizer for spacing
+                              AppSizer.vertical5), // Use AppSizer for spacing
 
                       // App logo
                       Image.asset('assets/images/logo.png',
@@ -125,7 +127,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                 return Validator.isEmailValid(value: value);
                               },
                             ),
-                            SizedBox(height: AppSizer.vertical15),
+                            SizedBox(height: AppSizer.vertical10),
                             MyTextFiled(
                               controller: signupController.passwordController,
                               hintText: AppText.password,
@@ -138,7 +140,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                 return Validator.isPasswordValid(value: value);
                               },
                             ),
-                            SizedBox(height: AppSizer.vertical15),
+                            SizedBox(height: AppSizer.vertical10),
                             MyTextFiled(
                               controller:
                                   signupController.confirmPasswordController,
@@ -162,17 +164,17 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       // Sign In button
                       Obx(
                         () => CustomElevatedButton(
-                          isLoading: signupController.isLoading.value,
-                          text: "Sign up",
-                          onPressed: () {
-                            if (formKey.currentState!.validate()) {
-                              signupController.signup(context);                            
-                            }
-                            print("Sign up pressed");
-                            // context.push(AppRoutes.DATE_OF_BIRTH_SCREEN);
-                          },
-                        ),
+                            isLoading: signupController.isLoading.value,
+                            text: "Sign up",
+                            onPressed: () {
+                              if (formKey.currentState!.validate()) {
+                                signupController.signup(context);
+                              }
+                              print("Sign up pressed");
+                              // context.push(AppRoutes.DATE_OF_BIRTH_SCREEN);
+                            }),
                       ),
+
                       SizedBox(height: AppSizer.vertical5),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -201,7 +203,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
                       Platform.isAndroid
                           ? SizedBox.shrink()
-                          :   SignInWithAppleButton(
+                          : SignInWithAppleButton(
                               onPressed: () async {
                                 await signInController
                                     .appleSignInRequrest(context);
@@ -214,9 +216,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
                       GestureDetector(
                         onTap: () {
-                              log("************ Google sign-in clicked");
-                              signInController.googleSignInRequest(context); 
-                            },
+                          log("************ Google sign-in clicked");
+                          signInController.googleSignInRequest(context);
+                        },
                         child: Container(
                           width: width,
                           height: height * 0.048,
@@ -227,10 +229,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                               SvgPicture.asset(
-                                 'assets/svgs/ic_google.svg',  
-                                 height: height * 0.035,
-                               ),
+                              SvgPicture.asset(
+                                'assets/svgs/ic_google.svg',
+                                height: height * 0.035,
+                              ),
                               SizedBox(width: AppSizer.horizontal10),
                               MySFText(
                                 text: "Sign in with Google",
@@ -242,7 +244,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           ),
                         ),
                       ),
-                      
+
                       SizedBox(
                         height: height * 0.021,
                       )

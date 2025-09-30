@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 import '../constants/app_colors.dart';
@@ -43,6 +44,64 @@ class MySFText extends StatelessWidget {
       textAlign: textAlign ?? TextAlign.start,
       maxLines: maxLines ?? 5,
       overflow: TextOverflow.ellipsis,
+    );
+  }
+}
+
+
+class MyClickableText extends StatelessWidget {
+  final double fontSize;
+  final Function onPrivacyPolicyTap;
+  final Function onCookiesPolicyTap;
+
+  const MyClickableText({
+    super.key,
+    required this.fontSize,
+    required this.onPrivacyPolicyTap,
+    required this.onCookiesPolicyTap,
+  });
+
+
+  @override
+  Widget build(BuildContext context) {
+    return RichText(
+      textAlign: TextAlign.center,
+      text: TextSpan(
+        text: 'By tapping "Sign in", you agree to our Terms. Learn how we process your data in our ',
+        style: TextStyle(
+          fontSize: fontSize,
+          color: Colors.white, 
+        ),
+        children: [
+          TextSpan(
+            text: 'Privacy Policy',
+            style: TextStyle(
+              fontSize: fontSize,
+              color: AppColors.primary, 
+              decoration: TextDecoration.underline,
+            ),
+            recognizer: TapGestureRecognizer()
+              ..onTap = onPrivacyPolicyTap as GestureTapCallback?,
+          ),
+          TextSpan(
+            text: ' and ',
+            style: TextStyle(
+              fontSize: fontSize,
+              color: Colors.white,  
+            ),
+          ),
+          TextSpan(
+            text: 'Term & Conditions.',
+            style: TextStyle(
+              fontSize: fontSize,
+              color: AppColors.primary,  
+              decoration: TextDecoration.underline,
+            ),
+            recognizer: TapGestureRecognizer()
+              ..onTap = onCookiesPolicyTap as GestureTapCallback?,
+          ),
+        ],
+      ),
     );
   }
 }

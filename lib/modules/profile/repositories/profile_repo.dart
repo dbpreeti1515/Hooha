@@ -132,8 +132,7 @@ class ProfileRepo {
       return await services.sendHttpRequest0(
         url: AppUrls.getPrivacyPolicy,
         method: HttpMethod.get,
-        useToken: true,
-        
+        useToken: false, 
       );
     } catch (e) {
       rethrow;

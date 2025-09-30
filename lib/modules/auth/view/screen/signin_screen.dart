@@ -29,6 +29,7 @@ class _SignInScreenState extends State<SignInScreen> {
   final SignInController signInController = Get.put(SignInController());
   final formKey = GlobalKey<FormState>();
 
+
   @override
   void initState() {
     super.initState();
@@ -89,7 +90,7 @@ class _SignInScreenState extends State<SignInScreen> {
                     children: [
                       SizedBox(
                           height:
-                              AppSizer.vertical20), // Use AppSizer for spacing
+                              AppSizer.vertical5), // Use AppSizer for spacing
 
                       // App logo
                       Image.asset('assets/images/logo.png',
@@ -172,14 +173,16 @@ class _SignInScreenState extends State<SignInScreen> {
                         () => CustomElevatedButton(
                           isLoading: signInController.isLoading.value,
                           text: AppText.signIn,
-                          onPressed: () {
+                          onPressed:  () {
                             if (formKey.currentState!.validate()) {
                               signInController.login(context);
                             }
-                          },
+                          }  
                         ),
                       ),
                       SizedBox(height: AppSizer.vertical5),
+
+      
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
