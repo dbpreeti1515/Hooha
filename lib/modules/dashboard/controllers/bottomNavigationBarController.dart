@@ -69,12 +69,20 @@ class NavigationMenuController extends GetxController {
 
   void onItemTapped(int index) {
     selectedIndex.value = index;
-    pageController.jumpToPage(index);
+    if (pageController.hasClients) {
+      pageController.jumpToPage(index);
+    }
   }
-
 
   void onPageChanged(int index) {
     selectedIndex.value = index;
+  }
+
+  // Method to ensure proper page synchronization
+  void ensureCorrectPage() {
+    if (pageController.hasClients) {
+      pageController.jumpToPage(selectedIndex.value);
+    }
   }
 }
 
