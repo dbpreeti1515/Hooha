@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/forDeployment/app_controller/app_status_controller.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
+import 'package:hooha/modules/registrations/view/widget/verrif_dialog.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 import 'package:hooha/utils/subscription_manage_utils.dart';
 import '../../../../routes/app_pages.dart';
@@ -37,26 +38,26 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
       Get.put(CurrentUserController());
 
   // this is for verrif
-//  @override
-// void initState() {
-//   super.initState();
-//   WidgetsBinding.instance.addPostFrameCallback((_) async {
-//     // 🔍 Check status
-//     await controller.getVerificationStatus(context);
+ @override
+void initState() {
+  super.initState();
+  WidgetsBinding.instance.addPostFrameCallback((_) async {
+    // 🔍 Check status
+    await controller.getVerificationStatus(context);
 
-//     if (!controller.isUserVerified.value) {
-//       showVerrifDialogue(
-//         context,
-//         confirmTap: () {
-//           controller.startVerificationFlow(context);
-//           print("Verification flow started");
-//         },
-//       );
-//     } else {
-//       print("✅ User already verified, skip dialog");
-//     }
-//   });
-// }
+    if (!controller.isUserVerified.value) {
+      showVerrifDialogue(
+        context,
+        confirmTap: () {
+          controller.startVerificationFlow(context);
+          print("Verification flow started");
+        },
+      );
+    } else {
+      print("✅ User already verified, skip dialog");
+    }
+  });
+}
 
   @override
   Widget build(BuildContext context) {

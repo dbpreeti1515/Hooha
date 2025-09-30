@@ -57,6 +57,9 @@ class UserInfoModel {
   final String? deliveredAt;
   final String? createdAt;
   final String? sentOrDeliveredCount;
+  final bool? isBlockedByMe;
+  final bool? hasBlockedMe;
+  final bool? isReportedByMe;
 
   UserInfoModel({
     this.id,
@@ -69,6 +72,9 @@ class UserInfoModel {
     this.deliveredAt,
     this.createdAt,
     this.sentOrDeliveredCount,
+    this.isBlockedByMe,
+    this.hasBlockedMe,
+    this.isReportedByMe,
   });
 
   factory UserInfoModel.fromJson(Map<String, dynamic> json) {
@@ -83,6 +89,9 @@ class UserInfoModel {
       deliveredAt: json['deliveredAt'] as String?,
       createdAt: json['createdAt'] as String?,
       sentOrDeliveredCount: json['sentOrDeliveredCount']?.toString(),
+      isBlockedByMe: json['isBlockedByMe'] as bool?,
+      hasBlockedMe: json['hasBlockedMe'] as bool?,
+      isReportedByMe: json['isReportedByMe'] as bool?,
     );
   }
 
@@ -98,6 +107,9 @@ class UserInfoModel {
       'deliveredAt': deliveredAt,
       'createdAt': createdAt,
       'sentOrDeliveredCount': sentOrDeliveredCount,
+      'isBlockedByMe': isBlockedByMe,
+      'hasBlockedMe': hasBlockedMe,
+      'isReportedByMe': isReportedByMe,
     };
   }
 
@@ -112,6 +124,9 @@ class UserInfoModel {
     String? deliveredAt,
     String? createdAt,
     String? sentOrDeliveredCount,
+    bool? isBlockedByMe,
+    bool? hasBlockedMe,
+    bool? isReportedByMe,
   }) {
     return UserInfoModel(
       id: id ?? this.id,
@@ -124,6 +139,9 @@ class UserInfoModel {
       deliveredAt: deliveredAt ?? this.deliveredAt,
       createdAt: createdAt ?? this.createdAt,
       sentOrDeliveredCount: sentOrDeliveredCount ?? this.sentOrDeliveredCount,
+      isBlockedByMe: isBlockedByMe ?? this.isBlockedByMe,
+      hasBlockedMe: hasBlockedMe ?? this.hasBlockedMe,
+      isReportedByMe: isReportedByMe ?? this.isReportedByMe,
     );
   }
 }
