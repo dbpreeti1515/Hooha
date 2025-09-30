@@ -90,7 +90,6 @@ class _SplashScreenState extends State<SplashScreen>
       });
     });
 
-
     Future.delayed(const Duration(seconds: 5), () async {
       if (context.mounted) {
         final prefs = UserPreferences();
@@ -108,7 +107,12 @@ class _SplashScreenState extends State<SplashScreen>
           if (isWelcomeFirstTime) {
             context.go(AppRoutes.WELCOME_SCREEN);
           } else {
-            context.go(AppRoutes.SIGNUP_SCREEN);
+            bool isLoggedIn = await prefs.getIsLoggedIn();
+            if (isLoggedIn) {
+              context.go(AppRoutes.DASHBOARD_VIEW);
+            } else {
+              context.go(AppRoutes.SIGNIN_SCREEN);
+            }
           }
         } else {
           bool isLoggedIn = await prefs.getIsLoggedIn();
