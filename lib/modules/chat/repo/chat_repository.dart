@@ -56,4 +56,46 @@ class ChatRepository {
       rethrow;
     }
   }
+
+  // Block user api
+  Future<MapSD> blockUser(MapSD body) async {
+    try {
+      return await services.sendHttpRequest1(
+        url: AppUrls.blockUser,
+        method: HttpMethod.post,
+        body: body,
+        useToken: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  // unblock user api
+  Future<MapSD> unblockUser(MapSD body) async {
+    try {
+      return await services.sendHttpRequest1(
+        url: AppUrls.unblockUser,
+        method: HttpMethod.post,
+        body: body,
+        useToken: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  // report user api
+  Future<MapSD> reportUser(MapSD body) async {
+    try {
+      return await services.sendHttpRequest1(
+        url: AppUrls.reportUser,
+        method: HttpMethod.post,
+        body: body,
+        useToken: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
 }

@@ -56,6 +56,9 @@ class AppUrls {
   static Uri getMatches = setUrls("/api/chat/");
   static Uri getAllGift = setUrls("/api/gift/all-gifts");
   static Uri buyGift = setUrls("/api/gift/purchase-gift");
+  static Uri blockUser = setUrls("/api/profile/block-user");
+  static Uri unblockUser = setUrls("/api/profile/unblock-user");
+  static Uri reportUser = setUrls("/api/profile/report-user");
 
   // call logs
   static Uri startCall = setUrls("/api/call/call-start");
