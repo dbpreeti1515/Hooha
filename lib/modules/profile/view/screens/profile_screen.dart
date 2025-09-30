@@ -25,7 +25,7 @@ class ProfileScreen extends StatelessWidget {
       Get.put(CurrentUserController());
   final AppStatusController appStatusController = Get.find();
 
-  final StripeController stripeController = Get.put(StripeController());
+  // final StripeController stripeController = Get.put(StripeController());
 
   @override
   Widget build(BuildContext context) {
@@ -168,7 +168,7 @@ class ProfileScreen extends StatelessWidget {
                           title: "Boost Profile", cancelTap: () {
                         context.pop();
                       }, confirmTap: () {
-                        stripeController.createPaymentIntent(context, '', 1, '', '');
+                        // stripeController.createPaymentIntent(context, '', 1, '', '');
                       }, message: "Boost your profile at SG \$10, this will show your profiles to other at the top.", );
                     },
                     text: 'Boost Profile',
@@ -182,10 +182,7 @@ class ProfileScreen extends StatelessWidget {
                         .white, // backgroundColor: appStatusController.isFriendFinder.value ? AppColors.greyButton : AppColors.white,
                     textColor: AppColors
                         .black), //  textColor:appStatusController.isFriendFinder.value? AppColors.white : AppColors.black),
-              ],
- 
-                SizedBox(width: width * 0.05),
-                
+              ], 
             ),
 
             SizedBox(height: width * .05),
