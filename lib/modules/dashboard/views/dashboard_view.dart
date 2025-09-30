@@ -9,17 +9,24 @@ import 'package:hooha/modules/home/controller/home_controller.dart';
 import '../controllers/bottomNavigationBarController.dart';
 
 class DashboardView extends StatelessWidget {
+  final int? preferredIndex;
   // final Widget? child;
   const DashboardView({
     super.key,
+    this.preferredIndex,
   });
 
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-    final controller = Get.put(NavigationMenuController());
+    final controller = Get.put(NavigationMenuController(preferredIndex: preferredIndex));
     Get.put(HomeController());
+
+    // Ensure the correct page is displayed after controller initialization
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      controller.ensureCorrectPage();
+    });
 
     return SafeArea(
       bottom: false,
@@ -27,11 +34,14 @@ class DashboardView extends StatelessWidget {
       child: Scaffold(
         appBar: DashboardAppBar(height: height, width: width),
         // body: child,
-        body: PageView(
+        body: PageView.builder(
           physics: const NeverScrollableScrollPhysics(),
           controller: controller.pageController,
           onPageChanged: controller.onPageChanged,
-          children: controller.pages,
+          itemCount: controller.pages.length,
+          itemBuilder: (context, index) {
+            return controller.pages[index];
+          },
         ),
 
         bottomNavigationBar: BottomAppBar(

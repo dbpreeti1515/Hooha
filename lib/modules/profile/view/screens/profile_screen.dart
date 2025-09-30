@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
 import 'package:hooha/modules/profile/view/widgets/preference_card.dart';
 import 'package:hooha/routes/app_pages.dart';
+import 'package:hooha/stripe/controller/stripe_controller.dart';
 import 'package:hooha/utils/common/custom_elevated_button.dart';
 import 'package:hooha/utils/components/dialogue/alert_dialogue.dart';
 import 'package:hooha/utils/components/images/cache_image.dart';
@@ -23,6 +24,8 @@ class ProfileScreen extends StatelessWidget {
   final CurrentUserController currentUserController =
       Get.put(CurrentUserController());
   final AppStatusController appStatusController = Get.find();
+
+  final StripeController stripeController = Get.put(StripeController());
 
   @override
   Widget build(BuildContext context) {
@@ -146,7 +149,7 @@ class ProfileScreen extends StatelessWidget {
               children: [
                 ReusableButton(
                     onTap: () {
-                      context.push(AppRoutes.PROFILE_DETAILS_SCREEN);
+                      context.push(AppRoutes.PROFILE_DETAILS_SCREEN);  
                     },
                     text: 'Edit Profile',
                     height: height * 0.05,
@@ -162,9 +165,8 @@ class ProfileScreen extends StatelessWidget {
                           title: "Boost Profile", cancelTap: () {
                         context.pop();
                       }, confirmTap: () {
-                        context.push(AppRoutes.SUBSCRIPTION_SCREEN);
-                      }, message: ""
-                      );
+                        stripeController.createPaymentIntent(context, '', 1, '', '');
+                      }, message: "Boost your profile at SG \$10, this will show your profiles to other at the top.", );
                     },
                     text: 'Boost Profile',
                     height: height * 0.05,
@@ -187,20 +189,17 @@ class ProfileScreen extends StatelessWidget {
               mainAxisAlignment: appStatus == true
                   ? MainAxisAlignment.center
                   : MainAxisAlignment.spaceBetween,
-
               children: [
                 appStatus == true
                     ? SizedBox.shrink()
                     : PreferenceCard(
                         imageUrl: AppSvg.basic,
                         title: user.data?.planName ?? ''),
-
                 appStatus == true
                     ? SizedBox.shrink()
                     : SizedBox(width: width * 0.01),
-
                 PreferenceCard(
-                    imageUrl:  AppSvg.likes,
+                    imageUrl: AppSvg.likes,
                     title:
                         '${user.data?.likedProfilesCount ?? 0} ${appStatus == true ? 'Accepted' : 'Likes'}'),
                 appStatus == true
