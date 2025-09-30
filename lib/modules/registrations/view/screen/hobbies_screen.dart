@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -5,6 +7,7 @@ import 'package:get/get.dart';
 import 'package:hooha/forDeployment/app_controller/app_status_controller.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
 import 'package:hooha/modules/registrations/view/widget/max_photo_bottom_sheet.dart';
+import 'package:hooha/utils/components/dialogue/alert_dialogue.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_images.dart';
 import 'package:hooha/utils/constants/app_list.dart';
@@ -96,31 +99,54 @@ class HobbiesScreen extends StatelessWidget {
           ),
         ),
         floatingActionButton: CustomFloatingActionButton(
-          context: context,
-          onPressed: () async {
-//             final count = controller.selectedHobbies.length;
+            context: context,
+            onPressed: () async {
+              final planName =
+                  currentUserController.userModel.value?.data?.planName;
+              final maxAllowed =
+                  SubscriptionManageUtils.getMaxHobbies(planName);
 
-            final planName =
-                currentUserController.userModel.value?.data?.planName;
-            final maxAllowed = SubscriptionManageUtils.getMaxHobbies(planName);
-
-
-            if (controller.selectedHobbies.isEmpty) {
-              Fluttertoast.showToast(msg: "Select at least one hobby");
-            }  else if (appStatusController.appStatus.value?.data?.appStatus ==
-                true ) {
-              await controller.submitProfile(context);
-            } else if (maxAllowed != null &&
-                controller.selectedHobbies.length > maxAllowed) {
-              maxPhotoBottomSheet(context,
+              if (controller.selectedHobbies.isEmpty) {
+                Fluttertoast.showToast(msg: "Select at least one hobby");
+              } else if (appStatusController.appStatus.value?.data?.appStatus ==
+                  true) {
+                await controller.submitProfile(context);
+              } else if (maxAllowed != null &&
+                  controller.selectedHobbies.length > maxAllowed) {
+                maxPhotoBottomSheet(
+                  context,
                   type: 'Hobbies',
                   reason: "But you're more than just 3 vibes.",
-                  message: "to unlock more & find your true tribe.");
-            } else {
-              controller.submitProfile(context);
-            }
-          },
-        ));
+                  message: "to unlock more & find your true tribe.",
+                );
+              } else {
+                // ✅ WAIT for submitProfile to finish
+                await controller.submitProfile(context);
+                log("************************** isProfileCreated.value ${controller.isProfileCreated.value}");
+                // ✅ Now check after navigation
+                if (controller.isProfileCreated.value == true &&
+                    currentUserController
+                            .userModel.value?.data?.isFreePlusPlan ==
+                        true) {
+                  log("************************** isProfileCreated.value ${controller.isProfileCreated.value}");
+
+                  Future.delayed(const Duration(milliseconds: 500), () {
+                    log("************************** isProfileCreated.value ${controller.isProfileCreated.value}");
+
+                    AlertMessege.congratulationsDialogue(
+                      context,
+                      imageIcon: AppImages.membershipIcon,
+                      title: "🎉 Congratulations! 🎉",
+                      message:
+                          "You’ve unlocked a FREE Plus Subscription, valid until 31st October.",
+                      cancelTap: () {
+                        Navigator.of(context, rootNavigator: true).pop();
+                      },
+                    );
+                  });
+                }
+              }
+            }));
   }
 }
 

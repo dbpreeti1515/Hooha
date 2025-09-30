@@ -118,6 +118,7 @@
 //       context.go(AppRoutes.PAYMENT_SUCCESS_SCREEN, extra: {
 //         "payment": finalPrice.value,
 //         "plan": planName,
+//         "origin": "profile",
 //       });
 //     } catch (e) {
 //       print("Error in createPaymentIntent: $e");
@@ -220,6 +221,24 @@
 //       print("Error in paymentStatus: $e");
 //     }
 //   }
+
+//   // ---------------- Buy Gift ----------------
+//   Future<void> buyGift(
+//     BuildContext context,  
+//     String amount,
+//     String giftId,
+//   ) async {
+//     context.loaderOverlay.show();
+//   }
+
+//   // ----------------- Boost Profile -----------------
+//    Future<void> boostProfile(
+//     BuildContext context,  
+//     String amount,
+//     String planName,
+//   ) async {
+//     context.loaderOverlay.show();
+//   }
 // }
 
 // // Purchase plan enums
@@ -237,3 +256,4 @@
 //   pending,
 //   failed,
 // }
+// >>>>>>> main

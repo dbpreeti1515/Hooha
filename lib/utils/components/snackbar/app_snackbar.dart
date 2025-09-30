@@ -113,7 +113,11 @@ class AppSnackBar {
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12.0),
       ),
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 120),
+      margin: EdgeInsets.only(
+        left: 10,
+        right: 10,
+        bottom: 10,
+      ),
       padding: EdgeInsets.zero,
       elevation: 6,
     );

@@ -4,7 +4,7 @@ import 'package:hooha/forDeployment/app_controller/app_status_repository.dart';
 
 class AppStatusController extends GetxController {
   final AppStatusRepository appStatusRepository = AppStatusRepository();
-  var isFriendFinder = false.obs;
+  // var isFriendFinder = false.obs;
 
   var appStatus = Rxn<AppStatusModel>();
 

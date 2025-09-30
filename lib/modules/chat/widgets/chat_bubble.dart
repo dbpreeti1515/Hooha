@@ -69,9 +69,7 @@ class ChatBubble extends StatelessWidget {
                       children: [
                         if (chatData?.status == "sent") ...[
                           MySFText(
-                            text: formatChatTime(DateTime.parse(
-                                chatData?.createdAt ??
-                                    "2025-08-29T10:40:09.139Z")),
+                            text: safeFormatChatTime(chatData?.createdAt),
                             color: Colors.white,
                             fontSize: width * 0.03,
                             fontWeight: FontWeight.w400,
@@ -80,9 +78,7 @@ class ChatBubble extends StatelessWidget {
                         ],
                         if (chatData?.status == "delivered") ...[
                           MySFText(
-                            text: formatChatTime(DateTime.parse(
-                                chatData?.deliveredAt ??
-                                    "2025-08-29T10:40:09.139Z")),
+                            text: safeFormatChatTime(chatData?.deliveredAt),
                             color: Colors.white,
                             fontSize: width * 0.03,
                             fontWeight: FontWeight.w400,
@@ -92,9 +88,7 @@ class ChatBubble extends StatelessWidget {
                         ],
                         if (chatData?.status == "read") ...[
                           MySFText(
-                            text: formatChatTime(DateTime.parse(
-                                chatData?.readAt ??
-                                    "2025-08-29T10:40:09.139Z")),
+                            text: safeFormatChatTime(chatData?.readAt),
                             color: Colors.white,
                             fontSize: width * 0.03,
                             fontWeight: FontWeight.w400,
@@ -159,9 +153,7 @@ class ChatBubble extends StatelessWidget {
                         ),
                         SizedBox(height: width * .02),
                         MySFText(
-                          text: formatChatTime(DateTime.parse(
-                              chatData?.createdAt ??
-                                  "2025-08-29T10:40:09.139Z")),
+                          text: safeFormatChatTime(chatData?.createdAt),
                           fontSize: width * 0.03,
                           fontWeight: FontWeight.w500,
                           color: AppColors.white,

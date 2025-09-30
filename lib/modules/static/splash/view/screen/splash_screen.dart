@@ -90,6 +90,7 @@ class _SplashScreenState extends State<SplashScreen>
       });
     });
 
+
     Future.delayed(const Duration(seconds: 5), () async {
       if (context.mounted) {
         final prefs = UserPreferences();

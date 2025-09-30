@@ -225,6 +225,8 @@ class _SignInScreenState extends State<SignInScreen> {
                               log("************ Google sign-in clicked");
                               signInController.googleSignInRequest(context); 
                             },
+                 
+
                         child: Container(
                           width: width,
                           height: height * 0.048,
