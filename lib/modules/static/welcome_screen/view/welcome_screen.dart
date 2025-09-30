@@ -56,7 +56,7 @@ class WelcomeScreenView extends StatelessWidget {
                   text: 'Create an Account',
                   onPressed: () {
                     if (controller.checkBox.value) {
-                      Get.toNamed(AppRoutes.SIGNUP_SCREEN);
+                      context.go(AppRoutes.SIGNUP_SCREEN);
                       UserPreferences().setWelcomeIsFirstTime(true);
                     } else {
                       Fluttertoast.showToast(
@@ -76,7 +76,7 @@ class WelcomeScreenView extends StatelessWidget {
                     text: 'Get Started',
                     onPressed: () {
                       if (controller.checkBox.value) {
-                        Get.toNamed(AppRoutes.SIGNIN_SCREEN);
+                        context.go(AppRoutes.SIGNIN_SCREEN);
                         UserPreferences().setWelcomeIsFirstTime(true);
                       } else {
                         Fluttertoast.showToast(
