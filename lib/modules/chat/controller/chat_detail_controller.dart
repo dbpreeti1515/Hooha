@@ -189,17 +189,23 @@ class ChatDetailController extends GetxController {
   }
 
   // ----- Unblock User -----
-  Future<void> unblockUser(String userId) async {
-    try {
-      final body = {
-        "blockedUserId": userId,
-      };
+  // ----- Unblock User -----
+Future<void> unblockUser(String userId) async {
+  try {
+    final body = {
+      "blockedUserId": userId,
+    };
 
-      final response = await chatRepo.unblockUser(body);
-    } catch (e) {
-      Fluttertoast.showToast(msg: e.toString());
+    final response = await chatRepo.unblockUser(body);
+
+    if (response['status'] == true) {
+      isBlocked.value = false;
     }
+  } catch (e) {
+    Fluttertoast.showToast(msg: e.toString());
   }
+}
+
 
   // ----- Report User -----
   Future<void> reportUser(BuildContext context, String userId) async {
@@ -229,3 +235,5 @@ class ChatDetailController extends GetxController {
     }
   }
 }
+
+

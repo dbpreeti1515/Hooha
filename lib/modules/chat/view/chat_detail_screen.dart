@@ -398,8 +398,9 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
         ),
         body: SafeArea(
           bottom: true,
-          child: Obx(
-            () {
+          child: Obx( () {
+            final isBlockedByMe = widget.userInfo.isBlockedByMe ?? false; 
+            final hasBlockedMe = widget.userInfo.hasBlockedMe ?? false;
               return Stack(
                 children: [
                   chatController.messageResponse.isEmpty
@@ -497,7 +498,8 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                             );
                           },
                         ),
-                  chatController.isBlocked.value == true
+
+                  chatController.isBlocked.value || isBlockedByMe || hasBlockedMe
                       ? Align(
                           alignment: Alignment.bottomCenter,
                           child: ClipRRect(
@@ -534,8 +536,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                                               ),
                                             ),
                                             child: MySFText(
-                                                text:
-                                                    "You have blocked ${widget.userInfo.name}",
+                                                text: isBlockedByMe ? "You have blocked ${widget.userInfo.name}" : "You have been blocked",
                                                 color: AppColors.secondary,
                                                 fontSize: width * 0.035,
                                                 fontWeight: FontWeight.w500),
@@ -697,7 +698,6 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
     final RenderBox? button =
         _moreMenuKey.currentContext?.findRenderObject() as RenderBox?;
 
-    // Fallback: if button not found, show at top-right corner
     final Offset rightTop = button?.localToGlobal(Offset(button.size.width, 0),
             ancestor: overlay) ??
         Offset(overlay.size.width, kToolbarHeight);
@@ -720,17 +720,17 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
       ),
       items: [
         PopupMenuItem<String>(
-          value: 'block',
+          value: chatController.isBlocked.value ? 'unblock' : 'block',
           child: Row(
             children: [
               Icon(
-                Icons.block,
+                chatController.isBlocked.value ? Icons.lock_open : Icons.block,
                 color: AppColors.white,
                 size: width * 0.05,
               ),
               SizedBox(width: width * 0.03),
               MySFText(
-                text: 'Block',
+                text: chatController.isBlocked.value ? 'Unblock' : 'Block',
                 color: AppColors.white,
                 fontSize: width * 0.035,
                 fontWeight: FontWeight.w500,
@@ -770,6 +770,14 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
       case 'block':
         _showBlockConfirmation(context);
         break;
+      case 'unblock':
+        chatController.unblockUser(widget.userInfo.id.toString());
+        Fluttertoast.showToast(
+          msg: "${widget.userInfo.name} has been unblocked",
+          backgroundColor: AppColors.chatBlueGrey,
+          textColor: AppColors.white,
+        );
+        break;
       case 'report':
         _showReportConfirmation(
           context,
@@ -784,10 +792,17 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
       builder: (BuildContext context) {
         return AlertDialog(
           backgroundColor: AppColors.chatBlueGrey,
-          title: MySFText(text: "Block User"),
-          content: Text(
-            "Are you sure you want to block ${widget.userInfo.name}? You won't be able to send or receive messages from this user.",
-          ),
+          title: MySFText(
+              text: "Block User",
+              color: AppColors.white,
+              fontSize: AppSizer.width * 0.035,
+              fontWeight: FontWeight.w500),
+          content: MySFText(
+              text:
+                  "Are you sure you want to block ${widget.userInfo.name}? You won't be able to send or receive messages from this user.",
+              color: AppColors.white,
+              fontSize: AppSizer.width * 0.035,
+              fontWeight: FontWeight.w500),
           actions: [
             TextButton(
               onPressed: () {
@@ -797,6 +812,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
             ),
             TextButton(
               onPressed: () {
+                chatController.blockUser(widget.userInfo.id.toString());
                 Fluttertoast.showToast(
                   msg: "${widget.userInfo.name} has been blocked",
                   backgroundColor: AppColors.chatBlueGrey,
@@ -811,6 +827,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
       },
     );
   }
+
 
   void _showReportConfirmation(
     BuildContext context,

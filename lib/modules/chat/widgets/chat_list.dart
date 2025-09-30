@@ -37,11 +37,10 @@ class ChatList extends StatelessWidget {
           highlightColor: Colors.transparent,
           hoverColor: Colors.transparent,
           splashColor: Colors.transparent,
-          onTap: () async {
-            var json = userData as Object;
+          onTap: () async { 
             // Clear unread count when opening chat
             controller.clearUnreadCount(userData?.id ?? '');
-            await context.push(AppRoutes.CHAT_DETAIL_SCREEN, extra: json);
+            await context.push(AppRoutes.CHAT_DETAIL_SCREEN, extra: userData);
             // Refresh chat list when returning from chat detail
             controller.getMatchedProfiles();
           },
