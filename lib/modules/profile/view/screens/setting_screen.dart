@@ -24,7 +24,7 @@ class SettingsScreen extends StatelessWidget {
       body: Padding(
         padding: EdgeInsets.symmetric(
           horizontal: AppSizer.width * 0.05,
-          vertical: AppSizer.height * 0.05,
+          vertical: AppSizer.height * 0.02,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -41,7 +41,15 @@ class SettingsScreen extends StatelessWidget {
               icon: AppImages.ic_privacy_policy,
               title: "Privacy Policy",
               onTap: () {
-                context.push(AppRoutes.PRIVACY_POLICY_SCREEN);
+                context.push(AppRoutes.PRIVACY_POLICY_SCREEN, extra: "Privacy Policy");
+              },
+            ),
+            SizedBox(height: AppSizer.vertical10),
+            SettingsItem(
+              icon: AppImages.ic_privacy_policy,
+              title: "Terms & Conditions",
+              onTap: () {
+                context.push(AppRoutes.PRIVACY_POLICY_SCREEN, extra: "Terms & Conditions");
               },
             ),
             SizedBox(height: AppSizer.vertical10),

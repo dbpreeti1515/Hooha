@@ -6,6 +6,7 @@ abstract class AppRoutes {
   static const HOME = '/home';
   // static const SPLASH_SCREEN = '/splash_screen';
   static const ONBOARDING_SCREEN = '/onboarding-screen';
+  static const WELCOME_SCREEN = '/welcome_screen';
   static const SIGNIN_SCREEN = '/signin_screen';
   static const SIGNUP_SCREEN = '/signup_screen';
   static const CREATE_PASSWORD_SCREEN = '/create_password_screen';

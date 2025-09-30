@@ -21,8 +21,7 @@ class LookingForPartner extends StatelessWidget {
 
   final RegController regController = Get.find();
 
-  final AppStatusController appStatusController =
-      Get.put(AppStatusController());
+  final AppStatusController appStatusController = Get.find();
       // Get.find();
 
   LookingForPartner({super.key});

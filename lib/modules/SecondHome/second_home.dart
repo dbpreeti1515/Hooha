@@ -13,23 +13,24 @@ import '../home/controller/home_controller.dart';
 class SecondHome extends StatelessWidget {
   final HomeController homeController = Get.find();
   @override
-  Widget build(BuildContext context) {
-    homeController.fetchMatchedProfiles();
-    return Padding(
-      padding: const EdgeInsets.only(right: 10, left: 10),
-      child: homeController.profileModel.isEmpty
-          ? const Center(
-              child: Text(
-                "No profiles found",
-                style: TextStyle(color: Colors.white),
+  Widget build(BuildContext context) { 
+    return Obx(() {
+      return Padding(
+        padding: const EdgeInsets.only(right: 10, left: 10),
+        child: homeController.profileModel.isEmpty
+            ? const Center(
+                child: Text(
+                  "No profiles found",
+                  style: TextStyle(color: Colors.white),
+                ),
+              )
+            : GridView.builder(
+                gridDelegate: gridDelegate,
+                itemCount: homeController.profileModel.length,
+                itemBuilder: itemBuilder,
               ),
-            )
-          : GridView.builder(
-              gridDelegate: gridDelegate,
-              itemCount: homeController.profileModel.length,
-              itemBuilder: itemBuilder,
-            ),
-    );
+      );
+    });
   }
 
   SliverGridDelegate gridDelegate =
@@ -70,12 +71,12 @@ class SecondHome extends StatelessWidget {
                   topLeft: Radius.circular(10), topRight: Radius.circular(10)),
               clipBehavior: Clip.hardEdge,
               child: Image.network(
-                homeController.profileModel[index].profilePicture,
+                homeController.profileModel[index].zodiacImage,
                 fit: BoxFit.cover,
                 height: width * 0.35,
                 width: double.infinity,
                 errorBuilder: (context, error, stackTrace) => Image.asset(
-                    AppImages.appLogo,
+                    AppImages.dummyProfile, 
                     height: width * 0.35,
                     width: double.infinity),
               ),

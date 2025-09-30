@@ -144,7 +144,8 @@ class ProfileScreen extends StatelessWidget {
 
             // Edit Profile Button
             Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisAlignment: appStatus == true ? MainAxisAlignment.center : MainAxisAlignment.spaceEvenly,
+
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 ReusableButton(
@@ -157,8 +158,10 @@ class ProfileScreen extends StatelessWidget {
                     imageUrl: Image.asset(AppImages.ic_edit_w_bar),
                     backgroundColor: AppColors.greyButton,
                     textColor: AppColors.white),
-                SizedBox(width: width * 0.05),
-                ReusableButton(
+
+                appStatus == true
+                    ? SizedBox.shrink()
+                    : ReusableButton(
                     onTap: () {
                       AlertMessege.showAlert(context,
                           imageIcon: AppImages.membershipIcon,
@@ -180,6 +183,9 @@ class ProfileScreen extends StatelessWidget {
                     textColor: AppColors
                         .black), //  textColor:appStatusController.isFriendFinder.value? AppColors.white : AppColors.black),
               ],
+ 
+                SizedBox(width: width * 0.05),
+                
             ),
 
             SizedBox(height: width * .05),
@@ -195,9 +201,11 @@ class ProfileScreen extends StatelessWidget {
                     : PreferenceCard(
                         imageUrl: AppSvg.basic,
                         title: user.data?.planName ?? ''),
+
                 appStatus == true
                     ? SizedBox.shrink()
                     : SizedBox(width: width * 0.01),
+
                 PreferenceCard(
                     imageUrl: AppSvg.likes,
                     title:

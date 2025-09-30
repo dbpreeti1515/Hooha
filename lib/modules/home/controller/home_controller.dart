@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
+import 'package:hooha/forDeployment/app_controller/app_status_controller.dart';
 import 'package:hooha/kits/service/zego_service.dart';
 import 'package:hooha/modules/call/controller/call_controller.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
@@ -17,6 +18,8 @@ class HomeController extends GetxController {
       Get.put(CurrentUserController());
   final SubscriptionScreenController subscriptionController =
       Get.put(SubscriptionScreenController());
+
+      final AppStatusController appStatusController = Get.find();
 
   // PageController for the Profile Images
   final PageController imageController = PageController();
@@ -248,8 +251,10 @@ class HomeController extends GetxController {
         showHearts();
 
         // Show success message if needed
-        if (response['message'] != null) {
-          Fluttertoast.showToast(msg: response['message']);
+        if (response['message'] != null && appStatusController.appStatus.value?.data?.appStatus == false) {
+          Fluttertoast.showToast(msg: response['message']); 
+        } else if (appStatusController.appStatus.value?.data?.appStatus == true) {
+          Fluttertoast.showToast(msg: "Friend Request Sent!");
         }
       } else {
         // API call failed, show error message

@@ -1,23 +1,14 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/data/datasources/local/user_prefrence.dart';
-import 'package:hooha/modules/profile/models/privacy_policy_model.dart';
 import 'package:hooha/modules/profile/repositories/profile_repo.dart';
 import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 
 class SettingScreenController extends GetxController {
-  // ------------------------- Rx Variables ------------------------
-  RxBool isLoading = false.obs;
-  var privacyPolicyTitle = "".obs;
-  RxString cmsPrivacyHtmlData = ''.obs;
-  var privacyPolicycreatedAt = "".obs;
-
   // ----------------------- dependency Injection---------------------
   final ProfileRepo profileRepo = ProfileRepo();
   final UserPreferences prefs = UserPreferences();
@@ -80,43 +71,5 @@ class SettingScreenController extends GetxController {
     } finally {
       context.loaderOverlay.hide();
     }
-  }
-
-// ***************************** Gett Privacy Policy *****************************
-  Future<void> fetchPrivacyPolicy() async {
-    try {
-      isLoading.value = true;
-      final response = await profileRepo.getPrivacyPolicy();
-      final value = PrivacyPolicyModel.fromJson(response);
-
-      if (value.success == true && value.data != null) {
-        final privacyPolicy = value.data!
-            .firstWhere((element) => element.title == "Privacy Policy");
-
-        privacyPolicyTitle.value = privacyPolicy.title ?? '';
-        cmsPrivacyHtmlData.value = privacyPolicy.description ?? '';
-        privacyPolicycreatedAt.value = privacyPolicy.createdAt ?? '';
-
-        print("********************************Privacy Policy");
-        print("Title: ${privacyPolicy.title}");
-        print("Description: ${privacyPolicy.description}");
-        // 👉 You can now display privacyPolicy.description in your UI
-      }
-    } catch (e , stackTrace) {
-      log(e.toString() + stackTrace.toString());
-      Fluttertoast.showToast(
-        msg: "Something went wrong: $e",
-        backgroundColor: AppColors.error,
-        textColor: AppColors.white,
-      );
-    } finally {
-      isLoading.value = false;
-    }
-  }
-
-  @override
-  void onInit() {
-    super.onInit();
-    fetchPrivacyPolicy();
   }
 }

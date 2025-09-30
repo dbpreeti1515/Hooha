@@ -16,6 +16,7 @@ import '../../../../utils/constants/app_colors.dart';
 class PaymentSuccessScreen extends StatelessWidget {
   final double payment;
   final String plan;
+
   final String origin;  
   PaymentSuccessScreen({super.key, required this.payment, required this.plan, required this.origin});
    
@@ -23,6 +24,7 @@ class PaymentSuccessScreen extends StatelessWidget {
   final CurrentUserController currentUserController = Get.put(CurrentUserController());
   final LikedByController likedByController = Get.put(LikedByController());
   final HomeController homeController = Get.put(HomeController());
+
 
   @override
   Widget build(BuildContext context) {
@@ -86,3 +88,6 @@ class PaymentSuccessScreen extends StatelessWidget {
     );
   }
 }
+
+
+

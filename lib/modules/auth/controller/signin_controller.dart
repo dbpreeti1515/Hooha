@@ -8,8 +8,7 @@ import 'package:hooha/modules/auth/controller/auth_controller.dart';
 import 'package:hooha/utils/components/snackbar/app_snackbar.dart';
 import 'package:hooha/utils/constants/enum.dart';
 import 'package:loader_overlay/loader_overlay.dart';
-import 'package:sign_in_with_apple/sign_in_with_apple.dart';
-
+import 'package:sign_in_with_apple/sign_in_with_apple.dart'; 
 import '../../../data/datasources/local/user_prefrence.dart';
 import '../../../routes/app_pages.dart';
 import '../../../utils/handler/error_handler.dart';
@@ -42,6 +41,7 @@ class SignInController extends GetxController {
   }
 
   Future<void> login(BuildContext context) async {
+
     // Show loader
     context.loaderOverlay.show();
 
@@ -215,7 +215,7 @@ class SignInController extends GetxController {
       }
       // final String token = await FirebaseMessaging.instance.getToken() ?? '';
       log("---------------------------------------------");
-      log("********** googleAuth.name is: ${googleUser.displayName}");
+      log("********** googleAuth.name is: ${googleUser.displayName}");  
       log("********** googleAuth.email is: ${googleUser.email}");
       log("********** googleAuth.id is: ${googleUser.id}");
       log("---------------------------------------------");
@@ -223,6 +223,9 @@ class SignInController extends GetxController {
       log("---------------------------------------------");
       var firstName = googleUser.displayName!.split(' ').first;
       var lastName = googleUser.displayName!.split(' ').sublist(1).join('');
+
+      log("***0******* firstName is: $firstName");
+      log("****111111****** lastName is: $lastName");
       
 
       // final token = await firebaseMessaging.getToken();
@@ -247,6 +250,7 @@ class SignInController extends GetxController {
           await prefs.setUserId(response['data']['id']);
           if (context.mounted) {
             if (hasHobbies) {
+              print("********** hasHobbies is: $hasHobbies");
               // Save Token
               //  Store User ID
               prefs.setIsLoggedIn(true);

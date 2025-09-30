@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooha/forDeployment/app_controller/app_status_controller.dart';
 import 'package:hooha/modules/liked_by/model/find_friends_model.dart';
 import 'package:hooha/modules/liked_by/model/liked_by_model.dart';
 import 'package:hooha/modules/liked_by/repository/liked_by_repository.dart';
@@ -17,6 +18,8 @@ class LikedByController extends GetxController {
   final LikedByRepository _repository = LikedByRepository();
   final homeRepo = HomeRepo();
   final HomeController homeController = Get.put(HomeController());
+
+  final AppStatusController appStatusController = Get.find();
 
   // List of Tab Items
   List<String> tabs = ['Astrological Matches', 'Friend Finder'];
@@ -69,6 +72,9 @@ class LikedByController extends GetxController {
         'likedUserId': userId,
         'superLike': homeController.isSuperLike.value
       };
+
+      var appStatus = appStatusController.appStatus.value?.data?.appStatus;
+
       log('************************Body $body');
       final response = await homeRepo.likeApiCall(body);
       await getLikedByUsers();
@@ -77,7 +83,7 @@ class LikedByController extends GetxController {
 
       if (response['status'] == true) {
         homeController.showHearts();
-        if (response['match'] == true) {
+        if (response['match'] == true && appStatus == false) {
           if (context.mounted) {
             AppSnackBar.showSnackbar(
                 context: context,
@@ -95,9 +101,8 @@ class LikedByController extends GetxController {
           if (context.mounted) {
             AppSnackBar.showSnackbar(
                 context: context,
-                title: "Request Sent!",
-                message: "You have liked this user.",
-                
+                title: "",
+                message: "Friend Request Accepted!",
                 type: SnackbarType.success);
             // 👇 Delay before popping
             Future.delayed(const Duration(seconds: 2), () {
@@ -105,7 +110,15 @@ class LikedByController extends GetxController {
                 context.pop();
               }
             });
+
+            await getLikedByUsers();
           }
+        }
+      }
+
+      if (appStatus == true) {
+        if (response['status'] == true) {
+          Fluttertoast.showToast(msg: "Friend Request Accepted!");
         }
       }
     } catch (e) {

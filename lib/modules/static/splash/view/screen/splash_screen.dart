@@ -91,36 +91,39 @@ class _SplashScreenState extends State<SplashScreen>
     });
 
 
-    Future.delayed(const Duration(seconds: 5), () async{ 
-       if (context.mounted) {
-          final prefs = UserPreferences();
-          bool isFirstTime = await prefs.getIsFirstTime();
+    Future.delayed(const Duration(seconds: 5), () async {
+      if (context.mounted) {
+        final prefs = UserPreferences();
+        bool isFirstTime = await prefs.getIsFirstTime();
+        bool isWelcomeFirstTime = await prefs.getWelcomeIsFirstTime();
 
-          print('---------------isFirstTime---$isFirstTime'); 
+        print('---------------isFirstTime---$isFirstTime');
+        print('---------------isWelcomeFirstTime---$isWelcomeFirstTime');
 
-          if (isFirstTime) {
-            if(appStatusController.appStatus.value?.data?.appStatus == true){ 
-              context.go(AppRoutes.SIGNUP_SCREEN);
-            } else{ 
-            context.go(AppRoutes.ONBOARDING_SCREEN);
-            }
-            await prefs.setIsFirstTimeFalse();
+        if (isFirstTime) {
+          context.go(AppRoutes.ONBOARDING_SCREEN);
+          await prefs.setIsFirstTimeFalse();
+        } else if (appStatusController.appStatus.value?.data?.appStatus ==
+            true) {
+          if (isWelcomeFirstTime) {
+            context.go(AppRoutes.WELCOME_SCREEN);
           } else {
-            bool isLoggedIn = await prefs.getIsLoggedIn();
-            if (isLoggedIn) {
-              context.go(AppRoutes.DASHBOARD_VIEW);
-            } else {
-              context.go(AppRoutes.SIGNIN_SCREEN);
-            }
+            context.go(AppRoutes.SIGNUP_SCREEN);
+          }
+        } else {
+          bool isLoggedIn = await prefs.getIsLoggedIn();
+          if (isLoggedIn) {
+            context.go(AppRoutes.DASHBOARD_VIEW);
+          } else {
+            context.go(AppRoutes.SIGNIN_SCREEN);
           }
         }
-        
-      // WidgetsBinding.instance.addPostFrameCallback((_) async {
-      //   print('---------------context.mounted---$context.mounted');  
-      // });
+      }
 
+      // WidgetsBinding.instance.addPostFrameCallback((_) async {
+      //   print('---------------context.mounted---$context.mounted');
+      // });
     });
- 
   }
 
   @override
@@ -137,9 +140,8 @@ class _SplashScreenState extends State<SplashScreen>
     final h = MediaQuery.of(context).size.height;
     final w = MediaQuery.of(context).size.width;
 
-    return Scaffold( 
-      body:      
-          Stack(
+    return Scaffold(
+      body: Stack(
         children: [
           // Video background
           SizedBox(

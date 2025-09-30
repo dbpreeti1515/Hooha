@@ -14,8 +14,7 @@ import '../../../../routes/app_pages.dart';
 // ignore: must_be_immutable
 class SubscriptionScreen extends StatelessWidget {
   SubscriptionScreen({super.key});
-  final SubscriptionScreenController controller =
-      Get.put(SubscriptionScreenController());
+  final SubscriptionScreenController controller = Get.put(SubscriptionScreenController());
   final RxDouble selectedSliderValue = 15.0.obs;
   final RxString planType = "Free Plan - Try it Out!".obs;
 
@@ -164,13 +163,16 @@ class SubscriptionScreen extends StatelessWidget {
                                 0]
                             .price ??
                         '0'),
+
                     int.parse(selectedPlan
                             .planDurations![controller.selectedDurations[
                                     controller.selectedPlanIndex.value] ??
                                 0]
                             .duration ??
                         '0'),
+                        
                         selectedPlan.id ?? ''),
+                        
                 SizedBox(height: AppSizer.vertical5),
 
                 // ✅ dynamic feature cards
@@ -189,14 +191,19 @@ class SubscriptionScreen extends StatelessWidget {
     });
   }
 
+
   Widget gradientButton(BuildContext context, String text, String planName,
       double price, int duration, String planId) {
     final width = AppSizer.width;
     final height = AppSizer.height;
+
+
+    final isBasicPlan = planName.toLowerCase() == 'basic';
+
     return Stack(
       children: [
         GestureDetector(
-            onTap: () {
+            onTap: isBasicPlan ? null : () {
               context.push(AppRoutes.CHECKOUT_SCREEN, extra: {
                 "planName": planName,
                 "price": price,

@@ -10,7 +10,7 @@ class NotificationController extends GetxController {
   // -------------------------Functions ----------------------
   @override
   void onInit() {
-    getNotification();
+    // getNotification();
     super.onInit();
   }
 
