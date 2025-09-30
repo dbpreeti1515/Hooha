@@ -13,6 +13,9 @@ class ChatDetailController extends GetxController {
   // ----------------Variables-----------------
   var isLoading = false.obs;
 
+  RxBool isBlocked = false.obs;
+  RxBool isReported = false.obs;
+
   var totalSurpriseGiftPacksAvailable = 0.obs;
 
   var normalGifts = <NormalGifts>[].obs;
@@ -160,5 +163,52 @@ class ChatDetailController extends GetxController {
         );
       }
     });
+  }
+
+
+  // ----- Block User -----
+  Future<void> blockUser(String userId) async {
+    try { 
+
+      final body = {
+        "blockedUserId": userId,
+      };
+
+      final response = await chatRepo.blockUser(body);
+
+      if (response['status'] == true) {
+        isBlocked.value = true;
+      }
+
+
+    } catch (e) {
+      Fluttertoast.showToast(msg: e.toString());
+    }
+  }
+
+  // ----- Unblock User -----
+  Future<void> unblockUser(String userId) async {
+    try {
+      final body = {
+        "blockedUserId": userId,
+      };
+
+      final response = await chatRepo.unblockUser(body);
+    } catch (e) {
+      Fluttertoast.showToast(msg: e.toString());
+    }
+  }
+
+  // ----- Report User -----
+  Future<void> reportUser(String userId) async {
+    try {
+      final body = {
+        "reportedUserId": userId,
+      };
+
+      final response = await chatRepo.reportUser(body);
+    } catch (e) {
+      Fluttertoast.showToast(msg: e.toString());
+    }
   }
 }

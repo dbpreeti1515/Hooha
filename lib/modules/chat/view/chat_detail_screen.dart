@@ -6,6 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooha/forDeployment/app_controller/app_status_controller.dart';
 import 'package:hooha/modules/chat/models/gift_model.dart';
 import 'package:hooha/modules/call/controller/call_controller.dart';
 import 'package:hooha/modules/chat/widgets/chat_bubble.dart';
@@ -48,6 +49,9 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
   final FocusNode _focusNode = FocusNode();
   final ChatDetailController chatController = Get.put(ChatDetailController());
   final CallController callController = Get.put(CallController());
+
+  final AppStatusController appStatusController = Get.find();
+  final GlobalKey _moreMenuKey = GlobalKey();
 
   @override
   void initState() {
@@ -166,7 +170,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
     if (isKeyboardOpen) {
       scrollToBottom();
     }
-    super.didChangeMetrics(); 
+    super.didChangeMetrics();
   }
 
   @override
@@ -195,34 +199,39 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
     final existingMessageIndex = chatController.messageResponse.indexWhere(
       (msg) => msg.messageId == newMessage.messageId,
     );
-    
+
     if (existingMessageIndex != -1) {
-      debugPrint("Message already exists, skipping duplicate: ${newMessage.messageId}");
+      debugPrint(
+          "Message already exists, skipping duplicate: ${newMessage.messageId}");
       return;
     }
-    
+
     // Validate messageId is not empty
     if (newMessage.messageId.isEmpty) {
       debugPrint("Skipping message with empty messageId");
       return;
     }
-    
-    final messageDate = DateTime.tryParse(newMessage.createdAt) ?? DateTime.now();
-    
+
+    final messageDate =
+        DateTime.tryParse(newMessage.createdAt) ?? DateTime.now();
+
     // Find the correct position to insert the message
     int insertIndex = chatController.messageResponse.length;
-    
+
     for (int i = 0; i < chatController.messageResponse.length; i++) {
-      final existingDate = DateTime.tryParse(chatController.messageResponse[i].createdAt) ?? DateTime(1970);
+      final existingDate =
+          DateTime.tryParse(chatController.messageResponse[i].createdAt) ??
+              DateTime(1970);
       if (messageDate.isBefore(existingDate)) {
         insertIndex = i;
         break;
       }
     }
-    
+
     // Insert the message at the correct position
     chatController.messageResponse.insert(insertIndex, newMessage);
-    debugPrint("Inserted message at index $insertIndex: ${newMessage.messageId}");
+    debugPrint(
+        "Inserted message at index $insertIndex: ${newMessage.messageId}");
   }
 
   @override
@@ -242,14 +251,8 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
           ),
           profileIcon: InkWell(
             onTap: () {
-              // Use the current chat user's ID directly
-              context.push(
-                AppRoutes.USER_DETAIL_SCREEN,
-                extra: {
-                  "userId": widget.userInfo.id,
-                  "origin": "chat"
-                }
-              );
+              context.push(AppRoutes.USER_DETAIL_SCREEN,
+                  extra: {"userId": widget.userInfo.id, "origin": "chat"});
             },
             child: ClipRRect(
               borderRadius: BorderRadius.circular(width * 0.1),
@@ -270,17 +273,18 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                       onTap: () {
                         AlertMessege.showAlert(
                           context,
-                            cancelTap: () {
-                              context.pop();
-                            },
-                            confirmTap: () {
-                              context.push(AppRoutes.SUBSCRIPTION_SCREEN);
-                              context.pop();
-
-                            },
-                            imageIcon: AppImages.membershipIcon,                            
-                            title: currentUserController.userModel.value?.data?.planName ?? 'Basic',
-                            );
+                          cancelTap: () {
+                            context.pop();
+                          },
+                          confirmTap: () {
+                            context.push(AppRoutes.SUBSCRIPTION_SCREEN);
+                            context.pop();
+                          },
+                          imageIcon: AppImages.membershipIcon,
+                          title: currentUserController
+                                  .userModel.value?.data?.planName ??
+                              'Basic',
+                        );
                       },
                       child: SvgPicture.asset(
                         AppSvg.videoCall,
@@ -320,23 +324,24 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
             ),
             SizedBox(
               width: width * 0.1,
-              child: 
-              currentUserController.userModel.value?.data?.planName ==
+              child: currentUserController.userModel.value?.data?.planName ==
                       'Basic'
                   ? InkWell(
                       onTap: () {
                         AlertMessege.showAlert(
                           context,
-                            cancelTap: () {
-                              context.pop();
-                            },
-                            confirmTap: () {
-                              context.push(AppRoutes.SUBSCRIPTION_SCREEN);
-                              context.pop();
-                            },
-                            imageIcon: AppImages.membershipIcon,
-                            title: currentUserController.userModel.value?.data?.planName ?? 'Basic',
-                           );
+                          cancelTap: () {
+                            context.pop();
+                          },
+                          confirmTap: () {
+                            context.push(AppRoutes.SUBSCRIPTION_SCREEN);
+                            context.pop();
+                          },
+                          imageIcon: AppImages.membershipIcon,
+                          title: currentUserController
+                                  .userModel.value?.data?.planName ??
+                              'Basic',
+                        );
                       },
                       child: SvgPicture.asset(
                         AppSvg.callIcon,
@@ -346,8 +351,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                         ),
                       ),
                     )
-                  : 
-                  ZegoSendCallInvitationButton(
+                  : ZegoSendCallInvitationButton(
                       onPressed: (code, message, p2) {
                         callController.startCall(
                             "audio", widget.userInfo.id.toString());
@@ -375,6 +379,19 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                       iconSize: Size(width * 0.07, width * 0.07),
                     ),
             ),
+            SizedBox(
+                width: width * 0.1,
+                child: GestureDetector(
+                  key: _moreMenuKey,
+                  onTap: () {
+                    _showOptionsMenu(context, width);
+                  },
+                  child: Icon(
+                    Icons.more_vert,
+                    color: AppColors.white,
+                    size: width * 0.07,
+                  ),
+                )),
             SizedBox(width: width * 0.035),
           ],
         ),
@@ -479,118 +496,178 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                             );
                           },
                         ),
-                  Align(
-                    alignment: Alignment.bottomCenter,
-                    child: ClipRRect(
-                      // borderRadius: BorderRadius.circular(40),
-                      child: BackdropFilter(
-                        filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
-                        child: Container(
-                          height: width * .20,
-                          decoration: BoxDecoration(
-                            color:
-                                Colors.white.withOpacity(0.2), // glass effect
-                          ),
-                          padding: EdgeInsets.symmetric(
-                            horizontal: width * 0.04,
-                            vertical: height * 0.011,
-                          ),
-                          child: Column(
-                            children: [
-                              Row(
-                                children: [
-                                  Expanded(
-                                    child: Container(
-                                      padding: EdgeInsets.symmetric(
-                                          horizontal: width * 0.04),
-                                      decoration: BoxDecoration(
-                                        color: AppColors.white,
-                                        borderRadius:
-                                            BorderRadius.circular(width * 0.09),
-                                        border: Border.all(
-                                          width: width * .0002,
-                                          color: AppColors.secondary,
+                  chatController.isBlocked.value == false
+                      ? Align(
+                          alignment: Alignment.bottomCenter,
+                          child: ClipRRect(
+                            child: BackdropFilter(
+                              filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
+                              child: Container(
+                                height: width * .20,
+                                decoration: BoxDecoration(
+                                  color: Colors.white
+                                      .withOpacity(0.2), // glass effect
+                                ),
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: width * 0.04,
+                                  vertical: height * 0.011,
+                                ),
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Row(
+                                      children: [
+                                        Expanded(
+                                          child: Container(
+                                            padding: EdgeInsets.symmetric(
+                                                horizontal: width * 0.04,
+                                                vertical: height * 0.011),
+                                            decoration: BoxDecoration(
+                                              color: AppColors.white,
+                                              borderRadius:
+                                                  BorderRadius.circular(
+                                                      width * 0.09),
+                                              border: Border.all(
+                                                width: width * .0002,
+                                                color: AppColors.secondary,
+                                              ),
+                                            ),
+                                            child: MySFText(
+                                                text:
+                                                    "You have blocked ${widget.userInfo.name}",
+                                                color: AppColors.secondary,
+                                                fontSize: width * 0.035,
+                                                fontWeight: FontWeight.w500),
+                                          ),
                                         ),
-                                      ),
-                                      child: TextField(
-                                        controller:
-                                            messageController, // 👈 added
-                                        focusNode:
-                                            _focusNode, // 👈 attach focus node
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                        )
+                      : Align(
+                          alignment: Alignment.bottomCenter,
+                          child: ClipRRect(
+                            // borderRadius: BorderRadius.circular(40),
+                            child: BackdropFilter(
+                              filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
+                              child: Container(
+                                height: width * .20,
+                                decoration: BoxDecoration(
+                                  color: Colors.white
+                                      .withOpacity(0.2), // glass effect
+                                ),
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: width * 0.04,
+                                  vertical: height * 0.011,
+                                ),
+                                child: Column(
+                                  children: [
+                                    Row(
+                                      children: [
+                                        Expanded(
+                                          child: Container(
+                                            padding: EdgeInsets.symmetric(
+                                                horizontal: width * 0.04),
+                                            decoration: BoxDecoration(
+                                              color: AppColors.white,
+                                              borderRadius:
+                                                  BorderRadius.circular(
+                                                      width * 0.09),
+                                              border: Border.all(
+                                                width: width * .0002,
+                                                color: AppColors.secondary,
+                                              ),
+                                            ),
+                                            child: TextField(
+                                              controller:
+                                                  messageController, // 👈 added
+                                              focusNode:
+                                                  _focusNode, // 👈 attach focus node
 
-                                        style: TextStyle(
-                                          fontSize: width * 0.035,
-                                          color: AppColors.secondary,
+                                              style: TextStyle(
+                                                fontSize: width * 0.035,
+                                                color: AppColors.secondary,
+                                              ),
+                                              decoration: InputDecoration(
+                                                hintText: 'Start typing...',
+                                                border: InputBorder.none,
+                                                suffixIcon: GestureDetector(
+                                                  onTap: () {
+                                                    final text =
+                                                        messageController.text
+                                                            .trim();
+                                                    if (text.isNotEmpty) {
+                                                      chatService.sendMessage(
+                                                          text, "text", '');
+                                                      messageController.clear();
+                                                      Future.delayed(
+                                                          const Duration(
+                                                              milliseconds:
+                                                                  100),
+                                                          scrollToBottom);
+                                                    }
+                                                  },
+                                                  child: SvgPicture.asset(
+                                                    AppSvg.sendMessageIcon,
+                                                    fit: BoxFit.scaleDown,
+                                                  ),
+                                                ),
+                                                suffixIconConstraints:
+                                                    BoxConstraints(
+                                                  minHeight: width * 0.035,
+                                                  minWidth: width * 0.035,
+                                                ),
+                                                hintStyle: TextStyle(
+                                                  color: AppColors.secondary,
+                                                  fontSize: width * 0.035,
+                                                ),
+                                              ),
+                                              cursorColor: AppColors.darkgrey,
+                                            ),
+                                          ),
                                         ),
-                                        decoration: InputDecoration(
-                                          hintText: 'Start typing...',
-                                          border: InputBorder.none,
-                                          suffixIcon: GestureDetector(
-                                            onTap: () {
-                                              final text =
-                                                  messageController.text.trim();
-                                              if (text.isNotEmpty) {
-                                                chatService.sendMessage(
-                                                    text, "text", '');
-                                                messageController.clear();
-                                                Future.delayed(
-                                                    const Duration(
-                                                        milliseconds: 100),
-                                                    scrollToBottom);
-                                              }
-                                            },
+                                        SizedBox(width: width * 0.03),
+                                        GestureDetector(
+                                          onTap: () {
+                                            showModalBottomSheet(
+                                              context: context,
+                                              isScrollControlled: true,
+                                              backgroundColor:
+                                                  AppColors.background,
+                                              shape: RoundedRectangleBorder(
+                                                borderRadius:
+                                                    BorderRadius.vertical(
+                                                  top: Radius.circular(
+                                                      width * .075),
+                                                ),
+                                              ),
+                                              builder: (context) {
+                                                return giftBottomSheet(context);
+                                              },
+                                            );
+                                          },
+                                          child: CircleAvatar(
+                                            backgroundColor:
+                                                AppColors.background,
+                                            radius: width * 0.07,
                                             child: SvgPicture.asset(
-                                              AppSvg.sendMessageIcon,
+                                              AppSvg.gift,
                                               fit: BoxFit.scaleDown,
                                             ),
                                           ),
-                                          suffixIconConstraints: BoxConstraints(
-                                            minHeight: width * 0.035,
-                                            minWidth: width * 0.035,
-                                          ),
-                                          hintStyle: TextStyle(
-                                            color: AppColors.secondary,
-                                            fontSize: width * 0.035,
-                                          ),
                                         ),
-                                        cursorColor: AppColors.darkgrey,
-                                      ),
+                                      ],
                                     ),
-                                  ),
-                                  SizedBox(width: width * 0.03),
-                                  GestureDetector(
-                                    onTap: () {
-                                      showModalBottomSheet(
-                                        context: context,
-                                        isScrollControlled: true,
-                                        backgroundColor: AppColors.background,
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.vertical(
-                                            top: Radius.circular(width * .075),
-                                          ),
-                                        ),
-                                        builder: (context) {
-                                          return giftBottomSheet(context);
-                                        },
-                                      );
-                                    },
-                                    child: CircleAvatar(
-                                      backgroundColor: AppColors.background,
-                                      radius: width * 0.07,
-                                      child: SvgPicture.asset(
-                                        AppSvg.gift,
-                                        fit: BoxFit.scaleDown,
-                                      ),
-                                    ),
-                                  ),
-                                ],
+                                  ],
+                                ),
                               ),
-                            ],
+                            ),
                           ),
                         ),
-                      ),
-                    ),
-                  ),
                 ],
               );
             },
@@ -611,6 +688,150 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
     } else {
       return "${date.day}-${date.month}-${date.year}"; // Or use intl for better format
     }
+  }
+
+  void _showOptionsMenu(BuildContext context, double width) {
+    final RenderBox overlay =
+        Overlay.of(context).context.findRenderObject() as RenderBox;
+    final RenderBox? button =
+        _moreMenuKey.currentContext?.findRenderObject() as RenderBox?;
+
+    // Fallback: if button not found, show at top-right corner
+    final Offset rightTop = button?.localToGlobal(Offset(button.size.width, 0),
+            ancestor: overlay) ??
+        Offset(overlay.size.width, kToolbarHeight);
+    final Offset rightBottom = button?.localToGlobal(
+            button.size.bottomRight(Offset.zero),
+            ancestor: overlay) ??
+        Offset(overlay.size.width, kToolbarHeight + 1);
+
+    final RelativeRect position = RelativeRect.fromRect(
+      Rect.fromPoints(rightTop, rightBottom),
+      Offset.zero & overlay.size,
+    );
+
+    showMenu<String>(
+      context: context,
+      position: position,
+      color: AppColors.chatBlueGrey,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(width * 0.02),
+      ),
+      items: [
+        PopupMenuItem<String>(
+          value: 'block',
+          child: Row(
+            children: [
+              Icon(
+                Icons.block,
+                color: AppColors.white,
+                size: width * 0.05,
+              ),
+              SizedBox(width: width * 0.03),
+              MySFText(
+                text: 'Block',
+                color: AppColors.white,
+                fontSize: width * 0.035,
+                fontWeight: FontWeight.w500,
+              ),
+            ],
+          ),
+        ),
+        PopupMenuItem<String>(
+          value: 'report',
+          child: Row(
+            children: [
+              Icon(
+                Icons.report,
+                color: AppColors.white,
+                size: width * 0.05,
+              ),
+              SizedBox(width: width * 0.03),
+              MySFText(
+                text: 'Report',
+                color: AppColors.white,
+                fontSize: width * 0.035,
+                fontWeight: FontWeight.w500,
+              ),
+            ],
+          ),
+        ),
+      ],
+    ).then((String? value) {
+      if (value != null) {
+        _handleMenuAction(value, context);
+      }
+    });
+  }
+
+  void _handleMenuAction(String action, BuildContext context) {
+    switch (action) {
+      case 'block':
+        _showBlockConfirmation(context);
+        break;
+      case 'report':
+        _showReportConfirmation(context);
+        break;
+    }
+  }
+
+  void _showBlockConfirmation(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          backgroundColor: AppColors.chatBlueGrey,
+          title: MySFText(text: "Block User"),
+          content: Text(
+            "Are you sure you want to block ${widget.userInfo.name}? You won't be able to send or receive messages from this user.",
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                context.pop();
+              },
+              child: Text("Cancel"),
+            ),
+            TextButton(
+              onPressed: () {
+                Fluttertoast.showToast(
+                  msg: "${widget.userInfo.name} has been blocked",
+                  backgroundColor: AppColors.chatBlueGrey,
+                  textColor: AppColors.white,
+                );
+                context.pop();
+              },
+              child: Text("Block"),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  void _showReportConfirmation(BuildContext context) {
+    AlertMessege.showAlert(
+      context,
+      imageIcon:
+          AppImages.membershipIcon, // You can use a different icon for report
+      title: "Report User",
+      message:
+          "Are you sure you want to report ${widget.userInfo.name}? This action will be reviewed by our moderation team.",
+      cencelText: "Cancel",
+      confirmText: "Report",
+      cancelTap: () {
+        context.pop();
+      },
+      confirmTap: () {
+        // TODO: Implement report user functionality
+        context.pop();
+        Fluttertoast.showToast(
+          msg: "${widget.userInfo.name} has been reported",
+          backgroundColor: AppColors.chatBlueGrey,
+          textColor: AppColors.white,
+        );
+      },
+    );
   }
 
   Widget giftBottomSheet(BuildContext context) {
@@ -698,7 +919,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                 return isSelected
                     ? CustomElevatedButton(
                         onPressed: () {
-                          context.pop();                          
+                          context.pop();
                           showModalBottomSheet(
                             context: context,
                             isScrollControlled: true,
@@ -764,7 +985,10 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                                         child: Center(
                                           child: Obx(() {
                                             final selectedId = controller
-                                                    .selectedNormalGifts?.value.isNotEmpty == true
+                                                        .selectedNormalGifts
+                                                        ?.value
+                                                        .isNotEmpty ==
+                                                    true
                                                 ? controller
                                                     .selectedNormalGifts!.value
                                                 : null;
@@ -1103,7 +1327,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
               ),
             ),
             SizedBox(height: mq.height * .02),
-      
+
             // Tab bar
             Expanded(
               child: CustomTabBar(
