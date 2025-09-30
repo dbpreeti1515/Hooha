@@ -22,7 +22,13 @@ class WelcomeScreenView extends StatelessWidget {
     return Scaffold(
         body: Stack(
       children: [
-        Center(child: Image.asset('assets/images/logo.png', width: width * 0.4)),
+        Center(
+            child: Column(
+          children: [
+            SizedBox(height: height * 0.2),
+            Image.asset('assets/images/logo.png', width: width * 0.7),
+          ],
+        )),
         Container(
           height: height,
           width: width,
@@ -32,29 +38,24 @@ class WelcomeScreenView extends StatelessWidget {
               begin: Alignment.bottomCenter,
               end: Alignment.topCenter,
               colors: [
-                AppColors.pink.withOpacity(0.95),
-                AppColors.pink.withOpacity(0.8),
-                AppColors.pink.withOpacity(0.5),
-                AppColors.pink.withOpacity(0.4),
                 AppColors.pink.withOpacity(0.3),
-                AppColors.pink.withOpacity(0.2),
+                AppColors.pink.withOpacity(0.4),
+                AppColors.pink.withOpacity(0.5),
+                AppColors.pink.withOpacity(0.6),
               ],
             ),
           ),
         ),
         Align(
           alignment: Alignment.bottomCenter,
-          child: Container(
+          child: SizedBox(
             width: width * 0.85,
             child: Column(
               mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                CustomElevatedButton(
-                  // horizontalPadding: width * 0.22,
+                ReusableButton(
                   text: 'Create an Account',
-                  onPressed: () {
+                  onTap: () {
                     if (controller.checkBox.value) {
                       context.go(AppRoutes.SIGNUP_SCREEN);
                       UserPreferences().setWelcomeIsFirstTime(true);
@@ -65,43 +66,48 @@ class WelcomeScreenView extends StatelessWidget {
                           textColor: AppColors.white);
                     }
                   },
-                  transparent: true,
+                  backgroundColor: AppColors.white,
+                  textColor: AppColors.pink,
+                  width: width * .85,
+                  height: width * .13,
+                  borderSide: BorderSide(color: AppColors.pink),
+                  borderRadius: width * .035,
                 ),
                 SizedBox(
                   height: height * 0.02,
                 ),
-                Center(
-                  child: CustomElevatedButton(
-                    // horizontalPadding: width * 0.28,
-                    text: 'Get Started',
-                    onPressed: () {
-                      if (controller.checkBox.value) {
-                        context.go(AppRoutes.SIGNIN_SCREEN);
-                        UserPreferences().setWelcomeIsFirstTime(true);
-                      } else {
-                        Fluttertoast.showToast(
-                            msg: "Please accept the Terms & Conditions",
-                            backgroundColor: AppColors.error,
-                            textColor: AppColors.white);
-                      }
-                    },
-                  ),
+                ReusableButton(
+                  text: 'Get Started',
+                  onTap: () {
+                    if (controller.checkBox.value) {
+                      context.go(AppRoutes.SIGNIN_SCREEN);
+                      UserPreferences().setWelcomeIsFirstTime(true);
+                    } else {
+                      Fluttertoast.showToast(
+                          msg: "Please accept the Terms & Conditions",
+                          backgroundColor: AppColors.error,
+                          textColor: AppColors.white);
+                    }
+                  },
+                  backgroundColor: AppColors.pink,
+                  textColor: AppColors.white,
+                  width: width * .85,
+                  height: width * .13,
+                  // borderSide: BorderSide(color: AppColors.pink),
+                  borderRadius: width * .035,
                 ),
                 SizedBox(
                   height: height * 0.035,
                 ),
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Obx(
                       () => Theme(
                         data: Theme.of(context).copyWith(
                           checkboxTheme: CheckboxThemeData(
-                            side: BorderSide(
-                                color: AppColors.pink,
-                                width:
-                                    2), // Change to your desired border color
+                            side: BorderSide(color: AppColors.pink, width: 2),
                           ),
                         ),
                         child: Checkbox(
