@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hooha/forDeployment/app_controller/app_status_controller.dart';
 import 'package:hooha/modules/chat/models/gift_model.dart';
 import 'package:hooha/modules/call/controller/call_controller.dart';
+import 'package:hooha/modules/chat/widgets/bottomsheet.dart';
 import 'package:hooha/modules/chat/widgets/chat_bubble.dart';
 import 'package:hooha/modules/chat/widgets/gift_card.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
@@ -497,6 +498,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                             );
                           },
                         ),
+
                   chatController.isBlocked.value || isBlockedByMe || hasBlockedMe
                       ? Align(
                           alignment: Alignment.bottomCenter,
@@ -777,7 +779,9 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
         );
         break;
       case 'report':
-        _showReportConfirmation(context);
+        _showReportConfirmation(
+          context,
+        );
         break;
     }
   }
@@ -824,38 +828,22 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
     );
   }
 
-  void _showReportConfirmation(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          backgroundColor: AppColors.chatBlueGrey,
-          title: MySFText(text: "Report User"),
-          content: Text(
-            "Are you sure you want to report ${widget.userInfo.name}? You won't be able to send or receive messages from this user.",
-          ),
-          actions: [
-            TextButton(
-              onPressed: () {
-                context.pop();
-              },
-              child: Text("Cancel"),
-            ),
-            TextButton(
-              onPressed: () {
-                Fluttertoast.showToast(
-                  msg: "${widget.userInfo.name} has been reported",
-                  backgroundColor: AppColors.chatBlueGrey,
-                  textColor: AppColors.white,
-                );
-                context.pop();
-              },
-              child: Text("Report"),
-            ),
-          ],
+
+  void _showReportConfirmation(
+    BuildContext context,
+  ) {
+    Bottomsheet.showReportUser(context,
+        controller: chatController.reportController, proceedTap: () {
+      if (chatController.reportController.text.isNotEmpty) {
+        chatController.reportUser(context, widget.userInfo.id ?? '');
+      } else {
+        Fluttertoast.showToast(
+          msg: "Please enter a reason to report",
+          backgroundColor: AppColors.error,
+          textColor: AppColors.white,
         );
-      },
-    );
+      }
+    });
   }
 
   Widget giftBottomSheet(BuildContext context) {

@@ -1,10 +1,14 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/chat/models/buy_gift_model.dart';
 import 'package:hooha/modules/chat/models/gift_model.dart';
 import 'package:hooha/modules/chat/models/message_response.dart';
 import 'package:hooha/modules/chat/repo/chat_repository.dart';
+import 'package:loader_overlay/loader_overlay.dart';
 
 class ChatDetailController extends GetxController {
   // ----------------Dependency Injection-----------------
@@ -25,6 +29,8 @@ class ChatDetailController extends GetxController {
 
   RxString? selectedSuperGift = RxString('');
   RxString? selectedNormalGifts = RxString('');
+
+  final TextEditingController reportController = TextEditingController();
 
   var messageResponse = <MessageModel>[].obs;
 
@@ -165,11 +171,9 @@ class ChatDetailController extends GetxController {
     });
   }
 
-
   // ----- Block User -----
   Future<void> blockUser(String userId) async {
-    try { 
-
+    try {
       final body = {
         "blockedUserId": userId,
       };
@@ -179,8 +183,6 @@ class ChatDetailController extends GetxController {
       if (response['status'] == true) {
         isBlocked.value = true;
       }
-
-
     } catch (e) {
       Fluttertoast.showToast(msg: e.toString());
     }
@@ -206,15 +208,30 @@ Future<void> unblockUser(String userId) async {
 
 
   // ----- Report User -----
-  Future<void> reportUser(String userId) async {
+  Future<void> reportUser(BuildContext context, String userId) async {
     try {
+      context.loaderOverlay.show();
       final body = {
         "reportedUserId": userId,
+        "reason": reportController.text.trim()
       };
 
       final response = await chatRepo.reportUser(body);
+      if (response['status'] == true) {
+        Fluttertoast.showToast(
+          msg: response['message'] ?? 'Reported successfully',
+          toastLength: Toast.LENGTH_LONG,
+        );
+        context.pop();
+        reportController.clear();
+      } else {
+        context.pop();
+        reportController.clear();
+      }
     } catch (e) {
-      Fluttertoast.showToast(msg: e.toString());
+      log(".....error: ${e.toString()}");
+    } finally {
+      context.loaderOverlay.hide();
     }
   }
 }
