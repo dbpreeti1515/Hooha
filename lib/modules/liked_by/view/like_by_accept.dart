@@ -62,7 +62,7 @@ class LikeByAccept extends StatelessWidget {
   SliverGridDelegate gridDelegate =
       const SliverGridDelegateWithFixedCrossAxisCount(
     crossAxisCount: 2,
-    childAspectRatio: 0.78,
+    childAspectRatio: 0.75,
     mainAxisSpacing: 10,
     crossAxisSpacing: 10,
   );
@@ -99,25 +99,27 @@ class LikeByAccept extends StatelessWidget {
                     width: double.infinity),
               ),
             ),
-            Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                MySFText(text: user?.name ?? '', color: Colors.white),
-                MySFText(
-                    text: "Age: ${user?.age.toString()}", color: Colors.white),
-                CustomElevatedButton(
-                    text: "Accepted",
-                    buttonHeight: width * 0.008,
-                    buttonWidth: width / 2 - 30,
-                    buttonColor: AppColors.primary,
-                    textColor: AppColors.white,
-                    textSize: width * 0.035,
-                    borderRadius: width / 2,
-                    borderColor: AppColors.primary,
-                    onPressed: () {
-                      controller.likeUser(context, user?.id ?? '');
-                    })
-              ],
+            Expanded(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  MySFText(text: user?.name ?? '', color: Colors.white),
+                  MySFText(
+                      text: "Age: ${user?.age.toString()}", color: Colors.white),
+                  CustomElevatedButton(
+                      text: "Accepted",
+                      buttonHeight: width * 0.008,
+                      buttonWidth: width / 2 - 30,
+                      buttonColor: AppColors.primary,
+                      textColor: AppColors.white,
+                      textSize: width * 0.035,
+                      borderRadius: width / 2,
+                      borderColor: AppColors.primary,
+                      onPressed: () {
+                        controller.likeUser(context, user?.id ?? '');
+                      })
+                ],
+              ),
             ),
           ],
         ),

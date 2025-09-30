@@ -58,7 +58,7 @@ class WelcomeScreenView extends StatelessWidget {
                   onTap: () {
                     if (controller.checkBox.value) {
                       context.go(AppRoutes.SIGNUP_SCREEN);
-                      UserPreferences().setWelcomeIsFirstTime(true);
+                      UserPreferences().setWelcomeIsFirstTime(false);
                     } else {
                       Fluttertoast.showToast(
                           msg: "Please accept the Terms & Conditions",
@@ -81,7 +81,7 @@ class WelcomeScreenView extends StatelessWidget {
                   onTap: () {
                     if (controller.checkBox.value) {
                       context.go(AppRoutes.SIGNIN_SCREEN);
-                      UserPreferences().setWelcomeIsFirstTime(true);
+                      UserPreferences().setWelcomeIsFirstTime(false);
                     } else {
                       Fluttertoast.showToast(
                           msg: "Please accept the Terms & Conditions",
