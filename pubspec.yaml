@@ -76,6 +76,10 @@ dependency_overrides:
   zego_callkit: 1.0.0+5
   zego_zpns: 2.8.0
 
+  # apple in app purchase
+  in_app_purchase: ^3.2.3
+  in_app_purchase_storekit: ^0.4.6
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

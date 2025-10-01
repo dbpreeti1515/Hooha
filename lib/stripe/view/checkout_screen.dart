@@ -177,23 +177,25 @@ class CheckoutScreen extends StatelessWidget {
             ],
           ),
         ),
-        bottomNavigationBar: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 16.0),
-          child: CustomElevatedButton(
-            text: 'Pay Now',
-            onPressed: () {
-              print("clicked on create payment intent button");
-              stripeController.createPaymentIntent(
-                  context,
-                  planId,
-                  duration,
-                  stripeController.couponCtrl.text.isNotEmpty
-                      ? stripeController.couponCtrl.text
-                      : "",
-                  planName);
-            },
-            textColor: Colors.white,
-            // horizontalPadding: w * 0.06,
+        bottomNavigationBar: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 16.0),
+            child: CustomElevatedButton(
+              text: 'Pay Now',
+              onPressed: () {
+                print("clicked on create payment intent button");
+                stripeController.createPaymentIntent(
+                    context,
+                    planId,
+                    duration,
+                    stripeController.couponCtrl.text.isNotEmpty
+                        ? stripeController.couponCtrl.text
+                        : "",
+                    planName);
+              },
+              textColor: Colors.white,
+              // horizontalPadding: w * 0.06,
+            ),
           ),
         ),
       ),
