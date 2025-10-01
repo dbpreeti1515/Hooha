@@ -82,19 +82,25 @@ class ChatDetailController extends GetxController {
   }
 
   Future<void> purchaseGift(
-      BuildContext context, String? giftId, int? ammount) async {
+      BuildContext context,
+       String? giftId,
+        int? ammount,
+        String transactionId,
+        String paymentStatus,
+        ) async {
     if (giftId == null) return;
     try {
       final body = {
-        "transactionId": "txn_${DateTime.now().millisecondsSinceEpoch}",
+        "transactionId": transactionId,
         "giftId": giftId,
         "amount": ammount,
-        "currency": "USD",
-        "paymentStatus": "completed"
+        "currency": "SGD",
+        "paymentStatus": paymentStatus
       };
       final response = await chatRepo.buyGift(body);
       final value = BuyGiftModel.fromJson(response);
       if (value.status == true) {
+        
         // Trigger UI update
         surpriseGifts.refresh();
         totalSurpriseGiftPacksAvailable.refresh();
@@ -190,22 +196,21 @@ class ChatDetailController extends GetxController {
 
   // ----- Unblock User -----
   // ----- Unblock User -----
-Future<void> unblockUser(String userId) async {
-  try {
-    final body = {
-      "blockedUserId": userId,
-    };
+  Future<void> unblockUser(String userId) async {
+    try {
+      final body = {
+        "blockedUserId": userId,
+      };
 
-    final response = await chatRepo.unblockUser(body);
+      final response = await chatRepo.unblockUser(body);
 
-    if (response['status'] == true) {
-      isBlocked.value = false;
+      if (response['status'] == true) {
+        isBlocked.value = false;
+      }
+    } catch (e) {
+      Fluttertoast.showToast(msg: e.toString());
     }
-  } catch (e) {
-    Fluttertoast.showToast(msg: e.toString());
   }
-}
-
 
   // ----- Report User -----
   Future<void> reportUser(BuildContext context, String userId) async {
@@ -235,5 +240,3 @@ Future<void> unblockUser(String userId) async {
     }
   }
 }
-
-

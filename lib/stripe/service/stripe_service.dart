@@ -23,11 +23,11 @@ class StripeService {
   }
 
   static Future<Map<String, dynamic>?> createPaymentIntent(
-      String amount, String currency) async {
+      int amount, String currency) async {
     try {
       //Request body
       Map<String, dynamic> body = {
-        'amount': ((double.parse(amount) * 100).toInt()).toString(),
+        'amount': amount,
         'currency': currency,
       };
 
@@ -72,10 +72,29 @@ class StripeService {
     }
   }
 
+  // Payment sheet from frontend
+  static Future<void> initializePaymentSheetFromFrontend(
+      Map<String, dynamic> paymentIntentData) async {
+    try {
+      await Stripe.instance.initPaymentSheet(
+        paymentSheetParameters: SetupPaymentSheetParameters(
+          paymentIntentClientSecret: paymentIntentData['client_secret'],
+          style: ThemeMode.system,
+          merchantDisplayName: "Hooha",
+        ),
+      );
+      print("Payment sheet initialized successfully");
+    } catch (e) {
+      print("Error initializing payment sheet: $e");
+      throw Exception('Error initializing payment sheet: $e');
+    }
+  }
+
   //  Show Payment Sheet
   static Future<void> displayPaymentSheet() async {
     try {
       await Stripe.instance.presentPaymentSheet();
+      paymentIntent = null;
       log("Payment successful!");
     } on StripeException catch (e) {
       log('Stripe exception: $e');

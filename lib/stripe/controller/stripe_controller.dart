@@ -4,6 +4,7 @@ import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooha/modules/chat/controller/chat_detail_controller.dart';
 import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/stripe/repository/stripe_repository.dart';
 import 'package:hooha/stripe/service/stripe_service.dart';
@@ -11,8 +12,12 @@ import 'package:loader_overlay/loader_overlay.dart';
 
 class StripeController extends GetxController {
   final StripeRepository stripeRepository = StripeRepository();
-
   final TextEditingController couponCtrl = TextEditingController();
+
+  final ChatDetailController chatDetailController =
+      Get.put(ChatDetailController());
+
+  Map<String, dynamic>? paymentIntent;
 
   var discountValue = 0.0.obs;
   var originalPrice = 0.0.obs;
@@ -224,20 +229,134 @@ class StripeController extends GetxController {
 
   // ---------------- Buy Gift ----------------
   Future<void> buyGift(
-    BuildContext context,  
-    String amount,
+    BuildContext context,
+    int amount,
     String giftId,
   ) async {
-    context.loaderOverlay.show();
+    print("process in buy gift");
+    try {
+      context.loaderOverlay.show();
+      paymentIntent = await StripeService.createPaymentIntent(amount, 'SGD');
+
+      if (paymentIntent == null) {
+        throw Exception("Failed to create payment intent");
+      }
+
+      final clientSecret = paymentIntent!['client_secret'];
+      await StripeService.initializePaymentSheetFromFrontend(paymentIntent!);
+
+      print('..... loader is hide .....');
+      context.loaderOverlay.hide();
+
+      await StripeService.displayPaymentSheet();
+
+      // Retrieve the PaymentIntent status from Stripe
+      final retrieved =
+          await Stripe.instance.retrievePaymentIntent(clientSecret);
+      final String status = retrieved.status.name;
+      final transactionId = retrieved.paymentMethodId;
+
+      log("Stripe paymentIntent status: $status");
+      log("Stripe transactionId: $transactionId");
+
+      String purchaseStatus = '';
+
+      if (status == "Succeeded") {
+        purchaseStatus = PurchasePlanStatus.completed.name;
+      } else if (status == "RequiresPaymentMethod") {
+        purchaseStatus = PurchasePlanStatus.pending.name;
+      } else if (status == "Canceled") {
+        purchaseStatus = PurchasePlanStatus.failed.name;
+      } else if (status == "Processing") {
+        purchaseStatus = PurchasePlanStatus.pending.name;
+      } else if (status == "Unknown") {
+        purchaseStatus = PurchasePlanStatus.failed.name;
+      }
+
+      log("purchaseStatus: $purchaseStatus");
+
+      // Only call purchaseGift if payment succeeded
+      if (status == "Succeeded") {
+        await chatDetailController.purchaseGift(
+            context, giftId, amount, transactionId ?? '', purchaseStatus);
+      } else {
+        Fluttertoast.showToast(msg: "Payment failed or was canceled");
+      }
+    } catch (e) {
+      print("Error in buyGift: $e");
+    } finally {
+      context.loaderOverlay.hide();
+    }
   }
 
   // ----------------- Boost Profile -----------------
-   Future<void> boostProfile(
-    BuildContext context,  
-    String amount,
+  Future<void> boostProfile(
+    BuildContext context,
+    int amount,
     String planName,
   ) async {
-    context.loaderOverlay.show();
+    try {
+      context.loaderOverlay.show();
+      paymentIntent = await StripeService.createPaymentIntent(amount, 'SGD');
+      if (paymentIntent == null) {
+        throw Exception("Failed to create payment intent");
+      }
+
+      final clientSecret = paymentIntent!['client_secret'];
+      await StripeService.initializePaymentSheetFromFrontend(paymentIntent!);
+
+      print('..... loader is hide .....');
+      context.loaderOverlay.hide();
+
+      await StripeService.displayPaymentSheet();
+
+      // Retrieve the PaymentIntent status from Stripe
+      final retrieved =
+          await Stripe.instance.retrievePaymentIntent(clientSecret);
+      final String status = retrieved.status.name;
+      final transactionId = retrieved.paymentMethodId;
+
+      log("Stripe paymentIntent status: $status");
+      log("Stripe transactionId: $transactionId");
+
+      String purchaseStatus = '';
+
+      if (status == "Succeeded") {
+        purchaseStatus = PurchasePlanStatus.completed.name;
+      } else if (status == "RequiresPaymentMethod") {
+        purchaseStatus = PurchasePlanStatus.pending.name;
+      } else if (status == "Canceled") {
+        purchaseStatus = PurchasePlanStatus.failed.name;
+      } else if (status == "Processing") {
+        purchaseStatus = PurchasePlanStatus.pending.name;
+      } else if (status == "Unknown") {
+        purchaseStatus = PurchasePlanStatus.failed.name;
+      }
+
+      log("purchaseStatus: $purchaseStatus");
+
+      // Only call boostProfile API if payment succeeded
+      if (status == "Succeeded") {
+        final body = {
+          "transactionId": transactionId ?? '',
+          "amount": amount,
+          "currency": "SGD",
+          "paymentStatus": purchaseStatus
+        };
+
+        final response = await stripeRepository.boostProfile(body);
+
+        print("boostProfile Received response: $response");
+
+        Fluttertoast.showToast(msg: "Profile boosted successfully!");
+      } else {
+        Fluttertoast.showToast(msg: "Payment failed or was canceled");
+      }
+    } catch (e) {
+      print("Error in boostProfile: $e");
+    } finally {
+      context.loaderOverlay.hide();
+    }
   }
 }
 
@@ -255,4 +374,4 @@ enum PurchasePlanStatus {
   completed,
   pending,
   failed,
-} 
+}

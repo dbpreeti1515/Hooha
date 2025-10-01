@@ -66,4 +66,19 @@ class StripeRepository {
       rethrow;
     }
   }
+
+  // Boost profile api
+  Future<MapSD> boostProfile(MapSD body) async {
+    try {
+      final response = await networkApiServices.sendHttpRequest11(
+        url: AppUrls.boostProfile,
+        method: HttpMethod.post,
+        body: body,
+        useToken: true,
+      );
+      return response;
+    } catch (e) {
+      rethrow;
+    }
+  }
 }
