@@ -503,58 +503,58 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                           },
                         ),
 
-                  // chatController.isBlocked.value || isBlockedByMe || hasBlockedMe
-                  //     ? Align(
-                  //         alignment: Alignment.bottomCenter,
-                  //         child: ClipRRect(
-                  //           child: BackdropFilter(
-                  //             filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
-                  //             child: Container(
-                  //               height: width * .20,
-                  //               decoration: BoxDecoration(
-                  //                 color: Colors.white
-                  //                     .withOpacity(0.2), // glass effect
-                  //               ),
-                  //               padding: EdgeInsets.symmetric(
-                  //                 horizontal: width * 0.04,
-                  //                 vertical: height * 0.011,
-                  //               ),
-                  //               child: Column(
-                  //                 mainAxisAlignment: MainAxisAlignment.center,
-                  //                 children: [
-                  //                   Row(
-                  //                     children: [
-                  //                       Expanded(
-                  //                         child: Container(
-                  //                           padding: EdgeInsets.symmetric(
-                  //                               horizontal: width * 0.04,
-                  //                               vertical: height * 0.011),
-                  //                           decoration: BoxDecoration(
-                  //                             color: AppColors.white,
-                  //                             borderRadius:
-                  //                                 BorderRadius.circular(
-                  //                                     width * 0.09),
-                  //                             border: Border.all(
-                  //                               width: width * .0002,
-                  //                               color: AppColors.secondary,
-                  //                             ),
-                  //                           ),
-                  //                           child: MySFText(
-                  //                               text: isBlockedByMe ? "You have blocked ${widget.userInfo.name}" : "You have been blocked",
-                  //                               color: AppColors.secondary,
-                  //                               fontSize: width * 0.035,
-                  //                               fontWeight: FontWeight.w500),
-                  //                         ),
-                  //                       ),
-                  //                     ],
-                  //                   ),
-                  //                 ],
-                  //               ),
-                  //             ),
-                  //           ),
-                  //         ),
-                  //       )
-                  //     :
+                  chatController.isBlocked.value || isBlockedByMe || hasBlockedMe
+                      ? Align(
+                          alignment: Alignment.bottomCenter,
+                          child: ClipRRect(
+                            child: BackdropFilter(
+                              filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
+                              child: Container(
+                                height: width * .20,
+                                decoration: BoxDecoration(
+                                  color: Colors.white
+                                      .withOpacity(0.2), // glass effect
+                                ),
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: width * 0.04,
+                                  vertical: height * 0.011,
+                                ),
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Row(
+                                      children: [
+                                        Expanded(
+                                          child: Container(
+                                            padding: EdgeInsets.symmetric(
+                                                horizontal: width * 0.04,
+                                                vertical: height * 0.011),
+                                            decoration: BoxDecoration(
+                                              color: AppColors.white,
+                                              borderRadius:
+                                                  BorderRadius.circular(
+                                                      width * 0.09),
+                                              border: Border.all(
+                                                width: width * .0002,
+                                                color: AppColors.secondary,
+                                              ),
+                                            ),
+                                            child: MySFText(
+                                                text: isBlockedByMe ? "You have blocked ${widget.userInfo.name}" : "You have been blocked",
+                                                color: AppColors.secondary,
+                                                fontSize: width * 0.035,
+                                                fontWeight: FontWeight.w500),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                        )
+                      :
                   Align(
                     alignment: Alignment.bottomCenter,
                     child: ClipRRect(

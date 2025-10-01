@@ -90,6 +90,7 @@ class ChatDetailController extends GetxController {
         ) async {
     if (giftId == null) return;
     try {
+      context.loaderOverlay.show();
       final body = {
         "transactionId": transactionId,
         "giftId": giftId,
@@ -100,7 +101,7 @@ class ChatDetailController extends GetxController {
       final response = await chatRepo.buyGift(body);
       final value = BuyGiftModel.fromJson(response);
       if (value.status == true) {
-        
+
         // Trigger UI update
         surpriseGifts.refresh();
         totalSurpriseGiftPacksAvailable.refresh();
@@ -114,6 +115,8 @@ class ChatDetailController extends GetxController {
     } catch (e) {
       Fluttertoast.showToast(msg: e.toString());
       return;
+    } finally {
+      context.loaderOverlay.hide();
     }
   }
 

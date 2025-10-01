@@ -45,11 +45,11 @@ class SignInController extends GetxController {
     // Show loader
     context.loaderOverlay.show();
 
-    // final token = await firebaseMessaging.getToken();
+    final token = await firebaseMessaging.getToken();
 
     // print("********** token: $token");
 
-    String token = "Token@123";
+    // String token = "Token@123";
 
     try {
       context.loaderOverlay.show();
@@ -127,8 +127,8 @@ class SignInController extends GetxController {
         ],
       );
 
-      // final token = await firebaseMessaging.getToken();
-      String token = "1234567890";
+      final token = await firebaseMessaging.getToken();
+      // String token = "1234567890";
       log("********** apple credential: $credential");
       log("********** apple userIdentifier: ${credential.userIdentifier}");
       log("********** apple email: ${credential.email}");
@@ -229,7 +229,8 @@ class SignInController extends GetxController {
       
 
       // final token = await firebaseMessaging.getToken();
-      String token = "1234567890";
+      final token = await firebaseMessaging.getToken();
+      //  String token = "1234567890";
       try {
         final body = {
           "firstName": firstName,
