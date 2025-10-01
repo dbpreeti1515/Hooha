@@ -11,8 +11,8 @@ class AppStatusController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    // appStatus.value = AppStatusModel(data: Data(appStatus: false));
-    getAppStatus();
+    appStatus.value = AppStatusModel(data: Data(appStatus: false));
+    // getAppStatus();
   }
 
   Future<void> getAppStatus() async {
