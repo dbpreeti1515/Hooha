@@ -79,6 +79,10 @@ class AppUrls {
   static Uri updateProfileImages = setUrls("/api/profile/update-images");
   static Uri deleteImages = setUrls("/api/profile/delete-image");
 
+  // boost profile
+  static  Uri boostProfile = setUrls("/api/profile/purchase-boost");
+
+
   static Uri logout = setUrls("/api/profile/logout");
   static Uri deleteAccount = setUrls("/api/auth/delete-account");
 
