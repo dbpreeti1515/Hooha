@@ -73,23 +73,6 @@ class StripeController extends GetxController {
       String purchaseStatus = '';
       String paymentStatus = '';
 
-      if (status == "Succeeded") {
-        purchaseStatus = PurchasePlanStatus.completed.name;
-        paymentStatus = PaymentStatus.succeeded.name;
-      } else if (status == "RequiresPaymentMethod") {
-        purchaseStatus = PurchasePlanStatus.pending.name;
-        paymentStatus = PaymentStatus.requires_payment_method.name;
-      } else if (status == "Canceled") {
-        purchaseStatus = PurchasePlanStatus.failed.name;
-        paymentStatus = PaymentStatus.canceled.name;
-      } else if (status == "Processing") {
-        purchaseStatus = PurchasePlanStatus.pending.name;
-        purchaseStatus = PaymentStatus.processing.name;
-      } else if (status == "Unknown") {
-        purchaseStatus = PurchasePlanStatus.failed.name;
-        paymentStatus = PaymentStatus.failed.name;
-      }
-
       // Handle singular/plural for duration string
       String durationString;
       if (duration == 1) {
@@ -98,15 +81,59 @@ class StripeController extends GetxController {
         durationString = "$duration months";
       }
 
+      if (status == "Succeeded") {
+        log("status sucess run**********************************: $status");
+        purchaseStatus = PurchasePlanStatus.completed.name;
+        paymentStatus = PaymentStatus.succeeded.name;
+        await purchasePlan(
+            transactionId ?? '',
+            durationString,
+            couponCode,
+            planId,
+            finalPrice.value == 0 ? originalPrice.value : finalPrice.value,
+            currency.value,
+            purchaseStatus);
+        context.go(AppRoutes.PAYMENT_SUCCESS_SCREEN, extra: {
+          "payment":
+              finalPrice.value == 0 ? originalPrice.value : finalPrice.value,
+          "plan": planName,
+          "origin": "profile",
+        });
+      } else if (status == "RequiresPaymentMethod") {
+        log("status requires payment method run**********************************: $status");
+        purchaseStatus = PurchasePlanStatus.pending.name;
+        paymentStatus = PaymentStatus.requires_payment_method.name;
+      } else if (status == "Canceled") {
+        log("status canceled run**********************************: $status");
+        purchaseStatus = PurchasePlanStatus.failed.name;
+        paymentStatus = PaymentStatus.canceled.name;
+      } else if (status == "Processing") {
+        log("status processing run**********************************: $status");
+        purchaseStatus = PurchasePlanStatus.pending.name;
+        purchaseStatus = PaymentStatus.processing.name;
+      } else if (status == "Unknown") {
+        log("status unknown run**********************************: $status");
+        purchaseStatus = PurchasePlanStatus.failed.name;
+        paymentStatus = PaymentStatus.failed.name;
+      }
+
+      // Handle singular/plural for duration string
+      // String durationString;
+      // if (duration == 1) {
+      //   durationString = "1 month";
+      // } else {
+      //   durationString = "$duration months";
+      // }
+
       // If successful → call purchase API
-      await purchasePlan(
-          transactionId ?? '',
-          durationString,
-          couponCode,
-          planId,
-          finalPrice.value == 0 ? originalPrice.value : finalPrice.value,
-          currency.value,
-          purchaseStatus);
+      // await purchasePlan(
+      //     transactionId ?? '',
+      //     durationString,
+      //     couponCode,
+      //     planId,
+      //     finalPrice.value == 0 ? originalPrice.value : finalPrice.value,
+      //     currency.value,
+      //     purchaseStatus);
 
       // Update payment status API
       await updatedPaymentStatus(
@@ -115,11 +142,11 @@ class StripeController extends GetxController {
       log("purchaseStatus: $purchaseStatus");
       log("paymentStatus: $paymentStatus");
 
-      context.go(AppRoutes.PAYMENT_SUCCESS_SCREEN, extra: {
-        "payment": finalPrice.value,
-        "plan": planName,
-        "origin": "profile",
-      });
+      // context.go(AppRoutes.PAYMENT_SUCCESS_SCREEN, extra: {
+      //   "payment": finalPrice.value,
+      //   "plan": planName,
+      //   "origin": "profile",
+      // });
     } catch (e) {
       print("Error in createPaymentIntent: $e");
       // Fluttertoast.showToast(msg: e.toString());
@@ -224,7 +251,7 @@ class StripeController extends GetxController {
 
   // ---------------- Buy Gift ----------------
   Future<void> buyGift(
-    BuildContext context,  
+    BuildContext context,
     String amount,
     String giftId,
   ) async {
@@ -232,8 +259,8 @@ class StripeController extends GetxController {
   }
 
   // ----------------- Boost Profile -----------------
-   Future<void> boostProfile(
-    BuildContext context,  
+  Future<void> boostProfile(
+    BuildContext context,
     String amount,
     String planName,
   ) async {
@@ -255,4 +282,4 @@ enum PurchasePlanStatus {
   completed,
   pending,
   failed,
-} 
+}
