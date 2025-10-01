@@ -8,6 +8,8 @@ import 'package:hooha/kits/service/zego_service.dart';
 import 'package:hooha/modules/call/controller/call_controller.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
 import 'package:hooha/modules/registrations/controller/subscription_screen_controller.dart';
+import 'package:hooha/utils/components/dialogue/alert_dialogue.dart';
+import 'package:hooha/utils/constants/app_images.dart';
 import 'package:swipe_cards/swipe_cards.dart';
 import '../../../models/profile_model.dart';
 import '../repo/home_repo.dart';
@@ -19,7 +21,7 @@ class HomeController extends GetxController {
   final SubscriptionScreenController subscriptionController =
       Get.put(SubscriptionScreenController());
 
-      final AppStatusController appStatusController = Get.find();
+  final AppStatusController appStatusController = Get.find();
 
   // PageController for the Profile Images
   final PageController imageController = PageController();
@@ -230,7 +232,7 @@ class HomeController extends GetxController {
   }
 
   // Like user
-  Future<void> likeUser(String userId) async {
+  Future<void> likeUser(String userId, {BuildContext? context}) async {
     try {
       // Make API call first
       final body = {'likedUserId': userId, "superlike": isSuperLike.value};
@@ -251,10 +253,31 @@ class HomeController extends GetxController {
         showHearts();
 
         // Show success message if needed
-        if (response['message'] != null && appStatusController.appStatus.value?.data?.appStatus == false) {
-          Fluttertoast.showToast(msg: response['message']); 
-        } else if (appStatusController.appStatus.value?.data?.appStatus == true) {
+        if (response['message'] != null &&
+            appStatusController.appStatus.value?.data?.appStatus == false) {
+          Fluttertoast.showToast(msg: response['message']);
+        } else if (appStatusController.appStatus.value?.data?.appStatus ==
+            true) {
           Fluttertoast.showToast(msg: "Friend Request Sent!");
+        }
+      } else if (response['status'] == false &&
+          response['error'] ==
+              "Superlike is only available for Plus and Platinum members") {
+        // Fluttertoast.showToast(msg: response['error']);
+        if (context != null) {
+          AlertMessege.showAlert(
+            context,
+            imageIcon: AppImages.membershipIcon,
+            title: "Upgrade to Plus or Platinum",
+            cancelTap: () {
+              Navigator.of(context).pop();
+            },
+            confirmTap: () {
+              Navigator.of(context).pop();
+              // Add navigation to subscription screen if needed
+              // context.push(AppRoutes.SUBSCRIPTION_SCREEN);
+            },
+          );
         }
       } else {
         // API call failed, show error message
@@ -319,7 +342,8 @@ class HomeController extends GetxController {
   }
 
   // Handle manual swipe with animation
-  void handleManualSwipe(String userId, bool isLike) async {
+  void handleManualSwipe(String userId, bool isLike,
+      {BuildContext? context}) async {
     try {
       bool apiSuccess = false;
 
@@ -328,7 +352,7 @@ class HomeController extends GetxController {
         final originalProfileModel = List<ProfileModel>.from(profileModel);
         final originalSwipeItems = List<SwipeItem>.from(swipeItems);
 
-        await likeUser(userId);
+        await likeUser(userId, context: context);
 
         // Check if the user was actually removed (API success)
         apiSuccess = !profileModel.any((user) => user.id == userId);
@@ -377,14 +401,15 @@ class HomeController extends GetxController {
   }
 
   // Handle super like swipe with validation
-  Future<void> handleSuperLikeSwipe(String userId) async {
+  Future<void> handleSuperLikeSwipe(String userId,
+      {BuildContext? context}) async {
     try {
       if (await hasSuperLikeSubscription()) {
         final originalProfileModel = List<ProfileModel>.from(profileModel);
         final originalSwipeItems = List<SwipeItem>.from(swipeItems);
 
         isSuperLike.value = true;
-        await likeUser(userId);
+        await likeUser(userId, context: context);
 
         final apiSuccess = !profileModel.any((user) => user.id == userId);
 
