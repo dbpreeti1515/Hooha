@@ -220,7 +220,19 @@ class _HomeScreenState extends State<HomeScreen> {
                                 // _buildSuperLikeIndicator(height, width, hasSuperLikePlan)
                               ],
                             )
-                      : Center(
+                      : appStatus == true ? Center(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [ 
+                              MyHeadingText(
+                                text: 'No profiles found',
+                                color: Colors.white,
+                                fontSize: AppSizer.fontSize18,
+                                textAlign: TextAlign.center,
+                              ),
+                            ],
+                          ),
+                        ) : Center(
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [

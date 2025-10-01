@@ -34,6 +34,7 @@ class UserPreferences {
   Future<bool> getWelcomeIsFirstTime() async {
     return _storage.readData<bool>('welcomeIsFirstTime') ?? true;
   }
+  
   // -- set welcomeIsFirstTime to false after welcome screen
   Future<void> setWelcomeIsFirstTimeFalse() async {
     await _storage.writeData('welcomeIsFirstTime', false);
