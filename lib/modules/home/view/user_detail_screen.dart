@@ -242,10 +242,12 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                                           .userModel.value?.data?.gender
                                           .toString() ??
                                       ''),
-                              TileWidget(
-                                  iconImg: AppImages.zodiacLogo,
-                                  text:
-                                      "${userDetailController.userModel.value?.data?.matchPercentage.toString()} %"),
+                              appStatus == true
+                                  ? SizedBox.shrink()
+                                  : TileWidget(
+                                      iconImg: AppImages.zodiacLogo,
+                                      text:
+                                          "${userDetailController.userModel.value?.data?.matchPercentage.toString()} %"),
                               TileWidget(
                                   iconImg: AppSvg.flagIcon,
                                   text: userDetailController

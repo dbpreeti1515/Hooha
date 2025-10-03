@@ -71,7 +71,7 @@ class SecondHome extends StatelessWidget {
                   topLeft: Radius.circular(10), topRight: Radius.circular(10)),
               clipBehavior: Clip.hardEdge,
               child: Image.network(
-                homeController.profileModel[index].zodiacImage,
+                homeController.profileModel[index].profilePicture,
                 fit: BoxFit.cover,
                 height: width * 0.35,
                 width: double.infinity,

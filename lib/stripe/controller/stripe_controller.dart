@@ -290,6 +290,9 @@ class StripeController extends GetxController {
 
       if (status == "Succeeded") {
         purchaseStatus = PurchasePlanStatus.completed.name;
+
+        await chatDetailController.purchaseGift(
+            context, giftId, amount, transactionId ?? '', purchaseStatus);
       } else if (status == "RequiresPaymentMethod") {
         purchaseStatus = PurchasePlanStatus.pending.name;
       } else if (status == "Canceled") {
@@ -301,14 +304,6 @@ class StripeController extends GetxController {
       }
 
       log("purchaseStatus: $purchaseStatus");
-
-      // Only call purchaseGift if payment succeeded
-      if (status == "Succeeded") {
-        await chatDetailController.purchaseGift(
-            context, giftId, amount, transactionId ?? '', purchaseStatus);
-      } else {
-        Fluttertoast.showToast(msg: "Payment failed or was canceled");
-      }
     } catch (e) {
       print("Error in buyGift: $e");
     } finally {
@@ -320,7 +315,6 @@ class StripeController extends GetxController {
   Future<void> boostProfile(
     BuildContext context,
     int amount,
-    String planName,
   ) async {
     try {
       context.loaderOverlay.show();
@@ -348,8 +342,27 @@ class StripeController extends GetxController {
 
       String purchaseStatus = '';
 
+      final body = {
+        "transactionId": transactionId ?? '',
+        "amount": amount,
+        "currency": "SGD",
+        "paymentStatus": purchaseStatus
+      };
+
       if (status == "Succeeded") {
         purchaseStatus = PurchasePlanStatus.completed.name;
+
+        final response = await stripeRepository.boostProfile(body);
+
+        if (response["status"] == true) {
+          context.pop();
+          Fluttertoast.showToast(msg: "Profile boosted successfully!");
+        } else {
+          context.pop();
+          Fluttertoast.showToast(msg: "Profile boosted failed!");
+        }
+        print("boostProfile Received response: $response");
+ 
       } else if (status == "RequiresPaymentMethod") {
         purchaseStatus = PurchasePlanStatus.pending.name;
       } else if (status == "Canceled") {
@@ -363,22 +376,11 @@ class StripeController extends GetxController {
       log("purchaseStatus: $purchaseStatus");
 
       // Only call boostProfile API if payment succeeded
-      if (status == "Succeeded") {
-        final body = {
-          "transactionId": transactionId ?? '',
-          "amount": amount,
-          "currency": "SGD",
-          "paymentStatus": purchaseStatus
-        };
+      // if (status == "Succeeded") {
 
-        final response = await stripeRepository.boostProfile(body);
-
-        print("boostProfile Received response: $response");
-
-        Fluttertoast.showToast(msg: "Profile boosted successfully!");
-      } else {
-        Fluttertoast.showToast(msg: "Payment failed or was canceled");
-      }
+      // } else {
+      //   Fluttertoast.showToast(msg: "Payment failed or was canceled");
+      // }
     } catch (e) {
       print("Error in boostProfile: $e");
     } finally {

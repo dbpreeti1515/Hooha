@@ -60,7 +60,8 @@ class SignUpController extends GetxController {
     context.loaderOverlay.show();
 
     // final token = await firebaseMessaging.getToken();
-    String token = "1234567890";
+    final token = await firebaseMessaging.getToken();
+    // String token = "1234567890";
 
     try {
       context.loaderOverlay.show();
@@ -68,7 +69,7 @@ class SignUpController extends GetxController {
         "email": emailController.text,
         "password": passwordController.text,
         "confirmPassword": confirmPasswordController.text,
-        "deviceToken": token,
+        "deviceToken": token.toString(),
         // "referralCode": "28E8CA",
       };
 

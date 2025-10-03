@@ -89,7 +89,7 @@ class LikeByAccept extends StatelessWidget {
                   topLeft: Radius.circular(10), topRight: Radius.circular(10)),
               clipBehavior: Clip.hardEdge,
               child: Image.network(
-                user?.profilePicture ?? '',
+                user?.profilePicture ?? AppImages.dummyProfile,
                 fit: BoxFit.cover,
                 height: width * 0.35,
                 width: double.infinity,

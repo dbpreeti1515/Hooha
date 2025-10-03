@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/forDeployment/app_controller/app_status_controller.dart';
 import 'package:hooha/routes/app_pages.dart';
+import 'package:hooha/stripe/widgets/payment_success_screen.dart';
 import 'package:video_player/video_player.dart';
 import '../../../../../data/datasources/local/user_prefrence.dart';
 
@@ -99,12 +100,21 @@ class _SplashScreenState extends State<SplashScreen>
         print('---------------isFirstTime---$isFirstTime');
         print('---------------isWelcomeFirstTime---$isWelcomeFirstTime');
 
-        if (isFirstTime) {
-          context.go(AppRoutes.ONBOARDING_SCREEN);
-          await prefs.setIsFirstTimeFalse();
-        } else if (appStatusController.appStatus.value?.data?.appStatus ==
-            true) {
+        if (appStatusController.appStatus.value?.data?.appStatus == true) {
           if (isWelcomeFirstTime) {
+            context.go(AppRoutes.WELCOME_SCREEN);
+          } else {
+            bool isLoggedIn = await prefs.getIsLoggedIn();
+            if (isLoggedIn) { 
+              context.go(AppRoutes.DASHBOARD_VIEW);
+            } else {
+              context.go(AppRoutes.SIGNIN_SCREEN);
+            }
+          }
+        } else {
+          if (isFirstTime) {
+            context.go(AppRoutes.ONBOARDING_SCREEN);
+          } else if (isWelcomeFirstTime) {
             context.go(AppRoutes.WELCOME_SCREEN);
           } else {
             bool isLoggedIn = await prefs.getIsLoggedIn();
@@ -114,19 +124,8 @@ class _SplashScreenState extends State<SplashScreen>
               context.go(AppRoutes.SIGNIN_SCREEN);
             }
           }
-        } else {
-          bool isLoggedIn = await prefs.getIsLoggedIn();
-          if (isLoggedIn) {
-            context.go(AppRoutes.DASHBOARD_VIEW);
-          } else {
-            context.go(AppRoutes.SIGNIN_SCREEN);
-          }
         }
       }
-
-      // WidgetsBinding.instance.addPostFrameCallback((_) async {
-      //   print('---------------context.mounted---$context.mounted');
-      // });
     });
   }
 

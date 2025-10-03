@@ -25,9 +25,13 @@ class StripeService {
   static Future<Map<String, dynamic>?> createPaymentIntent(
       int amount, String currency) async {
     try {
+
+          int convertedAmount = _calculateAmount(amount, currency);
+
+
       //Request body
       Map<String, dynamic> body = {
-        'amount': amount,
+        'amount': convertedAmount.toString(),
         'currency': currency,
       };
 
@@ -46,11 +50,11 @@ class StripeService {
         log("........Payment Intent created: ${responseData}");
         return responseData;
       } else {
-        print("Error creating payment intent: ${response.body}");
+        log("Error creating payment intent: ${response.body}");
         return null;
       }
     } catch (err) {
-      print("Error creating payment intent: $err");
+      log("Error creating payment intent: $err");
       throw Exception(err.toString());
     }
   }
@@ -104,4 +108,16 @@ class StripeService {
       throw Exception('Unexpected error: $e');
     }
   }
+
+  /// ✅ Helper function to convert into smallest currency unit
+static int _calculateAmount(int amount, String currency) {
+  // For currencies like JPY, amounts are already in whole units (no decimals)
+  final noDecimalCurrencies = ['JPY', 'KRW'];
+
+  if (noDecimalCurrencies.contains(currency.toUpperCase())) {
+    return amount;
+  } else {
+    return amount * 100; // Convert to cents
+  }
+}
 }

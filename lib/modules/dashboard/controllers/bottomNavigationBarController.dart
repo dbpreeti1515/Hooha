@@ -57,8 +57,7 @@ class NavigationMenuController extends GetxController {
     LikedByScreen(),
     HoroscopeScreen(),
     ChatScreen(),
-    ProfileScreen(),
-
+    ProfileScreen(), 
   ];
 
   @override

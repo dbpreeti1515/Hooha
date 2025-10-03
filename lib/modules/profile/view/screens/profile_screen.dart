@@ -4,7 +4,8 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
 import 'package:hooha/modules/profile/view/widgets/preference_card.dart';
-import 'package:hooha/routes/app_pages.dart'; 
+import 'package:hooha/routes/app_pages.dart';
+import 'package:hooha/stripe/controller/stripe_controller.dart'; 
 import 'package:hooha/utils/common/custom_elevated_button.dart';
 import 'package:hooha/utils/components/dialogue/alert_dialogue.dart';
 import 'package:hooha/utils/components/images/cache_image.dart';
@@ -24,7 +25,7 @@ class ProfileScreen extends StatelessWidget {
       Get.put(CurrentUserController());
   final AppStatusController appStatusController = Get.find();
 
-  // final StripeController stripeController = Get.put(StripeController());
+  final StripeController stripeController = Get.put(StripeController());
 
   @override
   Widget build(BuildContext context) {
@@ -167,6 +168,7 @@ class ProfileScreen extends StatelessWidget {
                           title: "Boost Profile", cancelTap: () {
                         context.pop();
                       }, confirmTap: () { 
+                        stripeController.boostProfile(context, 10);
                       }, message: "Boost your profile at SG \$10, this will show your profiles to other at the top.", );
                     },
                     text: 'Boost Profile',
