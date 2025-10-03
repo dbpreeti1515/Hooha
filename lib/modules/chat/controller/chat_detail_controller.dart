@@ -143,6 +143,12 @@ class ChatDetailController extends GetxController {
     return "${sorted[0]}_${sorted[1]}";
   }
 
+  // Method to clear all messages (useful when switching chats)
+  void clearMessages() {
+    messageResponse.clear();
+    messageResponse.refresh();
+  }
+
   Future<void> fetchAllMessages(String userId, String partnerId) async {
     var roomId = generateRoomId(userId, partnerId);
     // log("---->>> Room ID: $roomId");
