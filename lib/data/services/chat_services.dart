@@ -1,6 +1,11 @@
 import 'dart:async';
 import 'dart:developer';
 
+import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:go_router/go_router.dart';
+import 'package:hooha/utils/components/dialogue/alert_dialogue.dart';
+import 'package:hooha/utils/constants/app_images.dart';
 import 'package:socket_io_client/socket_io_client.dart' as IO;
 
 class ChatService {
@@ -18,7 +23,7 @@ class ChatService {
       _statusUpdateController.stream;
 
   // Initialize socket with logged-in userId
-  void initializeSocket(String userId) {
+  void initializeSocket(String userId, BuildContext context) {
     _userId = userId;
 
     socket = IO.io(
@@ -31,11 +36,11 @@ class ChatService {
           .build(),
     );
 
-    _setupListeners();
+    _setupListeners(context);
     socket.connect();
   }
 
-  void _setupListeners() {
+  void _setupListeners(BuildContext context) {
     socket.onConnect((_) {
       isConnected = true;
       print("✅ Connected with userId: $_userId");
@@ -52,7 +57,6 @@ class ChatService {
 
     socket.on('receiveMessage', (data) {
       print("📥 Message received: $data");
-      // TODO: pass to controller or state manager
       final msg = Map<String, dynamic>.from(data);
       _messageController.add(msg); // push to stream
     });
@@ -65,6 +69,26 @@ class ChatService {
 
     socket.on('messageRead', (data) {
       print("👀 Message read: $data");
+    });
+
+    socket.on('error', (data) {
+      print("🚫 Error event: $data");
+
+      if (data is Map && data.containsKey('message')) {
+        AlertMessege.showAlert(context,
+            imageIcon: AppImages.membershipIcon,
+            title: "Message Limit Exceeded",
+            message: data['message'],
+             cancelTap: () {
+          context.pop();
+        }, confirmTap: () {});
+      } else {
+        Fluttertoast.showToast(
+          msg: data.toString(),
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
+        );
+      }
     });
   }
 
@@ -131,5 +155,3 @@ class ChatService {
     _statusUpdateController.close();
   }
 }
-
-
