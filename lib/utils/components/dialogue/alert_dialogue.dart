@@ -50,6 +50,8 @@ class AlertMessege {
                 color: AppColors.white,
                 fontSize: AppSizer.fontSize24,
                 fontWeight: FontWeight.w600,
+                textAlign: TextAlign.center,
+                maxLines: 2,
               ),
               SizedBox(height: mq.height * .01),
               MySFText(

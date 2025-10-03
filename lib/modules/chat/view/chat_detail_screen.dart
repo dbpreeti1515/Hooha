@@ -65,7 +65,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
     ZegoService().initializeSession();
 
     // ✅ initialize socket & join chat
-    chatService.initializeSocket(currentId);
+    chatService.initializeSocket(currentId , context);
     chatService.joinChat(widget.userInfo.id ?? '');
 
     // ✅ listen for keyboard open/close (system metrics)
