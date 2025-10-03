@@ -159,21 +159,21 @@ class AppGoRouter {
         path: AppRoutes.SUBSCRIPTION_SCREEN,
         builder: (context, state) => SubscriptionScreen(),
       ),
-      // GoRoute(
-      //     path: AppRoutes.CHECKOUT_SCREEN,
-      //     builder: (context, state) {
-      //       final extra = state.extra as Map<String, dynamic>;
-      //       final planName = extra['planName'] as String;
-      //       final price = extra['price'] as double;
-      //       final duration = extra['duration'] as int;
-      //       final planId = extra['planId'] as String;
-      //       return CheckoutScreen(
-      //         planName: planName,
-      //         price: price,
-      //         duration: duration,
-      //         planId: planId,
-      //       );
-      //     }),
+      GoRoute(
+          path: AppRoutes.CHECKOUT_SCREEN,
+          builder: (context, state) {
+            final extra = state.extra as Map<String, dynamic>;
+            final planName = extra['planName'] as String;
+            final price = extra['price'] as double;
+            final duration = extra['duration'] as int;
+            final planId = extra['planId'] as String;
+            return CheckoutScreen(
+              planName: planName,
+              price: price,
+              duration: duration,
+              planId: planId,
+            );
+          }),
       GoRoute(
           path: AppRoutes.PAYMENT_SUCCESS_SCREEN,
           builder: (context, state) {

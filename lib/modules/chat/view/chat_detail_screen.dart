@@ -55,7 +55,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
   final AppStatusController appStatusController = Get.find();
   final GlobalKey _moreMenuKey = GlobalKey();
 
-  // final StripeController stripeController = Get.put(StripeController());
+  final StripeController stripeController = Get.put(StripeController());
 
   @override
   void initState() {
@@ -432,9 +432,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                             bool isSender = message.sender == currentId;
 
                             // Parse message date
-                            DateTime messageDate =
-                                DateTime.tryParse(message.createdAt) ??
-                                    DateTime.now();
+                            DateTime messageDate =  DateTime.tryParse(message.createdAt) ??  DateTime.now();
 
                             // Check if need to show date divider
                             bool showDateDivider = false;
@@ -1081,11 +1079,11 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                                                 final selectedGift =
                                                     selectedItems.first;
 
-                                                // stripeController.buyGift(
-                                                //   context,
-                                                //   selectedGift.price ?? 0,
-                                                //   selectedGift.id ?? '',
-                                                // );
+                                                stripeController.buyGift(
+                                                  context,
+                                                  selectedGift.price ?? 0,
+                                                  selectedGift.id ?? '',
+                                                );
 
                                                 print(
                                                     "Purchasing gifts: ${selectedGift.id} and ${selectedGift.price}");

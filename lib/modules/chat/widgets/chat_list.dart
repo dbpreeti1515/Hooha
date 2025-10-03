@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/call/controller/call_controller.dart';
 import 'package:hooha/modules/chat/models/message_response.dart';
@@ -23,21 +22,69 @@ class ChatList extends StatelessWidget {
     required this.height,
   });
 
+  /// Sort chats by time in descending order (most recent first)
+  /// This handles both sent and received messages based on the time field
+  List<dynamic> _sortChatsByTime(List<dynamic> chats) {
+    if (chats.isEmpty) return chats;
+    
+    // Create a copy of the list to avoid modifying the original
+    final sortedChats = List<dynamic>.from(chats);
+    
+    // Sort by time in descending order (most recent first)
+    sortedChats.sort((a, b) {
+      final timeA = _parseDateTime(a.time);
+      final timeB = _parseDateTime(b.time);
+      
+      // If both times are valid, compare them
+      if (timeA != null && timeB != null) {
+        return timeB.compareTo(timeA); // Descending order (newest first)
+      }
+      
+      // If one time is null, prioritize the one with valid time
+      if (timeA != null && timeB == null) return -1;
+      if (timeA == null && timeB != null) return 1;
+      
+      // If both are null, maintain original order
+      return 0;
+    });
+    
+    return sortedChats;
+  }
+
+  /// Safely parse DateTime from string
+  DateTime? _parseDateTime(String? dateString) {
+    if (dateString == null || dateString.isEmpty) {
+      return null;
+    }
+    
+    try {
+      return DateTime.parse(dateString);
+    } catch (e) {
+      print("⚠️ Invalid date format: $dateString");
+      return null;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    // Sort chats by time in descending order (most recent first)
+    final sortedChats = _sortChatsByTime(controller.matchedProfiles.value!.chats!);
+    
     return ListView.separated(
-      itemCount: controller.matchedProfiles.value!.chats!.length,
+      itemCount: sortedChats.length,
       separatorBuilder: (_, __) => const Divider(color: Colors.white12),
       itemBuilder: (context, index) {
-        final userData = controller.matchedProfiles.value!.chats?[index];
+        final userData = sortedChats[index];
         final int sentOrDelivered =
             int.tryParse(userData?.sentOrDeliveredCount ?? "0") ?? 0;
+
+        var readStatus = userData?.status; 
         return InkWell(
           focusColor: Colors.transparent,
           highlightColor: Colors.transparent,
           hoverColor: Colors.transparent,
           splashColor: Colors.transparent,
-          onTap: () async { 
+          onTap: () async {
             // Clear unread count when opening chat
             controller.clearUnreadCount(userData?.id ?? '');
             await context.push(AppRoutes.CHAT_DETAIL_SCREEN, extra: userData);
@@ -82,14 +129,14 @@ class ChatList extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.end,
                             children: [
                               MySFText(
-                                  text: userData?.name?.capitalize ?? '',
+                                  text: userData?.name ?? '',
                                   color: Colors.white,
                                   fontSize: width * 0.035,
                                   fontWeight: FontWeight.w600,
                                   maxLines: 1),
                               Spacer(),
                               // ✅ Unread Count Badge - Show only for unread messages
-                              if (sentOrDelivered > 0)
+                              if (sentOrDelivered > 0 && readStatus != "sent")
                                 Container(
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: 8, vertical: 3),
@@ -98,14 +145,16 @@ class ChatList extends StatelessWidget {
                                     shape: BoxShape.circle,
                                   ),
                                   child: Text(
-                                    sentOrDelivered > 99 ? "99+" : "$sentOrDelivered",
+                                    sentOrDelivered > 99
+                                        ? "99+"
+                                        : "$sentOrDelivered",
                                     style: TextStyle(
                                       color: Colors.white,
                                       fontSize: width * 0.03,
                                       fontWeight: FontWeight.bold,
                                     ),
                                   ),
-                                ),
+                                )
                             ],
                           ),
 
@@ -142,7 +191,8 @@ class ChatList extends StatelessWidget {
                                     //  SizedBox.expand(),
                                     if (userData?.status == "sent") ...[
                                       MySFText(
-                                        text: safeFormatChatTime(userData?.time),
+                                        text:
+                                            safeFormatChatTime(userData?.time),
                                         color: Colors.white,
                                         fontSize: width * 0.03,
                                         fontWeight: FontWeight.w400,
@@ -152,7 +202,8 @@ class ChatList extends StatelessWidget {
                                     ],
                                     if (userData?.status == "delivered") ...[
                                       MySFText(
-                                        text: safeFormatChatTime(userData?.deliveredAt),
+                                        text: safeFormatChatTime(
+                                            userData?.deliveredAt),
                                         color: Colors.white,
                                         fontSize: width * 0.03,
                                         fontWeight: FontWeight.w400,
@@ -162,7 +213,8 @@ class ChatList extends StatelessWidget {
                                     ],
                                     if (userData?.status == "read") ...[
                                       MySFText(
-                                        text: safeFormatChatTime(userData?.readAt),
+                                        text: safeFormatChatTime(
+                                            userData?.readAt),
                                         color: Colors.white,
                                         fontSize: width * 0.03,
                                         fontWeight: FontWeight.w400,
