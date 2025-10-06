@@ -196,6 +196,7 @@ void initState() {
                   maxPhotoBottomSheet(
                     context,
                     type: 'pics',
+                    count: maxAllowed,
                   );
                 }
               },
