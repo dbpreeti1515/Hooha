@@ -58,7 +58,7 @@ Widget buildRangeSection(
               fontSize: AppSizer.fontSize13,
             ),
             MySFText(
-              text: "100 $unit",
+              text: "99 $unit",
               color: AppColors.white,
               fontSize: AppSizer.fontSize13,
             ),

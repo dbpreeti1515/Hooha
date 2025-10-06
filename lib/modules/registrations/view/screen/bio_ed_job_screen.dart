@@ -128,9 +128,9 @@ class BioEdJobScreen extends StatelessWidget {
                     controller: controller.jobController,
                     hintText:
                         "Share a bit about what you do! This can help others get to know you better.",
-                    // maxLines: ,
-                    maxCharacters: 250,
-                    maxLengthText: "Max : 250 characters",
+                    maxLines:1 ,
+                    maxCharacters: 50,
+                    maxLengthText: "Max : 50 characters",
                   ),
                 ],
               ),

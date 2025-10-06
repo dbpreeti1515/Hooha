@@ -65,6 +65,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
         backgroundColor: Colors.black,
         body: Stack(
           children: [
+            
             // Video background at the bottom of the screen
             Positioned(
               bottom: 0,
