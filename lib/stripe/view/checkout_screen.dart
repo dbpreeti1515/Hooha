@@ -25,6 +25,7 @@ class CheckoutScreen extends StatelessWidget {
   final StripeController stripeController = Get.put(StripeController());
 
   @override
+
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
     final w = size.width;

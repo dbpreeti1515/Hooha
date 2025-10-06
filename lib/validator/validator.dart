@@ -11,13 +11,14 @@ class Validator {
     }
   }
 
-  static String? isNameValid({required String? value}) {
-    if (value == null || value.trim().toString().isEmpty) {
+  static String? validateName(String? value) {
+    if (value == null || value.trim().isEmpty) {
       return "Please enter name";
-    } else if (!RegExp(r'^[a-z A-Z,.\-]+$').hasMatch(value)) {
+    }
+    // ✅ allow only single spaces between words
+    else if (!RegExp(r'^[A-Za-z,.\-]+(?: [A-Za-z,.\-]+)*$')
+        .hasMatch(value.trim())) {
       return "Please enter valid name";
-    } else if (value.trim().length > 20) {
-      return "Name length less than twenty";
     } else {
       return null;
     }
@@ -34,6 +35,7 @@ class Validator {
     }
     return null;
   }
+
   static String? isMonthValid({required String? value}) {
     if (value == null || value.isEmpty) {
       return 'Please enter a month';
@@ -43,8 +45,8 @@ class Validator {
       return 'Enter a valid month (01-12)';
     }
     return null;
-
   }
+
   static String? isYearValid({required String? value}) {
     if (value == null || value.isEmpty) {
       return 'Please enter a year';
@@ -54,7 +56,6 @@ class Validator {
       return 'Enter a valid year (1900-${DateTime.now().year})';
     }
     return null;
-
   }
 
   static String? isPasswordValid({required String? value}) {
@@ -67,11 +68,11 @@ class Validator {
     }
   }
 
-  static String? isConfirmPasswordValid({required String? value, required String password}) {
-    if(value != null && value != password) {
+  static String? isConfirmPasswordValid(
+      {required String? value, required String password}) {
+    if (value != null && value != password) {
       return "Passwords do not match";
-    } else
-    if (value == null || value.trim().toString().isEmpty) {
+    } else if (value == null || value.trim().toString().isEmpty) {
       return "Please enter password";
     } else if (value.trim().length < 8) {
       return "Please enter at least 8 characters";
