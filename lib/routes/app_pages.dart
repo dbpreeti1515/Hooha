@@ -28,7 +28,7 @@ import 'package:hooha/modules/static/splash/view/screen/splash_screen.dart';
 import 'package:hooha/modules/registrations/view/screen/verrif_web_view.dart';
 import 'package:hooha/modules/static/welcome_screen/view/welcome_screen.dart';
 import 'package:hooha/modules/testing_screen.dart';
-import 'package:hooha/stripe/view/checkout_screen.dart'; 
+import 'package:hooha/stripe/view/checkout_screen.dart';
 import 'package:hooha/stripe/widgets/payment_success_screen.dart';
 import '../modules/auth/view/screen/forget_password_screen.dart';
 import '../modules/chat/models/matched_user_model.dart';
@@ -55,11 +55,11 @@ class AppGoRouter {
         path: '/',
         builder: (context, state) => SplashScreen(),
       ),
-        GoRoute(
-          path: AppRoutes.ONBOARDING_SCREEN,
-          builder: (context, state) => OnboardingScreen(),
-        ),
-        GoRoute(
+      GoRoute(
+        path: AppRoutes.ONBOARDING_SCREEN,
+        builder: (context, state) => OnboardingScreen(),
+      ),
+      GoRoute(
         path: AppRoutes.WELCOME_SCREEN,
         builder: (context, state) => WelcomeScreenView(),
       ),
@@ -159,21 +159,21 @@ class AppGoRouter {
         path: AppRoutes.SUBSCRIPTION_SCREEN,
         builder: (context, state) => SubscriptionScreen(),
       ),
-      // GoRoute(
-      //     path: AppRoutes.CHECKOUT_SCREEN,
-      //     builder: (context, state) {
-      //       final extra = state.extra as Map<String, dynamic>;
-      //       final planName = extra['planName'] as String;
-      //       final price = extra['price'] as double;
-      //       final duration = extra['duration'] as int;
-      //       final planId = extra['planId'] as String;
-      //       return CheckoutScreen(
-      //         planName: planName,
-      //         price: price,
-      //         duration: duration,
-      //         planId: planId,
-      //       );
-      //     }),
+      GoRoute(
+          path: AppRoutes.CHECKOUT_SCREEN,
+          builder: (context, state) {
+            final extra = state.extra as Map<String, dynamic>;
+            final planName = extra['planName'] as String;
+            final price = extra['price'] as double;
+            final duration = extra['duration'] as int;
+            final planId = extra['planId'] as String;
+            return CheckoutScreen(
+              planName: planName,
+              price: price,
+              duration: duration,
+              planId: planId,
+            );
+          }),
       GoRoute(
           path: AppRoutes.PAYMENT_SUCCESS_SCREEN,
           builder: (context, state) {
@@ -189,11 +189,12 @@ class AppGoRouter {
           }),
       GoRoute(
         path: AppRoutes.DASHBOARD_VIEW,
-        builder: (context, state) { 
+        builder: (context, state) {
           // Extract preferredIndex from query parameters if available
           final preferredIndex = state.uri.queryParameters['preferredIndex'];
           return DashboardView(
-            preferredIndex: preferredIndex != null ? int.tryParse(preferredIndex) : 0,
+            preferredIndex:
+                preferredIndex != null ? int.tryParse(preferredIndex) : 0,
           );
         },
       ),
@@ -393,4 +394,3 @@ class AppGoRouter {
 //   },
 // ),
 // _createRoute(AppRoutes.NON_APPROVE_FOOD_SCREEN, const NonApproveFoodScreen()),
-

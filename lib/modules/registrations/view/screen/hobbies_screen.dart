@@ -115,6 +115,7 @@ class HobbiesScreen extends StatelessWidget {
                   controller.selectedHobbies.length > maxAllowed) {
                 maxPhotoBottomSheet(
                   context,
+                  count: maxAllowed,
                   type: 'Hobbies',
                   reason: "But you're more than just 3 vibes.",
                   message: "to unlock more & find your true tribe.",

@@ -11,7 +11,7 @@ import '../../../../utils/customTexts/my_sf_text.dart';
 import '../../../../utils/customTexts/my_text.dart';
 
 void maxPhotoBottomSheet(BuildContext context,
-    {required String type, String? reason, String? message}) {
+    {required String type, String? reason, String? message, required int count}) {
   final height = MediaQuery.of(context).size.height;
   final width = MediaQuery.of(context).size.width;
 
@@ -66,7 +66,7 @@ void maxPhotoBottomSheet(BuildContext context,
               ),
               SizedBox(height: 20),
               MySFText(
-                text: "You've added 3 $type !",
+                text: "You've added $count $type !",
                 color: Colors.white,
                 fontSize: AppSizer.fontSize16,
               ),

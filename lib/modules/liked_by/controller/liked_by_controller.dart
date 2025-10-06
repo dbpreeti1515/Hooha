@@ -83,12 +83,14 @@ class LikedByController extends GetxController {
 
       if (response['status'] == true) {
         homeController.showHearts();
-        if (response['match'] == true && appStatus == false) {
+        if (response['match'] == true) {
           if (context.mounted) {
             AppSnackBar.showSnackbar(
                 context: context,
-                title: "It's a match!",
-                message: "You have liked this user.",
+                title: appStatus == true ? "Good luck!" : "It's a match!",
+                message: appStatus == true
+                    ? "Friend Request Accepted!"
+                    : "You have liked this user.",
                 type: SnackbarType.success);
             // 👇 Delay before popping
             Future.delayed(const Duration(seconds: 2), () {
@@ -97,30 +99,23 @@ class LikedByController extends GetxController {
               }
             });
           }
-        } else {
+        }
+        else{
           if (context.mounted) {
             AppSnackBar.showSnackbar(
                 context: context,
-                title: "",
-                message: "Friend Request Accepted!",
+                title: "Profile Liked",
+                message: "Friend request sent successfully",
                 type: SnackbarType.success);
-            // 👇 Delay before popping
-            Future.delayed(const Duration(seconds: 2), () {
-              if (context.mounted) {
-                context.pop();
-              }
-            });
-
-            await getLikedByUsers();
           }
         }
       }
 
-      if (appStatus == true) {
-        if (response['status'] == true) {
-          Fluttertoast.showToast(msg: "Friend Request Accepted!");
-        }
-      }
+      // if (appStatus == true) {
+      //   if (response['status'] == true) {
+      //     Fluttertoast.showToast(msg: "Friend Request Accepted!");
+      //   }
+      // }
     } catch (e) {
       print("Error liking user: $e");
       Fluttertoast.showToast(msg: "Something went wrong. Please try again.");
