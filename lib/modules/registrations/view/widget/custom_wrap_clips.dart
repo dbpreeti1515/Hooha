@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
+import 'package:hooha/modules/home/controller/current_user_controller.dart';
 import 'package:hooha/modules/registrations/controller/reg_controller.dart';
 import 'package:hooha/modules/registrations/view/widget/max_photo_bottom_sheet.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
+import 'package:hooha/utils/subscription_manage_utils.dart';
 
 Widget CustomWrapClip({
   required List<String> items,
@@ -54,18 +57,22 @@ Widget CustomWrapClip({
   );
 }
 
-Widget customWrapClipHobbies(BuildContext context, {
+Widget customWrapClipHobbies(
+  BuildContext context, {
   required List<String> items,
   required RegController controller,
-  int? maxAllowed, // pass max allowed if needed
+  // int? maxAllowed, // pass max allowed if needed
 }) {
+  final CurrentUserController currentUserController =
+      Get.find<CurrentUserController>();
   return Wrap(
     spacing: AppSizer.horizontal10,
     runSpacing: AppSizer.vertical10,
     children: items.map((item) {
       return Obx(() {
         bool isSelected = controller.selectedHobbies.contains(item);
-
+        final planName = currentUserController.userModel.value?.data?.planName;
+        final maxAllowed = SubscriptionManageUtils.getMaxHobbies(planName);
         // Disable unselected items if max reached
         bool isDisabled = !isSelected &&
             maxAllowed != null &&
@@ -77,7 +84,7 @@ Widget customWrapClipHobbies(BuildContext context, {
             onTap: isDisabled
                 ? () {
                     // Show message if user tries to select more than allowed
-                        maxPhotoBottomSheet(
+                    maxPhotoBottomSheet(
                       context,
                       selectedCount:
                           controller.selectedHobbies.length.toString(),
@@ -86,7 +93,7 @@ Widget customWrapClipHobbies(BuildContext context, {
                       reason: "But you're more than just $maxAllowed vibes.",
                       message: "to unlock more & find your true tribe.",
                     );
-                                    }
+                  }
                 : () => controller.toggleHobby(item),
             child: Container(
               padding: EdgeInsets.symmetric(
