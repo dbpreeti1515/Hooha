@@ -54,6 +54,9 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
 
   final AppStatusController appStatusController = Get.find();
   final GlobalKey _moreMenuKey = GlobalKey();
+  
+  // Add loading state for chat messages
+  final RxBool isLoadingMessages = true.obs;
 
   final StripeController stripeController = Get.put(StripeController());
 
@@ -64,6 +67,9 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
 
     ZegoService().initializeSession();
 
+    // ✅ Clear previous chat messages immediately to prevent flickering
+    chatController.clearMessages();
+
     // ✅ initialize socket & join chat
     chatService.initializeSocket(currentId , context);
     chatService.joinChat(widget.userInfo.id ?? '');
@@ -71,11 +77,15 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
     // ✅ listen for keyboard open/close (system metrics)
     WidgetsBinding.instance.addObserver(this);
 
-    // ✅ fetch messages from API
-    chatController
-        .fetchAllMessages(currentId, widget.userInfo.id ?? '')
-        .then((_) {
-      Future.delayed(const Duration(milliseconds: 200), scrollToBottom);
+    // ✅ Small delay to ensure UI clears before loading new messages
+    Future.delayed(const Duration(milliseconds: 50), () {
+      // ✅ fetch messages from API
+      chatController
+          .fetchAllMessages(currentId, widget.userInfo.id ?? '')
+          .then((_) {
+        isLoadingMessages.value = false; // Hide loading state
+        Future.delayed(const Duration(milliseconds: 200), scrollToBottom);
+      });
     });
 
     // ✅ focus listener (manual focus detection)
@@ -182,6 +192,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
     WidgetsBinding.instance.removeObserver(this);
     chatService.dispose();
     _focusNode.dispose();
+    isLoadingMessages.close(); // Close the loading state stream
     super.dispose();
   }
 
@@ -409,15 +420,38 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
               final hasBlockedMe = widget.userInfo.hasBlockedMe ?? false;
               return Stack(
                 children: [
-                  chatController.messageResponse.isEmpty
-                      ? Center(
-                          child: _TypingUserAnimation(
-                            width: width,
-                            height: height,
-                            imageUrl: widget.userInfo.image ?? '',
-                          ),
-                        )
-                      : ListView.builder(
+                  Obx(() {
+                    if (isLoadingMessages.value) {
+                      // Show loading indicator while fetching messages
+                      return Center(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            CircularProgressIndicator(
+                              color: AppColors.primary,
+                            ),
+                            SizedBox(height: height * 0.02),
+                            MySFText(
+                              text: "Loading messages...",
+                              color: AppColors.white,
+                              fontSize: width * 0.04,
+                              fontWeight: FontWeight.w400,
+                            ),
+                          ],
+                        ),
+                      );
+                    } else if (chatController.messageResponse.isEmpty) {
+                      // Show empty state when no messages
+                      return Center(
+                        child: _TypingUserAnimation(
+                          width: width,
+                          height: height,
+                          imageUrl: widget.userInfo.image ?? '',
+                        ),
+                      );
+                    } else {
+                      // Show messages
+                      return ListView.builder(
                           controller: chatController.scrollController,
                           itemCount: chatController.messageResponse.length,
                           padding: EdgeInsets.only(
@@ -501,7 +535,9 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                               ),
                             );
                           },
-                        ),
+                        );
+                    }
+                  }),
                   chatController.isBlocked.value ||
                           isBlockedByMe ||
                           hasBlockedMe
@@ -858,7 +894,6 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
 
   Widget giftBottomSheet(BuildContext context) {
     final ChatDetailController controller = Get.put(ChatDetailController());
-
     var normalGifts = controller.normalGifts;
     var surpriseGifts = controller.surpriseGifts;
 
@@ -1237,11 +1272,11 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                                               false;
                                         }
                                       : () {
-                                          // stripeController.buyGift(
-                                          //   context,
-                                          //   selectGift.price ?? 0,
-                                          //   selectGift.id ?? '',
-                                          // );
+                                          stripeController.buyGift(
+                                            context,
+                                            selectGift.price ?? 0,
+                                            selectGift.id ?? '',
+                                          );
                                         }
                                   : () {},
                               backgroundColor: isSelected

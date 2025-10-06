@@ -4,6 +4,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/utils/components/dialogue/alert_dialogue.dart';
 import 'package:hooha/utils/constants/app_images.dart';
 import 'package:socket_io_client/socket_io_client.dart' as IO;
@@ -81,7 +82,9 @@ class ChatService {
             message: data['message'],
              cancelTap: () {
           context.pop();
-        }, confirmTap: () {});
+        }, confirmTap: () {
+          context.push(AppRoutes.SUBSCRIPTION_SCREEN);
+        });
       } else {
         Fluttertoast.showToast(
           msg: data.toString(),

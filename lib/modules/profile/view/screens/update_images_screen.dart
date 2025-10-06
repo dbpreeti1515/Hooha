@@ -203,7 +203,7 @@ class UpdateImagesScreen extends StatelessWidget {
                 final maxAllowed = SubscriptionManageUtils.getMaxImages(planName);
           
                 if (totalSelectedImages > maxAllowed) {
-                  maxPhotoBottomSheet(context, type: 'pics');
+                  maxPhotoBottomSheet(context, type: 'pics', count: maxAllowed);
                 } else if (totalSelectedImages > 0) {
                   controller.updateUserImages(context);
                 } else {

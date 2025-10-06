@@ -9,9 +9,9 @@ import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/stripe/repository/stripe_repository.dart';
 import 'package:hooha/stripe/service/stripe_service.dart';
 import 'package:hooha/utils/constants/app_images.dart';
-import 'package:loader_overlay/loader_overlay.dart';
-
+import 'package:loader_overlay/loader_overlay.dart'; 
 import '../../utils/components/dialogue/alert_dialogue.dart';
+
 
 class StripeController extends GetxController {
   final StripeRepository stripeRepository = StripeRepository();
