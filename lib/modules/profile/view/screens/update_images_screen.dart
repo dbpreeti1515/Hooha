@@ -200,10 +200,14 @@ class UpdateImagesScreen extends StatelessWidget {
                     currentUserController.userModel.value!.data!.images!.length;
                 final planName =
                     currentUserController.userModel.value?.data?.planName;
-                final maxAllowed = SubscriptionManageUtils.getMaxImages(planName);
-          
+                final maxAllowed =
+                    SubscriptionManageUtils.getMaxImages(planName);
+
                 if (totalSelectedImages > maxAllowed) {
-                  maxPhotoBottomSheet(context, type: 'pics', count: maxAllowed);
+                  maxPhotoBottomSheet(context,
+                      type: 'pics',
+                      count: maxAllowed,
+                      selectedCount: totalSelectedImages.toString());
                 } else if (totalSelectedImages > 0) {
                   controller.updateUserImages(context);
                 } else {

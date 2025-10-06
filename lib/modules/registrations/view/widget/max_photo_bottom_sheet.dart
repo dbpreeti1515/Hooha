@@ -11,7 +11,7 @@ import '../../../../utils/customTexts/my_sf_text.dart';
 import '../../../../utils/customTexts/my_text.dart';
 
 void maxPhotoBottomSheet(BuildContext context,
-    {required String type, String? reason, String? message, required int count}) {
+    {required String type, String? reason, String? message, required int count , String? selectedCount}) {
   final height = MediaQuery.of(context).size.height;
   final width = MediaQuery.of(context).size.width;
 
@@ -66,12 +66,12 @@ void maxPhotoBottomSheet(BuildContext context,
               ),
               SizedBox(height: 20),
               MySFText(
-                text: "You've added $count $type !",
+                text: "You've added $selectedCount $type !",
                 color: Colors.white,
                 fontSize: AppSizer.fontSize16,
               ),
               MySFText(
-                text: reason ?? "But you're more than just 3 good angles.",
+                text: reason ?? "But you're more than just $count good angles.",
                 color: Colors.white,
                 fontSize: AppSizer.fontSize16,
               ),

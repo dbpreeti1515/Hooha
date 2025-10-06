@@ -72,21 +72,23 @@ class ChatBotScreen extends StatelessWidget {
                 return Wrap(
                   spacing: 8,
                   runSpacing: 8,
-                  alignment : WrapAlignment.end,
+                  alignment: WrapAlignment.end,
                   children: chatController.predefinedPrompts.map((prompt) {
                     return GestureDetector(
                       onTap: () => chatController.handlePromptTap(prompt),
                       child: Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: width * 0.04,
-                          vertical: width * 0.025,
-                        ),
-                        decoration: BoxDecoration(
-                          color: AppColors.chatBlueGrey,
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: MySFText(text: prompt , color: AppColors.primary,)
-                      ),
+                          padding: EdgeInsets.symmetric(
+                            horizontal: width * 0.04,
+                            vertical: width * 0.025,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.chatBlueGrey,
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: MySFText(
+                            text: prompt,
+                            color: AppColors.primary,
+                          )),
                     );
                   }).toList(),
                 );
@@ -101,25 +103,23 @@ class ChatBotScreen extends StatelessWidget {
   Widget _chatBubble(String text, bool isUser, double width) {
     return Align(
       alignment: isUser ? Alignment.centerRight : Alignment.centerLeft,
-      child: ConstrainedBox(
-        constraints: BoxConstraints(maxWidth: width * 0.9),
-        child: Container(
-          padding: const EdgeInsets.all(12),
-          margin: const EdgeInsets.symmetric(vertical: 4, horizontal: 15),
-          decoration: BoxDecoration(
-            color: isUser ? AppColors.primary : AppColors.pink,
-            borderRadius: BorderRadius.only(
-              topLeft: isUser ? Radius.circular(width * .04) : Radius.zero,
-              topRight: Radius.circular(width * .04),
-              bottomLeft: Radius.circular(width * .04),
-              bottomRight: isUser ? Radius.zero : Radius.circular(width * .04),
-            ),
+      child: Container(
+        padding: const EdgeInsets.all(12),
+        margin: const EdgeInsets.symmetric(vertical: 4, horizontal: 15),
+        decoration: BoxDecoration(
+          color: isUser ? AppColors.primary : AppColors.pink,
+          borderRadius: BorderRadius.only(
+            topLeft: isUser ? Radius.circular(width * .04) : Radius.zero,
+            topRight: Radius.circular(width * .04),
+            bottomLeft: Radius.circular(width * .04),
+            bottomRight: isUser ? Radius.zero : Radius.circular(width * .04),
           ),
-          child: MySFText(
-            text: text,
-            color: AppColors.white,
-            maxLines: 10,
-          ),
+        ),
+        child: Text(
+          text,
+          style: TextStyle(color: AppColors.white),
+          maxLines: null,
+          softWrap: true,
         ),
       ),
     );

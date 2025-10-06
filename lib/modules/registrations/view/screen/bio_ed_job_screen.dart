@@ -75,10 +75,11 @@ class BioEdJobScreen extends StatelessWidget {
                   customUnboundedTextField(
                     controller: controller.bioController,
                     hintText: "Write a few sentences about you ...",
-                    maxLines: 5,
+                    maxLines: 3,
                     maxCharacters: 250,
                     maxLengthText: "Max : 250 characters",
                   ),
+
                   Obx(() {
                     return controller.isLoading.value
                         ? CircularProgressIndicator()

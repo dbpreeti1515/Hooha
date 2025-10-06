@@ -12,6 +12,7 @@ class MySFText extends StatelessWidget {
   final TextAlign? textAlign;
   final int? maxLines;
   final FontStyle? fontStyle;
+  final bool? softWrap;
 
   const MySFText({
     super.key,
@@ -23,6 +24,7 @@ class MySFText extends StatelessWidget {
     this.textAlign,
     this.maxLines,
     this.fontStyle,
+    this.softWrap,
   });
 
   @override
@@ -41,6 +43,7 @@ class MySFText extends StatelessWidget {
         // height: height ?? (_height > 650 ? _height / 600 : _height / 600),
         // decorationColor: decorationColor
       ),
+      softWrap: softWrap ?? false,
       textAlign: textAlign ?? TextAlign.start,
       maxLines: maxLines ?? 5,
       overflow: TextOverflow.ellipsis,

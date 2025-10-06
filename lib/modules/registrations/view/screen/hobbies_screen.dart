@@ -54,7 +54,10 @@ class HobbiesScreen extends StatelessWidget {
                 ),
                 SizedBox(height: AppSizer.vertical5),
                 MySFText(
-                  text: appStatusController.appStatus.value?.data?.appStatus == true ? "Pick your top hobbies" : "Pick your top hobbies – we’ll match the vibe!",
+                  text: appStatusController.appStatus.value?.data?.appStatus ==
+                          true
+                      ? "Pick your top hobbies"
+                      : "Pick your top hobbies – we’ll match the vibe!",
                   fontSize: AppSizer.fontSize14,
                   color: AppColors.white,
                 ),
@@ -62,7 +65,8 @@ class HobbiesScreen extends StatelessWidget {
                 hobbiesTitle(
                     icon: AppImages.ic_adventures, text: "Adventure & Sports"),
                 SizedBox(height: AppSizer.vertical5),
-                CustomWrapClipHobbies(
+                customWrapClipHobbies(
+                  context,
                   items: AppList.hobbies,
                   controller: controller,
                 ),
@@ -71,7 +75,8 @@ class HobbiesScreen extends StatelessWidget {
                     icon: AppImages.ic_creatives,
                     text: "Creative arts & Performance"),
                 SizedBox(height: AppSizer.vertical5),
-                CustomWrapClipHobbies(
+                customWrapClipHobbies(
+                  context,
                   items: AppList.learningAndIntellectualActivities,
                   controller: controller,
                 ),
@@ -80,7 +85,8 @@ class HobbiesScreen extends StatelessWidget {
                     icon: AppImages.ic_social_culture,
                     text: "Social & Cultural Activities"),
                 SizedBox(height: AppSizer.vertical5),
-                CustomWrapClipHobbies(
+                customWrapClipHobbies(
+                  context,
                   items: AppList.socialAndCulturalActivities,
                   controller: controller,
                 ),
@@ -89,7 +95,8 @@ class HobbiesScreen extends StatelessWidget {
                     icon: AppImages.ic_learning_intelluctual,
                     text: "Learning & Intellectual Activities"),
                 SizedBox(height: AppSizer.vertical5),
-                CustomWrapClipHobbies(
+                customWrapClipHobbies(
+                  context,
                   items: AppList.craftHealthAndWellness,
                   controller: controller,
                 ),
@@ -115,9 +122,10 @@ class HobbiesScreen extends StatelessWidget {
                   controller.selectedHobbies.length > maxAllowed) {
                 maxPhotoBottomSheet(
                   context,
+                  selectedCount: controller.selectedHobbies.length.toString(),
                   count: maxAllowed,
                   type: 'Hobbies',
-                  reason: "But you're more than just 3 vibes.",
+                  reason: "But you're more than just $maxAllowed vibes.",
                   message: "to unlock more & find your true tribe.",
                 );
               } else {
