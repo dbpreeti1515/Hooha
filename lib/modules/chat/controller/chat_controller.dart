@@ -80,13 +80,11 @@ class ChatController extends GetxController {
           : chat.sentOrDeliveredCount,
       );
 
-      // Update the chat in the list
-      matchedProfiles.value!.chats![chatIndex] = updatedChat;
-      
-      // Move this chat to the top of the list
+      // Update the chat in the list and sort by time
       final updatedChats = List<UserInfoModel>.from(matchedProfiles.value!.chats!);
-      updatedChats.removeAt(chatIndex);
-      updatedChats.insert(0, updatedChat);
+      updatedChats[chatIndex] = updatedChat;
+      // Sort the entire list by time to maintain proper order
+      updatedChats.sort(_sortChatsByTime);
       matchedProfiles.value = matchedProfiles.value!.copyWith(chats: updatedChats);
       
       // Refresh the UI
@@ -104,9 +102,10 @@ class ChatController extends GetxController {
     final readAt = statusData['readAt'] ?? '';
     final deliveredAt = statusData['deliveredAt'] ?? '';
 
-    // Find the chat that contains this message
-    for (int i = 0; i < matchedProfiles.value!.chats!.length; i++) {
-      final chat = matchedProfiles.value!.chats![i];
+    // Find the chat that contains this message and update status
+    final updatedChats = List<UserInfoModel>.from(matchedProfiles.value!.chats!);
+    for (int i = 0; i < updatedChats.length; i++) {
+      final chat = updatedChats[i];
       
       // Update status and timestamps
       final updatedChat = chat.copyWith(
@@ -116,8 +115,12 @@ class ChatController extends GetxController {
         sentOrDeliveredCount: status == 'read' ? '0' : chat.sentOrDeliveredCount,
       );
 
-      matchedProfiles.value!.chats![i] = updatedChat;
+      updatedChats[i] = updatedChat;
     }
+
+    // Sort the chats by time after status update
+    updatedChats.sort(_sortChatsByTime);
+    matchedProfiles.value = matchedProfiles.value!.copyWith(chats: updatedChats);
 
     // Refresh the UI
     matchedProfiles.refresh();
@@ -139,9 +142,47 @@ class ChatController extends GetxController {
         status: 'read',
       );
       
-      matchedProfiles.value!.chats![chatIndex] = updatedChat;
+      // Update the chat and maintain sorting
+      final updatedChats = List<UserInfoModel>.from(matchedProfiles.value!.chats!);
+      updatedChats[chatIndex] = updatedChat;
+      updatedChats.sort(_sortChatsByTime);
+      matchedProfiles.value = matchedProfiles.value!.copyWith(chats: updatedChats);
+      
       matchedProfiles.refresh();
       log("📱 Cleared unread count for user: $userId");
+    }
+  }
+
+  /// Sort chats by time in descending order (most recent first)
+  /// This handles both sent and received messages based on the time field
+  int _sortChatsByTime(UserInfoModel a, UserInfoModel b) {
+    final timeA = _parseDateTime(a.time);
+    final timeB = _parseDateTime(b.time);
+    
+    // If both times are valid, compare them
+    if (timeA != null && timeB != null) {
+      return timeB.compareTo(timeA); // Descending order (newest first)
+    }
+    
+    // If one time is null, prioritize the one with valid time
+    if (timeA != null && timeB == null) return -1;
+    if (timeA == null && timeB != null) return 1;
+    
+    // If both are null, maintain original order
+    return 0;
+  }
+
+  /// Safely parse DateTime from string
+  DateTime? _parseDateTime(String? dateString) {
+    if (dateString == null || dateString.isEmpty) {
+      return null;
+    }
+    
+    try {
+      return DateTime.parse(dateString);
+    } catch (e) {
+      log("⚠️ Invalid date format: $dateString");
+      return null;
     }
   }
 
@@ -154,7 +195,12 @@ class ChatController extends GetxController {
 
       if (response['status'] == true && response['data'] != null) {
         log("---->>> MatchedUserModel ${response['data']}");
-        matchedProfiles.value = MatchedUserModel.fromJson(response['data']);
+        final matchedUserModel = MatchedUserModel.fromJson(response['data']);
+        // Sort chats by time after loading
+        if (matchedUserModel.chats != null) {
+          matchedUserModel.chats!.sort(_sortChatsByTime);
+        }
+        matchedProfiles.value = matchedUserModel;
       } else {
         throw Exception(response['message'] ?? 'Failed to load user data');
       }

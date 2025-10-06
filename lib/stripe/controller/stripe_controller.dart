@@ -8,7 +8,10 @@ import 'package:hooha/modules/chat/controller/chat_detail_controller.dart';
 import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/stripe/repository/stripe_repository.dart';
 import 'package:hooha/stripe/service/stripe_service.dart';
-import 'package:loader_overlay/loader_overlay.dart';
+import 'package:hooha/utils/constants/app_images.dart';
+import 'package:loader_overlay/loader_overlay.dart'; 
+import '../../utils/components/dialogue/alert_dialogue.dart';
+
 
 class StripeController extends GetxController {
   final StripeRepository stripeRepository = StripeRepository();
@@ -342,27 +345,37 @@ class StripeController extends GetxController {
 
       String purchaseStatus = '';
 
-      final body = {
+
+      if (status == "Succeeded") {
+        purchaseStatus = PurchasePlanStatus.completed.name;
+
+        final body = {
         "transactionId": transactionId ?? '',
         "amount": amount,
         "currency": "SGD",
         "paymentStatus": purchaseStatus
       };
 
-      if (status == "Succeeded") {
-        purchaseStatus = PurchasePlanStatus.completed.name;
+      log("boostProfile ----> body: $body");
 
         final response = await stripeRepository.boostProfile(body);
 
         if (response["status"] == true) {
           context.pop();
-          Fluttertoast.showToast(msg: "Profile boosted successfully!");
+          AlertMessege.congratulationsDialogue(
+            context,
+            imageIcon: AppImages.membershipIcon,
+            title: "Congratulations",
+            message: "Your profile has been boosted successfully!",
+            cancelTap: () {
+              context.pop();
+            },buttonText: "Continue",
+          );
         } else {
           context.pop();
           Fluttertoast.showToast(msg: "Profile boosted failed!");
         }
         print("boostProfile Received response: $response");
- 
       } else if (status == "RequiresPaymentMethod") {
         purchaseStatus = PurchasePlanStatus.pending.name;
       } else if (status == "Canceled") {

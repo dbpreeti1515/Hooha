@@ -9,7 +9,7 @@ import 'package:http/http.dart' as http;
 
 class StripeService {
   // Payment Directly from frontend
-    static String get stripePublishableKey =>
+  static String get stripePublishableKey =>
       dotenv.env['STRIPE_PUBLISHABLE_KEY']!;
 
   static String get stripeSecretKey => dotenv.env['STRIPE_SECRET_KEY']!;
@@ -25,9 +25,7 @@ class StripeService {
   static Future<Map<String, dynamic>?> createPaymentIntent(
       int amount, String currency) async {
     try {
-
-          int convertedAmount = _calculateAmount(amount, currency);
-
+      int convertedAmount = _calculateAmount(amount, currency);
 
       //Request body
       Map<String, dynamic> body = {
@@ -110,14 +108,14 @@ class StripeService {
   }
 
   /// ✅ Helper function to convert into smallest currency unit
-static int _calculateAmount(int amount, String currency) {
-  // For currencies like JPY, amounts are already in whole units (no decimals)
-  final noDecimalCurrencies = ['JPY', 'KRW'];
+  static int _calculateAmount(int amount, String currency) {
+    // For currencies like JPY, amounts are already in whole units (no decimals)
+    final noDecimalCurrencies = ['JPY', 'KRW'];
 
-  if (noDecimalCurrencies.contains(currency.toUpperCase())) {
-    return amount;
-  } else {
-    return amount * 100; // Convert to cents
+    if (noDecimalCurrencies.contains(currency.toUpperCase())) {
+      return amount;
+    } else {
+      return amount * 100; // Convert to cents
+    }
   }
-}
 }

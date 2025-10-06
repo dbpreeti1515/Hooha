@@ -466,9 +466,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                             bool isSender = message.sender == currentId;
 
                             // Parse message date
-                            DateTime messageDate =
-                                DateTime.tryParse(message.createdAt) ??
-                                    DateTime.now();
+                            DateTime messageDate =  DateTime.tryParse(message.createdAt) ??  DateTime.now();
 
                             // Check if need to show date divider
                             bool showDateDivider = false;
