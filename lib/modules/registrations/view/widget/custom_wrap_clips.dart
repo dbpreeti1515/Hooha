@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:hooha/modules/registrations/controller/reg_controller.dart';
+import 'package:hooha/modules/registrations/view/widget/max_photo_bottom_sheet.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
@@ -53,40 +54,61 @@ Widget CustomWrapClip({
   );
 }
 
-Widget CustomWrapClipHobbies({
+Widget customWrapClipHobbies(BuildContext context, {
   required List<String> items,
   required RegController controller,
+  int? maxAllowed, // pass max allowed if needed
 }) {
   return Wrap(
-    spacing: AppSizer.horizontal10, // Horizontal space between items
-    runSpacing: AppSizer.vertical10, // Vertical space between items
+    spacing: AppSizer.horizontal10,
+    runSpacing: AppSizer.vertical10,
     children: items.map((item) {
       return Obx(() {
-        bool isSelected = controller.selectedHobbies
-            .contains(item); // Check if the hobby is selected
-        return GestureDetector(
-          onTap: () => controller.toggleHobby(item), // Toggle the selection
-          child: Container(
-            padding: EdgeInsets.symmetric(
-                horizontal: AppSizer.width * 0.04,
-                vertical: AppSizer.height * 0.01),
-            decoration: BoxDecoration(
-              color: isSelected ? AppColors.white : Colors.transparent,
-              borderRadius: BorderRadius.circular(15),
-              border: Border.all(
-                color: isSelected ? AppColors.white : Colors.white,
-              ),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                MySFText(
-                  text: item,
-                  color: isSelected ? AppColors.black : AppColors.white,
-                  fontSize:
-                      AppSizer.fontSize14, // Dynamically adjusting font size
+        bool isSelected = controller.selectedHobbies.contains(item);
+
+        // Disable unselected items if max reached
+        bool isDisabled = !isSelected &&
+            maxAllowed != null &&
+            controller.selectedHobbies.length >= maxAllowed;
+
+        return Opacity(
+          opacity: isDisabled ? 0.5 : 1.0,
+          child: GestureDetector(
+            onTap: isDisabled
+                ? () {
+                    // Show message if user tries to select more than allowed
+                        maxPhotoBottomSheet(
+                      context,
+                      selectedCount:
+                          controller.selectedHobbies.length.toString(),
+                      count: maxAllowed,
+                      type: 'Hobbies',
+                      reason: "But you're more than just $maxAllowed vibes.",
+                      message: "to unlock more & find your true tribe.",
+                    );
+                                    }
+                : () => controller.toggleHobby(item),
+            child: Container(
+              padding: EdgeInsets.symmetric(
+                  horizontal: AppSizer.width * 0.04,
+                  vertical: AppSizer.height * 0.01),
+              decoration: BoxDecoration(
+                color: isSelected ? AppColors.white : Colors.transparent,
+                borderRadius: BorderRadius.circular(15),
+                border: Border.all(
+                  color: isSelected ? AppColors.white : Colors.white,
                 ),
-              ],
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  MySFText(
+                    text: item,
+                    color: isSelected ? AppColors.black : AppColors.white,
+                    fontSize: AppSizer.fontSize14,
+                  ),
+                ],
+              ),
             ),
           ),
         );

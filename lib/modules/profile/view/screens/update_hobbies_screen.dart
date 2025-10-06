@@ -85,6 +85,7 @@ class HobbiesUpdateScreen extends StatelessWidget {
                     icon: AppImages.ic_adventures, text: "Adventure & Sports"),
                 SizedBox(height: AppSizer.vertical10),
                 customWrapClipHobbies(
+                context,
                   items: AppList.hobbies,
                   controller: controller,
                 ),
@@ -94,6 +95,7 @@ class HobbiesUpdateScreen extends StatelessWidget {
                     text: "Creative arts & Performance"),
                 SizedBox(height: AppSizer.vertical5),
                 customWrapClipHobbies(
+                  context,
                   items: AppList.competitiveGamesMusicPerformingArts,
                   controller: controller,
                 ),
@@ -103,6 +105,7 @@ class HobbiesUpdateScreen extends StatelessWidget {
                     text: "Learning & Intellectual Activities"),
                 SizedBox(height: AppSizer.vertical5),
                 customWrapClipHobbies(
+                  context,
                   items: AppList
                       .learningAndIntellectualActivities, // Learning & Intellectual section
                   controller: controller,
@@ -112,7 +115,8 @@ class HobbiesUpdateScreen extends StatelessWidget {
                     icon: AppImages.ic_social_culture,
                     text: "Social & Cultural Activities"),
                 SizedBox(height: AppSizer.vertical5),
-                customWrapClipHobbies(
+                customWrapClipHobbies(  
+                  context,
                   items: AppList
                       .socialAndCulturalActivities, // Learning & Intellectual section
                   controller: controller,
@@ -122,7 +126,8 @@ class HobbiesUpdateScreen extends StatelessWidget {
                     icon: AppImages.ic_adventures,
                     text: "Craft, Health &  Wellness"),
                 SizedBox(height: AppSizer.vertical5),
-                customWrapClipHobbies(
+                customWrapClipHobbies(  
+                  context,
                   items: AppList
                       .craftHealthAndWellness, // Learning & Intellectual section
                   controller: controller,

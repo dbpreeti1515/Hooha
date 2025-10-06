@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/forDeployment/app_controller/app_status_controller.dart';
 import 'package:hooha/routes/app_pages.dart';
-import 'package:hooha/stripe/widgets/payment_success_screen.dart';
 import 'package:video_player/video_player.dart';
 import '../../../../../data/datasources/local/user_prefrence.dart';
 
@@ -105,7 +104,7 @@ class _SplashScreenState extends State<SplashScreen>
             context.go(AppRoutes.WELCOME_SCREEN);
           } else {
             bool isLoggedIn = await prefs.getIsLoggedIn();
-            if (isLoggedIn) { 
+            if (isLoggedIn) {
               context.go(AppRoutes.DASHBOARD_VIEW);
             } else {
               context.go(AppRoutes.SIGNIN_SCREEN);

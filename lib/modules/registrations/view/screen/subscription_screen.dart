@@ -268,7 +268,7 @@ class SubscriptionScreen extends StatelessWidget {
                       ? SizedBox.shrink()
                       : MyMarkoOneText(
                           text:
-                              "${controller.getSelectedPrice(planIndex)}/month",
+                             "Price : ${controller.getSelectedPrice(planIndex)}",
                           color: AppColors.white,
                           fontSize: AppSizer.fontSize18,
                           fontWeight: FontWeight.w600,
