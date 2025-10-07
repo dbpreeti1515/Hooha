@@ -198,6 +198,12 @@ void initState() {
                     type: 'pics',
                     count: maxAllowed,
                     selectedCount: controller.selectedImagesList.length.toString(),
+                    onTap: () {
+                      context.pop();
+                      context.push(AppRoutes.SUBSCRIPTION_SCREEN, extra: {
+                        "origin": "upload_photos",
+                      });
+                    },
                   );
                 }
               },

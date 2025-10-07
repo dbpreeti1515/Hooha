@@ -101,7 +101,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                       width: width,
                       height: height * 0.7,
                       errorBuilder: (context, error, stackTrace) => Image.asset(
-                        AppImages.appLogo,
+                        AppImages.dummyProfile,
                         fit: BoxFit.fitWidth,
                       ),
                     );
@@ -223,21 +223,26 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                             spacing: width * 0.03,
                             runSpacing: height * 0.01,
                             children: [
-                              TileWidget(
-                                  isZodiac: true,
-                                  iconImg: userDetailController
-                                      .userModel.value?.data?.zodiacSign,
-                                  text: userDetailController
-                                          .userModel.value?.data?.zodiacSign ??
-                                      ''),
+                              appStatus == true
+                                  ? SizedBox.shrink()
+                                  : TileWidget(
+                                      isZodiac: true,
+                                      iconImg: userDetailController
+                                          .userModel.value?.data?.zodiacSign,
+                                      text: userDetailController.userModel.value
+                                              ?.data?.zodiacSign ??
+                                          ''),
                               TileWidget(
                                   iconImg: AppImages.balloonIcon,
                                   text: userDetailController
                                           .userModel.value?.data?.age
                                           .toString() ??
                                       ''),
+                             
                               TileWidget(
-                                  iconImg: AppImages.femaleIcon,
+                                  iconImg: userDetailController
+                                      .userModel.value?.data?.gender
+                                      ?.contains('Male') ?? false ? AppImages.maleIcon : AppImages.femaleIcon,
                                   text: userDetailController
                                           .userModel.value?.data?.gender
                                           .toString() ??
@@ -378,7 +383,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                       ),
                       SizedBox(width: width * 0.28),
 
-                      userDetailController
+           appStatus == true ? SizedBox.shrink() :  userDetailController
                                   .userModel.value?.data?.images?.length ==
                               1
                           ? SizedBox(

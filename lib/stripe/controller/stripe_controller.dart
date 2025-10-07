@@ -34,6 +34,7 @@ class StripeController extends GetxController {
     int duration,
     String couponCode,
     String planName,
+    String origin,
   ) async {
     context.loaderOverlay.show();
     try {
@@ -105,7 +106,7 @@ class StripeController extends GetxController {
           "payment":
               finalPrice.value == 0 ? originalPrice.value : finalPrice.value,
           "plan": planName,
-          "origin": "profile",
+          "origin": origin,
         });
       } else if (status == "RequiresPaymentMethod") {
         log("status requires payment method run**********************************: $status");

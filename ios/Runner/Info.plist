@@ -37,8 +37,20 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>This app requires camera access to capture video during calls and for profile photos.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>This app requires microphone access to enable voice during video calls.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>This app requires photo library access to save images or videos from calls.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>This app requires photo library access to select and upload profile pictures.</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>remote-notification</string>
+	</array>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>
@@ -56,18 +68,5 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
-
-	<!-- Usage Descriptions for App Store approval -->
-	<key>NSCameraUsageDescription</key>
-	<string>This app requires camera access to capture video during calls and for profile photos.</string>
-
-	<key>NSMicrophoneUsageDescription</key>
-	<string>This app requires microphone access to enable voice during video calls.</string>
-
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>This app requires photo library access to select and upload profile pictures.</string>
-
-	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>This app requires photo library access to save images or videos from calls.</string>
 </dict>
 </plist>

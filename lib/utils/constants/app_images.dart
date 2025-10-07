@@ -66,16 +66,16 @@ class AppImages {
   static const String homeUnselectedIcon = 'assets/svgs/ic_home_unselected.svg';
   static const String likeSelectedIcon = 'assets/svgs/ic_like_selected.svg';
   static const String likeUnselectedIcon = 'assets/svgs/ic_like_unselected.svg';
-  static const String horoscopeSelectedIcon =
-      'assets/svgs/ic_horoscope_selected.svg';
-  static const String horoscopeUnselectedIcon =
-      'assets/svgs/ic_horoscope_unselected.svg';
+  static const String horoscopeSelectedIcon =  'assets/svgs/ic_horoscope_selected.svg';
+  static const String horoscopeUnselectedIcon =  'assets/svgs/ic_horoscope_unselected.svg';
   static const String chatSelectedIcon = 'assets/svgs/ic_chat_selected.svg';
   static const String chatUnselectedIcon = 'assets/svgs/ic_chat_unselected.svg';
-  static const String profileSelectedIcon =
-      'assets/svgs/ic_profile_selected.svg';
-  static const String profileUnselectedIcon =
-      'assets/svgs/ic_profile_unselected.svg';
+  static const String profileSelectedIcon =    'assets/svgs/ic_profile_selected.svg';
+  static const String profileUnselectedIcon =   'assets/svgs/ic_profile_unselected.svg';
+
+  // App Status
+  static const String friendSelectedIcon = 'assets/svgs/ic_friend_selected.svg';
+  static const String friendUnselectedIcon = 'assets/svgs/ic_friend_unselected.svg';
 
   // Dashboard App Bar -- Tushar
   static const String hoohaTextIcon = 'assets/svgs/ic_hooha_text.svg';
@@ -118,7 +118,7 @@ class AppImages {
 
   static const String balloonIcon = 'assets/svgs/ic_balloon.svg';
   static const String femaleIcon = 'assets/svgs/ic_female.svg';
-  static const String maleIcon = 'assets/svgs/ic_male_icon.svg';
+  static const String maleIcon = 'assets/svgs/ic_male.svg';
   static const String japanIcon = 'assets/svgs/ic_japan.svg';
   static const String signAries = 'assets/svgs/ic_sign_aries.svg';
 

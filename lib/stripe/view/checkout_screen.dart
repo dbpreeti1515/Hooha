@@ -13,6 +13,7 @@ class CheckoutScreen extends StatelessWidget {
   final double price;
   final int duration;
   final String planId;
+  final String origin;
 
   CheckoutScreen({
     super.key,
@@ -20,6 +21,7 @@ class CheckoutScreen extends StatelessWidget {
     required this.price,
     required this.duration,
     required this.planId,
+    required this.origin,
   });
 
   final StripeController stripeController = Get.put(StripeController());
@@ -191,7 +193,9 @@ class CheckoutScreen extends StatelessWidget {
                   stripeController.couponCtrl.text.isNotEmpty
                       ? stripeController.couponCtrl.text
                       : "",
-                  planName);
+                  planName,
+                  origin
+                  );
             },
             textColor: Colors.white,
             // horizontalPadding: w * 0.06,

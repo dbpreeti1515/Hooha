@@ -110,7 +110,8 @@ class ProfileScreen extends StatelessWidget {
                   fontSize: AppSizer.fontSize14,
                 ),
                 SizedBox(width: width * 0.06),
-                SvgPicture.asset(AppImages.maleIcon),
+                SvgPicture.asset(user.data?.gender?.contains('Male') ?? false ? AppImages.maleIcon : AppImages.femaleIcon, 
+                width: width * 0.04,),
                 SizedBox(width: width * 0.015),
                 MySFText(
                   text: user.data?.gender ?? "No Gender",
@@ -118,13 +119,17 @@ class ProfileScreen extends StatelessWidget {
                   fontSize: AppSizer.fontSize14,
                 ),
                 SizedBox(width: width * 0.06),
-                Utils.getZodiacIcon(user.data?.zodiacSign ?? "No Sign"),
+                appStatus == true
+                    ? SizedBox.shrink()
+                    : Utils.getZodiacIcon(user.data?.zodiacSign ?? "No Sign"),
                 SizedBox(width: width * 0.015),
-                MySFText(
-                  text: user.data?.zodiacSign ?? "No Sign",
-                  color: AppColors.white,
-                  fontSize: AppSizer.fontSize14,
-                ),
+                appStatus == true
+                    ? SizedBox.shrink()
+                    : MySFText(
+                        text: user.data?.zodiacSign ?? "No Sign",
+                        color: AppColors.white,
+                        fontSize: AppSizer.fontSize14,
+                      ),
               ],
             ),
 
@@ -149,16 +154,16 @@ class ProfileScreen extends StatelessWidget {
                   : MainAxisAlignment.spaceEvenly,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-            ReusableButton(
-                onTap: () {
-                  context.push(AppRoutes.PROFILE_DETAILS_SCREEN);
-                },
-                text: 'Edit Profile',
-                height: height * 0.05,
-                width: width * 0.35,
-                imageUrl: Image.asset(AppImages.ic_edit_w_bar),
-                backgroundColor: AppColors.greyButton,
-                textColor: AppColors.white),
+                ReusableButton(
+                    onTap: () {
+                      context.push(AppRoutes.PROFILE_DETAILS_SCREEN);
+                    },
+                    text: 'Edit Profile',
+                    height: height * 0.05,
+                    width: width * 0.35,
+                    imageUrl: Image.asset(AppImages.ic_edit_w_bar),
+                    backgroundColor: AppColors.greyButton,
+                    textColor: AppColors.white),
 
 // boost profile
                 appStatus == true
@@ -196,29 +201,35 @@ class ProfileScreen extends StatelessWidget {
             SizedBox(height: width * .05),
 
             // Preferences Row
-            Row(
-              mainAxisAlignment: appStatus == true
-                  ? MainAxisAlignment.center
-                  : MainAxisAlignment.spaceBetween,
-              children: [
-                appStatus == true
-                    ? SizedBox.shrink()
-                    : PreferenceCard(
-                        imageUrl: AppSvg.basic,
-                        title: user.data?.planName ?? ''),
-                appStatus == true
-                    ? SizedBox.shrink()
-                    : SizedBox(width: width * 0.01),
-                PreferenceCard(
-                    imageUrl: AppSvg.likes,
-                    title:
-                        '${user.data?.likedProfilesCount ?? 0} ${appStatus == true ? 'Accepted' : 'Likes'}'),
-                appStatus == true
-                    ? SizedBox(width: width * 0.05)
-                    : SizedBox.shrink(),
-                PreferenceCard(title: user.data?.zodiacSign ?? ''),
-              ],
-            ),
+            appStatus == true
+                ? SizedBox.shrink()
+                : Row(
+                    mainAxisAlignment:
+                        //  appStatus == true
+                        //     ? MainAxisAlignment.center
+                        //     :
+                        MainAxisAlignment.spaceBetween,
+                    children: [
+                      // appStatus == true
+                      //     ? SizedBox.shrink()
+                      //     :
+                      PreferenceCard(
+                          imageUrl: AppSvg.basic,
+                          title: user.data?.planName ?? ''),
+                      // appStatus == true
+                      //     ? SizedBox.shrink()
+                      //     : SizedBox(width: width * 0.01),
+                      PreferenceCard(
+                          imageUrl: AppImages.friendUnselectedIcon,
+                          title:
+                              '${user.data?.likedProfilesCount ?? 0} ${appStatus == true ? 'Accepted' : 'Likes'}'),
+                      // appStatus == true
+                      //     ? SizedBox(width: width * 0.05)
+                      //     :
+                      //      SizedBox.shrink(),
+                      PreferenceCard(title: user.data?.zodiacSign ?? ''),
+                    ],
+                  ),
 
             SizedBox(height: width * .05),
 
