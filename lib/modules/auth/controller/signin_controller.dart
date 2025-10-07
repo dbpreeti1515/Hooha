@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'dart:io';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -8,7 +9,7 @@ import 'package:hooha/modules/auth/controller/auth_controller.dart';
 import 'package:hooha/utils/components/snackbar/app_snackbar.dart';
 import 'package:hooha/utils/constants/enum.dart';
 import 'package:loader_overlay/loader_overlay.dart';
-import 'package:sign_in_with_apple/sign_in_with_apple.dart'; 
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import '../../../data/datasources/local/user_prefrence.dart';
 import '../../../routes/app_pages.dart';
 import '../../../utils/handler/error_handler.dart';
@@ -41,15 +42,27 @@ class SignInController extends GetxController {
   }
 
   Future<void> login(BuildContext context) async {
-
     // Show loader
     context.loaderOverlay.show();
 
-    final token = await firebaseMessaging.getToken();
+    // final token = await firebaseMessaging.getToken();
 
-    // print("********** token: $token");
+    String? token;
 
-    // String token = "Token@123";
+// iOS needs APNs first
+    if (Platform.isIOS) {
+      String? apnsToken = await FirebaseMessaging.instance.getAPNSToken();
+      if (apnsToken == null) {
+        // Wait for APNs to be registered
+        await Future.delayed(const Duration(seconds: 2));
+        apnsToken = await FirebaseMessaging.instance.getAPNSToken();
+      }
+      print("📱 APNs Token: $apnsToken");
+    }
+
+// Now safely get FCM token
+    token = await FirebaseMessaging.instance.getToken();
+    print("🔥 FCM Token: $token");
 
     try {
       context.loaderOverlay.show();
@@ -127,8 +140,24 @@ class SignInController extends GetxController {
         ],
       );
 
-      final token = await firebaseMessaging.getToken();
-      // String token = "1234567890";
+      // final token = await firebaseMessaging.getToken();
+      String? token;
+
+// iOS needs APNs first
+      if (Platform.isIOS) {
+        String? apnsToken = await FirebaseMessaging.instance.getAPNSToken();
+        if (apnsToken == null) {
+          // Wait for APNs to be registered
+          await Future.delayed(const Duration(seconds: 2));
+          apnsToken = await FirebaseMessaging.instance.getAPNSToken();
+        }
+        print("📱 APNs Token: $apnsToken");
+      }
+
+// Now safely get FCM token
+      token = await FirebaseMessaging.instance.getToken();
+      print("🔥 FCM Token: $token");
+
       log("********** apple credential: $credential");
       log("********** apple userIdentifier: ${credential.userIdentifier}");
       log("********** apple email: ${credential.email}");
@@ -215,7 +244,7 @@ class SignInController extends GetxController {
       }
       // final String token = await FirebaseMessaging.instance.getToken() ?? '';
       log("---------------------------------------------");
-      log("********** googleAuth.name is: ${googleUser.displayName}");  
+      log("********** googleAuth.name is: ${googleUser.displayName}");
       log("********** googleAuth.email is: ${googleUser.email}");
       log("********** googleAuth.id is: ${googleUser.id}");
       log("---------------------------------------------");
@@ -226,11 +255,24 @@ class SignInController extends GetxController {
 
       log("***0******* firstName is: $firstName");
       log("****111111****** lastName is: $lastName");
-      
 
       // final token = await firebaseMessaging.getToken();
-      final token = await firebaseMessaging.getToken();
-      //  String token = "1234567890";
+      String? token;
+
+// iOS needs APNs first
+      if (Platform.isIOS) {
+        String? apnsToken = await FirebaseMessaging.instance.getAPNSToken();
+        if (apnsToken == null) {
+          // Wait for APNs to be registered
+          await Future.delayed(const Duration(seconds: 2));
+          apnsToken = await FirebaseMessaging.instance.getAPNSToken();
+        }
+        print("📱 APNs Token: $apnsToken");
+      }
+
+// Now safely get FCM token
+      token = await FirebaseMessaging.instance.getToken();
+      print("🔥 FCM Token: $token");
       try {
         final body = {
           "firstName": firstName,

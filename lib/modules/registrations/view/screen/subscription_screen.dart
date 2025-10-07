@@ -13,7 +13,8 @@ import '../../../../routes/app_pages.dart';
 
 // ignore: must_be_immutable
 class SubscriptionScreen extends StatelessWidget {
-  SubscriptionScreen({super.key});
+  final String origin;
+  SubscriptionScreen({super.key, required this.origin});
   final SubscriptionScreenController controller =
       Get.put(SubscriptionScreenController());
   final RxDouble selectedSliderValue = 15.0.obs;
@@ -208,6 +209,7 @@ class SubscriptionScreen extends StatelessWidget {
                       "price": price,
                       "duration": duration,
                       "planId": planId,
+                      "origin": origin,
                     });
                   },
             child: Image.asset(AppImages.chooseThePlanButton,

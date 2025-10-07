@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
 import 'package:hooha/modules/registrations/controller/reg_controller.dart';
 import 'package:hooha/modules/registrations/view/widget/max_photo_bottom_sheet.dart';
+import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
@@ -92,6 +94,12 @@ Widget customWrapClipHobbies(
                       type: 'Hobbies',
                       reason: "But you're more than just $maxAllowed vibes.",
                       message: "to unlock more & find your true tribe.",
+                      onTap: () {
+                        context.pop();
+                        context.push(AppRoutes.SUBSCRIPTION_SCREEN, extra: {
+                          "origin": "hobbies",
+                        });
+                      },
                     );
                   }
                 : () => controller.toggleHobby(item),
