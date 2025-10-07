@@ -26,7 +26,7 @@ class WelcomeScreenView extends StatelessWidget {
             child: Column(
           children: [
             SizedBox(height: height * 0.2),
-            Image.asset('assets/images/logo.png', width: width * 0.7),
+            Image.asset('assets/images/logo_text.png', width: width * 0.5),
           ],
         )),
         Container(
