@@ -23,7 +23,9 @@ import '../widget/custom_wrap_clips.dart';
 class HobbiesScreen extends StatelessWidget {
   final RegController controller = Get.find();
   final AppStatusController appStatusController = Get.find();
-  final CurrentUserController currentUserController = Get.put(CurrentUserController());
+
+  final CurrentUserController currentUserController =Get.put(CurrentUserController());
+
 
   HobbiesScreen({super.key});
 
