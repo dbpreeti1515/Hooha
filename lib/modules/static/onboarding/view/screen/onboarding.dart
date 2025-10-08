@@ -5,6 +5,7 @@ import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 import 'package:hooha/utils/customTexts/my_text.dart';
 
+import '../../../../../data/datasources/local/user_prefrence.dart';
 import '../../../../../routes/app_pages.dart';
 
 class OnboardingScreen extends StatefulWidget {
@@ -48,8 +49,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     }
   }
 
-  void _goToHome() {
+  void _goToHome() async {
+    final prefs = UserPreferences();
     // Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => HomeScreen()));
+    await prefs.setIsFirstTimeFalse();
     context.push(AppRoutes.WELCOME_SCREEN);
   }
 

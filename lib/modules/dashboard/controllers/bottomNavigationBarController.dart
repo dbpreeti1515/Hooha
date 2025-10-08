@@ -6,49 +6,55 @@ import 'package:hooha/modules/liked_by/view/liked_by_screen.dart';
 import 'package:hooha/modules/profile/view/screens/profile_screen.dart';
 import 'package:hooha/utils/constants/app_images.dart';
 
+import '../../../forDeployment/app_controller/app_status_controller.dart';
 import '../../home/view/home_screen.dart';
 
 class NavigationMenuController extends GetxController {
   static NavigationMenuController get instance => Get.find();
+
+  final AppStatusController appStatusController = Get.find();
 
   final int? preferredIndex;
   NavigationMenuController({this.preferredIndex});
 
   Rx<int> selectedIndex = 0.obs;
   late PageController pageController;
-
-  List<BottomBarItemModel> bottomBarItems = [
-    BottomBarItemModel(
-      title: "Home",
-      selectedIcon: AppImages.homeSelectedIcon,
-      unselectedIcon: AppImages.homeUnselectedIcon,
-    ),
-    BottomBarItemModel(
-      title: "Liked By",
-      selectedIcon: AppImages.likeSelectedIcon,
-      unselectedIcon: AppImages.likeUnselectedIcon,
-    ),
-    BottomBarItemModel(
-      title: "Horoscope",
-      selectedIcon: AppImages.horoscopeSelectedIcon,
-      unselectedIcon: AppImages.horoscopeUnselectedIcon,
-    ),
-    BottomBarItemModel(
-      title: "Chats",
-      selectedIcon: AppImages.chatSelectedIcon,
-      unselectedIcon: AppImages.chatUnselectedIcon,
-    ),
-    BottomBarItemModel(
-      title: "Profile",
-      selectedIcon: AppImages.profileSelectedIcon,
-      unselectedIcon: AppImages.profileUnselectedIcon,
-    ),
-  ];
+  late List<BottomBarItemModel> bottomBarItems;
 
   @override
   void onInit() async {
     selectedIndex.value = preferredIndex ?? 0;
     pageController = PageController(initialPage: selectedIndex.value);
+    
+    // Initialize bottomBarItems here where appStatusController is available
+    bottomBarItems = [
+      BottomBarItemModel(
+        title: "Home",
+        selectedIcon: AppImages.homeSelectedIcon,
+        unselectedIcon: AppImages.homeUnselectedIcon,
+      ),
+      BottomBarItemModel(
+        title: "Liked By",
+        selectedIcon: appStatusController.appStatus.value?.data?.appStatus == true ? AppImages.friendSelectedIcon : AppImages.likeSelectedIcon,
+        unselectedIcon: appStatusController.appStatus.value?.data?.appStatus == true ? AppImages.friendUnselectedIcon : AppImages.likeUnselectedIcon,
+      ),
+      BottomBarItemModel(
+        title: "Horoscope",
+        selectedIcon: AppImages.horoscopeSelectedIcon,
+        unselectedIcon: AppImages.horoscopeUnselectedIcon,
+      ),
+      BottomBarItemModel(
+        title: "Chats",
+        selectedIcon: AppImages.chatSelectedIcon,
+        unselectedIcon: AppImages.chatUnselectedIcon,
+      ),
+      BottomBarItemModel(
+        title: "Profile",
+        selectedIcon: AppImages.profileSelectedIcon,
+        unselectedIcon: AppImages.profileUnselectedIcon,
+      ),
+    ];
+    
     super.onInit();
   }
 
@@ -57,8 +63,7 @@ class NavigationMenuController extends GetxController {
     LikedByScreen(),
     HoroscopeScreen(),
     ChatScreen(),
-    ProfileScreen(),
-
+    ProfileScreen(), 
   ];
 
   @override

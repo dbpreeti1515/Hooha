@@ -13,8 +13,10 @@ import '../../../../routes/app_pages.dart';
 
 // ignore: must_be_immutable
 class SubscriptionScreen extends StatelessWidget {
-  SubscriptionScreen({super.key});
-  final SubscriptionScreenController controller = Get.put(SubscriptionScreenController());
+  final String origin;
+  SubscriptionScreen({super.key, required this.origin});
+  final SubscriptionScreenController controller =
+      Get.put(SubscriptionScreenController());
   final RxDouble selectedSliderValue = 15.0.obs;
   final RxString planType = "Free Plan - Try it Out!".obs;
 
@@ -163,16 +165,14 @@ class SubscriptionScreen extends StatelessWidget {
                                 0]
                             .price ??
                         '0'),
-
                     int.parse(selectedPlan
                             .planDurations![controller.selectedDurations[
                                     controller.selectedPlanIndex.value] ??
                                 0]
                             .duration ??
                         '0'),
-                        
-                        selectedPlan.id ?? ''),
-                        
+                    selectedPlan.id ?? ''),
+
                 SizedBox(height: AppSizer.vertical5),
 
                 // ✅ dynamic feature cards
@@ -191,27 +191,27 @@ class SubscriptionScreen extends StatelessWidget {
     });
   }
 
-
   Widget gradientButton(BuildContext context, String text, String planName,
       double price, int duration, String planId) {
     final width = AppSizer.width;
     final height = AppSizer.height;
-
 
     final isBasicPlan = planName.toLowerCase() == 'basic';
 
     return Stack(
       children: [
         GestureDetector(
-            onTap: isBasicPlan ? null : () {
-              context.push(AppRoutes.CHECKOUT_SCREEN, extra: {
-                "planName": planName,
-                "price": price,
-                "duration": duration,
-                "planId": planId,
-              }
-              );
-            },
+            onTap: isBasicPlan
+                ? null
+                : () {
+                    context.push(AppRoutes.CHECKOUT_SCREEN, extra: {
+                      "planName": planName,
+                      "price": price,
+                      "duration": duration,
+                      "planId": planId,
+                      "origin": origin,
+                    });
+                  },
             child: Image.asset(AppImages.chooseThePlanButton,
                 width: width * 0.77, height: height * 0.09)),
       ],
@@ -268,7 +268,7 @@ class SubscriptionScreen extends StatelessWidget {
                       ? SizedBox.shrink()
                       : MyMarkoOneText(
                           text:
-                              "${controller.getSelectedPrice(planIndex)}/month",
+                              "Price : ${controller.getSelectedPrice(planIndex)}",
                           color: AppColors.white,
                           fontSize: AppSizer.fontSize18,
                           fontWeight: FontWeight.w600,
@@ -306,6 +306,12 @@ class SubscriptionScreen extends StatelessWidget {
                                 .map((dEntry) {
                               final durationIndex = dEntry.key;
                               final duration = dEntry.value;
+                              String durationString;
+                              if (duration.duration == 1) {
+                                durationString = "1 month";
+                              } else {
+                                durationString = "${duration.duration} months";
+                              }
 
                               return Expanded(
                                 child: Padding(
@@ -314,7 +320,7 @@ class SubscriptionScreen extends StatelessWidget {
                                   child: _buildSubscriptionButton(
                                     width: width,
                                     height: height,
-                                    title: "${duration.duration} Months",
+                                    title: durationString,
                                     planIndex: planIndex,
                                     durationIndex: durationIndex,
                                     controller: controller,

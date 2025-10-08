@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'dart:io';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -60,7 +61,22 @@ class SignUpController extends GetxController {
     context.loaderOverlay.show();
 
     // final token = await firebaseMessaging.getToken();
-    String token = "1234567890";
+    String? token;
+
+// iOS needs APNs first
+    if (Platform.isIOS) {
+      String? apnsToken = await FirebaseMessaging.instance.getAPNSToken();
+      if (apnsToken == null) {
+        // Wait for APNs to be registered
+        await Future.delayed(const Duration(seconds: 2));
+        apnsToken = await FirebaseMessaging.instance.getAPNSToken();
+      }
+      print("📱 APNs Token: $apnsToken");
+    }
+
+// Now safely get FCM token
+    token = await FirebaseMessaging.instance.getToken();
+    print("🔥 FCM Token: $token");
 
     try {
       context.loaderOverlay.show();
@@ -68,7 +84,7 @@ class SignUpController extends GetxController {
         "email": emailController.text,
         "password": passwordController.text,
         "confirmPassword": confirmPasswordController.text,
-        "deviceToken": token,
+        "deviceToken": token.toString(),
         // "referralCode": "28E8CA",
       };
 
@@ -87,11 +103,11 @@ class SignUpController extends GetxController {
               extra: emailController.text);
         }
         AppSnackBar.showSnackbar(
-            context: context,
-            type: SnackbarType.success,
-            title: "Signup Successfully",
-            message: "Otp sent to your Email",
-            );
+          context: context,
+          type: SnackbarType.success,
+          title: "Signup Successfully",
+          message: "Otp sent to your Email",
+        );
       }
     } catch (error, stackTrace) {
       if (context.mounted) {

@@ -90,8 +90,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
               );
             }
             
-            if (chatController.selectedTab.value == 0) {
-
+            if (chatController.selectedTab.value == 0) { 
               final matches =
                   chatController.matchedProfiles.value?.matches ?? <dynamic>[];
               final chats =

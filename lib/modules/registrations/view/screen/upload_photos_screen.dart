@@ -38,26 +38,26 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
       Get.put(CurrentUserController());
 
   // this is for verrif
- @override
-void initState() {
-  super.initState();
-  WidgetsBinding.instance.addPostFrameCallback((_) async {
-    // 🔍 Check status
-    await controller.getVerificationStatus(context);
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      // 🔍 Check status
+      await controller.getVerificationStatus(context);
 
-    if (!controller.isUserVerified.value) {
-      showVerrifDialogue(
-        context,
-        confirmTap: () {
-          controller.startVerificationFlow(context);
-          print("Verification flow started");
-        },
-      );
-    } else {
-      print("✅ User already verified, skip dialog");
-    }
-  });
-}
+      if (!controller.isUserVerified.value) {
+        showVerrifDialogue(
+          context,
+          confirmTap: () {
+            controller.startVerificationFlow(context);
+            print("Verification flow started");
+          },
+        );
+      } else {
+        print("✅ User already verified, skip dialog");
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -196,6 +196,15 @@ void initState() {
                   maxPhotoBottomSheet(
                     context,
                     type: 'pics',
+                    count: maxAllowed,
+                    selectedCount:
+                        controller.selectedImagesList.length.toString(),
+                    onTap: () {
+                      context.pop();
+                      context.push(AppRoutes.SUBSCRIPTION_SCREEN, extra: {
+                        "origin": "upload_photos",
+                      });
+                    },
                   );
                 }
               },

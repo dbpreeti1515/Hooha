@@ -41,7 +41,7 @@ class MessageModel {
   final String? readAt;
   final String? deliveredAt;
   final String createdAt;
-
+  final String? giftId;
   MessageModel({
     required this.messageId,
     required this.roomId,
@@ -53,6 +53,7 @@ class MessageModel {
     this.readAt,
     this.deliveredAt,
     required this.createdAt,
+    this.giftId,
   });
 
   factory MessageModel.fromJson(Map<String, dynamic> json) {
@@ -67,6 +68,7 @@ class MessageModel {
       readAt: json['readAt']?.toString() ?? '',
       deliveredAt: json['deliveredAt']?.toString() ?? '',
       createdAt: json['createdAt'] ?? '',
+      giftId: json['giftId']?.toString(),
     );
   }
 
@@ -82,6 +84,7 @@ class MessageModel {
       'readAt': readAt ?? '',
       'deliveredAt': deliveredAt ?? '',
       'createdAt': createdAt,
+      'giftId': giftId ?? '',
     };
   }
 }
@@ -91,7 +94,7 @@ DateTime? safeParseDateTime(String? dateString) {
   if (dateString == null || dateString.isEmpty) {
     return null;
   }
-  
+
   try {
     return DateTime.parse(dateString);
   } catch (e) {
@@ -101,7 +104,8 @@ DateTime? safeParseDateTime(String? dateString) {
 }
 
 // Safe date parsing with fallback
-DateTime safeParseDateTimeWithFallback(String? dateString, {DateTime? fallback}) {
+DateTime safeParseDateTimeWithFallback(String? dateString,
+    {DateTime? fallback}) {
   final parsed = safeParseDateTime(dateString);
   return parsed ?? fallback ?? DateTime.now();
 }

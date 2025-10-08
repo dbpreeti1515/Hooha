@@ -26,7 +26,7 @@ class WelcomeScreenView extends StatelessWidget {
             child: Column(
           children: [
             SizedBox(height: height * 0.2),
-            Image.asset('assets/images/logo.png', width: width * 0.7),
+            Image.asset('assets/images/logo_text.png', width: width * 0.5),
           ],
         )),
         Container(
@@ -59,6 +59,7 @@ class WelcomeScreenView extends StatelessWidget {
                     if (controller.checkBox.value) {
                       context.go(AppRoutes.SIGNUP_SCREEN);
                       UserPreferences().setWelcomeIsFirstTimeFalse();
+                      print('----getWelcomeIsFirstTime()-----------${UserPreferences().getWelcomeIsFirstTime()}');
                     } else {
                       Fluttertoast.showToast(
                           msg: "Please accept the Terms & Conditions",
@@ -82,6 +83,7 @@ class WelcomeScreenView extends StatelessWidget {
                     if (controller.checkBox.value) {
                       context.go(AppRoutes.SIGNIN_SCREEN);
                       UserPreferences().setWelcomeIsFirstTimeFalse();
+                      print('----getWelcomeIsFirstTime()-----------${UserPreferences().getWelcomeIsFirstTime()}');
                     } else {
                       Fluttertoast.showToast(
                           msg: "Please accept the Terms & Conditions",

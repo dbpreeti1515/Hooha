@@ -3,17 +3,16 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:get/get.dart';
+import 'package:get/get.dart'; 
 import 'package:hooha/forDeployment/app_controller/app_status_controller.dart';
-import 'package:hooha/modules/home/controller/current_user_controller.dart';
-import 'package:hooha/modules/registrations/view/widget/max_photo_bottom_sheet.dart';
+import 'package:hooha/modules/home/controller/current_user_controller.dart'; 
 import 'package:hooha/utils/components/dialogue/alert_dialogue.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_images.dart';
 import 'package:hooha/utils/constants/app_list.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
-import 'package:hooha/utils/subscription_manage_utils.dart';
+import 'package:hooha/utils/subscription_manage_utils.dart'; 
 import '../../../../utils/components/AppBar/common_app_bar.dart';
 import '../../../../utils/constants/app_svg.dart';
 import '../../../../utils/customTexts/my_text.dart';
@@ -24,7 +23,9 @@ import '../widget/custom_wrap_clips.dart';
 class HobbiesScreen extends StatelessWidget {
   final RegController controller = Get.find();
   final AppStatusController appStatusController = Get.find();
-  final CurrentUserController currentUserController = Get.find();
+
+  final CurrentUserController currentUserController =Get.put(CurrentUserController());
+
 
   HobbiesScreen({super.key});
 
@@ -54,7 +55,10 @@ class HobbiesScreen extends StatelessWidget {
                 ),
                 SizedBox(height: AppSizer.vertical5),
                 MySFText(
-                  text: appStatusController.appStatus.value?.data?.appStatus == true ? "Pick your top hobbies" : "Pick your top hobbies – we’ll match the vibe!",
+                  text: appStatusController.appStatus.value?.data?.appStatus ==
+                          true
+                      ? "Pick your top hobbies"
+                      : "Pick your top hobbies – we’ll match the vibe!",
                   fontSize: AppSizer.fontSize14,
                   color: AppColors.white,
                 ),
@@ -62,7 +66,8 @@ class HobbiesScreen extends StatelessWidget {
                 hobbiesTitle(
                     icon: AppImages.ic_adventures, text: "Adventure & Sports"),
                 SizedBox(height: AppSizer.vertical5),
-                CustomWrapClipHobbies(
+                customWrapClipHobbies(
+                  context,
                   items: AppList.hobbies,
                   controller: controller,
                 ),
@@ -71,7 +76,8 @@ class HobbiesScreen extends StatelessWidget {
                     icon: AppImages.ic_creatives,
                     text: "Creative arts & Performance"),
                 SizedBox(height: AppSizer.vertical5),
-                CustomWrapClipHobbies(
+                customWrapClipHobbies(
+                  context,
                   items: AppList.learningAndIntellectualActivities,
                   controller: controller,
                 ),
@@ -80,7 +86,8 @@ class HobbiesScreen extends StatelessWidget {
                     icon: AppImages.ic_social_culture,
                     text: "Social & Cultural Activities"),
                 SizedBox(height: AppSizer.vertical5),
-                CustomWrapClipHobbies(
+                customWrapClipHobbies(
+                  context,
                   items: AppList.socialAndCulturalActivities,
                   controller: controller,
                 ),
@@ -89,7 +96,8 @@ class HobbiesScreen extends StatelessWidget {
                     icon: AppImages.ic_learning_intelluctual,
                     text: "Learning & Intellectual Activities"),
                 SizedBox(height: AppSizer.vertical5),
-                CustomWrapClipHobbies(
+                customWrapClipHobbies(
+                  context,
                   items: AppList.craftHealthAndWellness,
                   controller: controller,
                 ),
@@ -111,15 +119,26 @@ class HobbiesScreen extends StatelessWidget {
               } else if (appStatusController.appStatus.value?.data?.appStatus ==
                   true) {
                 await controller.submitProfile(context);
-              } else if (maxAllowed != null &&
-                  controller.selectedHobbies.length > maxAllowed) {
-                maxPhotoBottomSheet(
-                  context,
-                  type: 'Hobbies',
-                  reason: "But you're more than just 3 vibes.",
-                  message: "to unlock more & find your true tribe.",
-                );
-              } else {
+              
+              }
+              //  else if (maxAllowed != null &&
+              //     controller.selectedHobbies.length > maxAllowed) {
+              //   maxPhotoBottomSheet(
+              //     context,
+              //     selectedCount: controller.selectedHobbies.length.toString(),
+              //     count: maxAllowed,
+              //     type: 'Hobbies',
+              //     reason: "But you're more than just $maxAllowed vibes.",
+              //     message: "to unlock more & find your true tribe.",
+              //     onTap: () {
+              //       context.pop();
+              //       context.push(AppRoutes.SUBSCRIPTION_SCREEN, extra: {
+              //         "origin": "hobbies",
+              //       });
+              //     },
+              //   );
+              // }
+               else {
                 // ✅ WAIT for submitProfile to finish
                 await controller.submitProfile(context);
                 log("************************** isProfileCreated.value ${controller.isProfileCreated.value}");

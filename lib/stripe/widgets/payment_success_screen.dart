@@ -1,3 +1,4 @@
+// import 'package:animation_countdown/animation_countdown.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -16,15 +17,18 @@ import '../../../../utils/constants/app_colors.dart';
 class PaymentSuccessScreen extends StatelessWidget {
   final double payment;
   final String plan;
+  final String origin;
 
-  final String origin;  
-  PaymentSuccessScreen({super.key, required this.payment, required this.plan, required this.origin});
-   
-  
-  final CurrentUserController currentUserController = Get.put(CurrentUserController());
+  PaymentSuccessScreen(
+      {super.key,
+      required this.payment,
+      required this.plan,
+      required this.origin});
+
+  final CurrentUserController currentUserController =
+      Get.put(CurrentUserController());
   final LikedByController likedByController = Get.put(LikedByController());
   final HomeController homeController = Get.put(HomeController());
-
 
   @override
   Widget build(BuildContext context) {
@@ -66,19 +70,43 @@ class PaymentSuccessScreen extends StatelessWidget {
                 CustomElevatedButton(
                     text: "Continue",
                     onPressed: () async {
+                      if (origin == "profile") {
                       // Delete the existing controller
                       Get.delete<NavigationMenuController>();
-                      
+
                       // Wait for API calls to complete
-                      await Future.wait({ 
-                        currentUserController.getCurrentUser(), 
+                      await Future.wait({
+                        currentUserController.getCurrentUser(),
                         homeController.fetchMatchedProfiles(),
                         likedByController.getLikedByUsers(),
                         likedByController.getFindsFriends(),
                       });
-                      
+
                       // Navigate to dashboard with home screen as preferred index
                       context.go('${AppRoutes.DASHBOARD_VIEW}?preferredIndex=0');
+                      } else if(origin == "hobbies") { 
+                        currentUserController.getCurrentUser();
+                        context.go(AppRoutes.HOBBIES_SCREEN);
+                      } else if(origin == "upload_photos") {
+                        currentUserController.getCurrentUser();
+                        context.go(AppRoutes.UPLOAD_PHOTOS_SCREEN);
+                      } else if(origin == "update_images") { 
+                        await Future.wait({
+                        currentUserController.getCurrentUser(),
+                        homeController.fetchMatchedProfiles(),
+                        likedByController.getLikedByUsers(),
+                        likedByController.getFindsFriends(),
+                      });
+                        context.go(AppRoutes.updateImagesScreen);
+                      } else if(origin == "update_hobbies") {
+                         await Future.wait({
+                        currentUserController.getCurrentUser(),
+                        homeController.fetchMatchedProfiles(),
+                        likedByController.getLikedByUsers(),
+                        likedByController.getFindsFriends(),
+                      });
+                        context.go(AppRoutes.UPDATE_HOBBIES_SCREEN);
+                      }
                     })
               ],
             ),
@@ -89,5 +117,31 @@ class PaymentSuccessScreen extends StatelessWidget {
   }
 }
 
-
-
+// class Test extends StatelessWidget {
+//   @override
+//   Widget build(BuildContext context) {
+//     return Scaffold(
+//       appBar: AppBar(title: const Text("Animation Countdown Demo")),
+//       body: Center(
+//         child: AnimationCountdown(
+//           colonTextStyle: TextStyle(color: AppColors.white),
+//           duration: const Duration(minutes: 5, seconds: 30),
+//           spacing: 5,
+//           width: 60,
+//           height: 60,
+//           borderRadius: BorderRadius.circular(10),
+//           textStyle: const TextStyle(
+//             fontSize: 25,
+//             fontWeight: FontWeight.bold,
+//             color: Colors.white,
+//           ),
+//           minuteBoxColor: Colors.green,
+//           secondBoxColor: Colors.green,
+//           onFinish: () {
+//             debugPrint("⏱️ Timer Finished!");
+//           },
+//         ),
+//       ),
+//     );
+//   }
+// }

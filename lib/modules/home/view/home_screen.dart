@@ -48,11 +48,11 @@ class _HomeScreenState extends State<HomeScreen> {
               height: height * 0.7,
               child: Obx(
                 () {
-                  final hasSuperLikePlan = subscriptionScreenController
-                          .subscriptionplan.value?.data
-                          ?.any((plan) =>
-                              plan.isActive == true &&
-                              plan.superLike == true) ??
+                  // final hasSuperLikePlan = subscriptionScreenController
+                  //         .subscriptionplan.value?.data
+                  //         ?.any((plan) =>
+                  //             plan.isActive == true &&
+                  //             plan.superLike == true) ??
                       false;
                   if (homeController.isLoading.value) {
                     return appStatus == true
@@ -152,7 +152,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                                   homeController
                                                       .handleManualSwipe(
                                                           currentUser.id,
-                                                          false);
+                                                          false,
+                                                          context: context);
                                                 }
                                                 setState(() {});
                                               },
@@ -171,14 +172,16 @@ class _HomeScreenState extends State<HomeScreen> {
                                                 if (currentUser != null) {
                                                   homeController
                                                       .handleManualSwipe(
-                                                          currentUser.id, true);
+                                                          currentUser.id, true,
+                                                          context: context);
                                                 }
                                                 setState(() {});
                                               },
                                             ),
                                             SizedBox(width: width * 0.065),
-                                            hasSuperLikePlan
-                                                ? MyIconButton(
+                                            // hasSuperLikePlan
+                                            //     ? 
+                                                MyIconButton(
                                                     width: width,
                                                     iconImg: AppSvg.icSuperLike,
                                                     onTap: () {
@@ -196,12 +199,13 @@ class _HomeScreenState extends State<HomeScreen> {
                                                         homeController
                                                             .handleManualSwipe(
                                                                 currentUser.id,
-                                                                true);
+                                                                true,
+                                                                context: context);
                                                       }
                                                       setState(() {});
                                                     },
                                                   )
-                                                : SizedBox.shrink()
+                                                // : SizedBox.shrink()
                                           ],
                                         ),
                                       )

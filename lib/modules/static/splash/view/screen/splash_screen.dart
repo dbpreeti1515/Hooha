@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/forDeployment/app_controller/app_status_controller.dart';
 import 'package:hooha/routes/app_pages.dart';
+import 'package:lottie/lottie.dart';
 import 'package:video_player/video_player.dart';
 import '../../../../../data/datasources/local/user_prefrence.dart';
 
@@ -85,12 +86,12 @@ class _SplashScreenState extends State<SplashScreen>
       // After the logo animation completes, start the delay before changing large text
       Future.delayed(Duration(seconds: 2), () {
         setState(() {
-// Make the second large text visible after 2 seconds
+         // Make the second large text visible after 2 seconds
         });
       });
     });
 
-    Future.delayed(const Duration(seconds: 5), () async {
+    Future.delayed(const Duration(milliseconds: 2000), () async {
       if (context.mounted) {
         final prefs = UserPreferences();
         bool isFirstTime = await prefs.getIsFirstTime();
@@ -99,11 +100,7 @@ class _SplashScreenState extends State<SplashScreen>
         print('---------------isFirstTime---$isFirstTime');
         print('---------------isWelcomeFirstTime---$isWelcomeFirstTime');
 
-        if (isFirstTime) {
-          context.go(AppRoutes.ONBOARDING_SCREEN);
-          await prefs.setIsFirstTimeFalse();
-        } else if (appStatusController.appStatus.value?.data?.appStatus ==
-            true) {
+        if (appStatusController.appStatus.value?.data?.appStatus == true) {
           if (isWelcomeFirstTime) {
             context.go(AppRoutes.WELCOME_SCREEN);
           } else {
@@ -115,18 +112,20 @@ class _SplashScreenState extends State<SplashScreen>
             }
           }
         } else {
-          bool isLoggedIn = await prefs.getIsLoggedIn();
-          if (isLoggedIn) {
-            context.go(AppRoutes.DASHBOARD_VIEW);
+          if (isFirstTime) {
+            context.go(AppRoutes.ONBOARDING_SCREEN);
+          } else if (isWelcomeFirstTime) {
+            context.go(AppRoutes.WELCOME_SCREEN);
           } else {
-            context.go(AppRoutes.SIGNIN_SCREEN);
+            bool isLoggedIn = await prefs.getIsLoggedIn();
+            if (isLoggedIn) {
+              context.go(AppRoutes.DASHBOARD_VIEW);
+            } else {
+              context.go(AppRoutes.SIGNIN_SCREEN);
+            }
           }
         }
       }
-
-      // WidgetsBinding.instance.addPostFrameCallback((_) async {
-      //   print('---------------context.mounted---$context.mounted');
-      // });
     });
   }
 
@@ -163,64 +162,81 @@ class _SplashScreenState extends State<SplashScreen>
                 : Container(),
           ),
           // Logo animation on top of the video
-          Positioned(
-            top: h * 0.3, // Adjust the top position as needed
-            left: w * 0.33, // Adjust the left position as needed
-            child: AnimatedBuilder(
-              animation: _logoController,
-              builder: (context, child) {
-                return Transform.rotate(
-                  angle: _logoRotation.value * 2 * 3.14159, // Rotate the logo
-                  child: Opacity(
-                    opacity: _logoOpacity.value, // Fade in the logo
-                    child: child,
-                  ),
-                );
-              },
-              child: Image.asset(
-                'assets/images/logo.png', // Your logo path
-                width: 150, // Adjust the size
-                height: 150, // Adjust the size
-              ),
+          Center(
+            child: Lottie.asset(
+              "assets/lottie/splash_animation.json",
+              width: 170,
+              height: 170,
             ),
           ),
+
+
+          // Positioned(
+          //   top: h * 0.3, // Adjust the top position as needed
+          //   left: w * 0.33, // Adjust the left position as needed
+          //   child: Lottie.asset("assets/lottie/splash_animation.json"),
+
+          // AnimatedBuilder(
+          //   animation: _logoController,
+          //   builder: (context, child) {
+          //     return Transform.translate(
+          //       offset: Offset(0, 0), // Rotate the logo
+          //       child: Opacity(
+          //         opacity: _logoOpacity.value, // Fade in the logo
+          //         child: child,
+          //       ),
+          //     );
+          //   },
+          //   child: Image.asset(
+          //     'assets/images/logo.png', // Your logo path
+          //     width: 150, // Adjust the size
+          //     height: 150, // Adjust the size
+          //   ),
+          // ),
+          // ),
+
+          // --------
+
           // Second large text image (replaces the first one after 2 seconds)
-          Positioned(
-            top: h * 0.5, // Adjust the top position as needed
-            left: w * 0.2, // Adjust the left position as needed
-            child: AnimatedBuilder(
-              animation:
-                  _logoController, // This will animate when logo finishes
-              builder: (context, child) {
-                return Image.asset(
-                  _showSecondImage
-                      ? 'assets/images/hoohatext.png' // Second image after 2 seconds
-                      : 'assets/images/hoohatextnormal.png', // First image
-                  width: 250, // Adjust size
-                  height: 50, // Adjust size
-                );
-              },
-            ),
-          ),
+          // Positioned(
+          //   top: h * 0.5, // Adjust the top position as needed
+          //   left: w * 0.2, // Adjust the left position as needed
+          //   child: AnimatedBuilder(
+          //     animation:
+          //         _logoController, // This will animate when logo finishes
+          //     builder: (context, child) {
+          //       return Image.asset(
+          //         _showSecondImage
+          //             ? 'assets/images/hoohatext.png' // Second image after 2 seconds
+          //             : 'assets/images/hoohatextnormal.png', // First image
+          //         width: 250, // Adjust size
+          //         height: 50, // Adjust size
+          //       );
+          //     },
+          //   ),
+          // ),
+
+// --------
+
           // Small text animation (appears at the same time as the logo)
-          Positioned(
-            top: h * 0.57, // Adjust the top position as needed
-            left: w * 0.26, // Adjust the left position as needed
-            child: AnimatedBuilder(
-              animation: _smallTextController,
-              builder: (context, child) {
-                return Opacity(
-                  opacity: _smallTextOpacity.value, // Fade in the small text
-                  child: child,
-                );
-              },
-              child: Image.asset(
-                'assets/images/text.png', // Your small text image path
-                width: 200, // Adjust size
-                height: 30, // Adjust size
-              ),
-            ),
-          ),
+          // Positioned(
+          //   top: h * 0.57, // Adjust the top position as needed
+          //   left: w * 0.26, // Adjust the left position as needed
+          //   child: AnimatedBuilder(
+          //     animation: _smallTextController,
+          //     builder: (context, child) {
+          //       return Opacity(
+          //         opacity: _smallTextOpacity.value, // Fade in the small text
+          //         child: child,
+          //       );
+          //     },
+          //     child: Image.asset(
+          //       'assets/images/text.png', // Your small text image path
+          //       width: 200, // Adjust size
+          //       height: 30, // Adjust size
+          //     ),
+          //   ),
+          // ),
         ],
       ),
       // },

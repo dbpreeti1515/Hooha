@@ -29,12 +29,14 @@ class HobbiesUpdateScreen extends StatelessWidget {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       controller.resetToSavedHobbies();
     });
+
+    final planName = currentUserController.userModel.value?.data?.planName;
     var width = MediaQuery.of(context).size.width;
+    final maxAllowed = SubscriptionManageUtils.getMaxHobbies(planName);
 
     return PopScope(
       onPopInvokedWithResult: (didPop, result) {
         if (didPop) {
-          // Reset to saved hobbies when leaving the screen
           controller.resetToSavedHobbies();
         }
       },
@@ -57,26 +59,16 @@ class HobbiesUpdateScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    MySFText(
-                      text: "Hobbies",
-                      fontSize: AppSizer.fontSize22,
-                      color: AppColors.white,
-                      fontWeight: FontWeight.bold,
-                    ),
-                    MySFText(
-                      text: "3 of 3",
-                      fontSize: AppSizer.fontSize12,
-                      color: AppColors.white,
-                    ),
-                  ],
+                MySFText(
+                  text: "Hobbies",
+                  fontSize: AppSizer.fontSize22,
+                  color: AppColors.white,
+                  fontWeight: FontWeight.bold,
                 ),
                 SizedBox(height: AppSizer.vertical5),
                 MySFText(
                   text:
-                      "Add up to 3 Hobbies to your Profile to help you find people who share what you love",
+                      "Add up to $maxAllowed Hobbies to your Profile to help you find people who share what you love",
                   fontSize: AppSizer.fontSize14,
                   color: AppColors.white,
                 ),
@@ -85,6 +77,7 @@ class HobbiesUpdateScreen extends StatelessWidget {
                     icon: AppImages.ic_adventures, text: "Adventure & Sports"),
                 SizedBox(height: AppSizer.vertical10),
                 customWrapClipHobbies(
+                  context,
                   items: AppList.hobbies,
                   controller: controller,
                 ),
@@ -94,6 +87,7 @@ class HobbiesUpdateScreen extends StatelessWidget {
                     text: "Creative arts & Performance"),
                 SizedBox(height: AppSizer.vertical5),
                 customWrapClipHobbies(
+                  context,
                   items: AppList.competitiveGamesMusicPerformingArts,
                   controller: controller,
                 ),
@@ -103,6 +97,7 @@ class HobbiesUpdateScreen extends StatelessWidget {
                     text: "Learning & Intellectual Activities"),
                 SizedBox(height: AppSizer.vertical5),
                 customWrapClipHobbies(
+                  context,
                   items: AppList
                       .learningAndIntellectualActivities, // Learning & Intellectual section
                   controller: controller,
@@ -113,6 +108,7 @@ class HobbiesUpdateScreen extends StatelessWidget {
                     text: "Social & Cultural Activities"),
                 SizedBox(height: AppSizer.vertical5),
                 customWrapClipHobbies(
+                  context,
                   items: AppList
                       .socialAndCulturalActivities, // Learning & Intellectual section
                   controller: controller,
@@ -123,6 +119,7 @@ class HobbiesUpdateScreen extends StatelessWidget {
                     text: "Craft, Health &  Wellness"),
                 SizedBox(height: AppSizer.vertical5),
                 customWrapClipHobbies(
+                  context,
                   items: AppList
                       .craftHealthAndWellness, // Learning & Intellectual section
                   controller: controller,

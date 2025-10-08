@@ -110,7 +110,8 @@ class ProfileScreen extends StatelessWidget {
                   fontSize: AppSizer.fontSize14,
                 ),
                 SizedBox(width: width * 0.06),
-                SvgPicture.asset(AppImages.maleIcon),
+                SvgPicture.asset(user.data?.gender?.contains('Male') ?? false ? AppImages.maleIcon : AppImages.femaleIcon, 
+                width: width * 0.04,),
                 SizedBox(width: width * 0.015),
                 MySFText(
                   text: user.data?.gender ?? "No Gender",
@@ -118,13 +119,17 @@ class ProfileScreen extends StatelessWidget {
                   fontSize: AppSizer.fontSize14,
                 ),
                 SizedBox(width: width * 0.06),
-                Utils.getZodiacIcon(user.data?.zodiacSign ?? "No Sign"),
+                appStatus == true
+                    ? SizedBox.shrink()
+                    : Utils.getZodiacIcon(user.data?.zodiacSign ?? "No Sign"),
                 SizedBox(width: width * 0.015),
-                MySFText(
-                  text: user.data?.zodiacSign ?? "No Sign",
-                  color: AppColors.white,
-                  fontSize: AppSizer.fontSize14,
-                ),
+                appStatus == true
+                    ? SizedBox.shrink()
+                    : MySFText(
+                        text: user.data?.zodiacSign ?? "No Sign",
+                        color: AppColors.white,
+                        fontSize: AppSizer.fontSize14,
+                      ),
               ],
             ),
 
@@ -144,13 +149,14 @@ class ProfileScreen extends StatelessWidget {
 
             // Edit Profile Button
             Row(
-              mainAxisAlignment: appStatus == true ? MainAxisAlignment.center : MainAxisAlignment.spaceEvenly,
-
+              mainAxisAlignment: appStatus == true
+                  ? MainAxisAlignment.center
+                  : MainAxisAlignment.spaceEvenly,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 ReusableButton(
                     onTap: () {
-                      context.push(AppRoutes.PROFILE_DETAILS_SCREEN);  
+                      context.push(AppRoutes.PROFILE_DETAILS_SCREEN);
                     },
                     text: 'Edit Profile',
                     height: height * 0.05,
@@ -159,60 +165,71 @@ class ProfileScreen extends StatelessWidget {
                     backgroundColor: AppColors.greyButton,
                     textColor: AppColors.white),
 
+// boost profile
                 appStatus == true
                     ? SizedBox.shrink()
                     : ReusableButton(
-                    onTap: () {
-                      AlertMessege.showAlert(context,
-                          imageIcon: AppImages.membershipIcon,
-                          title: "Boost Profile", cancelTap: () {
-                        context.pop();
-                      }, confirmTap: () {
-                        // stripeController.createPaymentIntent(context, '', 1, '', '');
-                      }, message: "Boost your profile at SG \$10, this will show your profiles to other at the top.", );
-                    },
-                    text: 'Boost Profile',
-                    height: height * 0.05,
-                    width: width * 0.4,
-                    imageUrl: SvgPicture.asset(
-                      AppSvg.aiBot,
-                      width: width * 0.05,
-                    ),
-                    backgroundColor: AppColors
-                        .white, // backgroundColor: appStatusController.isFriendFinder.value ? AppColors.greyButton : AppColors.white,
-                    textColor: AppColors
-                        .black), //  textColor:appStatusController.isFriendFinder.value? AppColors.white : AppColors.black),
-              ], 
+                        onTap: () {
+                          AlertMessege.showAlert(
+                            context,
+                            imageIcon: AppImages.membershipIcon,
+                            title: "Boost Profile",
+                            cancelTap: () {
+                              context.pop();
+                            },
+                            confirmTap: () {
+                              // stripeController.boostProfile(context, 10);
+                            },
+                            message:
+                                "Boost your profile at SG \$10, this will show your profiles to other at the top.",
+                          );
+                        },
+                        text: 'Boost Profile',
+                        height: height * 0.05,
+                        width: width * 0.4,
+                        imageUrl: SvgPicture.asset(
+                          AppSvg.aiBot,
+                          width: width * 0.05,
+                        ),
+                        backgroundColor: AppColors
+                            .white, // backgroundColor: appStatusController.isFriendFinder.value ? AppColors.greyButton : AppColors.white,
+                        textColor: AppColors
+                            .black), //  textColor:appStatusController.isFriendFinder.value? AppColors.white : AppColors.black),
+              ],
             ),
 
             SizedBox(height: width * .05),
 
             // Preferences Row
-            Row(
-              mainAxisAlignment: appStatus == true
-                  ? MainAxisAlignment.center
-                  : MainAxisAlignment.spaceBetween,
-              children: [
-                appStatus == true
-                    ? SizedBox.shrink()
-                    : PreferenceCard(
-                        imageUrl: AppSvg.basic,
-                        title: user.data?.planName ?? ''),
-
-                appStatus == true
-                    ? SizedBox.shrink()
-                    : SizedBox(width: width * 0.01),
-
-                PreferenceCard(
-                    imageUrl: AppSvg.likes,
-                    title:
-                        '${user.data?.likedProfilesCount ?? 0} ${appStatus == true ? 'Accepted' : 'Likes'}'),
-                appStatus == true
-                    ? SizedBox(width: width * 0.05)
-                    : SizedBox.shrink(),
-                PreferenceCard(title: user.data?.zodiacSign ?? ''),
-              ],
-            ),
+            appStatus == true
+                ? SizedBox.shrink()
+                : Row(
+                    mainAxisAlignment:
+                        //  appStatus == true
+                        //     ? MainAxisAlignment.center
+                        //     :
+                        MainAxisAlignment.spaceBetween,
+                    children: [
+                      // appStatus == true
+                      //     ? SizedBox.shrink()
+                      //     :
+                      PreferenceCard(
+                          imageUrl: AppSvg.basic,
+                          title: user.data?.planName ?? ''),
+                      // appStatus == true
+                      //     ? SizedBox.shrink()
+                      //     : SizedBox(width: width * 0.01),
+                      PreferenceCard(
+                          imageUrl: AppImages.friendUnselectedIcon,
+                          title:
+                              '${user.data?.likedProfilesCount ?? 0} ${appStatus == true ? 'Accepted' : 'Likes'}'),
+                      // appStatus == true
+                      //     ? SizedBox(width: width * 0.05)
+                      //     :
+                      //      SizedBox.shrink(),
+                      PreferenceCard(title: user.data?.zodiacSign ?? ''),
+                    ],
+                  ),
 
             SizedBox(height: width * .05),
 

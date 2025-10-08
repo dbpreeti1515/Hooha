@@ -1,6 +1,6 @@
 import 'dart:ui';
-
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:hooha/utils/common/custom_dropdown.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
@@ -57,20 +57,26 @@ class _MultiSelectDropDownWidgetState extends State<MultiSelectDropDownWidget> {
     }
   }
 
+  bool _toastShown = false;
+
   void toggleSelection(String option, IconData? icon) {
     if (selectedOptions.contains(option)) {
       selectedOptions.remove(option);
       selectedIcons.remove(icon);
+      _toastShown = false; // reset when user deselects
     } else {
       if (selectedOptions.length < 3) {
         selectedOptions.add(option);
         selectedIcons.add(icon);
+        _toastShown = false; // reset when valid selection
       } else {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('You can select up to 3 options.')),
-        );
+        if (!_toastShown) {
+          Fluttertoast.showToast(msg: "You can select up to 3 options");
+          _toastShown = true; // prevent showing again
+        }
       }
     }
+
     widget.onSelected(selectedOptions, selectedIcons);
     setState(() {});
   }
@@ -92,10 +98,10 @@ class _MultiSelectDropDownWidgetState extends State<MultiSelectDropDownWidget> {
             padding: EdgeInsets.symmetric(horizontal: width * 0.02),
             height: 50,
             decoration: BoxDecoration(
-              color:  AppColors.background,
-              borderRadius: BorderRadius.circular(width * 0.03),
-              border: Border.all(width: width * 0.002 , color: AppColors.white)
-            ),
+                color: AppColors.background,
+                borderRadius: BorderRadius.circular(width * 0.03),
+                border:
+                    Border.all(width: width * 0.002, color: AppColors.white)),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -105,7 +111,8 @@ class _MultiSelectDropDownWidgetState extends State<MultiSelectDropDownWidget> {
                       selectedOptions.isEmpty
                           ? widget.hint
                           : selectedOptions.join(', '),
-                      style: TextStyle(fontSize: width * 0.035 , color: AppColors.white),
+                      style: TextStyle(
+                          fontSize: width * 0.035, color: AppColors.white),
                     ),
                   ],
                 ),

@@ -70,11 +70,11 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
             );
           }
           final user = userDetailController.userModel.value?.data;
-          final hasSuperLikePlan = subscriptionScreenController
-                  .subscriptionplan.value?.data
-                  ?.any((plan) =>
-                      plan.isActive == true && plan.superLike == true) ??
-              false;
+          // final hasSuperLikePlan = subscriptionScreenController
+          //         .subscriptionplan.value?.data
+          //         ?.any((plan) =>
+          //             plan.isActive == true && plan.superLike == true) ??
+          //     false;
           if (user == null) {
             return const Center(
               child: Text('User not found'),
@@ -101,14 +101,14 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                       width: width,
                       height: height * 0.7,
                       errorBuilder: (context, error, stackTrace) => Image.asset(
-                        AppImages.appLogo,
+                        AppImages.dummyProfile,
                         fit: BoxFit.fitWidth,
                       ),
                     );
                   },
                 ),
               ),
-        
+
               /// Blur overlay
               Positioned.fill(
                 child: AnimatedOpacity(
@@ -183,17 +183,18 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                                 },
                               ),
                               SizedBox(width: width * 0.03),
-                              hasSuperLikePlan
-                                  ? MyIconButton(
-                                      width: width,
-                                      iconImg: AppSvg.icSuperLike,
-                                      onTap: () async {
-                                        controller.isSuperLike.value = true;
-                                        await likedByController.likeUser(
-                                            context, widget.userId);
-                                      },
-                                    )
-                                  : SizedBox.shrink()
+                              // hasSuperLikePlan
+                              //     ?
+                              MyIconButton(
+                                width: width,
+                                iconImg: AppSvg.icSuperLike,
+                                onTap: () async {
+                                  controller.isSuperLike.value = true;
+                                  await likedByController.likeUser(
+                                      context, widget.userId);
+                                },
+                              )
+                              // : SizedBox.shrink()
                             ],
                           ),
                         ),
@@ -222,29 +223,36 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                             spacing: width * 0.03,
                             runSpacing: height * 0.01,
                             children: [
-                              TileWidget(
-                                  isZodiac: true,
-                                  iconImg: userDetailController
-                                      .userModel.value?.data?.zodiacSign,
-                                  text: userDetailController
-                                          .userModel.value?.data?.zodiacSign ??
-                                      ''),
+                              appStatus == true
+                                  ? SizedBox.shrink()
+                                  : TileWidget(
+                                      isZodiac: true,
+                                      iconImg: userDetailController
+                                          .userModel.value?.data?.zodiacSign,
+                                      text: userDetailController.userModel.value
+                                              ?.data?.zodiacSign ??
+                                          ''),
                               TileWidget(
                                   iconImg: AppImages.balloonIcon,
                                   text: userDetailController
                                           .userModel.value?.data?.age
                                           .toString() ??
                                       ''),
+                             
                               TileWidget(
-                                  iconImg: AppImages.femaleIcon,
+                                  iconImg: userDetailController
+                                      .userModel.value?.data?.gender
+                                      ?.contains('Male') ?? false ? AppImages.maleIcon : AppImages.femaleIcon,
                                   text: userDetailController
                                           .userModel.value?.data?.gender
                                           .toString() ??
                                       ''),
-                              TileWidget(
-                                  iconImg: AppImages.zodiacLogo,
-                                  text:
-                                      "${userDetailController.userModel.value?.data?.matchPercentage.toString()} %"),
+                              appStatus == true
+                                  ? SizedBox.shrink()
+                                  : TileWidget(
+                                      iconImg: AppImages.zodiacLogo,
+                                      text:
+                                          "${userDetailController.userModel.value?.data?.matchPercentage.toString()} %"),
                               TileWidget(
                                   iconImg: AppSvg.flagIcon,
                                   text: userDetailController
@@ -266,7 +274,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                                 '',
                             color: AppColors.white,
                           ),
-        
+
                           SizedBox(height: height * 0.01),
                           if (appStatus == false) ...[
                             MySFText(
@@ -276,7 +284,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                               color: AppColors.pink,
                             ),
                             // SizedBox(height: height * 0.01),
-        
+
                             MySFText(
                               text:
                                   "${(userDetailController.userModel.value?.data?.partnerPreferences?.gender ?? []).join(', ')} , ${userDetailController.userModel.value?.data?.partnerPreferences?.ageRange?.min}",
@@ -287,9 +295,9 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                             ),
                           ],
                           // Interests
-        
+
                           SizedBox(height: height * 0.01),
-        
+
                           MySFText(
                             text: 'Job',
                             color: AppColors.pink,
@@ -297,16 +305,16 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                             fontWeight: FontWeight.w500,
                           ),
                           // SizedBox(height: height * 0.01),
-        
+
                           MySFText(
                             text: userDetailController
                                     .userModel.value?.data?.job ??
                                 '',
                             color: AppColors.white,
                           ),
-        
+
                           SizedBox(height: height * 0.01),
-        
+
                           MySFText(
                             text: 'Common Hobbies',
                             color: AppColors.pink,
@@ -315,15 +323,14 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                           ),
                           SizedBox(height: height * 0.01),
                           Wrap(
-                                  spacing: width * 0.025,
-                                  runSpacing: height * 0.01,
-                                  children: (userDetailController.userModel
-                                              .value?.data?.commonHobbies ??
-                                          [])
-                                      .map((hobby) =>
-                                          CommonSelectWidget(text: hobby))
-                                      .toList(),
-                                ),
+                            spacing: width * 0.025,
+                            runSpacing: height * 0.01,
+                            children: (userDetailController
+                                        .userModel.value?.data?.commonHobbies ??
+                                    [])
+                                .map((hobby) => CommonSelectWidget(text: hobby))
+                                .toList(),
+                          ),
 
                           SizedBox(height: height * 0.01),
                           MySFText(
@@ -342,7 +349,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                                 .map((hobby) => CommonSelectWidget(text: hobby))
                                 .toList(),
                           ),
-        
+
                           SizedBox(
                             height: height * 0.1,
                           ),
@@ -375,8 +382,8 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                         ),
                       ),
                       SizedBox(width: width * 0.28),
-        
-                      userDetailController
+
+           appStatus == true ? SizedBox.shrink() :  userDetailController
                                   .userModel.value?.data?.images?.length ==
                               1
                           ? SizedBox(

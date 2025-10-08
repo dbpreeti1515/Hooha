@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
 import 'package:hooha/modules/profile/controller/update_images_controller.dart';
 import 'package:hooha/modules/registrations/view/widget/max_photo_bottom_sheet.dart';
+import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/utils/common/custom_app_bar.dart';
 import 'package:hooha/utils/common/custom_elevated_button.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
@@ -200,10 +201,20 @@ class UpdateImagesScreen extends StatelessWidget {
                     currentUserController.userModel.value!.data!.images!.length;
                 final planName =
                     currentUserController.userModel.value?.data?.planName;
-                final maxAllowed = SubscriptionManageUtils.getMaxImages(planName);
-          
+                final maxAllowed =
+                    SubscriptionManageUtils.getMaxImages(planName);
+
                 if (totalSelectedImages > maxAllowed) {
-                  maxPhotoBottomSheet(context, type: 'pics');
+                  maxPhotoBottomSheet(context,
+                      type: 'pics',
+                      count: maxAllowed,
+                      selectedCount: totalSelectedImages.toString(),
+                      onTap: () {
+                        context.pop();
+                        context.push(AppRoutes.SUBSCRIPTION_SCREEN, extra: {
+                          "origin": "update_images",
+                        });
+                      });
                 } else if (totalSelectedImages > 0) {
                   controller.updateUserImages(context);
                 } else {

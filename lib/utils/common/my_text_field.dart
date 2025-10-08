@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get_rx/src/rx_types/rx_types.dart';
 import '../constants/app_colors.dart';
@@ -17,6 +18,8 @@ class MyTextFiled extends StatefulWidget {
   final TextEditingController? controller;
   final bool readOnly;
   final Function(String)? onChanged;
+  // input formatters
+  final List<TextInputFormatter>? inputFormatters;
 
   const MyTextFiled({
     super.key,
@@ -30,6 +33,7 @@ class MyTextFiled extends StatefulWidget {
     this.suffixIconImg,
     this.readOnly = false,
     this.onChanged,
+    this.inputFormatters,
   });
 
   @override
@@ -92,6 +96,7 @@ class _MyTextFiledState extends State<MyTextFiled> {
                     controller: widget.controller,
                     obscureText: widget.isPassword ? obscure.value : false,
                     onChanged: widget.onChanged,
+                    inputFormatters: widget.inputFormatters,
                     decoration: InputDecoration(
                       isDense: true,
                       hintText: widget
