@@ -58,6 +58,7 @@ class PaymentSuccessScreen extends StatelessWidget {
                 MySFText(
                   text:
                       "$plan Plan Purchased successfully of S\$ ${payment.toString()}, Now you can enjoy the features of the plan.",
+                  // text: "Your $plan Plan Purchased successfully!, Now you can enjoy the features of the plan.",
                   fontSize: width * 0.04,
                   fontWeight: FontWeight.w600,
                   maxLines: 5,
@@ -71,40 +72,41 @@ class PaymentSuccessScreen extends StatelessWidget {
                     text: "Continue",
                     onPressed: () async {
                       if (origin == "profile") {
-                      // Delete the existing controller
-                      Get.delete<NavigationMenuController>();
+                        // Delete the existing controller
+                        Get.delete<NavigationMenuController>();
 
-                      // Wait for API calls to complete
-                      await Future.wait({
-                        currentUserController.getCurrentUser(),
-                        homeController.fetchMatchedProfiles(),
-                        likedByController.getLikedByUsers(),
-                        likedByController.getFindsFriends(),
-                      });
+                        // Wait for API calls to complete
+                        await Future.wait({
+                          currentUserController.getCurrentUser(),
+                          homeController.fetchMatchedProfiles(),
+                          likedByController.getLikedByUsers(),
+                          likedByController.getFindsFriends(),
+                        });
 
-                      // Navigate to dashboard with home screen as preferred index
-                      context.go('${AppRoutes.DASHBOARD_VIEW}?preferredIndex=0');
-                      } else if(origin == "hobbies") { 
+                        // Navigate to dashboard with home screen as preferred index
+                        context
+                            .go('${AppRoutes.DASHBOARD_VIEW}?preferredIndex=0');
+                      } else if (origin == "hobbies") {
                         currentUserController.getCurrentUser();
                         context.go(AppRoutes.HOBBIES_SCREEN);
-                      } else if(origin == "upload_photos") {
+                      } else if (origin == "upload_photos") {
                         currentUserController.getCurrentUser();
                         context.go(AppRoutes.UPLOAD_PHOTOS_SCREEN);
-                      } else if(origin == "update_images") { 
+                      } else if (origin == "update_images") {
                         await Future.wait({
-                        currentUserController.getCurrentUser(),
-                        homeController.fetchMatchedProfiles(),
-                        likedByController.getLikedByUsers(),
-                        likedByController.getFindsFriends(),
-                      });
+                          currentUserController.getCurrentUser(),
+                          homeController.fetchMatchedProfiles(),
+                          likedByController.getLikedByUsers(),
+                          likedByController.getFindsFriends(),
+                        });
                         context.go(AppRoutes.updateImagesScreen);
-                      } else if(origin == "update_hobbies") {
-                         await Future.wait({
-                        currentUserController.getCurrentUser(),
-                        homeController.fetchMatchedProfiles(),
-                        likedByController.getLikedByUsers(),
-                        likedByController.getFindsFriends(),
-                      });
+                      } else if (origin == "update_hobbies") {
+                        await Future.wait({
+                          currentUserController.getCurrentUser(),
+                          homeController.fetchMatchedProfiles(),
+                          likedByController.getLikedByUsers(),
+                          likedByController.getFindsFriends(),
+                        });
                         context.go(AppRoutes.UPDATE_HOBBIES_SCREEN);
                       }
                     })
