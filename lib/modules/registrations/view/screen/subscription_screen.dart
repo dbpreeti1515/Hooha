@@ -15,6 +15,8 @@ import '../../../../routes/app_pages.dart';
 class SubscriptionScreen extends StatelessWidget {
   final String origin;
   SubscriptionScreen({super.key, required this.origin});
+
+  
   final SubscriptionScreenController controller =
       Get.put(SubscriptionScreenController());
   final RxDouble selectedSliderValue = 15.0.obs;

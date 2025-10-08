@@ -157,7 +157,7 @@ class AppGoRouter {
       ),
       GoRoute(
         path: AppRoutes.SUBSCRIPTION_SCREEN,
-        builder: (context, state) {
+        builder: (context, state) { 
           final extra = state.extra as Map<String, dynamic>;
           final origin = extra['origin'] as String;
           return SubscriptionScreen(origin: origin);

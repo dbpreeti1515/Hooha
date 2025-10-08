@@ -9,9 +9,8 @@
 // import 'package:hooha/stripe/repository/stripe_repository.dart';
 // import 'package:hooha/stripe/service/stripe_service.dart';
 // import 'package:hooha/utils/constants/app_images.dart';
-// import 'package:loader_overlay/loader_overlay.dart'; 
+// import 'package:loader_overlay/loader_overlay.dart';
 // import '../../utils/components/dialogue/alert_dialogue.dart';
-
 
 // class StripeController extends GetxController {
 //   final StripeRepository stripeRepository = StripeRepository();
@@ -35,10 +34,15 @@
 //     String couponCode,
 //     String planName,
 //     String origin,
+//     double price,
 //   ) async {
 //     context.loaderOverlay.show();
 //     try {
 //       print("createPaymentIntent function called");
+
+
+//     originalPrice.value = price;
+//     finalPrice.value = price - discountValue.value;
 
 //       final body = {
 //         "planId": planId,
@@ -346,18 +350,17 @@
 
 //       String purchaseStatus = '';
 
-
 //       if (status == "Succeeded") {
 //         purchaseStatus = PurchasePlanStatus.completed.name;
 
 //         final body = {
-//         "transactionId": transactionId ?? '',
-//         "amount": amount,
-//         "currency": "SGD",
-//         "paymentStatus": purchaseStatus
-//       };
+//           "transactionId": transactionId ?? '',
+//           "amount": amount,
+//           "currency": "SGD",
+//           "paymentStatus": purchaseStatus
+//         };
 
-//       log("boostProfile ----> body: $body");
+//         log("boostProfile ----> body: $body");
 
 //         final response = await stripeRepository.boostProfile(body);
 
@@ -370,7 +373,8 @@
 //             message: "Your profile has been boosted successfully!",
 //             cancelTap: () {
 //               context.pop();
-//             },buttonText: "Continue",
+//             },
+//             buttonText: "Continue",
 //           );
 //         } else {
 //           context.pop();

@@ -33,7 +33,7 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
 
   final AppStatusController appStatusController = Get.find();
 
-  final RegController regController = Get.find();
+  final RegController regController = Get.put(RegController());
   final CurrentUserController currentUserController =
       Get.put(CurrentUserController());
 
