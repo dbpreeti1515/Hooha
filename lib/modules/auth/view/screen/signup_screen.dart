@@ -100,9 +100,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               AppSizer.vertical5), // Use AppSizer for spacing
 
                       // App logo
-                      Image.asset('assets/images/logo.png',
-                          width: width *
-                              0.4), // Update with your provided image path
+                      SvgPicture.asset('assets/svgs/logo_svg.svg',),
+                           // Update with your provided image path
 
                       SizedBox(height: AppSizer.vertical10),
 
