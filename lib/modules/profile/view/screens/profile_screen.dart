@@ -21,10 +21,11 @@ class ProfileScreen extends StatelessWidget {
   ProfileScreen({super.key});
 
   // Prefer Get.find if controller is already put at app start.
-  final CurrentUserController currentUserController = Get.put(CurrentUserController());
+  final CurrentUserController currentUserController =
+      Get.put(CurrentUserController());
   final AppStatusController appStatusController = Get.find();
 
-  final StripeController stripeController = Get.put(StripeController());
+  // final StripeController stripeController = Get.put(StripeController());
 
   @override
   Widget build(BuildContext context) {
@@ -36,8 +37,7 @@ class ProfileScreen extends StatelessWidget {
 
       if (currentUserController.isLoading.value) {
         return const Center(
-            child: CircularProgressIndicator(color: AppColors.white)
-            );
+            child: CircularProgressIndicator(color: AppColors.white));
       }
 
       if (user == null || user.data == null) {
@@ -178,7 +178,7 @@ class ProfileScreen extends StatelessWidget {
                               context.pop();
                             },
                             confirmTap: () {
-                              stripeController.boostProfile(context, 10);
+                              // stripeController.boostProfile(context, 10);
                             },
                             message:
                                 "Boost your profile at SG \$10, this will show your profiles to other at the top.",

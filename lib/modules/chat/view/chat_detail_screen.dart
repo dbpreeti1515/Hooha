@@ -58,7 +58,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
   // Add loading state for chat messages
   final RxBool isLoadingMessages = true.obs;
 
-  final StripeController stripeController = Get.put(StripeController());
+  // final StripeController stripeController = Get.put(StripeController());
 
   @override
   void initState() {
@@ -245,7 +245,8 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
 
     // Insert the message at the correct position
     chatController.messageResponse.insert(insertIndex, newMessage);
-    debugPrint("Inserted message at index $insertIndex: ${newMessage.messageId}");
+    debugPrint(
+        "Inserted message at index $insertIndex: ${newMessage.messageId}");
   }
 
   @override
@@ -1113,11 +1114,11 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                                                 final selectedGift =
                                                     selectedItems.first;
 
-                                                stripeController.buyGift(
-                                                  context,
-                                                  selectedGift.price ?? 0,
-                                                  selectedGift.id ?? '',
-                                                );
+                                                // stripeController.buyGift(
+                                                //   context,
+                                                //   selectedGift.price ?? 0,
+                                                //   selectedGift.id ?? '',
+                                                // );
 
                                                 print(
                                                     "Purchasing gifts: ${selectedGift.id} and ${selectedGift.price}");
@@ -1271,11 +1272,11 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                                               false;
                                         }
                                       : () {
-                                          stripeController.buyGift(
-                                            context,
-                                            selectGift.price ?? 0,
-                                            selectGift.id ?? '',
-                                          );
+                                          // stripeController.buyGift(
+                                          //   context,
+                                          //   selectGift.price ?? 0,
+                                          //   selectGift.id ?? '',
+                                          // );
                                         }
                                   : () {},
                               backgroundColor: isSelected
