@@ -97,7 +97,7 @@ class DashboardAppBar extends StatelessWidget implements PreferredSizeWidget {
               if (index == 4 && appStatusController.appStatus.value?.data?.appStatus == false)
                 InkWell(
                   onTap: () {
-                    context.push(AppRoutes.SUBSCRIPTION_SCREEN);
+                    context.push(AppRoutes.SUBSCRIPTION_SCREEN, extra: {"origin": "profile"});
                   },
                   child: SvgPicture.asset(
                     AppImages.membershipIcon,
