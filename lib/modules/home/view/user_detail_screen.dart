@@ -1,8 +1,11 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooha/modules/chat/controller/chat_detail_controller.dart';
+import 'package:hooha/modules/chat/widgets/bottomsheet.dart';
 import 'package:hooha/modules/home/controller/home_controller.dart';
 import 'package:hooha/modules/registrations/controller/subscription_screen_controller.dart';
 import 'package:hooha/utils/constants/app_svg.dart';
@@ -33,9 +36,10 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
   final SubscriptionScreenController subscriptionScreenController = Get.find();
   final UserDetailController userDetailController =
       Get.put(UserDetailController());
-
+  final ChatDetailController chatController = Get.put(ChatDetailController());
   final LikedByController likedByController = Get.put(LikedByController());
   final ScrollController _scrollController = ScrollController();
+  final GlobalKey _moreMenuKey = GlobalKey();
 
   bool showMenu = true;
   double blurValue = 0.0;
@@ -81,7 +85,6 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
             );
           }
           return Stack(
-            //alignment: Alignment.topCenter,
             children: [
               SizedBox(
                 width: width,
@@ -238,11 +241,13 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                                           .userModel.value?.data?.age
                                           .toString() ??
                                       ''),
-                             
                               TileWidget(
                                   iconImg: userDetailController
-                                      .userModel.value?.data?.gender
-                                      ?.contains('Male') ?? false ? AppImages.maleIcon : AppImages.femaleIcon,
+                                              .userModel.value?.data?.gender
+                                              ?.contains('Male') ??
+                                          false
+                                      ? AppImages.maleIcon
+                                      : AppImages.femaleIcon,
                                   text: userDetailController
                                           .userModel.value?.data?.gender
                                           .toString() ??
@@ -364,7 +369,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                   child: Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       // Back button
                       InkWell(
@@ -381,46 +386,99 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                           ),
                         ),
                       ),
-                      SizedBox(width: width * 0.28),
 
-           appStatus == true ? SizedBox.shrink() :  userDetailController
-                                  .userModel.value?.data?.images?.length ==
-                              1
-                          ? SizedBox(
-                              height: 0,
-                              width: 0,
-                            )
-                          : Obx(
-                              () => AnimatedOpacity(
-                                opacity: showMenu ? 1.0 : 0.0,
-                                duration: const Duration(milliseconds: 300),
-                                child: Row(
-                                  children: List.generate(
-                                    userDetailController.userModel.value?.data
-                                            ?.images?.length ??
-                                        0,
-                                    (index) => AnimatedContainer(
-                                      duration:
-                                          const Duration(milliseconds: 300),
-                                      margin: const EdgeInsets.symmetric(
-                                          horizontal: 4),
-                                      height: 6,
-                                      width:
-                                          controller.currentIndex.value == index
-                                              ? 40
-                                              : 20,
-                                      decoration: BoxDecoration(
-                                        color: controller.currentIndex.value ==
-                                                index
-                                            ? Colors.white
-                                            : Colors.white24,
-                                        borderRadius: BorderRadius.circular(12),
+                      appStatus == true
+                          ? SizedBox.shrink()
+                          : userDetailController
+                                      .userModel.value?.data?.images?.length ==
+                                  1
+                              ? SizedBox(
+                                  height: 0,
+                                  width: 0,
+                                )
+                              : Obx(
+                                  () => AnimatedOpacity(
+                                    opacity: showMenu ? 1.0 : 0.0,
+                                    duration: const Duration(milliseconds: 300),
+                                    child: Row(
+                                      children: List.generate(
+                                        userDetailController.userModel.value
+                                                ?.data?.images?.length ??
+                                            0,
+                                        (index) => AnimatedContainer(
+                                          duration:
+                                              const Duration(milliseconds: 300),
+                                          margin: const EdgeInsets.symmetric(
+                                              horizontal: 4),
+                                          height: 6,
+                                          width:
+                                              controller.currentIndex.value ==
+                                                      index
+                                                  ? 40
+                                                  : 20,
+                                          decoration: BoxDecoration(
+                                            color:
+                                                controller.currentIndex.value ==
+                                                        index
+                                                    ? Colors.white
+                                                    : Colors.white24,
+                                            borderRadius:
+                                                BorderRadius.circular(12),
+                                          ),
+                                        ),
                                       ),
                                     ),
                                   ),
                                 ),
+
+                      PopupMenuButton<String>(
+                        key: _moreMenuKey,
+                        icon: Container(
+                          padding: EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            color: AppColors.black.withOpacity(0.4),
+                            shape: BoxShape.circle,
+                          ),
+                          child: Icon(
+                            Icons.more_vert,
+                            color: Colors.white,
+                          ),
+                        ),
+                        color: AppColors.background,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          side: BorderSide(
+                              color: AppColors.pink.withOpacity(0.3)),
+                        ),
+                        offset: Offset(0, 50),
+                        itemBuilder: (BuildContext context) {
+                          return [
+                            PopupMenuItem<String>(
+                              value: 'report',
+                              child: Row(
+                                children: [
+                                  Icon(
+                                    Icons.report_outlined,
+                                    color: AppColors.white,
+                                    size: 20,
+                                  ),
+                                  SizedBox(width: 12),
+                                  MySFText(
+                                    text: 'Report User',
+                                    color: AppColors.white,
+                                    fontSize: width * 0.04,
+                                  ),
+                                ],
                               ),
                             ),
+                          ];
+                        },
+                        onSelected: (String value) {
+                          if (value == 'report') {
+                            _showReportConfirmation(context, widget.userId);
+                          }
+                        },
+                      ),
                     ],
                   ),
                 ),
@@ -430,6 +488,21 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
         }),
       ),
     );
+  }
+
+  void _showReportConfirmation(BuildContext context, String userId) {
+    Bottomsheet.showReportUser(context,
+        controller: chatController.reportController, proceedTap: () {
+      if (chatController.reportController.text.isNotEmpty) {
+        chatController.reportUser(context, userId);
+      } else {
+        Fluttertoast.showToast(
+          msg: "Please enter a reason to report",
+          backgroundColor: AppColors.error,
+          textColor: AppColors.white,
+        );
+      }
+    });
   }
 }
 
