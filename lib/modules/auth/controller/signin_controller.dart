@@ -96,6 +96,8 @@ class SignInController extends GetxController {
         log("--------------------HasHobbies $hasHobbies-------------------------");
         log("--------------------HasHobbies $isOtpVerified-------------------------");
 
+        log("token---- ${prefs.getToken()}");
+
         if (context.mounted) {
           if (hasHobbies) {
             await prefs.setIsLoggedIn(true);
