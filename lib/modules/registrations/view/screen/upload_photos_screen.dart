@@ -194,6 +194,7 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
                   context.push(AppRoutes.HOBBIES_SCREEN);
                 } else {
                   maxPhotoBottomSheet(
+                    
                     context,
                     type: 'pics',
                     count: maxAllowed,

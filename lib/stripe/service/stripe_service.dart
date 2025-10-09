@@ -25,6 +25,7 @@ class StripeService {
       int amount, String currency) async {
     try {
       int convertedAmount = _calculateAmount(amount, currency);
+      log("Stripe Publishable Key: ${Stripe.publishableKey}");
 
       //Request body
       Map<String, dynamic> body = {
@@ -118,5 +119,3 @@ class StripeService {
     }
   }
 }
-
-
