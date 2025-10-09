@@ -85,9 +85,11 @@ class _SplashScreenState extends State<SplashScreen>
 
       // After the logo animation completes, start the delay before changing large text
       Future.delayed(Duration(seconds: 2), () {
-        setState(() {
-         // Make the second large text visible after 2 seconds
-        });
+        if (mounted) {
+          setState(() {
+            // safe to update UI here
+          });
+        }
       });
     });
 
