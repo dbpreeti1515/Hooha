@@ -11,7 +11,7 @@ abstract class AppRoutes {
   static const SIGNUP_SCREEN = '/signup_screen';
   static const CREATE_PASSWORD_SCREEN = '/create_password_screen';
   static const FORGET_PASSWORD_SCREEN = '/forget_password_screen';
-  static const CONFIRM_EMAIL_SCREEN = '/confirm_email_screen';
+  static const verifyForgetOtp = '/confirm_email_screen';
   static const RESET_PASSWORD_SCREEN = '/reset_password_screen';
   static const PASSWORD_CHANGED_SCREEN = '/password_changed_screen';
   static const DOB_SCREEN = '/dob_screen';

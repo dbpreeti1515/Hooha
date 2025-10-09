@@ -90,6 +90,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                 width: width,
                 height: height * 0.7,
                 child: PageView.builder(
+                  physics: const BouncingScrollPhysics(),
                   controller: controller.imageController,
                   itemCount: userDetailController
                           .userModel.value?.data?.images?.length ??
@@ -402,9 +403,10 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                                     duration: const Duration(milliseconds: 300),
                                     child: Row(
                                       children: List.generate(
-                                        userDetailController.userModel.value
-                                                ?.data?.images?.length ??
-                                            0,
+                                        3,
+                                        // userDetailController.userModel.value
+                                        //         ?.data?.images?.length ??
+                                        //     0,
                                         (index) => AnimatedContainer(
                                           duration:
                                               const Duration(milliseconds: 300),

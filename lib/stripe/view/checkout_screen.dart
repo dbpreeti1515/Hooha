@@ -197,7 +197,7 @@ class CheckoutScreen extends StatelessWidget {
                   planId,
                   duration,
                   stripeController.couponCtrl.text.isNotEmpty
-                      ? stripeController.couponCtrl.text
+                      ? stripeController.couponCtrl.text 
                       : "",
                   planName,
                   origin,

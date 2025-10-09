@@ -348,7 +348,7 @@ class NetworkApiServices {
     UserPreferences userPreferences = UserPreferences();
     final code = response.statusCode;
     dynamic responseJson = code != 500 ? jsonDecode(response.body) : null;
-    print("-----------responseJson $responseJson  $code");
+    log("-----------responseJson $responseJson  $code");
     switch (response.statusCode) {
       case 200:
         return responseJson;

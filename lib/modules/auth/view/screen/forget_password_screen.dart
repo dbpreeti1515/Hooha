@@ -128,7 +128,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                   if (formKey.currentState!.validate()) {
                     forgetPasswordController.forgetPassword(
                         context,
-                        AppRoutes.CREATE_PASSWORD_SCREEN,
+                        AppRoutes.verifyForgetOtp,
                         forgetPasswordController.emailController.text.trim());
                   }
                 },
