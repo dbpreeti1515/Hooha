@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/data/datasources/local/user_prefrence.dart';
@@ -30,7 +31,6 @@ class CheckoutScreen extends StatelessWidget {
   final StripeController stripeController = Get.put(StripeController());
 
   @override
-
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
     final w = size.width;
@@ -191,7 +191,7 @@ class CheckoutScreen extends StatelessWidget {
               print("clicked on create payment intent button");
               final prefs = UserPreferences();
               log("token in checkout screen ${prefs.printToken()}");
-              
+              log(Stripe.publishableKey);
               stripeController.createPaymentIntent(
                   context,
                   planId,
@@ -201,8 +201,7 @@ class CheckoutScreen extends StatelessWidget {
                       : "",
                   planName,
                   origin,
-                  price
-                  );
+                  price);
             },
             textColor: Colors.white,
             // horizontalPadding: w * 0.06,

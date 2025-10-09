@@ -25,18 +25,15 @@ class _SplashScreenState extends State<SplashScreen>
   late AnimationController _logoController;
   late AnimationController _largeTextController;
   late AnimationController _smallTextController;
-  late bool _showSecondImage;
-  late Animation<double> _logoRotation;
-  late Animation<double> _logoOpacity;
-  late Animation<double> _smallTextOpacity;
 
   @override
   void initState() {
     super.initState();
-    _showSecondImage = false;
     _controller = VideoPlayerController.asset('assets/video/cosmos.mp4')
       ..initialize().then((_) {
-        setState(() {});
+        if (mounted) {
+          setState(() {});
+        }
         _controller.play();
         _controller.setLooping(true);
       });
@@ -57,39 +54,10 @@ class _SplashScreenState extends State<SplashScreen>
       duration: Duration(seconds: 1),
     );
 
-    Future.delayed(Duration(seconds: 2), () {
-      setState(() {
-        _showSecondImage = true; // After 2 seconds, show the second image
-      });
-    });
-
-    // Animations
-    _logoRotation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(parent: _logoController, curve: Curves.easeInOut),
-    );
-    _logoOpacity = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(parent: _logoController, curve: Curves.easeInOut),
-    );
-
-    _smallTextOpacity = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(parent: _smallTextController, curve: Curves.easeInOut),
-    );
-
-    // Start animation for the logo
-    _logoController.forward().then((_) {
-      // Start the animation for large text after the logo animation finishes
-      _largeTextController
-          .forward(); // Large text appears immediately after logo
-      _smallTextController
-          .forward(); // Small text and logo appear at the same time
-
-      // After the logo animation completes, start the delay before changing large text
-      Future.delayed(Duration(seconds: 2), () {
-        setState(() {
-         // Make the second large text visible after 2 seconds
-        });
-      });
-    });
+    // Start animations
+    _logoController.forward();
+    _largeTextController.forward();
+    _smallTextController.forward();
 
     Future.delayed(const Duration(milliseconds: 2000), () async {
       if (context.mounted) {
@@ -131,11 +99,20 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   void dispose() {
-    super.dispose();
+    // Stop and dispose video controller
+    _controller.pause();
     _controller.dispose();
+    
+    // Stop and dispose animation controllers
+    _logoController.stop();
     _logoController.dispose();
+    _largeTextController.stop();
     _largeTextController.dispose();
+    _smallTextController.stop();
     _smallTextController.dispose();
+    
+    // Call super.dispose() at the end
+    super.dispose();
   }
 
   @override
