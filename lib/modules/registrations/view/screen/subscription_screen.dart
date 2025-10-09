@@ -1,7 +1,10 @@
+import 'dart:developer';
+
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooha/data/datasources/local/user_prefrence.dart';
 import 'package:hooha/modules/registrations/controller/subscription_screen_controller.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
@@ -205,7 +208,8 @@ class SubscriptionScreen extends StatelessWidget {
         GestureDetector(
             onTap: isBasicPlan
                 ? null
-                : () {
+                : () { 
+                      log("token in subscription screen ${UserPreferences().getToken()}");
                     context.push(AppRoutes.CHECKOUT_SCREEN, extra: {
                       "planName": planName,
                       "price": price,

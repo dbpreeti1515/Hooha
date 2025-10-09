@@ -5,6 +5,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooha/data/datasources/local/user_prefrence.dart';
 import 'package:hooha/forDeployment/app_controller/app_status_controller.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
 import 'package:hooha/modules/registrations/view/widget/verrif_dialog.dart';
@@ -33,31 +34,30 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
 
   final AppStatusController appStatusController = Get.find();
 
-  final RegController regController = Get.put(RegController());
+  final RegController regController = Get.find();
   final CurrentUserController currentUserController =
       Get.put(CurrentUserController());
 
   // this is for verrif
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
-      // 🔍 Check status
-      await controller.getVerificationStatus(context);
-
-      if (!controller.isUserVerified.value) {
-        showVerrifDialogue(
-          context,
-          confirmTap: () {
-            controller.startVerificationFlow(context);
-            print("Verification flow started");
-          },
-        );
-      } else {
-        print("✅ User already verified, skip dialog");
-      }
-    });
-  }
+  // @override
+  // void initState() {
+  //   super.initState();
+  //   WidgetsBinding.instance.addPostFrameCallback((_) async {
+  //     // 🔍 Check status
+  //     await controller.getVerificationStatus(context);
+  //     if (!controller.isUserVerified.value) {
+  //       showVerrifDialogue(
+  //         context,
+  //         confirmTap: () {
+  //           controller.startVerificationFlow(context);
+  //           print("Verification flow started");
+  //         },
+  //       );
+  //     } else {
+  //       print("✅ User already verified, skip dialog");
+  //     }
+  //   });
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -204,6 +204,8 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
                       context.push(AppRoutes.SUBSCRIPTION_SCREEN, extra: {
                         "origin": "upload_photos",
                       });
+
+                      log("token in photos screen ${UserPreferences().getToken()}");
                     },
                   );
                 }
