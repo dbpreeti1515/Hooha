@@ -569,6 +569,7 @@ class NetworkApiServices {
     final uri = queryParams != null && queryParams.isNotEmpty
         ? url.replace(queryParameters: {...url.queryParameters, ...queryParams})
         : url;
+      
     print(uri);
 
     final getHeader = await UserPreferences().getHeader();

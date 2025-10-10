@@ -61,6 +61,20 @@ class AuthRepo {
     }
   }
 
+    // otp verification
+  Future<MapSD> forgetPasswordOtpVerification(MapSS data) async {
+    try {
+      return await services.sendHttpRequest(
+        url: AppUrls.verifyForgetOtp,
+        method: HttpMethod.post,
+        body: data,
+        includeHeaders: false,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
+
   // otp verification
   Future<MapSD> socialLogin(MapSS data) async {
     try {
