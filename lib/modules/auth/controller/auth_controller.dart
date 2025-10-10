@@ -67,6 +67,36 @@ class AuthController extends GetxController {
 
       print("-----------forget password response: $response");
       if (response['status'] == true) {
+        otpController.clear();
+        if (context.mounted) {
+          context.go(nextRoute);
+          Fluttertoast.showToast(msg: response['message']);
+        }
+      }
+    } catch (error) {
+      if (context.mounted) {
+        Fluttertoast.showToast(msg: error.toString());
+      }
+    } finally {
+      if (context.mounted) context.loaderOverlay.hide();
+    }
+  }
+
+  Future<void> forgetPasswordOtpVerification(
+      BuildContext context, String email, String nextRoute) async {
+    // Show loader
+    context.loaderOverlay.show();
+    try {
+      final body = {
+        "email": email,
+        "otp": otpController.text,
+      };
+
+      final response = await authRepo.forgetPasswordOtpVerification(body);
+
+      print("-----------forget password response: $response");
+      if (response['status'] == true) {
+        otpController.clear();
         if (context.mounted) {
           context.go(nextRoute);
           Fluttertoast.showToast(msg: response['message']);

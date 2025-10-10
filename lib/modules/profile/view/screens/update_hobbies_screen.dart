@@ -130,10 +130,6 @@ class HobbiesUpdateScreen extends StatelessWidget {
                     onPressed: () {
                       print(
                           '*********************************************${controller.selectedHobbies}');
-                      final planName =
-                          currentUserController.userModel.value?.data?.planName;
-                      final maxAllowed =
-                          SubscriptionManageUtils.getMaxHobbies(planName);
 
                       if (controller.selectedHobbies.isEmpty) {
                         Fluttertoast.showToast(

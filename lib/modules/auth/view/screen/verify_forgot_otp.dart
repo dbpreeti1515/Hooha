@@ -143,7 +143,7 @@ class _VerifyForgotOtpState extends State<VerifyForgotOtp> {
               child: CustomElevatedButton(
                 text: "Continue",
                 onPressed: () {
-                  controller.otpVerification(
+                  controller.forgetPasswordOtpVerification(
                       context,
                       controller.emailController.text,
                       AppRoutes.RESET_PASSWORD_SCREEN);
