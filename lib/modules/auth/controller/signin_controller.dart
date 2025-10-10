@@ -285,8 +285,8 @@ class SignInController extends GetxController {
           "deviceToken": token.toString(),
         };
 
+        log("******************* body: $body");
         final response = await authRepo.socialLogin(body);
-        // print("***********    $response");
         if (response['status'] == true) {
           print("***********     response $response");
 
@@ -312,6 +312,7 @@ class SignInController extends GetxController {
         }
       } catch (error, stackTrace) {
         if (context.mounted) {
+          log("******************* stackTrace: $stackTrace");
           log(".....error: ${error.toString()}");
           Fluttertoast.showToast(msg: error.toString());
         }

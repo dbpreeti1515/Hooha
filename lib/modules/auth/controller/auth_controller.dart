@@ -81,7 +81,9 @@ class AuthController extends GetxController {
         "email": email,
         "otp": otpController.text,
       };
+
       final response = await authRepo.forgetPasswordOtpVerification(body);
+
       print("-----------forget password response: $response");
       if (response['status'] == true) {
         otpController.clear();
