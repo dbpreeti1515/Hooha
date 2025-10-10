@@ -3,16 +3,15 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:get/get.dart'; 
+import 'package:get/get.dart';
 import 'package:hooha/forDeployment/app_controller/app_status_controller.dart';
-import 'package:hooha/modules/home/controller/current_user_controller.dart'; 
+import 'package:hooha/modules/home/controller/current_user_controller.dart';
 import 'package:hooha/utils/components/dialogue/alert_dialogue.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_images.dart';
 import 'package:hooha/utils/constants/app_list.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
-import 'package:hooha/utils/subscription_manage_utils.dart'; 
 import '../../../../utils/components/AppBar/common_app_bar.dart';
 import '../../../../utils/constants/app_svg.dart';
 import '../../../../utils/customTexts/my_text.dart';
@@ -24,8 +23,8 @@ class HobbiesScreen extends StatelessWidget {
   final RegController controller = Get.find();
   final AppStatusController appStatusController = Get.find();
 
-  final CurrentUserController currentUserController =Get.put(CurrentUserController());
-
+  final CurrentUserController currentUserController =
+      Get.put(CurrentUserController());
 
   HobbiesScreen({super.key});
 
@@ -109,17 +108,16 @@ class HobbiesScreen extends StatelessWidget {
         floatingActionButton: CustomFloatingActionButton(
             context: context,
             onPressed: () async {
-              final planName =
-                  currentUserController.userModel.value?.data?.planName;
-              final maxAllowed =
-                  SubscriptionManageUtils.getMaxHobbies(planName);
+              // final planName =
+              //     currentUserController.userModel.value?.data?.planName;
+              // final maxAllowed =
+              //     SubscriptionManageUtils.getMaxHobbies(planName);
 
               if (controller.selectedHobbies.isEmpty) {
                 Fluttertoast.showToast(msg: "Select at least one hobby");
               } else if (appStatusController.appStatus.value?.data?.appStatus ==
                   true) {
                 await controller.submitProfile(context);
-              
               }
               //  else if (maxAllowed != null &&
               //     controller.selectedHobbies.length > maxAllowed) {
@@ -138,7 +136,7 @@ class HobbiesScreen extends StatelessWidget {
               //     },
               //   );
               // }
-               else {
+              else {
                 // ✅ WAIT for submitProfile to finish
                 await controller.submitProfile(context);
                 log("************************** isProfileCreated.value ${controller.isProfileCreated.value}");
