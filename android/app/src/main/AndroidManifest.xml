@@ -19,6 +19,7 @@
     <!-- To control audio (like speakerphone, mute/unmute) -->
 
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="com.android.vending.BILLING" />
     <!-- wake lock screen permission -->
 
     <application
