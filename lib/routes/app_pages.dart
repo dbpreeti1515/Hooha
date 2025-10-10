@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hooha/modules/auth/view/screen/confirm_email_screen.dart';
+import 'package:hooha/modules/auth/view/screen/verify_forgot_otp.dart';
 import 'package:hooha/modules/auth/view/screen/create_password_screen.dart';
 import 'package:hooha/modules/auth/view/screen/email_verification.dart';
 import 'package:hooha/modules/auth/view/screen/password_changed_screen.dart';
@@ -118,10 +118,10 @@ class AppGoRouter {
         builder: (context, state) => BioEdJobScreen(),
       ),
       GoRoute(
-        path: AppRoutes.CONFIRM_EMAIL_SCREEN,
+        path: AppRoutes.verifyForgetOtp,
         builder: (context, state) {
           final email = state.extra as String;
-          return ConfirmEmailScreen(email: email);
+          return VerifyForgotOtp(email: email);
         },
       ),
       GoRoute(
