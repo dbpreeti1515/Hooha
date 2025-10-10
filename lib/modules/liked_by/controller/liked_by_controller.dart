@@ -34,7 +34,7 @@ class LikedByController extends GetxController {
   void onInit() {
     super.onInit();
     getLikedByUsers();
-    getFindsFriends();
+    // getFindsFriends();
   }
 
   // Fetching profile who liked current user
@@ -93,14 +93,14 @@ class LikedByController extends GetxController {
                     : "You have liked this user.",
                 type: SnackbarType.success);
             // 👇 Delay before popping
-            Future.delayed(const Duration(seconds: 2), () {
+            Future.delayed(const Duration(seconds: 2), () async {
               if (context.mounted) {
+                await getLikedByUsers();
                 context.pop();
               }
             });
           }
-        }
-        else{
+        } else {
           if (context.mounted) {
             AppSnackBar.showSnackbar(
                 context: context,
@@ -108,13 +108,14 @@ class LikedByController extends GetxController {
                 message: "Friend request sent successfully",
                 type: SnackbarType.success);
           }
+          await getLikedByUsers();
         }
       }
 
       // if (appStatus == true) {
       //   if (response['status'] == true) {
       //     Fluttertoast.showToast(msg: "Friend Request Accepted!");
-      //   }
+      //   }  
       // }
     } catch (e) {
       print("Error liking user: $e");
