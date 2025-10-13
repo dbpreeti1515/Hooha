@@ -11,6 +11,7 @@
 		31172A97280C216C9F2223A0 /* Pods_RunnerTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 787E8D75C7B0C096A6B68C7C /* Pods_RunnerTests.framework */; };
 		331C808B294A63AB00263BE5 /* RunnerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 331C807B294A618700263BE5 /* RunnerTests.swift */; };
 		3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */; };
+		4300015D2E9CE51A00667363 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4300015C2E9CE51A00667363 /* StoreKit.framework */; };
 		439A58DC2E5F282300283AF3 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 439A58DB2E5F282300283AF3 /* GoogleService-Info.plist */; };
 		74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74858FAE1ED2DC5600515810 /* AppDelegate.swift */; };
 		7F002C5D166C65D062885558 /* Pods_Runner.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9E398B9EFB471B676D8C89A0 /* Pods_Runner.framework */; };
@@ -51,6 +52,7 @@
 		331C8081294A63A400263BE5 /* RunnerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RunnerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		34A09A0CD9F0E60E68179EB5 /* Pods-Runner.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug.xcconfig"; sourceTree = "<group>"; };
 		3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = AppFrameworkInfo.plist; path = Flutter/AppFrameworkInfo.plist; sourceTree = "<group>"; };
+		4300015C2E9CE51A00667363 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 		435D47442E83F105002C5F30 /* Runner.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Runner.entitlements; sourceTree = "<group>"; };
 		439A58DB2E5F282300283AF3 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Runner-Bridging-Header.h"; sourceTree = "<group>"; };
@@ -76,6 +78,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				7F002C5D166C65D062885558 /* Pods_Runner.framework in Frameworks */,
+				4300015D2E9CE51A00667363 /* StoreKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -101,6 +104,7 @@
 		36ED3091A87AA37E041AA79E /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				4300015C2E9CE51A00667363 /* StoreKit.framework */,
 				9E398B9EFB471B676D8C89A0 /* Pods_Runner.framework */,
 				787E8D75C7B0C096A6B68C7C /* Pods_RunnerTests.framework */,
 			);
