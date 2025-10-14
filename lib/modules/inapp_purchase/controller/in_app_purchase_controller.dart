@@ -2,25 +2,25 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
-import 'package:in_app_purchase/in_app_purchase.dart';  
+import 'package:in_app_purchase/in_app_purchase.dart';
 
 class InAppPurchaseController extends GetxController {
   final InAppPurchase _iap = InAppPurchase.instance;
 
   RxBool isLoading = false.obs;
-  List<ProductDetails> products = []; 
+  List<ProductDetails> products = [];
 
-
+  /// ✅ Your App Store Product IDs
   final Set<String> _kProductIds = {
-    'platinumPlan',   
-    'platinumPlan3Month',   
-    'platinumPlan6Month',   
+    'platinumPlan',
+    'platinumPlan3Month',
+    'platinumPlan6Month',
     'goldPlan1month',
     'goldPlan3month',
     'goldPlan6month',
     'plusPlan1month',
     'plusPlan3month',
-    'plusPlan6month'
+    'plusPlan6month',
   };
 
   bool available = false;
@@ -32,29 +32,35 @@ class InAppPurchaseController extends GetxController {
     _listenToPurchaseUpdates();
   }
 
-  // Initialize the store and fetch product details
+  // ✅ Initialize Store
   Future<void> _initializeStore() async {
     isLoading.value = true;
     available = await _iap.isAvailable();
     if (!available) {
       isLoading.value = false;
-      Fluttertoast.showToast(msg: 'Store Unavailable\n In-App Purchases are not available on this device.',);
-      // AppSnackBar.showToast(message: 'Store Unavailable\n In-App Purchases are not available on this device.',);
+      Fluttertoast.showToast(
+        msg: 'Store Unavailable — In-App Purchases not available on this device.',
+      );
+      log("Store Unavailable — In-App Purchases not available on this device.");
       return;
     }
 
     final response = await _iap.queryProductDetails(_kProductIds);
     if (response.error != null) {
       isLoading.value = false;
-      Fluttertoast.showToast(msg: 'Error\n Failed to fetch products: ${response.error!.message}',);
-      // AppSnackBar.showToast(message:'Error\n Failed to fetch products: ${response.error!.message}');
+      Fluttertoast.showToast(
+        msg: 'Error fetching products: ${response.error!.message}',
+      );
+      log("Error fetching products: ${response.error!.message}");
       return;
     }
+
     products = response.productDetails;
+    log("Fetched ${products.length} products from App Store");
     isLoading.value = false;
   }
 
-  // Listen to purchase updates stream
+  // ✅ Listen to Purchase Updates
   void _listenToPurchaseUpdates() {
     _iap.purchaseStream.listen((purchases) async {
       for (var purchase in purchases) {
@@ -63,15 +69,15 @@ class InAppPurchaseController extends GetxController {
     });
   }
 
-  // Handle purchase update based on status
+  // ✅ Handle Purchase Status
   Future<void> _handlePurchaseUpdate(PurchaseDetails purchase) async {
     switch (purchase.status) {
       case PurchaseStatus.pending:
-        log("Pending purchase detected for product: ${purchase.productID}");
+        log("Purchase pending: ${purchase.productID}");
         break;
       case PurchaseStatus.purchased:
       case PurchaseStatus.restored:
-        log("Purchase successful for product: ${purchase.productID}");
+        log("Purchase success: ${purchase.productID}");
         await _verifyAndCompletePurchase(purchase);
         break;
       case PurchaseStatus.error:
@@ -82,125 +88,113 @@ class InAppPurchaseController extends GetxController {
     }
   }
 
-  Future<void> _verifyAndCompletePurchase(PurchaseDetails purchase,
-  //  String duration,
-  //   String couponCode,
-  //    String planId,
-  //     double amount,
-  //      String currency,
-  //       String paymentStatus
-        ) async {
-    try { 
+  // ✅ Verify and Complete Purchase
+  Future<void> _verifyAndCompletePurchase(PurchaseDetails purchase) async {
+    try {
+      // TODO: Add backend verification (send purchase.purchaseID, productID, etc.)
 
-      // Complete purchase for iOS and Android
       await _iap.completePurchase(purchase);
 
-
-      // Notify user
-      Fluttertoast.showToast(msg:
-        'Purchase Complete\n Subscription activated successfully!',
+      Fluttertoast.showToast(
+        msg: '✅ Purchase Complete! Subscription activated successfully.',
         backgroundColor: Colors.green,
-
-      textColor: Colors.white,
-        toastLength: Toast.LENGTH_LONG,
-        gravity: ToastGravity.BOTTOM,
+        textColor: Colors.white,
       );
- 
-      // Save purchase info to backend
-      // await purchasePlan(
-      //   purchase.purchaseID ?? '',
-      //   duration, 
-      //   couponCode,                     
-      //   purchase.productID,
-      //   amount ,                   
-      //   currency, 
-      //   purchase.status.toString(),
-      // );
+      log("Purchase complete: ${purchase.purchaseID}");
 
-    
+      await purchasePlan(
+        purchase.purchaseID ?? '',
+        "auto_duration",
+        "",
+        purchase.productID,
+        0.0,
+        "USD",
+        purchase.status.toString(),
+      );
     } catch (e) {
-      log('Error in verifying/completing purchase: $e');
-      Fluttertoast.showToast(msg:
-        'Purchase Error\n An error occurred when processing purchase. Please contact support.',
+      log('Error completing purchase: $e');
+      Fluttertoast.showToast(
+        msg: '⚠️ Error verifying purchase. Please contact support.',
         backgroundColor: Colors.red,
         textColor: Colors.white,
-        gravity: ToastGravity.BOTTOM,
       );
     }
   }
 
+  // ✅ Handle Purchase Errors
   void _handlePurchaseError(PurchaseDetails purchase) {
-    log("Error with purchase: ${purchase.error}");
-    if (purchase.error?.code == 'storekit_duplicate_product_object') {
-      Fluttertoast.showToast(msg:
-        "Payment Error\n A pending transaction exists. Please wait or complete previous purchase.",
-        backgroundColor: Colors.red,
-        textColor: Colors.white,
-        gravity: ToastGravity.BOTTOM,
-        toastLength: Toast.LENGTH_LONG,
-      );
-    } else {
-      Fluttertoast.showToast(msg:
-        'Payment Failed\n An error occurred during payment. Please try again.',
-        backgroundColor: Colors.red,
-        textColor: Colors.white,
-        gravity: ToastGravity.BOTTOM,
-      );
-    }
+    log("Error: ${purchase.error}");
+    Fluttertoast.showToast(
+      msg: 'Payment Failed — ${purchase.error?.message ?? "Unknown error"}',
+      backgroundColor: Colors.red,
+      textColor: Colors.white,
+    );
   }
 
-  // Start purchase flow for a given Apple product ID
+  // ✅ Start purchase flow for product ID
   Future<void> buyAppleProduct(String productId) async {
-    final product = products.firstWhere((p) => p.id == productId, orElse: () => throw Exception("Product not found"));
+    final product = products.firstWhere(
+      (p) => p.id == productId,
+      orElse: () => throw Exception("Product not found: $productId"),
+    );
     final purchaseParam = PurchaseParam(productDetails: product);
     await _iap.buyNonConsumable(purchaseParam: purchaseParam);
   }
 
-  // Public method to handle payment (iOS)
-  Future<void> handleIOSPayment(String planName) async {
+  // ✅ Main entry from UI (e.g., when user taps a plan)
+  Future<void> handleIOSPayment(String planName, String duration) async {
     try {
       isLoading.value = true;
       if (!available) await _initializeStore();
 
-      String productId = _getProductIdFromPlan(planName);
-      if (productId.isEmpty) throw Exception("Invalid plan name");
+      String productId = _getProductIdFromPlan(planName, duration);
+      if (productId.isEmpty) throw Exception("Invalid plan name or duration");
 
       await buyAppleProduct(productId);
     } catch (e) {
-      log('Payment Error (iOS): $e');
-      Fluttertoast.showToast(msg:
-        'Payment Failed\n An error occurred during the payment process. Please try again.',
+      log('Payment Error: $e');
+      Fluttertoast.showToast(
+        msg: 'Payment Failed. Please try again.',
         backgroundColor: Colors.red,
         textColor: Colors.white,
-        gravity: ToastGravity.BOTTOM,
-
       );
     } finally {
       isLoading.value = false;
     }
   }
 
-  // Map plan names to product IDs
-  String _getProductIdFromPlan(String planName) {
-    switch (planName.toLowerCase()) {
-      case '':
-        return "";
-      default:
-        return '';
+  // ✅ Map Plan Name + Duration → Product ID
+  String _getProductIdFromPlan(String planName, String duration) {
+    planName = planName.toLowerCase();
+    duration = duration.toLowerCase();
+
+    if (planName.contains('platinum')) {
+      if (duration.contains('1')) return 'platinumPlan';
+      if (duration.contains('3')) return 'platinumPlan3Month';
+      if (duration.contains('6')) return 'platinumPlan6Month';
+    } else if (planName.contains('gold')) {
+      if (duration.contains('1')) return 'goldPlan1month';
+      if (duration.contains('3')) return 'goldPlan3month';
+      if (duration.contains('6')) return 'goldPlan6month';
+    } else if (planName.contains('plus')) {
+      if (duration.contains('1')) return 'plusPlan1month';
+      if (duration.contains('3')) return 'plusPlan3month';
+      if (duration.contains('6')) return 'plusPlan6month';
     }
+    return '';
   }
 
-  // Purchase plan backend call
+  // ✅ Call backend API after purchase
   Future<void> purchasePlan(
-      String transactionId,
-      String duration,
-      String couponCode,
-      String planId,
-      double amount,
-      String currency,
-      String paymentStatus,
-      ) async {
-    log('Processing purchasePlan');
+    String transactionId,
+    String duration,
+    String couponCode,
+    String planId,
+    double amount,
+    String currency,
+    String paymentStatus,
+  ) async {
+    log('Processing backend purchase for $planId');
     try {
       final body = {
         "transactionId": transactionId,
@@ -212,12 +206,12 @@ class InAppPurchaseController extends GetxController {
         "couponCode": couponCode,
       };
 
-      // final response = await stripeRepository.purchasePlan(body);
-      // log("purchasePlan response: $response");
-      Fluttertoast.showToast(msg: "Plan purchased successfully!");
+      // TODO: Call your backend API here
+      // await stripeRepository.purchasePlan(body);
+
+      Fluttertoast.showToast(msg: "Plan activated successfully!");
     } catch (e) {
       log("Error in purchasePlan: $e");
     }
   }
-
 }
