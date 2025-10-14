@@ -48,7 +48,7 @@ class DashboardAppBar extends StatelessWidget implements PreferredSizeWidget {
               height: height * 0.03,
             ),
             SizedBox(width: width * 0.02),
-            if (index != 4 && appStatusController.appStatus.value?.data?.appStatus == false)
+            // if (index != 4 && appStatusController.appStatus.value?.data?.appStatus == false)
               // SvgPicture.asset(AppImages.basicPlanIcon),
               MembershipUtils.getMembershipIcon(
                   currentUserController.userModel.value?.data?.planName ??
@@ -94,7 +94,7 @@ class DashboardAppBar extends StatelessWidget implements PreferredSizeWidget {
               if (index == 4) SizedBox(width: width * 0.025),
 
               /// Membership Icon (Only Profile screen)
-              if (index == 4 && appStatusController.appStatus.value?.data?.appStatus == false)
+              if (index == 4 ) // && appStatusController.appStatus.value?.data?.appStatus == false
                 InkWell(
                   onTap: () {
                     context.push(AppRoutes.SUBSCRIPTION_SCREEN, extra: {"origin": "profile"});

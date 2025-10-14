@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/data/datasources/local/user_prefrence.dart';
 import 'package:hooha/forDeployment/app_controller/app_status_controller.dart';
+import 'package:hooha/modules/inapp_purchase/controller/in_app_purchase_controller.dart';
 import 'package:hooha/modules/registrations/controller/subscription_screen_controller.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
@@ -23,6 +24,8 @@ class SubscriptionScreen extends StatelessWidget {
 
   final SubscriptionScreenController controller = Get.put(SubscriptionScreenController());
   final AppStatusController appStatusController = Get.put(AppStatusController());
+
+  final InAppPurchaseController inAppPurchaseController = Get.put(InAppPurchaseController());
 
   final RxDouble selectedSliderValue = 15.0.obs;
   final RxString planType = "Free Plan - Try it Out!".obs;
@@ -214,14 +217,18 @@ class SubscriptionScreen extends StatelessWidget {
                         timeInSecForIosWeb: 3);
                   }
                 : () {
+
                     log("token in subscription screen ${UserPreferences().getToken()}");
-                    context.push(AppRoutes.CHECKOUT_SCREEN, extra: {
-                      "planName": planName,
-                      "price": price,
-                      "duration": duration,
-                      "planId": planId,
-                      "origin": origin,
-                    });
+
+                    inAppPurchaseController.handleIOSPayment("Gold", "3");
+
+                    // context.push(AppRoutes.CHECKOUT_SCREEN, extra: {
+                    //   "planName": planName,
+                    //   "price": price,
+                    //   "duration": duration,
+                    //   "planId": planId,
+                    //   "origin": origin,
+                    // });
                   },
             child: Image.asset(AppImages.chooseThePlanButton,
                 width: width * 0.77, height: height * 0.09)),
