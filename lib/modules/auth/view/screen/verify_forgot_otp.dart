@@ -12,15 +12,15 @@ import '../../../../utils/constants/app_sizer.dart';
 import '../../../../utils/constants/app_text.dart';
 import '../../../../utils/customTexts/my_text.dart';
 
-class ConfirmEmailScreen extends StatefulWidget {
+class VerifyForgotOtp extends StatefulWidget {
   final String email;
-  const ConfirmEmailScreen({super.key, required this.email});
+  const VerifyForgotOtp({super.key, required this.email});
 
   @override
-  State<ConfirmEmailScreen> createState() => _ConfirmEmailScreenState();
+  State<VerifyForgotOtp> createState() => _VerifyForgotOtpState();
 }
 
-class _ConfirmEmailScreenState extends State<ConfirmEmailScreen> {
+class _VerifyForgotOtpState extends State<VerifyForgotOtp> {
   final controller = Get.put(AuthController());
 
   @override
@@ -143,7 +143,7 @@ class _ConfirmEmailScreenState extends State<ConfirmEmailScreen> {
               child: CustomElevatedButton(
                 text: "Continue",
                 onPressed: () {
-                  controller.otpVerification(
+                  controller.forgetPasswordOtpVerification(
                       context,
                       controller.emailController.text,
                       AppRoutes.RESET_PASSWORD_SCREEN);

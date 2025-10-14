@@ -40,9 +40,8 @@ android {
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = 26
         targetSdk = flutter.targetSdkVersion
-        versionCode = 10
-        versionName = "1.0.4"
-        multiDexEnabled = true
+        versionCode = 9
+        versionName = "1.0.3"
     }
 
     signingConfigs {
@@ -73,5 +72,4 @@ flutter {
 
 dependencies {
     implementation("com.google.android.material:material:1.11.0")
-    implementation("com.android.billingclient:billing:8.0.0")
 }

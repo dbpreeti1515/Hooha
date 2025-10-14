@@ -59,42 +59,86 @@ class _SplashScreenState extends State<SplashScreen>
     _largeTextController.forward();
     _smallTextController.forward();
 
+    // New code
+
     Future.delayed(const Duration(milliseconds: 2000), () async {
-      if (context.mounted) {
-        final prefs = UserPreferences();
-        bool isFirstTime = await prefs.getIsFirstTime();
-        bool isWelcomeFirstTime = await prefs.getWelcomeIsFirstTime();
+      if (!context.mounted) return;
 
-        print('---------------isFirstTime---$isFirstTime');
-        print('---------------isWelcomeFirstTime---$isWelcomeFirstTime');
+      final prefs = UserPreferences();
 
-        if (appStatusController.appStatus.value?.data?.appStatus == true) {
-          if (isWelcomeFirstTime) {
-            context.go(AppRoutes.WELCOME_SCREEN);
-          } else {
-            bool isLoggedIn = await prefs.getIsLoggedIn();
-            if (isLoggedIn) {
-              context.go(AppRoutes.DASHBOARD_VIEW);
-            } else {
-              context.go(AppRoutes.SIGNIN_SCREEN);
-            }
-          }
+      final bool isFirstTime = await prefs.getIsFirstTime();
+      final bool isWelcomeFirstTime = await prefs.getWelcomeIsFirstTime();
+      final bool isLoggedIn = await prefs.getIsLoggedIn();
+
+      final bool appStatus =
+          appStatusController.appStatus.value?.data?.appStatus ?? false;
+
+      print('isFirstTime: $isFirstTime');
+      print('isWelcomeFirstTime: $isWelcomeFirstTime');
+      print('isLoggedIn: $isLoggedIn');
+      print('appStatus: $appStatus');
+
+      // ✅ iOS flow
+      if (appStatus) {
+        if (isWelcomeFirstTime) {
+          context.go(AppRoutes.WELCOME_SCREEN);
+        } else if (isLoggedIn) {
+          context.go(AppRoutes.DASHBOARD_VIEW);
         } else {
-          if (isFirstTime) {
-            context.go(AppRoutes.ONBOARDING_SCREEN);
-          } else if (isWelcomeFirstTime) {
-            context.go(AppRoutes.WELCOME_SCREEN);
-          } else {
-            bool isLoggedIn = await prefs.getIsLoggedIn();
-            if (isLoggedIn) {
-              context.go(AppRoutes.DASHBOARD_VIEW);
-            } else {
-              context.go(AppRoutes.SIGNIN_SCREEN);
-            }
-          }
+          context.go(AppRoutes.SIGNIN_SCREEN);
+        }
+      }
+      // ✅ Android flow
+      else {
+        if (isFirstTime) {
+          context.go(AppRoutes.ONBOARDING_SCREEN);
+        } else if (isWelcomeFirstTime) {
+          context.go(AppRoutes.WELCOME_SCREEN);
+        } else if (isLoggedIn) {
+          context.go(AppRoutes.DASHBOARD_VIEW);
+        } else {
+          context.go(AppRoutes.SIGNIN_SCREEN);
         }
       }
     });
+
+// old code
+    // Future.delayed(const Duration(milliseconds: 2000), () async {
+    //   if (context.mounted) {
+    //     final prefs = UserPreferences();
+    //     bool isFirstTime = await prefs.getIsFirstTime();
+    //     bool isWelcomeFirstTime = await prefs.getWelcomeIsFirstTime();
+
+    //     print('---------------isFirstTime---$isFirstTime');
+    //     print('---------------isWelcomeFirstTime---$isWelcomeFirstTime');
+
+    //     if (appStatusController.appStatus.value?.data?.appStatus == true) {
+    //       if (isWelcomeFirstTime) {
+    //         context.go(AppRoutes.WELCOME_SCREEN);
+    //       } else {
+    //         bool isLoggedIn = await prefs.getIsLoggedIn();
+    //         if (isLoggedIn) {
+    //           context.go(AppRoutes.DASHBOARD_VIEW);
+    //         } else {
+    //           context.go(AppRoutes.SIGNIN_SCREEN);
+    //         }
+    //       }
+    //     } else {
+    //       if (isFirstTime) {
+    //         context.go(AppRoutes.ONBOARDING_SCREEN);
+    //       } else if (isWelcomeFirstTime) {
+    //         context.go(AppRoutes.WELCOME_SCREEN);
+    //       } else {
+    //         bool isLoggedIn = await prefs.getIsLoggedIn();
+    //         if (isLoggedIn) {
+    //           context.go(AppRoutes.DASHBOARD_VIEW);
+    //         } else {
+    //           context.go(AppRoutes.SIGNIN_SCREEN);
+    //         }
+    //       }
+    //     }
+    //   }
+    // });
   }
 
   @override
@@ -102,7 +146,7 @@ class _SplashScreenState extends State<SplashScreen>
     // Stop and dispose video controller
     _controller.pause();
     _controller.dispose();
-    
+
     // Stop and dispose animation controllers
     _logoController.stop();
     _logoController.dispose();
@@ -110,7 +154,7 @@ class _SplashScreenState extends State<SplashScreen>
     _largeTextController.dispose();
     _smallTextController.stop();
     _smallTextController.dispose();
-    
+
     // Call super.dispose() at the end
     super.dispose();
   }
@@ -146,7 +190,6 @@ class _SplashScreenState extends State<SplashScreen>
               height: 170,
             ),
           ),
-
 
           // Positioned(
           //   top: h * 0.3, // Adjust the top position as needed

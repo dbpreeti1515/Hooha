@@ -190,16 +190,16 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
                   Fluttertoast.showToast(msg: "Please select at least 1 image");
                 } else if (controller.selectedImagesList.length <= maxAllowed) {
                   context.push(AppRoutes.HOBBIES_SCREEN);
-                } else if (appStatus == true) {
-                  context.push(AppRoutes.HOBBIES_SCREEN);
-                } else {
-                  maxPhotoBottomSheet(
-                    
+                }
+                //  else if (appStatus == true) {
+                //   context.push(AppRoutes.HOBBIES_SCREEN);
+                // }
+                 else {
+                  maxPhotoBottomSheet( 
                     context,
                     type: 'pics',
                     count: maxAllowed,
-                    selectedCount:
-                        controller.selectedImagesList.length.toString(),
+                    selectedCount: controller.selectedImagesList.length.toString(),
                     onTap: () {
                       context.pop();
                       context.push(AppRoutes.SUBSCRIPTION_SCREEN, extra: {

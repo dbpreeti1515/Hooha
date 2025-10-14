@@ -348,7 +348,7 @@ class NetworkApiServices {
     UserPreferences userPreferences = UserPreferences();
     final code = response.statusCode;
     dynamic responseJson = code != 500 ? jsonDecode(response.body) : null;
-    print("-----------responseJson $responseJson  $code");
+    log("-----------responseJson $responseJson  $code");
     switch (response.statusCode) {
       case 200:
         return responseJson;
@@ -569,6 +569,7 @@ class NetworkApiServices {
     final uri = queryParams != null && queryParams.isNotEmpty
         ? url.replace(queryParameters: {...url.queryParameters, ...queryParams})
         : url;
+      
     print(uri);
 
     final getHeader = await UserPreferences().getHeader();

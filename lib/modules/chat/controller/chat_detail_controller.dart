@@ -4,15 +4,23 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooha/modules/chat/controller/chat_controller.dart';
 import 'package:hooha/modules/chat/models/buy_gift_model.dart';
 import 'package:hooha/modules/chat/models/gift_model.dart';
 import 'package:hooha/modules/chat/models/message_response.dart';
 import 'package:hooha/modules/chat/repo/chat_repository.dart';
+import 'package:hooha/modules/liked_by/controller/liked_by_controller.dart';
 import 'package:loader_overlay/loader_overlay.dart';
+
+import '../../home/controller/home_controller.dart';
 
 class ChatDetailController extends GetxController {
   // ----------------Dependency Injection-----------------
   final ChatRepository chatRepo = ChatRepository();
+
+  final ChatController chatController = Get.put(ChatController());
+  final HomeController homeController = Get.put(HomeController());
+  final LikedByController likedByController = Get.put(LikedByController());
 
   // ----------------Variables-----------------
   var isLoading = false.obs;
@@ -238,6 +246,12 @@ class ChatDetailController extends GetxController {
         );
         context.pop();
         reportController.clear();
+        await chatController.getMatchedProfiles();
+        await homeController.fetchMatchedProfiles();
+        await likedByController.getLikedByUsers(); 
+        Future.delayed(const Duration(milliseconds: 200), () {
+          context.pop();
+        });
       } else {
         context.pop();
         reportController.clear();

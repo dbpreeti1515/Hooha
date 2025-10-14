@@ -90,6 +90,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                 width: width,
                 height: height * 0.7,
                 child: PageView.builder(
+                  physics: const BouncingScrollPhysics(),
                   controller: controller.imageController,
                   itemCount: userDetailController
                           .userModel.value?.data?.images?.length ??
@@ -402,9 +403,10 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                                     duration: const Duration(milliseconds: 300),
                                     child: Row(
                                       children: List.generate(
-                                        userDetailController.userModel.value
-                                                ?.data?.images?.length ??
-                                            0,
+                                        3,
+                                        // userDetailController.userModel.value
+                                        //         ?.data?.images?.length ??
+                                        //     0,
                                         (index) => AnimatedContainer(
                                           duration:
                                               const Duration(milliseconds: 300),
@@ -431,54 +433,57 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                                   ),
                                 ),
 
-                      PopupMenuButton<String>(
-                        key: _moreMenuKey,
-                        icon: Container(
-                          padding: EdgeInsets.all(8),
-                          decoration: BoxDecoration(
-                            color: AppColors.black.withOpacity(0.4),
-                            shape: BoxShape.circle,
-                          ),
-                          child: Icon(
-                            Icons.more_vert,
-                            color: Colors.white,
-                          ),
-                        ),
-                        color: AppColors.background,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          side: BorderSide(
-                              color: AppColors.pink.withOpacity(0.3)),
-                        ),
-                        offset: Offset(0, 50),
-                        itemBuilder: (BuildContext context) {
-                          return [
-                            PopupMenuItem<String>(
-                              value: 'report',
-                              child: Row(
-                                children: [
-                                  Icon(
-                                    Icons.report_outlined,
-                                    color: AppColors.white,
-                                    size: 20,
-                                  ),
-                                  SizedBox(width: 12),
-                                  MySFText(
-                                    text: 'Report User',
-                                    color: AppColors.white,
-                                    fontSize: width * 0.04,
-                                  ),
-                                ],
+                      widget.origin == "chat"
+                          ? SizedBox.shrink()
+                          : PopupMenuButton<String>(
+                              key: _moreMenuKey,
+                              icon: Container(
+                                padding: EdgeInsets.all(8),
+                                decoration: BoxDecoration(
+                                  color: AppColors.black.withOpacity(0.4),
+                                  shape: BoxShape.circle,
+                                ),
+                                child: Icon(
+                                  Icons.more_vert,
+                                  color: Colors.white,
+                                ),
                               ),
-                            ),
-                          ];
-                        },
-                        onSelected: (String value) {
-                          if (value == 'report') {
-                            _showReportConfirmation(context, widget.userId);
-                          }
-                        },
-                      ),
+                              color: AppColors.background,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12),
+                                side: BorderSide(
+                                    color: AppColors.pink.withOpacity(0.3)),
+                              ),
+                              offset: Offset(0, 50),
+                              itemBuilder: (BuildContext context) {
+                                return [
+                                  PopupMenuItem<String>(
+                                    value: 'report',
+                                    child: Row(
+                                      children: [
+                                        Icon(
+                                          Icons.report_outlined,
+                                          color: AppColors.white,
+                                          size: 20,
+                                        ),
+                                        SizedBox(width: 12),
+                                        MySFText(
+                                          text: 'Report User',
+                                          color: AppColors.white,
+                                          fontSize: width * 0.04,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ];
+                              },
+                              onSelected: (String value) {
+                                if (value == 'report') {
+                                  _showReportConfirmation(
+                                      context, widget.userId);
+                                }
+                              },
+                            )
                     ],
                   ),
                 ),

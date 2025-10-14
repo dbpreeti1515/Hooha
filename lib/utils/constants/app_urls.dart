@@ -16,6 +16,7 @@ class AppUrls {
   static Uri signup = setUrls("/api/auth/signup");
   static Uri forgotPassword = setUrls("/api/auth/forgot-password");
   static Uri verifyOtp = setUrls("/api/auth/verify-otp");
+  static Uri verifyForgetOtp = setUrls("/api/auth/verify-reset-otp");
   static Uri resetPassword = setUrls("/api/auth/reset-password");
   static Uri socialLogin = setUrls("/api/auth/social-login");
 

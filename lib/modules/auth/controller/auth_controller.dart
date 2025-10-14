@@ -6,10 +6,8 @@ import 'package:hooha/modules/auth/repo/auth_repo.dart';
 import 'package:hooha/routes/app_pages.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-
 class AuthController extends GetxController {
   late final SignUpController signUpController;
-
   AuthController() {
     if (Get.isRegistered<SignUpController>()) {
       signUpController = Get.find<SignUpController>();
@@ -19,14 +17,11 @@ class AuthController extends GetxController {
   TextEditingController passwordController = TextEditingController();
   TextEditingController confirmPasswordController = TextEditingController();
   final TextEditingController otpController = TextEditingController();
-
   // RESET PASSWORD
   TextEditingController newPasswordController = TextEditingController();
   TextEditingController newConfirmPasswordController = TextEditingController();
-
   var isLoading = false.obs;
   final authRepo = AuthRepo();
-
   Future<void> forgetPassword(
       BuildContext context, String nextRoute, String email) async {
     context.loaderOverlay.show();
@@ -36,7 +31,6 @@ class AuthController extends GetxController {
       };
       print('Email address **********************$email');
       final response = await authRepo.forgetPassword(body);
-
       print("-----------forget password response: $response");
       if (response['status'] == true) {
         if (context.mounted) {
@@ -52,7 +46,6 @@ class AuthController extends GetxController {
       if (context.mounted) context.loaderOverlay.hide();
     }
   }
-
   Future<void> otpVerification(
       BuildContext context, String email, String nextRoute) async {
     // Show loader
@@ -62,11 +55,10 @@ class AuthController extends GetxController {
         "email": email,
         "otp": otpController.text,
       };
-
       final response = await authRepo.otpVerification(body);
-
       print("-----------forget password response: $response");
       if (response['status'] == true) {
+        otpController.clear();
         if (context.mounted) {
           context.go(nextRoute);
           Fluttertoast.showToast(msg: response['message']);
@@ -80,7 +72,34 @@ class AuthController extends GetxController {
       if (context.mounted) context.loaderOverlay.hide();
     }
   }
+  Future<void> forgetPasswordOtpVerification(
+      BuildContext context, String email, String nextRoute) async {
+    // Show loader
+    context.loaderOverlay.show();
+    try {
+      final body = {
+        "email": email,
+        "otp": otpController.text,
+      };
 
+      final response = await authRepo.forgetPasswordOtpVerification(body);
+
+      print("-----------forget password response: $response");
+      if (response['status'] == true) {
+        otpController.clear();
+        if (context.mounted) {
+          context.go(nextRoute);
+          Fluttertoast.showToast(msg: response['message']);
+        }
+      }
+    } catch (error) {
+      if (context.mounted) {
+        Fluttertoast.showToast(msg: error.toString());
+      }
+    } finally {
+      if (context.mounted) context.loaderOverlay.hide();
+    }
+  }
   Future<void> resetPassword(BuildContext context) async {
     // Show loader
     context.loaderOverlay.show();
@@ -90,9 +109,7 @@ class AuthController extends GetxController {
         "password": newPasswordController.text,
         "confirmPassword": newConfirmPasswordController.text,
       };
-
       final response = await authRepo.resetPassword(body);
-
       print("-----------forget password response: $response");
       if (response['status'] == true) {
         // Navigate to reset password screen
