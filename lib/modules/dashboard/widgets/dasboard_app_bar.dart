@@ -94,7 +94,7 @@ class DashboardAppBar extends StatelessWidget implements PreferredSizeWidget {
               if (index == 4) SizedBox(width: width * 0.025),
 
               /// Membership Icon (Only Profile screen)
-              if (index == 4 && appStatusController.appStatus.value?.data?.appStatus == false)
+              if (index == 4)
                 InkWell(
                   onTap: () {
                     context.push(AppRoutes.SUBSCRIPTION_SCREEN, extra: {"origin": "profile"});
