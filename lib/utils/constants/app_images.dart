@@ -76,6 +76,7 @@ class AppImages {
   // App Status
   static const String friendSelectedIcon = 'assets/svgs/ic_friend_selected.svg';
   static const String friendUnselectedIcon = 'assets/svgs/ic_friend_unselected.svg';
+  static const String icFriendPng = 'assets/images/ic_friend_png.png';
 
   // Dashboard App Bar -- Tushar
   static const String hoohaTextIcon = 'assets/svgs/ic_hooha_text.svg';

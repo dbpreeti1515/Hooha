@@ -39,25 +39,25 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
       Get.put(CurrentUserController());
 
   // this is for verrif
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
-      // 🔍 Check status
-      await controller.getVerificationStatus(context);
-      if (!controller.isUserVerified.value) {
-        showVerrifDialogue(
-          context,
-          confirmTap: () {
-            controller.startVerificationFlow(context);
-            print("Verification flow started");
-          },
-        );
-      } else {
-        print("✅ User already verified, skip dialog");
-      }
-    });
-  }
+  // @override
+  // void initState() {
+  //   super.initState();
+  //   WidgetsBinding.instance.addPostFrameCallback((_) async {
+  //     // 🔍 Check status
+  //     await controller.getVerificationStatus(context);
+  //     if (!controller.isUserVerified.value) {
+  //       showVerrifDialogue(
+  //         context,
+  //         confirmTap: () {
+  //           controller.startVerificationFlow(context);
+  //           print("Verification flow started");
+  //         },
+  //       );
+  //     } else {
+  //       print("✅ User already verified, skip dialog");
+  //     }
+  //   });
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -190,16 +190,16 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
                   Fluttertoast.showToast(msg: "Please select at least 1 image");
                 } else if (controller.selectedImagesList.length <= maxAllowed) {
                   context.push(AppRoutes.HOBBIES_SCREEN);
-                } else if (appStatus == true) {
-                  context.push(AppRoutes.HOBBIES_SCREEN);
-                } else {
-                  maxPhotoBottomSheet(
-                    
+                }
+                //  else if (appStatus == true) {
+                //   context.push(AppRoutes.HOBBIES_SCREEN);
+                // }
+                 else {
+                  maxPhotoBottomSheet( 
                     context,
                     type: 'pics',
                     count: maxAllowed,
-                    selectedCount:
-                        controller.selectedImagesList.length.toString(),
+                    selectedCount: controller.selectedImagesList.length.toString(),
                     onTap: () {
                       context.pop();
                       context.push(AppRoutes.SUBSCRIPTION_SCREEN, extra: {

@@ -27,7 +27,6 @@ import 'package:hooha/modules/registrations/view/screen/upload_photos_screen.dar
 import 'package:hooha/modules/static/splash/view/screen/splash_screen.dart';
 import 'package:hooha/modules/registrations/view/screen/verrif_web_view.dart';
 import 'package:hooha/modules/static/welcome_screen/view/welcome_screen.dart';
-import 'package:hooha/modules/testing_screen.dart';
 import 'package:hooha/stripe/view/checkout_screen.dart';
 import 'package:hooha/stripe/widgets/payment_success_screen.dart';
 import '../modules/auth/view/screen/forget_password_screen.dart';
@@ -163,23 +162,23 @@ class AppGoRouter {
           return SubscriptionScreen(origin: origin);
         },
       ),
-      GoRoute(
-          path: AppRoutes.CHECKOUT_SCREEN,
-          builder: (context, state) {
-            final extra = state.extra as Map<String, dynamic>;
-            final planName = extra['planName'] as String;
-            final price = extra['price'] as double;
-            final duration = extra['duration'] as int;
-            final planId = extra['planId'] as String;
-            final origin = extra['origin'] as String;
-            return CheckoutScreen(
-              planName: planName,
-              price: price,
-              duration: duration,
-              planId: planId,
-              origin: origin,
-            );
-          }),
+      // GoRoute(
+      //     path: AppRoutes.CHECKOUT_SCREEN,
+      //     builder: (context, state) {
+      //       final extra = state.extra as Map<String, dynamic>;
+      //       final planName = extra['planName'] as String;
+      //       final price = extra['price'] as double;
+      //       final duration = extra['duration'] as int;
+      //       final planId = extra['planId'] as String;
+      //       final origin = extra['origin'] as String;
+      //       return CheckoutScreen(
+      //         planName: planName,
+      //         price: price,
+      //         duration: duration,
+      //         planId: planId,
+      //         origin: origin,
+      //       );
+      //     }),
       GoRoute(
           path: AppRoutes.PAYMENT_SUCCESS_SCREEN,
           builder: (context, state) {
@@ -243,10 +242,6 @@ class AppGoRouter {
       GoRoute(
         path: AppRoutes.SETTING_SCREEN,
         builder: (context, state) => SettingsScreen(),
-      ),
-      GoRoute(
-        path: AppRoutes.TESTING_SCREEN,
-        builder: (context, state) => TestingScreen(),
       ),
       GoRoute(
         path: AppRoutes.PRIVACY_POLICY_SCREEN,

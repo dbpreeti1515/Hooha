@@ -111,6 +111,8 @@ class FeatureUtils {
         return AppImages.ic_camera_card;
       case "See Who Likes You":
         return AppImages.ic_love_gradient;
+      case "See number of request":
+        return AppImages.icFriendPng;
       case "Audio/Video Call":
         return AppImages.ic_call;
       default:

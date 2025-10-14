@@ -2,9 +2,11 @@ import 'dart:developer';
 
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/data/datasources/local/user_prefrence.dart';
+import 'package:hooha/forDeployment/app_controller/app_status_controller.dart';
 import 'package:hooha/modules/registrations/controller/subscription_screen_controller.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
@@ -19,9 +21,9 @@ class SubscriptionScreen extends StatelessWidget {
   final String origin;
   SubscriptionScreen({super.key, required this.origin});
 
-  
-  final SubscriptionScreenController controller =
-      Get.put(SubscriptionScreenController());
+  final SubscriptionScreenController controller = Get.put(SubscriptionScreenController());
+  final AppStatusController appStatusController = Get.put(AppStatusController());
+
   final RxDouble selectedSliderValue = 15.0.obs;
   final RxString planType = "Free Plan - Try it Out!".obs;
 
@@ -49,6 +51,8 @@ class SubscriptionScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     double height = MediaQuery.of(context).size.height;
     double width = MediaQuery.of(context).size.width;
+
+    var appStatus = appStatusController.appStatus.value?.data?.appStatus;
 
     return Scaffold(
         body: SingleChildScrollView(
@@ -89,42 +93,23 @@ class SubscriptionScreen extends StatelessWidget {
                     ],
                   ),
                 ),
-                subscribeCard(width, height, context, controller),
+                subscribeCard(width, height, context, controller, appStatus),
               ],
             ),
           ),
         ),
       ]),
     ));
-  }
-
-  Widget featureCard(String text, dynamic value, String iconPath) {
-    return Padding(
-      padding: EdgeInsets.only(bottom: 0),
-      child: Row(
-        children: [
-          Image.asset(
-            iconPath,
-            width: AppSizer.width * 0.05,
-            height: AppSizer.height * 0.04,
-          ),
-          SizedBox(width: AppSizer.horizontal10),
-          MySFText(
-            text: "$text : $value",
-            fontSize: AppSizer.fontSize15,
-            color: AppColors.white,
-          ),
-        ],
-      ),
-    );
-  }
+  } 
 
   Widget subscribeCard(double width, double height, BuildContext context,
-      SubscriptionScreenController controller) {
+      SubscriptionScreenController controller, bool? appStatus) {
     return Obx(() {
       final plans = controller.plans;
       if (plans.isEmpty) {
-        return const Center(child: CircularProgressIndicator());
+        return SizedBox(
+          height: height * 0.9,
+            child: const Center(child: CircularProgressIndicator()));
       }
 
       final selectedPlan = plans[controller.selectedPlanIndex.value];
@@ -181,12 +166,27 @@ class SubscriptionScreen extends StatelessWidget {
                 SizedBox(height: AppSizer.vertical5),
 
                 // ✅ dynamic feature cards
-                ...selectedPlan.features!.map((f) {
-                  final parts = f.split(":"); // "Daily Messages: 750"
-                  final title = parts[0].trim();
+                ...selectedPlan.features!.asMap().entries.map((entry) {
+                  final index = entry.key;
+                  final f = entry.value;
+                  
+                  // Skip index 0 if appStatus is true
+                  if (appStatus == true && index == 0) {
+                    return SizedBox.shrink();
+                  }
+                  
+                  final parts = f.split(":"); 
+                  var title = parts[0].trim();
                   final value = parts.length > 1 ? parts[1].trim() : "";
+                  
+                  // Change text for index 4 if appStatus is true
+                  if (appStatus == true && index == 4) {
+                    title = "See number of request";
+                  }
+                  
                   final icon = FeatureUtils.getFeatureIcon(title);
                   return featureCard(title, value, icon);
+                  
                 }),
               ],
             ),
@@ -207,9 +207,14 @@ class SubscriptionScreen extends StatelessWidget {
       children: [
         GestureDetector(
             onTap: isBasicPlan
-                ? null
-                : () { 
-                      log("token in subscription screen ${UserPreferences().getToken()}");
+                ? () {
+                    Fluttertoast.showToast(
+                        msg:
+                            'Basic Plan is a default plan, upgrade to a paid plan',
+                        timeInSecForIosWeb: 3);
+                  }
+                : () {
+                    log("token in subscription screen ${UserPreferences().getToken()}");
                     context.push(AppRoutes.CHECKOUT_SCREEN, extra: {
                       "planName": planName,
                       "price": price,
@@ -221,6 +226,27 @@ class SubscriptionScreen extends StatelessWidget {
             child: Image.asset(AppImages.chooseThePlanButton,
                 width: width * 0.77, height: height * 0.09)),
       ],
+    );
+  }
+
+  Widget featureCard(String text, dynamic value, String iconPath) {
+    return Padding(
+      padding: EdgeInsets.only(bottom: 0),
+      child: Row(
+        children: [
+          Image.asset(
+            iconPath,
+            width: AppSizer.width * 0.05,
+            height: AppSizer.height * 0.04,
+          ),
+          SizedBox(width: AppSizer.horizontal10),
+          MySFText(
+            text: "$text : $value",
+            fontSize: AppSizer.fontSize15,
+            color: AppColors.white,
+          ),
+        ],
+      ),
     );
   }
 
