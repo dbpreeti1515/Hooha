@@ -14,7 +14,6 @@ import 'package:hooha/modules/chat/widgets/chat_bubble.dart';
 import 'package:hooha/modules/chat/widgets/gift_card.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
 import 'package:hooha/routes/app_pages.dart';
-import 'package:hooha/stripe/controller/stripe_controller.dart';
 import 'package:hooha/utils/common/custom_elevated_button.dart';
 import 'package:hooha/utils/common/simple_app_bar.dart';
 import 'package:hooha/utils/components/dialogue/alert_dialogue.dart';
