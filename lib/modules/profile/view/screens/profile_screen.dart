@@ -25,7 +25,7 @@ class ProfileScreen extends StatelessWidget {
       Get.put(CurrentUserController());
   final AppStatusController appStatusController = Get.find();
 
-  final StripeController stripeController = Get.put(StripeController());
+  // final StripeController stripeController = Get.put(StripeController());
 
   @override
   Widget build(BuildContext context) {
@@ -110,8 +110,12 @@ class ProfileScreen extends StatelessWidget {
                   fontSize: AppSizer.fontSize14,
                 ),
                 SizedBox(width: width * 0.06),
-                SvgPicture.asset(user.data?.gender?.contains('Male') ?? false ? AppImages.maleIcon : AppImages.femaleIcon, 
-                width: width * 0.04,),
+                SvgPicture.asset(
+                  user.data?.gender?.contains('Male') ?? false
+                      ? AppImages.maleIcon
+                      : AppImages.femaleIcon,
+                  width: width * 0.04,
+                ),
                 SizedBox(width: width * 0.015),
                 MySFText(
                   text: user.data?.gender ?? "No Gender",
@@ -178,7 +182,7 @@ class ProfileScreen extends StatelessWidget {
                               context.pop();
                             },
                             confirmTap: () {
-                              stripeController.boostProfile(context, 10);
+                              // stripeController.boostProfile(context, 10);
                             },
                             message:
                                 "Boost your profile at SG \$10, this will show your profiles to other at the top.",
