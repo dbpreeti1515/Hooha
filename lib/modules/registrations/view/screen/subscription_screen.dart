@@ -22,8 +22,10 @@ class SubscriptionScreen extends StatelessWidget {
   final String origin;
   SubscriptionScreen({super.key, required this.origin});
 
-  final SubscriptionScreenController controller = Get.put(SubscriptionScreenController());
-  final AppStatusController appStatusController = Get.put(AppStatusController());
+  final SubscriptionScreenController controller =
+      Get.put(SubscriptionScreenController());
+  final AppStatusController appStatusController =
+      Get.put(AppStatusController());
 
   final InAppPurchaseController inAppPurchaseController = Get.put(InAppPurchaseController());
 
@@ -103,7 +105,7 @@ class SubscriptionScreen extends StatelessWidget {
         ),
       ]),
     ));
-  } 
+  }
 
   Widget subscribeCard(double width, double height, BuildContext context,
       SubscriptionScreenController controller, bool? appStatus) {
@@ -111,7 +113,7 @@ class SubscriptionScreen extends StatelessWidget {
       final plans = controller.plans;
       if (plans.isEmpty) {
         return SizedBox(
-          height: height * 0.9,
+            height: height * 0.9,
             child: const Center(child: CircularProgressIndicator()));
       }
 
@@ -146,50 +148,48 @@ class SubscriptionScreen extends StatelessWidget {
 
                 // ✅ carousel
                 corosoulSlider(width, height, controller),
-                SizedBox(height: AppSizer.vertical5),
+                SizedBox(height: AppSizer.vertical10),
 
-                gradientButton(
-                    context,
-                    "Upgrade Now",
-                    selectedPlan.planName ?? '',
-                    double.parse(selectedPlan
+                gradientButton(context,
+                    text: "Choose this plan",
+                    planName: selectedPlan.planName ?? '',
+                    price: double.parse(selectedPlan
                             .planDurations![controller.selectedDurations[
                                     controller.selectedPlanIndex.value] ??
                                 0]
                             .price ??
                         '0'),
-                    int.parse(selectedPlan
+                    duration: int.parse(selectedPlan
                             .planDurations![controller.selectedDurations[
                                     controller.selectedPlanIndex.value] ??
                                 0]
                             .duration ??
                         '0'),
-                    selectedPlan.id ?? ''),
+                    planId: selectedPlan.id ?? ''),
 
-                SizedBox(height: AppSizer.vertical5),
+                SizedBox(height: AppSizer.vertical15),
 
                 // ✅ dynamic feature cards
                 ...selectedPlan.features!.asMap().entries.map((entry) {
                   final index = entry.key;
                   final f = entry.value;
-                  
+
                   // Skip index 0 if appStatus is true
                   if (appStatus == true && index == 0) {
                     return SizedBox.shrink();
                   }
-                  
-                  final parts = f.split(":"); 
+
+                  final parts = f.split(":");
                   var title = parts[0].trim();
                   final value = parts.length > 1 ? parts[1].trim() : "";
-                  
+
                   // Change text for index 4 if appStatus is true
                   if (appStatus == true && index == 4) {
                     title = "See number of request";
                   }
-                  
+
                   final icon = FeatureUtils.getFeatureIcon(title);
                   return featureCard(title, value, icon);
-                  
                 }),
               ],
             ),
@@ -199,26 +199,28 @@ class SubscriptionScreen extends StatelessWidget {
     });
   }
 
-  Widget gradientButton(BuildContext context, String text, String planName,
-      double price, int duration, String planId) {
+  Widget gradientButton(BuildContext context,
+      {required String text,
+      required String planName,
+      required double price,
+      required int duration,
+      required String planId}) {
     final width = AppSizer.width;
-    final height = AppSizer.height;
 
     final isBasicPlan = planName.toLowerCase() == 'basic';
 
     return Stack(
       children: [
         GestureDetector(
-            onTap: isBasicPlan
-                ? () {
-                    Fluttertoast.showToast(
-                        msg:
-                            'Basic Plan is a default plan, upgrade to a paid plan',
-                        timeInSecForIosWeb: 3);
-                  }
-                : () {
-
-                    log("token in subscription screen ${UserPreferences().getToken()}");
+          onTap: isBasicPlan
+              ? () {
+                  Fluttertoast.showToast(
+                      msg:
+                          'Basic Plan is a default plan, upgrade to a paid plan',
+                      timeInSecForIosWeb: 3);
+                }
+              : () {
+                  log("token in subscription screen ${UserPreferences().getToken()}");
 
                     inAppPurchaseController.handleIOSPayment("Gold", "3");
 
@@ -229,9 +231,41 @@ class SubscriptionScreen extends StatelessWidget {
                     //   "planId": planId,
                     //   "origin": origin,
                     // });
-                  },
-            child: Image.asset(AppImages.chooseThePlanButton,
-                width: width * 0.77, height: height * 0.09)),
+                },
+
+          // child: Column(
+          //   children: [
+          child: Container(
+            width: width * 0.75,
+            height: width * 0.14,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [
+                  AppColors.chatPink,
+                  AppColors.buttonPrimary,
+                  AppColors.chatPink,
+                  AppColors.buttonPrimary,
+                ],
+                begin: Alignment.centerLeft,
+                end: Alignment.centerRight,
+              ),
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: AppColors.primary, width: .5),
+            ),
+            child: Center(
+              child: MySFText(
+                text: text,
+                color: AppColors.white,
+                fontWeight: FontWeight.w500,
+                fontSize: AppSizer.fontSize20,
+              ),
+            ),
+          ),
+          //  child:  Image.asset(AppImages.chooseThePlanButton,
+          //       width: width * 0.77, height: height * 0.09),
+          //   ],
+          // )
+        ),
       ],
     );
   }
