@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 class AppColors {
   // Colors
+  static const Color buttonPrimary = Color(0xFF5F3AFF);
   static const Color primary = Color(0xff04B2F8);
   static const Color secondary = Color(0xFF121212);
   static const Color chatBackground = Color(0xFF140B33);
