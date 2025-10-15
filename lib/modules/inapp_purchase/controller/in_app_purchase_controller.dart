@@ -2,10 +2,16 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
+
+import '../../../routes/app_pages.dart';
+import '../../../stripe/controller/stripe_controller.dart';
+import '../../../stripe/repository/stripe_repository.dart';
 
 class InAppPurchaseController extends GetxController {
   final InAppPurchase _iap = InAppPurchase.instance;
+  final StripeRepository stripeRepository = StripeRepository();
 
   RxBool isLoading = false.obs;
   List<ProductDetails> products = [];
@@ -39,7 +45,8 @@ class InAppPurchaseController extends GetxController {
     if (!available) {
       isLoading.value = false;
       Fluttertoast.showToast(
-        msg: 'Store Unavailable — In-App Purchases not available on this device.',
+        msg:
+            'Store Unavailable — In-App Purchases not available on this device.',
       );
       log("Store Unavailable — In-App Purchases not available on this device.");
       return;
@@ -89,27 +96,62 @@ class InAppPurchaseController extends GetxController {
   }
 
   // ✅ Verify and Complete Purchase
-  Future<void> _verifyAndCompletePurchase(PurchaseDetails purchase) async {
+  Future<void> _verifyAndCompletePurchase(PurchaseDetails purchase,
+      {BuildContext? context,
+      String? planName,
+      String? duration,
+      double? amount,
+      String? planId,
+      String? origin}) async {
     try {
       // TODO: Add backend verification (send purchase.purchaseID, productID, etc.)
 
       await _iap.completePurchase(purchase);
 
+      log("Purchase complete: ${purchase.purchaseID}");
+
+      log("plan id 222222 : $planId");
+
+      String status = purchase.status.name;
+      String purchaseStatus = '';
+
+      log("inm apop status : ${purchase.status.name}");
+
+
+
+      if (status == "purchased" || status == "restored") {
+        purchaseStatus = PurchasePlanStatus.completed.name;
+        await purchasePlan(
+          "${purchase.purchaseID}_${DateTime.now().toString()}" ?? '',
+          duration ?? '',
+          "",
+          planId ?? '',
+          amount ?? 0.0,
+          "SGD",
+          "completed",
+        );
+        // context?.go(AppRoutes.PAYMENT_SUCCESS_SCREEN, extra: {
+        //   "payment": amount,  // need to be fixed later
+        //   "plan": planName,
+        //   "origin": origin,
+        // });
+        // Navigator.of(context!).pushNamed(AppRoutes.PAYMENT_SUCCESS_SCREEN, arguments: {
+        //   "payment": amount,  // need to be fixed later
+        //   "plan": planName,
+        //   "origin": origin,
+        // });
+      } else if (status == "canceled") {
+        purchaseStatus = PurchasePlanStatus.failed.name;
+      } else if (status == "pending") {
+        purchaseStatus = PurchasePlanStatus.pending.name;
+      } else if (status == "error") {
+        purchaseStatus = PurchasePlanStatus.failed.name;
+      }
+
       Fluttertoast.showToast(
         msg: '✅ Purchase Complete! Subscription activated successfully.',
         backgroundColor: Colors.green,
         textColor: Colors.white,
-      );
-      log("Purchase complete: ${purchase.purchaseID}");
-
-      await purchasePlan(
-        purchase.purchaseID ?? '',
-        "auto_duration",
-        "",
-        purchase.productID,
-        0.0,
-        "USD",
-        purchase.status.toString(),
       );
     } catch (e) {
       log('Error completing purchase: $e');
@@ -132,25 +174,76 @@ class InAppPurchaseController extends GetxController {
   }
 
   // ✅ Start purchase flow for product ID
-  Future<void> buyAppleProduct(String productId) async {
+  Future<void> buyAppleProduct(String productId,
+      {String? planName,
+      String? duration,
+      double? amount,
+      String? planId,
+      String? origin}) async {
     final product = products.firstWhere(
       (p) => p.id == productId,
       orElse: () => throw Exception("Product not found: $productId"),
     );
     final purchaseParam = PurchaseParam(productDetails: product);
     await _iap.buyNonConsumable(purchaseParam: purchaseParam);
+    _iap.purchaseStream.listen((purchases) async {
+      for (var purchase in purchases) {
+        // Handle pending purchase: Complete it first before proceeding with the new one
+        if (purchase.productID == productId &&
+            purchase.status == PurchaseStatus.pending) {
+          print(
+              "Pending purchase detected for product: $productId. Completing purchase.");
+          await _iap.completePurchase(purchase);
+        }
+
+        // Handle successful purchase
+        // if (
+        // purchase.productID == productId &&
+        //     purchase.status == PurchaseStatus.purchased) {
+        print("Purchase successful for product: $productId");
+
+        // Complete the successful purchase
+        await _iap.completePurchase(purchase);
+
+        log("plan id 3333 : $planId");
+        // update it to backend
+        _verifyAndCompletePurchase(purchase,
+            planName: planName,
+            duration: duration,
+            amount: amount,
+            planId: planId,
+        origin: origin);
+      }
+      // }
+    });
   }
 
   // ✅ Main entry from UI (e.g., when user taps a plan)
-  Future<void> handleIOSPayment(String planName, String duration) async {
+  Future<void> handleIOSPayment(
+      {String? planName,
+      // String? transactionId,
+      String? planId,
+      double? amount,
+      String? duration,
+      String? currency,
+
+      //String? paymentStatus,
+      // String? couponCode,
+      String? origin}) async {
     try {
       isLoading.value = true;
       if (!available) await _initializeStore();
 
-      String productId = _getProductIdFromPlan(planName, duration);
+      String productId = _getProductIdFromPlan(planName!, duration!);
+      print('product id is ${productId}');
       if (productId.isEmpty) throw Exception("Invalid plan name or duration");
 
-      await buyAppleProduct(productId);
+      await buyAppleProduct(productId,
+          planName: planName,
+          duration: duration,
+          amount: amount,
+          planId: planId,
+      origin: origin);
     } catch (e) {
       log('Payment Error: $e');
       Fluttertoast.showToast(
@@ -206,12 +299,20 @@ class InAppPurchaseController extends GetxController {
         "couponCode": couponCode,
       };
 
+      log("body : $body");
+
       // TODO: Call your backend API here
-      // await stripeRepository.purchasePlan(body);
+      await stripeRepository.purchasePlan(body);
 
       Fluttertoast.showToast(msg: "Plan activated successfully!");
     } catch (e) {
       log("Error in purchasePlan: $e");
     }
   }
+}
+
+enum PurchasePlanStatus {
+  completed,
+  pending,
+  failed,
 }

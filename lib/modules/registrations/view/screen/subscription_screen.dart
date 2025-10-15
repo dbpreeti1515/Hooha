@@ -27,7 +27,8 @@ class SubscriptionScreen extends StatelessWidget {
   final AppStatusController appStatusController =
       Get.put(AppStatusController());
 
-  final InAppPurchaseController inAppPurchaseController = Get.put(InAppPurchaseController());
+  final InAppPurchaseController inAppPurchaseController =
+      Get.put(InAppPurchaseController());
 
   final RxDouble selectedSliderValue = 15.0.obs;
   final RxString planType = "Free Plan - Try it Out!".obs;
@@ -220,17 +221,33 @@ class SubscriptionScreen extends StatelessWidget {
                       timeInSecForIosWeb: 3);
                 }
               : () {
-                  log("token in subscription screen ${UserPreferences().getToken()}");
+                  log("plan details, ${planName} ${price} ${duration} ${planId}");
 
-                    inAppPurchaseController.handleIOSPayment("Gold", "3");
+                  String durationString;
+                  if (duration == 1) {
+                    durationString = "1 month";
+                  } else {
+                    durationString = "$duration months";
+                  }
 
-                    // context.push(AppRoutes.CHECKOUT_SCREEN, extra: {
-                    //   "planName": planName,
-                    //   "price": price,
-                    //   "duration": duration,
-                    //   "planId": planId,
-                    //   "origin": origin,
-                    // });
+                  inAppPurchaseController.handleIOSPayment(
+                      planName: planName,
+                      //  transactionId: transactionId,
+                      planId: planId,
+                      amount: price,
+                      duration: durationString,
+                      currency: "SGD",
+                      //   couponCode: ,
+                      //  paymentStatus: "",
+                      origin: origin);
+
+                  // context.push(AppRoutes.CHECKOUT_SCREEN, extra: {
+                  //   "planName": planName,
+                  //   "price": price,
+                  //   "duration": duration,
+                  //   "planId": planId,
+                  //   "origin": origin,
+                  // });
                 },
 
           // child: Column(
