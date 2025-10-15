@@ -7,7 +7,7 @@ import 'package:in_app_purchase/in_app_purchase.dart';
 import '../stripe/repository/stripe_repository.dart';
 import '../utils/components/snackbar/app_snackbar.dart';
 
-class InAppPurchaseController extends GetxController {
+class IOSInAppPurchaseController extends GetxController {
   final InAppPurchase _iap = InAppPurchase.instance;
 
   RxBool isLoading = false.obs;

@@ -115,10 +115,11 @@ class HobbiesScreen extends StatelessWidget {
 
               if (controller.selectedHobbies.isEmpty) {
                 Fluttertoast.showToast(msg: "Select at least one hobby");
-              } else if (appStatusController.appStatus.value?.data?.appStatus ==
-                  true) {
-                await controller.submitProfile(context);
               }
+              // else if (appStatusController.appStatus.value?.data?.appStatus ==
+              //     true) {
+              //   await controller.submitProfile(context);
+              // }
               //  else if (maxAllowed != null &&
               //     controller.selectedHobbies.length > maxAllowed) {
               //   maxPhotoBottomSheet(
