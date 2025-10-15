@@ -3,14 +3,16 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:hooha/stripe/repository/stripe_repository.dart';
 
 class InAppPurchaseController extends GetxController {
   final InAppPurchase _iap = InAppPurchase.instance;
+  final StripeRepository stripeRepository = StripeRepository();
 
   RxBool isLoading = false.obs;
   List<ProductDetails> products = [];
 
-  /// ✅ Your App Store Product IDs
+  /// ✅ App Store Product IDs
   final Set<String> _kProductIds = {
     'platinumPlan',
     'platinumPlan3Month',
@@ -21,6 +23,19 @@ class InAppPurchaseController extends GetxController {
     'plusPlan1month',
     'plusPlan3month',
     'plusPlan6month',
+  };
+
+   /// ✅ Android Product IDs (Play Console)
+  final Set<String> _androidProductIds = {
+    'gold-plan01',
+    'gold-plan03',
+    'gold-plan06',
+    'platinum-plan001',
+    'platinum-plan03',
+    'platinum-plan6',
+    'plus-plan01',
+    'plus-plan03',
+    'plus-plan06',
   };
 
   bool available = false;
@@ -91,7 +106,6 @@ class InAppPurchaseController extends GetxController {
   // ✅ Verify and Complete Purchase
   Future<void> _verifyAndCompletePurchase(PurchaseDetails purchase) async {
     try {
-      // TODO: Add backend verification (send purchase.purchaseID, productID, etc.)
 
       await _iap.completePurchase(purchase);
 
@@ -184,6 +198,27 @@ class InAppPurchaseController extends GetxController {
     return '';
   }
 
+  // Android product ids
+   /// ✅ Android Product ID Mapping
+  String _getAndroidProductId(String plan, int duration) {
+    plan = plan.toLowerCase();
+    if (plan.contains('platinum')) {
+      if (duration == 1) return 'platinum-plan001';
+      if (duration == 3) return 'platinum-plan03';
+      if (duration == 6) return 'platinum-plan6';
+    } else if (plan.contains('gold')) {
+      if (duration == 1) return 'gold-plan01';
+      if (duration == 3) return 'gold-plan03';
+      if (duration == 6) return 'gold-plan06';
+    } else if (plan.contains('plus')) {
+      if (duration == 1) return 'plus-plan01';
+      if (duration == 3) return 'plus-plan03';
+      if (duration == 6) return 'plus-plan06';
+    }
+    return '';
+  }
+
+
   // ✅ Call backend API after purchase
   Future<void> purchasePlan(
     String transactionId,
@@ -207,7 +242,7 @@ class InAppPurchaseController extends GetxController {
       };
 
       // TODO: Call your backend API here
-      // await stripeRepository.purchasePlan(body);
+      await stripeRepository.purchasePlan(body);
 
       Fluttertoast.showToast(msg: "Plan activated successfully!");
     } catch (e) {
