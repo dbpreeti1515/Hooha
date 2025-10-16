@@ -143,9 +143,8 @@ class HobbiesScreen extends StatelessWidget {
                 log("************************** isProfileCreated.value ${controller.isProfileCreated.value}");
                 // ✅ Now check after navigation
                 if (controller.isProfileCreated.value == true &&
-                    currentUserController
-                            .userModel.value?.data?.isFreePlusPlan ==
-                        true) {
+                    currentUserController.userModel.value?.data?.isFreePlusPlan ==
+                        true && currentUserController.userModel.value?.data?.planName == "Plus") {
                   log("************************** isProfileCreated.value ${controller.isProfileCreated.value}");
 
                   Future.delayed(const Duration(milliseconds: 500), () {

@@ -676,9 +676,10 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                                           ),
                                         ),
                                         SizedBox(width: width * 0.03),
-                                        appStatus == true
-                                            ? SizedBox.shrink()
-                                            : GestureDetector(
+                                        // appStatus == true
+                                        //     ? SizedBox.shrink()
+                                        //     : 
+                                            GestureDetector(
                                                 onTap: () {
                                                   showModalBottomSheet(
                                                     context: context,
