@@ -98,4 +98,16 @@ class ChatRepository {
       rethrow;
     }
   }
+
+  Future<MapSD> surpriseGiftTapped() async {
+    try {
+      return await services.sendHttpRequest1(
+        url: AppUrls.randomGift,
+        method: HttpMethod.get,
+        useToken: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
 }
