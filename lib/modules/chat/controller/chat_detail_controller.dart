@@ -27,6 +27,7 @@ class ChatDetailController extends GetxController {
 
   RxBool isBlocked = false.obs;
   RxBool isReported = false.obs;
+  RxString? surpriseGiftImage = RxString('');
 
   var totalSurpriseGiftPacksAvailable = 0.obs;
 
@@ -89,13 +90,41 @@ class ChatDetailController extends GetxController {
     }
   }
 
+  Future<void> surpriseGiftTapped(
+      BuildContext context, MessageModel chatData) async {
+    try {
+      context.loaderOverlay.show();
+
+      final response = await chatRepo.surpriseGiftTapped();
+
+      if (response['status'] == true) {
+        final data = response['data'];
+        final newGiftUrl = data['giftImage'];
+
+        log("🎁 Surprise Gift Updated: $newGiftUrl");
+
+        // Replace the message in the RxList
+        int index = messageResponse
+            .indexWhere((m) => m.messageId == chatData.messageId);
+        if (index != -1) {
+          messageResponse[index] = chatData.copyWith(message: newGiftUrl);
+          messageResponse.refresh(); // triggers UI rebuild
+        }
+      }
+    } catch (e) {
+      log("❌ Error fetching surprise gift: $e");
+    } finally {
+      context.loaderOverlay.hide();
+    }
+  }
+
   Future<void> purchaseGift(
-      BuildContext context,
-       String? giftId,
-        int? ammount,
-        String transactionId,
-        String paymentStatus,
-        ) async {
+    BuildContext context,
+    String? giftId,
+    int? ammount,
+    String transactionId,
+    String paymentStatus,
+  ) async {
     if (giftId == null) return;
     try {
       context.loaderOverlay.show();
@@ -109,7 +138,6 @@ class ChatDetailController extends GetxController {
       final response = await chatRepo.buyGift(body);
       final value = BuyGiftModel.fromJson(response);
       if (value.status == true) {
-
         // Trigger UI update
         surpriseGifts.refresh();
         totalSurpriseGiftPacksAvailable.refresh();
@@ -248,7 +276,7 @@ class ChatDetailController extends GetxController {
         reportController.clear();
         await chatController.getMatchedProfiles();
         await homeController.fetchMatchedProfiles();
-        await likedByController.getLikedByUsers(); 
+        await likedByController.getLikedByUsers();
         Future.delayed(const Duration(milliseconds: 200), () {
           context.pop();
         });

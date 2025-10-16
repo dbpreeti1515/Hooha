@@ -23,7 +23,6 @@ class ChatService {
   Stream<Map<String, dynamic>> get messagesStatusUpdateStream =>
       _statusUpdateController.stream;
 
-  // Initialize socket with logged-in userId
   void initializeSocket(String userId, BuildContext context) {
     _userId = userId;
 
@@ -79,8 +78,7 @@ class ChatService {
         AlertMessege.showAlert(context,
             imageIcon: AppImages.membershipIcon,
             title: "Message Limit Exceeded",
-            message: data['message'],
-             cancelTap: () {
+            message: data['message'], cancelTap: () {
           context.pop();
         }, confirmTap: () {
           context.push(AppRoutes.SUBSCRIPTION_SCREEN);

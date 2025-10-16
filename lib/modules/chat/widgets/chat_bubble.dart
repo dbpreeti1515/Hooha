@@ -1,6 +1,6 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:hooha/modules/chat/controller/chat_detail_controller.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 import '../models/message_response.dart';
@@ -19,6 +19,7 @@ class ChatBubble extends StatelessWidget {
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
+    final controller = Get.find<ChatDetailController>();
 //formatChatTime( DateTime.parse(message.deliveredAt))
     if (isSender) {
       return Padding(
@@ -33,7 +34,7 @@ class ChatBubble extends StatelessWidget {
                 ? GestureDetector(
                     onTap: chatData?.giftId?.isNotEmpty.toString() == "true"
                         ? () {
-                            log("pressed");
+                            controller.surpriseGiftTapped(context, chatData!);
                           }
                         : null,
                     child: Image.network(
@@ -132,7 +133,7 @@ class ChatBubble extends StatelessWidget {
                 ? GestureDetector(
                     onTap: chatData?.giftId?.isNotEmpty.toString() == "true"
                         ? () {
-                            log("pressed");
+                            controller.surpriseGiftTapped(context, chatData!);
                           }
                         : null,
                     child: Image.network(
