@@ -99,10 +99,20 @@ class DateOfBirthScreen extends StatelessWidget {
                         //   SizedBox(height: AppSizer.vertical20),
 
                         // Title and Icon
-                        MyMarkoOneText(
-                          text: "Born to Shine ✨",
-                          fontSize: AppSizer.fontSize20,
-                          color: AppColors.white,
+                        Row(
+                          children: [
+                            MyMarkoOneText(
+                              text: "Born to Shine ✨",
+                              fontSize: AppSizer.fontSize20,
+                              color: AppColors.white,
+                            ),
+
+                         appStatus == true ?  MySFText(
+                              text: "(Optional)",
+                              fontSize: AppSizer.fontSize14,
+                              color: AppColors.white,
+                            ): SizedBox.shrink(),
+                          ],
                         ),
 
                         SizedBox(height: AppSizer.vertical10),
@@ -213,7 +223,12 @@ class DateOfBirthScreen extends StatelessWidget {
         ),
         floatingActionButton: CustomFloatingActionButton(
           context: context,
-          onPressed: () {
+          onPressed: appStatus == true ?
+           () {
+            dobController.addDobOptional(context);
+           }
+            :
+            () {
             print("*************************${dobController.zodiacSign}");
             dobController.addDob(context);
           },

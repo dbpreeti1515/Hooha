@@ -22,7 +22,9 @@ class InAppPurchaseController extends GetxController {
   BuildContext context;
   InAppPurchaseController(this.context);
 
-  /// ✅ App Store Product IDs
+  /// ==========================
+  /// PRODUCT IDs (iOS)
+  /// ==========================
   final Set<String> _iOSProductIds = {
     'platinumPlan',
     'platinumPlan3Month',
@@ -35,18 +37,19 @@ class InAppPurchaseController extends GetxController {
     'plusPlan6month',
   };
 
-  /// ✅ Android Product IDs (Play Console)
-  final Set<String> _androidProductIds = {
-    'gold-plan01',
-    'gold-plan03',
-    'gold-plan6',
-    'platinum-plan001',
-    'platinum-plan03',
-    'platinum-plan6',
-    'plus-plan01',
-    'plus-plan03',
-    'plus-plan06',
+    final Set<String> _iOSConsumableIds = {
+    'boostProfile',
+    'cakeGift',
+    'burgerGift',
+    'coffeeGift',
+    'watermelonGift',
+    'uniqueKey',
+    'superGift2',
+    'superGift3',
+    'superGift6',
+    'cameraGift',
   };
+
   final Set<String> _subscriptionIds = {
     'gold_plan',
     'platinum_plan',
@@ -68,15 +71,14 @@ class InAppPurchaseController extends GetxController {
 
       if (!available) {
         Fluttertoast.showToast(
-          msg:
-              '❌ Store unavailable — In-App Purchases not available on this device.',
+          msg: '❌ Store unavailable — In-App Purchases not available on this device.',
         );
         log("Store unavailable");
         isLoading.value = false;
         return;
       }
 
-      final ids = Platform.isIOS ? _iOSProductIds : _subscriptionIds;
+      final ids = Platform.isIOS ? {..._iOSProductIds, ..._iOSConsumableIds} : _subscriptionIds;
       final response = await _iap.queryProductDetails(ids);
 
       log("📦 Products fetched: ${response.productDetails.map((e) => e.id).toList()}");
@@ -231,25 +233,39 @@ class InAppPurchaseController extends GetxController {
         // This path is for iOS or Non-Subscription products on Android (if you had any)
         purchaseParam = PurchaseParam(productDetails: product);
 
-        // --- old code for ios : recheck it ---
-//          print("Purchase successful for product: $productId");
-
-//         // Complete the successful purchase
-//         await _iap.completePurchase(purchase);
-
-//         log("plan id 3333 : $planId");
-//         // update it to backend
-//         _verifyAndCompletePurchase(purchase,
-//             planName: planName,
-//             duration: duration,
-//             amount: amount,
-//             planId: planId,
-//             origin: origin);
-//       }
-
         await _iap.buyNonConsumable(purchaseParam: purchaseParam);
 
-        log("🛒 Purchase initiated for product: $productId");
+        // --- old code for ios : recheck it ---
+        print("Purchase successful for product: $productId");
+        _iap.purchaseStream.listen((purchases) async {
+          for (var purchase in purchases) {
+            // Handle pending purchase: Complete it first before proceeding with the new one
+            if (purchase.productID == productId &&
+                purchase.status == PurchaseStatus.pending) {
+              print("Pending purchase detected for product: $productId. Completing purchase.");
+              await _iap.completePurchase(purchase);
+            }
+
+            // Handle successful purchase
+            // if (
+            // purchase.productID == productId &&
+            //     purchase.status == PurchaseStatus.purchased) {
+            print("Purchase successful for product: $productId");
+
+            // Complete the successful purchase
+            await _iap.completePurchase(purchase);
+
+            log("plan id 3333 : $planId");
+            // update it to backend
+            _verifyAndCompletePurchase(purchase,
+                planName: planName,
+                duration: duration,
+                amount: amount,
+                planId: planId,
+                origin: origin);
+          }
+          // }
+        });
       }
     } catch (e) {
       log('Error buying product: $e');

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:hooha/forDeployment/app_controller/app_status_controller.dart';
 import 'package:hooha/utils/common/custom_dropdown.dart';
 import 'package:hooha/utils/components/AppBar/common_app_bar.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
@@ -16,13 +17,16 @@ import '../widget/custom_dropdown_widget.dart';
 import '../widget/custom_floating_action_button.dart'; // Custom text field
 
 class PersonalDetailsScreen extends StatelessWidget {
-  const PersonalDetailsScreen({super.key});
+  PersonalDetailsScreen({super.key});
+
+  final RegController regController = Get.find();
+  final AppStatusController appStatusController = Get.find();
 
   @override
   Widget build(BuildContext context) {
     // final height = AppSizer.height;
     final width = AppSizer.width;
-    final RegController regController = Get.find();
+    var appStatus = appStatusController.appStatus.value?.data?.appStatus;
 
     return Scaffold(
       backgroundColor: Color(0xFF0B022C),
@@ -72,12 +76,14 @@ class PersonalDetailsScreen extends StatelessWidget {
 
               // First Name TextField
               // if (regController.firstNameController.text.isEmpty) ...[
-             regController.isSocialLogin.value ?  SizedBox.shrink() : SizedBox(height: AppSizer.vertical10) ,
+              regController.isSocialLogin.value
+                  ? SizedBox.shrink()
+                  : SizedBox(height: AppSizer.vertical10),
               // First & Last Name (only if NOT social login)
               Obx(() {
                 if (regController.isSocialLogin.value) {
                   return SizedBox.shrink(); // hide
-                } 
+                }
                 return Column(
                   children: [
                     SizedBox(height: AppSizer.vertical10),
@@ -93,7 +99,7 @@ class PersonalDetailsScreen extends StatelessWidget {
                     MyTextFiled(
                       controller: regController.lastNameController,
                       hintText: "Your last name",
-                      title: "Last name",
+                      title: appStatus == true ? "Last name (Optional)" : "Last name",
                       onChanged: (value) {
                         regController.lastNameController.text = value;
                       },
@@ -107,7 +113,7 @@ class PersonalDetailsScreen extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: width * 0.01),
                 child: MySFText(
-                  text: "Gender",
+                  text: appStatus == true ? "Gender (Required for app feature)" : "Gender",
                   fontSize: AppSizer.fontSize14,
                   color: AppColors.white,
                 ),
@@ -142,11 +148,24 @@ class PersonalDetailsScreen extends StatelessWidget {
 
               // Nationality Dropdown
               SizedBox(height: AppSizer.vertical10),
-              MySFText(
-                text: "Select Your Nationality",
-                fontSize: AppSizer.fontSize14,
-                color: AppColors.white,
+              Row(
+                children: [
+                  MySFText(
+                    text: "Select Your Nationality",
+                    fontSize: AppSizer.fontSize14,
+                    color: AppColors.white,
+                  ),
+                  SizedBox(width: AppSizer.horizontal5),
+                  appStatus == true
+                      ? MySFText(
+                          text: "(Optional)",
+                          fontSize: AppSizer.fontSize14,
+                          color: AppColors.white,
+                        )
+                      : SizedBox.shrink(),
+                ],
               ),
+
               SizedBox(height: AppSizer.vertical5),
               Obx(() {
                 regController.selectedNationality.value;
@@ -169,10 +188,13 @@ class PersonalDetailsScreen extends StatelessWidget {
         ),
       ),
       floatingActionButton: CustomFloatingActionButton(
-        onPressed: () {
-          regController.checkProfileAndNavigate(context);
-          print("--------------NEXT");
-        },
+        onPressed: appStatus == true
+            ? () {
+                regController.checkProfileAndNavigateOptional(context);
+              }
+            : () {
+                regController.checkProfileAndNavigate(context);
+              },
         context: context, // Optional icon size
       ),
     );

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooha/forDeployment/app_controller/app_status_controller.dart';
 import 'package:hooha/modules/registrations/auth/registration_repo.dart';
 import 'package:hooha/modules/registrations/controller/dob_controller.dart';
 import 'package:hooha/services/gemini_services.dart';
@@ -13,6 +14,8 @@ import '../../../data/datasources/local/user_prefrence.dart';
 import '../../../routes/app_pages.dart';
 
 class RegController extends GetxController {
+  final AppStatusController appStatusController = Get.find();
+
   final DobController dobController = Get.put(DobController());
   final regRepo = RegistrationRepo();
   final GeminiService _geminiService = GeminiService();
@@ -31,7 +34,7 @@ class RegController extends GetxController {
   final isLoading = false.obs;
 
   // social login management
-    var isSocialLogin = false.obs;
+  var isSocialLogin = false.obs;
 
   /// bio_education_job_screen variables
   var selectedEducationLevel = ''.obs;
@@ -94,13 +97,13 @@ class RegController extends GetxController {
     log("nationality : ${selectedNationality.value}");
     log("************************** logicsss ${firstName.isNotEmpty && lastName.isNotEmpty && (isMale.value || isFemale.value || isOthers.value) && selectedNationality.value != "Select"}");
 
-    if(isSocialLogin.value && (isMale.value || isFemale.value || isOthers.value) &&
+    if (isSocialLogin.value &&
+        (isMale.value || isFemale.value || isOthers.value) &&
         selectedNationality.value != "Select") {
       context.push(AppRoutes.BIO_ED_JOB_SCREEN);
-    } 
-    else if (firstName.isNotEmpty &&
+    } else if (firstName.isNotEmpty &&
         lastName.isNotEmpty &&
-        (isMale.value || isFemale.value || isOthers.value) &&
+        (isMale.value || isFemale.value || isOthers.value) && 
         selectedNationality.value != "Select") {
       // All conditions met, navigate to the next screen
       context.push(AppRoutes.BIO_ED_JOB_SCREEN);
@@ -108,6 +111,24 @@ class RegController extends GetxController {
       // Show an error message if any of the fields are empty
       Fluttertoast.showToast(msg: "Please fill all the fields.");
     }
+  }
+
+  void checkProfileAndNavigateOptional(BuildContext context) {
+    final firstName = firstNameController.text.trim();
+    // final lastName = lastNameController.text.trim();
+
+    if (isSocialLogin.value &&
+        !(isMale.value || isFemale.value || isOthers.value)) {
+      Fluttertoast.showToast(msg: "Please select your gender.");
+    } else if (isSocialLogin.value == false &&
+        firstName.isEmpty ) {
+      Fluttertoast.showToast(msg: "Please add First Name");
+    }else if (isSocialLogin.value == false &&
+        !(isMale.value || isFemale.value || isOthers.value)) {
+      Fluttertoast.showToast(msg: "Please select your gender.");
+    }else {
+      context.push(AppRoutes.BIO_ED_JOB_SCREEN);
+    } 
   }
 
   /// bio_education_job_screen methods
@@ -132,6 +153,17 @@ class RegController extends GetxController {
           .LOOKING_FOR_PARTNER); // Replace '/nextScreen' with your desired route
     } else {
       Fluttertoast.showToast(msg: "Please fill all the fields");
+    }
+  }
+
+  void checkBioJobEdAndNavigateOptional(BuildContext context) {
+    final userBio = bioController.text.trim();
+    // final userJob = jobController.text.trim();
+
+    if (userBio.isEmpty) {
+      Fluttertoast.showToast(msg: "Please add your bio.");
+    } else {
+      context.push(AppRoutes.LOOKING_FOR_PARTNER);
     }
   }
 
@@ -173,10 +205,22 @@ class RegController extends GetxController {
     }
   }
 
+  void checkPartenerPrefAndNavigateOptional(BuildContext context) {
+    if (!(maleSelected.value ||
+        femaleSelected.value ||
+        othersSelected.value)) {
+      Fluttertoast.showToast(
+          msg: "Please select at least one gender");
+    } else {
+      context.push(AppRoutes.UPLOAD_PHOTOS_SCREEN);
+    }
+  }
+
   /// =============================
   /// Final API Call After 5th Screen
   /// =============================
   Future<void> submitProfile(BuildContext context) async {
+    var appStatus = appStatusController.appStatus.value?.data?.appStatus;
     context.loaderOverlay.show();
     try {
       log("Function in try");
@@ -199,10 +243,10 @@ class RegController extends GetxController {
         'firstName': firstNameController.text.capitalize.toString(),
         'lastName': lastNameController.text.capitalize.toString(),
         'gender': gender,
-        'nationality': selectedNationality.value,
+        'nationality': appStatus == true ? "India" : selectedNationality.value,
         'bio': bioController.text,
-        'educationLevel': selectedEducationLevel.value,
-        'job': jobController.text,
+        'educationLevel':  appStatus == true ? "Bachelors" : selectedEducationLevel.value,
+        'job': appStatus == true ? "Corporate Employee" : jobController.text,
         'partnerAgeRange[min]': rangeValues.value.start.toInt().toString(),
         'partnerAgeRange[max]': rangeValues.value.end.toInt().toString(),
       };
@@ -215,10 +259,9 @@ class RegController extends GetxController {
       //   body['partnerCountries[$i]'] = selectedPartnerNationality[i];
       // }
 
-      body['partnerCountries'] = jsonEncode(selectedPartnerNationality);
+      body['partnerCountries'] = appStatus == true ? "India" : jsonEncode(selectedPartnerNationality);
 
-      print(
-          "************************** partner nationality ${body['partnerCountries']}");
+      print( "************************** partner nationality ${body['partnerCountries']}");
 
       for (int i = 0; i < selectedHobbies.length; i++) {
         body['hobbies[$i]'] = selectedHobbies[i];
@@ -315,7 +358,3 @@ Avoid using 'He', 'She', 'His', 'Her' — write as if I'm speaking about myself.
     }
   }
 }
-
-
-
-

@@ -22,7 +22,7 @@ class LookingForPartner extends StatelessWidget {
   final RegController regController = Get.find();
 
   final AppStatusController appStatusController = Get.find();
-      // Get.find();
+  // Get.find();
 
   LookingForPartner({super.key});
 
@@ -79,10 +79,22 @@ class LookingForPartner extends StatelessWidget {
                 ),
                 SizedBox(height: AppSizer.vertical5),
 
-                MySFText(
-                  text: "Gender",
-                  fontSize: AppSizer.fontSize14,
-                  color: AppColors.white,
+                Row(
+                  children: [
+                    MySFText(
+                      text: "Gender",
+                      fontSize: AppSizer.fontSize14,
+                      color: AppColors.white,
+                    ),
+                    SizedBox(width: AppSizer.horizontal5),
+                    appStatus == true
+                        ? MySFText(
+                            text: "(Required for app functionality)",
+                            fontSize: AppSizer.fontSize14,
+                            color: AppColors.white,
+                          )
+                        : SizedBox.shrink(),
+                  ],
                 ),
                 SizedBox(height: AppSizer.vertical2),
                 // Gender Checkboxes
@@ -110,10 +122,10 @@ class LookingForPartner extends StatelessWidget {
                 SizedBox(height: AppSizer.vertical20),
 
                 MySFText(
-                  text: "Age Range",
-                  fontSize: AppSizer.fontSize14,
-                  color: AppColors.white,
-                ),
+                      text: "Age Range :",
+                      fontSize: AppSizer.fontSize14,
+                      color: AppColors.white,
+                    ),
                 SizedBox(height: AppSizer.vertical2),
                 // Age Range Slider
                 buildRangeSection(
@@ -129,7 +141,7 @@ class LookingForPartner extends StatelessWidget {
 
                 MySFText(
                   text: appStatus == true
-                      ? "Select Friends Nationality"
+                      ? "Select Friends Nationality (Optional)"
                       : "Select Partner Nationality",
                   fontSize: AppSizer.fontSize14,
                   color: AppColors.white,
@@ -142,12 +154,13 @@ class LookingForPartner extends StatelessWidget {
                       .map((nationality) =>
                           CustomDropdownModel(text: nationality))
                       .toList(),
-                  hint: "Select Partner Nationality",
+                  hint: appStatus == true
+                      ? "Select Friends Nationality"
+                      : "Select Partner Nationality",
                   onSelected: (selectedOptions, selectedIcons) {
                     regController.selectedPartnerNationality.value =
                         selectedOptions;
                   },
-                  
                 ),
               ],
             ),
@@ -155,9 +168,13 @@ class LookingForPartner extends StatelessWidget {
         ),
         floatingActionButton: CustomFloatingActionButton(
           context: context,
-          onPressed: () {
-            regController.checkPartenerPrefAndNavigate(context);
-          },
+          onPressed: appStatus == true
+              ? () {
+                  regController.checkPartenerPrefAndNavigateOptional(context);
+                }
+              : () {
+                  regController.checkPartenerPrefAndNavigate(context);
+                },
         ));
   }
 }
