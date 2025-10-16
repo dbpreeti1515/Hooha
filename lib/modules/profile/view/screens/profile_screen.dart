@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
@@ -35,7 +36,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
   late InAppPurchaseController inAppPurchaseController;
 
   ///  ------ Need to be change the gift icons -------
-  
 
   @override
   void initState() {
@@ -84,21 +84,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ),
                   // appStatus == true
                   //     ? SizedBox.shrink()
-                  //     : 
-                      Positioned(
-                          bottom: 2,
-                          child: Container(
-                            padding: EdgeInsets.symmetric(
-                                horizontal: width * 0.015,
-                                vertical: width * 0.005),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(4),
-                              color: AppColors.white,
-                            ),
-                            child: MembershipUtils.getMembershipIcon(
-                                user.data?.planName?.toString() ?? ''),
-                          ),
-                        ),
+                  //     :
+                  Positioned(
+                    bottom: 2,
+                    child: Container(
+                      padding: EdgeInsets.symmetric(
+                          horizontal: width * 0.015, vertical: width * 0.005),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(4),
+                        color: AppColors.white,
+                      ),
+                      child: MembershipUtils.getMembershipIcon(
+                          user.data?.planName?.toString() ?? ''),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -170,10 +169,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
             // Edit Profile Button
             Row(
-              mainAxisAlignment: 
-              // appStatus == true
-              //     ? MainAxisAlignment.center
-              //     : 
+              mainAxisAlignment:
+                  // appStatus == true
+                  //     ? MainAxisAlignment.center
+                  //     :
                   MainAxisAlignment.spaceEvenly,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
@@ -191,43 +190,49 @@ class _ProfileScreenState extends State<ProfileScreen> {
 // boost profile
                 // appStatus == true
                 //     ? SizedBox.shrink()
-                //     : 
-                    ReusableButton(
-                        onTap: () {
-                          AlertMessege.showAlert(
-                            context,
-                            imageIcon: AppImages.membershipIcon,
-                            title: "Boost Profile",
-                            cancelTap: () {
-                              context.pop();
-                            },
-                            confirmTap: () {
-                              // stripeController.boostProfile(context, 10);
+                //     :
+                ReusableButton(
+                    onTap: user.data?.planName == 'Basic' ||
+                            user.data?.planName == 'Plus'
+                        ? () {
+                            Fluttertoast.showToast( msg: "You can't boost your profile if you are on the Basic or Plus plan!");
+                          }
+                        : () {
+                            AlertMessege.showAlert(
+                              context,
+                              imageIcon: AppImages.membershipIcon,
+                              title: "Boost Profile",
+                              cancelTap: () {
+                                context.pop();
+                              },
+                              confirmTap: () {
+                                // stripeController.boostProfile(context, 10);
 
-                           final productId = inAppPurchaseController.getGiftProductId("boostProfile");
+                                final productId = inAppPurchaseController
+                                    .getGiftProductId("boostProfile");
 
-                              inAppPurchaseController.handleOneTimePurchase(
-                                productId: productId,
-                                amount: 10.0,
-                                planId: "",
-                                paymentType: "boost",
-                              );
-                            },
-                            message:
-                                "Boost your profile at SG \$10, this will show your profiles to other at the top.",
-                          );
-                        },
-                        text: 'Boost Profile',
-                        height: height * 0.05,
-                        width: width * 0.4,
-                        imageUrl: SvgPicture.asset(
-                          AppSvg.aiBot,
-                          width: width * 0.05,
-                        ),
-                        backgroundColor: AppColors
-                            .white, // backgroundColor: appStatusController.isFriendFinder.value ? AppColors.greyButton : AppColors.white,
-                        textColor: AppColors
-                            .black), //  textColor:appStatusController.isFriendFinder.value? AppColors.white : AppColors.black),
+                                inAppPurchaseController.handleOneTimePurchase(
+                                  productId: productId,
+                                  amount: 10.0,
+                                  planId: "",
+                                  paymentType: "boost",
+                                );
+                              },
+                              message:
+                                  "Boost your profile at SG \$10, this will show your profiles to other at the top.",
+                            );
+                          },
+                    text: 'Boost Profile',
+                    height: height * 0.05,
+                    width: width * 0.4,
+                    imageUrl: SvgPicture.asset(
+                      AppSvg.aiBot,
+                      width: width * 0.05,
+                    ),
+                    backgroundColor: AppColors
+                        .white, // backgroundColor: appStatusController.isFriendFinder.value ? AppColors.greyButton : AppColors.white,
+                    textColor: AppColors
+                        .black), //  textColor:appStatusController.isFriendFinder.value? AppColors.white : AppColors.black),
               ],
             ),
 

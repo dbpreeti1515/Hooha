@@ -120,7 +120,7 @@ class InAppPurchaseController extends GetxController {
       log("✅ Fetched ${products.length} products from ${Platform.isIOS ? 'App Store' : 'Play Store'}");
     } catch (e) {
       log("Error initializing store: $e");
-      Fluttertoast.showToast(msg: 'Error initializing store: $e');
+      // Fluttertoast.showToast(msg: 'Error initializing store: $e');
     } finally {
       isLoading.value = false;
     }
@@ -143,7 +143,7 @@ class InAppPurchaseController extends GetxController {
     try {
       switch (purchase.status) {
         case PurchaseStatus.pending:
-          log("⏳ Purchase pending: ${purchase.productID}");
+          log("📡 Purchase update — ID: ${purchase.productID}, Status: ${purchase.status.name}");
           break;
         case PurchaseStatus.purchased:
         case PurchaseStatus.restored:
@@ -175,13 +175,18 @@ class InAppPurchaseController extends GetxController {
 
       // Extract saved context (this was set when user initiated purchase)
       final ctx = _currentPurchaseContext ?? {};
-      final paymentType = (ctx["paymentType"]?.toString().isNotEmpty ?? false)
-          ? ctx["paymentType"].toString()
-          : (purchase.productID == "boostProfile"
-              ? "boost"
-              : (purchase.productID.contains("Gift")
-                  ? "gift"
-                  : "subscription"));
+      String paymentType = ctx["paymentType"]?.toString() ?? "";
+      if (paymentType.isEmpty) {
+        if (purchase.productID.toLowerCase().contains("boost")) {
+          paymentType = "boost";
+        } else if (purchase.productID.toLowerCase().contains("gift")) {
+          paymentType = "gift";
+        } else {
+          paymentType = "subscription";
+        }
+      }
+
+      log("💳 Purchase type detected: $paymentType | ProductID: ${purchase.productID}");
 
       final planName = ctx["planName"]?.toString();
       final duration = ctx["duration"]?.toString();
@@ -193,6 +198,10 @@ class InAppPurchaseController extends GetxController {
       final planId = ctx["planId"]?.toString();
       final origin = ctx["origin"]?.toString();
 
+      if (Platform.isIOS) {
+        await Future.delayed(const Duration(seconds: 1));
+      }
+
       // Purchase status string mapping
       String purchaseStatus = PurchasePlanStatus.completed.name;
       if (purchase.status == PurchaseStatus.purchased ||
@@ -200,13 +209,15 @@ class InAppPurchaseController extends GetxController {
         // Success - pick the correct backend API using paymentType
         log("Processing backend call for paymentType: $paymentType");
 
-        if (paymentType == "gift") {
+        if (paymentType == "gift" ||
+            purchase.productID.toLowerCase().contains("gift")) {
           // 🎁 Gift backend call (ChatRepository.buyGift expects body format previously used)
           chatDetailController.purchaseGift(
               context, planId, amount.toInt(), transactionId, purchaseStatus);
 
           Fluttertoast.showToast(msg: "🎁 Gift purchased successfully!");
-        } else if (paymentType == "boost") {
+        } else if (paymentType == "boost" ||
+            purchase.productID.toLowerCase().contains("boost")) {
           log("Boost backend call, paymentType: $paymentType");
           // 🚀 Boost backend call (use stripeRepository.boostProfile as you had earlier)
           final body = {
@@ -226,13 +237,14 @@ class InAppPurchaseController extends GetxController {
               title: "Congratulations",
               message: "Your profile has been boosted successfully!",
               cancelTap: () {
+                clearPurchaseContext();
                 context.pop();
               },
               buttonText: "Continue",
             );
           } else {
             context.pop();
-            Fluttertoast.showToast(msg: "Profile boosted failed!");
+            Fluttertoast.showToast(msg: response["message"] ?? "Profile boost failed!");
           }
         } else {
           // 💳 Subscription / Plan purchased
@@ -275,10 +287,10 @@ class InAppPurchaseController extends GetxController {
       }
     } catch (e) {
       log('Error completing purchase: $e');
-      Fluttertoast.showToast(msg: "Error completing purchase: $e");
+      // Fluttertoast.showToast(msg: "Error completing purchase: $e");
     } finally {
       // Clear purchase context so new purchases don't reuse old info
-      _currentPurchaseContext = null;
+      clearPurchaseContext();
     }
   }
 
@@ -289,6 +301,12 @@ class InAppPurchaseController extends GetxController {
       msg: 'Payment Failed — ${purchase.error?.message ?? "Unknown error"}',
       backgroundColor: Colors.red,
     );
+  }
+
+  /// ✅ Utility to clear context manually
+  void clearPurchaseContext() {
+    _currentPurchaseContext = null;
+    log("🧹 Cleared purchase context.");
   }
 
   /// Start Purchase Flow for given product ID
@@ -302,6 +320,8 @@ class InAppPurchaseController extends GetxController {
     String? paymentType,
   }) async {
     try {
+      // 🧹 Clear any previous context
+      clearPurchaseContext();
       // Store purchase context for later verification in the purchase update listener
       _currentPurchaseContext = {
         "productId": productId,
@@ -347,9 +367,9 @@ class InAppPurchaseController extends GetxController {
       }
     } catch (e) {
       log('Error buying product: $e');
-      Fluttertoast.showToast(msg: 'Error starting purchase: $e');
+      // Fluttertoast.showToast(msg: 'Error starting purchase: $e');
       // Clear context when start fails
-      _currentPurchaseContext = null;
+      clearPurchaseContext();
     }
   }
 
@@ -370,6 +390,11 @@ class InAppPurchaseController extends GetxController {
           : _getAndroidProductId(planName, duration);
 
       if (productId.isEmpty) throw Exception("Invalid plan or duration");
+
+      if (_purchaseSub == null) {
+        _listenToPurchaseUpdates();
+        log("🔁 Reattached purchase listener before buying.");
+      }
 
       log("🪙 Initiating payment for product ID: $productId");
       await _buyProduct(productId,
@@ -403,6 +428,11 @@ class InAppPurchaseController extends GetxController {
 
       if (!_consumableIds.contains(productId)) {
         throw Exception("Invalid consumable product: $productId");
+      }
+
+      if (_purchaseSub == null) {
+        _listenToPurchaseUpdates();
+        log("🔁 Reattached purchase listener before buying.");
       }
 
       await _buyProduct(productId,
@@ -500,7 +530,7 @@ class InAppPurchaseController extends GetxController {
       Fluttertoast.showToast(msg: "🎉 Plan activated successfully!");
     } catch (e) {
       log("Error in purchasePlan: $e");
-      Fluttertoast.showToast(msg: "Backend Error: $e");
+      // Fluttertoast.showToast(msg: "Backend Error: $e");
     }
   }
 
