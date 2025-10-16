@@ -115,10 +115,11 @@ class HobbiesScreen extends StatelessWidget {
 
               if (controller.selectedHobbies.isEmpty) {
                 Fluttertoast.showToast(msg: "Select at least one hobby");
-              } else if (appStatusController.appStatus.value?.data?.appStatus ==
-                  true) {
-                await controller.submitProfile(context);
               }
+              // else if (appStatusController.appStatus.value?.data?.appStatus ==
+              //     true) {
+              //   await controller.submitProfile(context);
+              // }
               //  else if (maxAllowed != null &&
               //     controller.selectedHobbies.length > maxAllowed) {
               //   maxPhotoBottomSheet(
@@ -142,9 +143,8 @@ class HobbiesScreen extends StatelessWidget {
                 log("************************** isProfileCreated.value ${controller.isProfileCreated.value}");
                 // ✅ Now check after navigation
                 if (controller.isProfileCreated.value == true &&
-                    currentUserController
-                            .userModel.value?.data?.isFreePlusPlan ==
-                        true) {
+                    currentUserController.userModel.value?.data?.isFreePlusPlan ==
+                        true && currentUserController.userModel.value?.data?.planName == "Plus") {
                   log("************************** isProfileCreated.value ${controller.isProfileCreated.value}");
 
                   Future.delayed(const Duration(milliseconds: 500), () {
