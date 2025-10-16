@@ -23,7 +23,7 @@ class InAppPurchaseController extends GetxController {
   InAppPurchaseController(this.context);
 
   /// ✅ App Store Product IDs
-  final Set<String> _kProductIds = {
+  final Set<String> _iOSProductIds = {
     'platinumPlan',
     'platinumPlan3Month',
     'platinumPlan6Month',
@@ -53,7 +53,6 @@ class InAppPurchaseController extends GetxController {
     'plus_plan',
   };
 
-
   @override
   void onInit() {
     super.onInit();
@@ -70,7 +69,7 @@ class InAppPurchaseController extends GetxController {
       if (!available) {
         Fluttertoast.showToast(
           msg:
-          '❌ Store unavailable — In-App Purchases not available on this device.',
+              '❌ Store unavailable — In-App Purchases not available on this device.',
         );
         log("Store unavailable");
         isLoading.value = false;
@@ -81,7 +80,6 @@ class InAppPurchaseController extends GetxController {
       final response = await _iap.queryProductDetails(ids);
 
       log("📦 Products fetched: ${response.productDetails.map((e) => e.id).toList()}");
-
 
       if (response.error != null) {
         Fluttertoast.showToast(
@@ -180,11 +178,11 @@ class InAppPurchaseController extends GetxController {
       );
     } catch (e) {
       log('Error completing purchase: $e');
- 
+
 //       Fluttertoast.showToast(
 //         msg: '⚠️ Error verifying purchase. Please contact support.',
 //         backgroundColor: Colors.red,
-//       ); 
+//       );
     }
   }
 
@@ -200,13 +198,13 @@ class InAppPurchaseController extends GetxController {
   /// ✅ Start Purchase Flow for given product ID
   Future<void> _buyProduct(String productId,
       {String? planName,
-        String? duration,
-        double? amount,
-        String? planId,
-        String? origin}) async {
+      String? duration,
+      double? amount,
+      String? planId,
+      String? origin}) async {
     try {
       final product = products.firstWhere(
-            (p) => p.id == productId,
+        (p) => p.id == productId,
         orElse: () => throw Exception("Product not found: $productId"),
       );
 
@@ -218,7 +216,8 @@ class InAppPurchaseController extends GetxController {
         final offerDetails = _getAndroidOfferDetails(product, duration);
 
         if (offerDetails == null) {
-          throw Exception("Subscription offer not found for duration: $duration");
+          throw Exception(
+              "Subscription offer not found for duration: $duration");
         }
 
         // Create the Android-specific purchase parameter with the offerToken
@@ -231,7 +230,7 @@ class InAppPurchaseController extends GetxController {
       } else {
         // This path is for iOS or Non-Subscription products on Android (if you had any)
         purchaseParam = PurchaseParam(productDetails: product);
-        
+
         // --- old code for ios : recheck it ---
 //          print("Purchase successful for product: $productId");
 
@@ -248,9 +247,10 @@ class InAppPurchaseController extends GetxController {
 //             origin: origin);
 //       }
 
-      await _iap.buyNonConsumable(purchaseParam: purchaseParam);
+        await _iap.buyNonConsumable(purchaseParam: purchaseParam);
 
-      log("🛒 Purchase initiated for product: $productId");
+        log("🛒 Purchase initiated for product: $productId");
+      }
     } catch (e) {
       log('Error buying product: $e');
       Fluttertoast.showToast(msg: 'Error starting purchase: $e');
@@ -345,17 +345,16 @@ class InAppPurchaseController extends GetxController {
     return '';
   }
 
-
   /// ✅ Call backend API after purchase
   Future<void> purchasePlan(
-      String transactionId,
-      String duration,
-      String couponCode,
-      String planId,
-      double amount,
-      String currency,
-      String paymentStatus,
-      ) async {
+    String transactionId,
+    String duration,
+    String couponCode,
+    String planId,
+    double amount,
+    String currency,
+    String paymentStatus,
+  ) async {
     log('Sending purchase to backend for plan: $planId');
     try {
       final body = {
@@ -392,7 +391,6 @@ class InAppPurchaseController extends GetxController {
 // ✅ Find the specific Android Offer based on Duration
   SubscriptionOfferDetailsWrapper? _getAndroidOfferDetails(
       ProductDetails product, String duration) {
-
     if (Platform.isIOS) return null; // Only for Android
 
     final desiredPeriod = _mapDurationToPlayBillingPeriod(duration);
@@ -423,10 +421,8 @@ class InAppPurchaseController extends GetxController {
 }
 
 enum PurchasePlanStatus { completed, pending, failed }
-  
-  
-  
-  // import 'dart:developer';
+
+// import 'dart:developer';
 // import 'package:flutter/material.dart';
 // import 'package:fluttertoast/fluttertoast.dart';
 // import 'package:get/get.dart';
