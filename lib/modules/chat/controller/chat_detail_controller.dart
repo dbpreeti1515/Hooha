@@ -32,6 +32,7 @@ class ChatDetailController extends GetxController {
   var totalSurpriseGiftPacksAvailable = 0.obs;
 
   var normalGifts = <NormalGifts>[].obs;
+  var normalGiftsForIOSTesting = <NormalGifts>[].obs;
   var surpriseGifts = <SurpriseGifts>[].obs;
   final ScrollController scrollController = ScrollController();
   RxList<String> selectedGifts = <String>[].obs;
@@ -84,6 +85,8 @@ class ChatDetailController extends GetxController {
       if (value.status == true) {
         normalGifts.value = value.data?.normalGifts ?? [];
         surpriseGifts.value = value.data?.surpriseGifts ?? [];
+        normalGiftsForIOSTesting.value =
+            value.data?.normalGiftsForIOSTesting ?? [];
       }
     } catch (e) {
       Fluttertoast.showToast(msg: e.toString());

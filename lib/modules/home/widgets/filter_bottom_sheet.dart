@@ -8,13 +8,13 @@ import '../../registrations/view/widget/custom_gender_checkbox.dart';
 import '../controller/home_controller.dart';
 
 class FilterBottomSheet extends StatelessWidget {
-  final Rx<RangeValues> ageRange = RangeValues(18, 50).obs;
+  final Rx<RangeValues> ageRange = RangeValues(18, 100).obs;
   final RxBool maleSelected = false.obs;
   final RxBool femaleSelected = false.obs;
   final RxBool otherSelected = false.obs;
 
   final minAgeController = TextEditingController(text: '18');
-  final maxAgeController = TextEditingController(text: '50');
+  final maxAgeController = TextEditingController(text: '100');
   final HomeController filterController = Get.put(HomeController());
 
   FilterBottomSheet({super.key});

@@ -106,12 +106,13 @@ class DateOfBirthScreen extends StatelessWidget {
                               fontSize: AppSizer.fontSize20,
                               color: AppColors.white,
                             ),
-
-                         appStatus == true ?  MySFText(
-                              text: "(Optional)",
-                              fontSize: AppSizer.fontSize14,
-                              color: AppColors.white,
-                            ): SizedBox.shrink(),
+                            appStatus == true
+                                ? MySFText(
+                                    text: "(Optional)",
+                                    fontSize: AppSizer.fontSize14,
+                                    color: AppColors.white,
+                                  )
+                                : SizedBox.shrink(),
                           ],
                         ),
 
@@ -223,15 +224,14 @@ class DateOfBirthScreen extends StatelessWidget {
         ),
         floatingActionButton: CustomFloatingActionButton(
           context: context,
-          onPressed: appStatus == true ?
-           () {
-            dobController.addDobOptional(context);
-           }
-            :
-            () {
-            print("*************************${dobController.zodiacSign}");
-            dobController.addDob(context);
-          },
+          onPressed: appStatus == true
+              ? () {
+                  dobController.addDobOptional(context);
+                }
+              : () {
+                  print("*************************${dobController.zodiacSign}");
+                  dobController.addDob(context);
+                },
         ),
       ),
     );

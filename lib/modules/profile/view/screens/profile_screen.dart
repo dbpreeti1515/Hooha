@@ -118,10 +118,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                SvgPicture.asset(AppImages.balloonIcon),
+                user.data?.dob != "03-20-1847"
+                    ? SvgPicture.asset(AppImages.balloonIcon)
+                    : SizedBox.shrink(),
                 SizedBox(width: width * 0.015),
                 MySFText(
-                  text: user.data?.dob ?? "No DOB",
+                  text: user.data?.dob != "03-20-1847"
+                      ? user.data?.dob ?? "No DOB"
+                      : "",
                   color: AppColors.white,
                   fontSize: AppSizer.fontSize14,
                 ),
