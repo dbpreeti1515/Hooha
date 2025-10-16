@@ -26,6 +26,8 @@ class ProfileScreen extends StatelessWidget {
 
   // final StripeController stripeController = Get.put(StripeController());
 
+  ///  ------ Need to be change the gift icons ------- 
+
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
@@ -67,7 +69,8 @@ class ProfileScreen extends StatelessWidget {
                   ),
                   appStatus == true
                       ? SizedBox.shrink()
-                      : Positioned(
+                      :
+                       Positioned(
                           bottom: 2,
                           child: Container(
                             padding: EdgeInsets.symmetric(
@@ -152,9 +155,11 @@ class ProfileScreen extends StatelessWidget {
 
             // Edit Profile Button
             Row(
-              mainAxisAlignment: appStatus == true
+              mainAxisAlignment: 
+              appStatus == true
                   ? MainAxisAlignment.center
-                  : MainAxisAlignment.spaceEvenly,
+                  :
+                   MainAxisAlignment.spaceEvenly,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 ReusableButton(
@@ -171,7 +176,8 @@ class ProfileScreen extends StatelessWidget {
 // boost profile
                 appStatus == true
                     ? SizedBox.shrink()
-                    : ReusableButton(
+                    :
+                     ReusableButton(
                         onTap: () {
                           AlertMessege.showAlert(
                             context,

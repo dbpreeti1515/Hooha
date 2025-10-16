@@ -3,12 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooha/routes/app_pages.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:hooha/stripe/repository/stripe_repository.dart';
-
-import '../../../routes/app_pages.dart';
-import '../../../stripe/controller/stripe_controller.dart';
-import '../../../stripe/repository/stripe_repository.dart';
+import 'package:loader_overlay/loader_overlay.dart';
 
 class InAppPurchaseController extends GetxController {
   final InAppPurchase _iap = InAppPurchase.instance;
@@ -16,6 +14,9 @@ class InAppPurchaseController extends GetxController {
 
   RxBool isLoading = false.obs;
   List<ProductDetails> products = [];
+
+  BuildContext context;
+  InAppPurchaseController(this.context);
 
   /// ✅ App Store Product IDs
   final Set<String> _kProductIds = {
@@ -30,7 +31,7 @@ class InAppPurchaseController extends GetxController {
     'plusPlan6month',
   };
 
-   /// ✅ Android Product IDs (Play Console)
+  /// ✅ Android Product IDs (Play Console)
   final Set<String> _androidProductIds = {
     'gold-plan01',
     'gold-plan03',
@@ -111,14 +112,12 @@ class InAppPurchaseController extends GetxController {
 
   // ✅ Verify and Complete Purchase
   Future<void> _verifyAndCompletePurchase(PurchaseDetails purchase,
-      {BuildContext? context,
-      String? planName,
+      {String? planName,
       String? duration,
       double? amount,
       String? planId,
       String? origin}) async {
     try {
-
       await _iap.completePurchase(purchase);
 
       log("Purchase complete: ${purchase.purchaseID}");
@@ -128,31 +127,28 @@ class InAppPurchaseController extends GetxController {
       String status = purchase.status.name;
       String purchaseStatus = '';
 
-      log("inm apop status : ${purchase.status.name}");
-
-
+      log("in app purchase status : ${purchase.status.name}");
 
       if (status == "purchased" || status == "restored") {
+        log("in app purchase status purchased or restored");
         purchaseStatus = PurchasePlanStatus.completed.name;
         await purchasePlan(
-          "${purchase.purchaseID}_${DateTime.now().toString()}" ?? '',
+          "${purchase.purchaseID}_${DateTime.now().toString()}",
           duration ?? '',
           "",
           planId ?? '',
           amount ?? 0.0,
           "SGD",
-          "completed",
+          purchaseStatus,
         );
-        // context?.go(AppRoutes.PAYMENT_SUCCESS_SCREEN, extra: {
-        //   "payment": amount,  // need to be fixed later
-        //   "plan": planName,
-        //   "origin": origin,
-        // });
-        // Navigator.of(context!).pushNamed(AppRoutes.PAYMENT_SUCCESS_SCREEN, arguments: {
-        //   "payment": amount,  // need to be fixed later
-        //   "plan": planName,
-        //   "origin": origin,
-        // });
+        if (context.mounted) {
+          log("in app purchase status - context is mounted");
+          context.go(AppRoutes.PAYMENT_SUCCESS_SCREEN, extra: {
+            "payment": amount, // need to be fixed later
+            "plan": planName,
+            "origin": origin,
+          });
+        }
       } else if (status == "canceled") {
         purchaseStatus = PurchasePlanStatus.failed.name;
       } else if (status == "pending") {
@@ -168,11 +164,6 @@ class InAppPurchaseController extends GetxController {
       );
     } catch (e) {
       log('Error completing purchase: $e');
-      Fluttertoast.showToast(
-        msg: '⚠️ Error verifying purchase. Please contact support.',
-        backgroundColor: Colors.red,
-        textColor: Colors.white,
-      );
     }
   }
 
@@ -225,7 +216,7 @@ class InAppPurchaseController extends GetxController {
             duration: duration,
             amount: amount,
             planId: planId,
-        origin: origin);
+            origin: origin);
       }
       // }
     });
@@ -239,24 +230,29 @@ class InAppPurchaseController extends GetxController {
       double? amount,
       String? duration,
       String? currency,
-
       //String? paymentStatus,
       // String? couponCode,
       String? origin}) async {
     try {
-      isLoading.value = true;
+      context.loaderOverlay.show();
       if (!available) await _initializeStore();
 
       String productId = _getProductIdFromPlan(planName!, duration!);
       print('product id is ${productId}');
-      if (productId.isEmpty) throw Exception("Invalid plan name or duration");
+
+      if (productId.isEmpty) {
+        context.loaderOverlay.hide();
+        throw Exception("Invalid plan name or duration");
+      }
 
       await buyAppleProduct(productId,
           planName: planName,
           duration: duration,
           amount: amount,
           planId: planId,
-      origin: origin);
+          origin: origin);
+
+      context.loaderOverlay.hide();
     } catch (e) {
       log('Payment Error: $e');
       Fluttertoast.showToast(
@@ -265,7 +261,7 @@ class InAppPurchaseController extends GetxController {
         textColor: Colors.white,
       );
     } finally {
-      isLoading.value = false;
+      context.loaderOverlay.hide();
     }
   }
 
@@ -291,7 +287,7 @@ class InAppPurchaseController extends GetxController {
   }
 
   // Android product ids
-   /// ✅ Android Product ID Mapping
+  /// ✅ Android Product ID Mapping
   String _getAndroidProductId(String plan, int duration) {
     plan = plan.toLowerCase();
     if (plan.contains('platinum')) {
@@ -309,7 +305,6 @@ class InAppPurchaseController extends GetxController {
     }
     return '';
   }
-
 
   // ✅ Call backend API after purchase
   Future<void> purchasePlan(
