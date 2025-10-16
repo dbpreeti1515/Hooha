@@ -1,4 +1,4 @@
-import 'package:get/get.dart';  
+import 'package:get/get.dart';
 import 'package:hooha/forDeployment/app_controller/app_status_model.dart';
 import 'package:hooha/forDeployment/app_controller/app_status_repository.dart';
 
@@ -9,14 +9,11 @@ class AppStatusController extends GetxController {
   var appStatus = Rxn<AppStatusModel>();
 
   @override
-  
   void onInit() {
     super.onInit();
-    // appStatus.value = AppStatusModel(data: Data(appStatus: false));
-
+    appStatus.value = AppStatusModel(data: Data(appStatus: false));
     // ------- GAP ------------
-
-   getAppStatus();
+    // getAppStatus();
   }
 
   Future<void> getAppStatus() async {
