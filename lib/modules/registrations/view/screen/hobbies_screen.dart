@@ -32,6 +32,7 @@ class HobbiesScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     // var height = MediaQuery.of(context).size.height;
     var width = MediaQuery.of(context).size.width;
+    var appStatus = appStatusController.appStatus.value?.data?.appStatus;
     return Scaffold(
         backgroundColor: AppColors.background,
         appBar: CommonAppBar(title: " ", showBack: true),
@@ -54,9 +55,9 @@ class HobbiesScreen extends StatelessWidget {
                 ),
                 SizedBox(height: AppSizer.vertical5),
                 MySFText(
-                  text: appStatusController.appStatus.value?.data?.appStatus ==
+                  text: appStatus ==
                           true
-                      ? "Pick your top hobbies"
+                      ? "Pick your top hobbies \n (Required for app functionality) "
                       : "Pick your top hobbies – we’ll match the vibe!",
                   fontSize: AppSizer.fontSize14,
                   color: AppColors.white,

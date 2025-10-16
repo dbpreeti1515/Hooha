@@ -92,8 +92,7 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
                 Align(
                   alignment: Alignment.centerLeft,
                   child: MySFText(
-                    text:
-                        "Add a photo so people know it’s really you — it only takes a sec!",
+                    text: appStatus == true ? "Add a photo so people know it’s really you — it only takes a sec! (Required for app functionality)" :  "Add a photo so people know it’s really you — it only takes a sec!",
                     fontSize: AppSizer.fontSize14,
                     color: AppColors.white,
                   ),

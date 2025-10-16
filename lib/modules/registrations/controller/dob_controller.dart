@@ -119,4 +119,22 @@ class DobController extends GetxController {
         return 01;
     }
   }
+
+  Future<void> addDobOptional(BuildContext context) async {
+    try {
+      final body = {
+        // "dob": "${getMonthNumber(month.value)}-${date.value}-${year.value}",
+        "dob": "03-20-1999",
+      };
+
+      final response = await regRepo.dobApi(body);
+      if (response['status'] == true) {
+        if (context.mounted) {
+          context.push(AppRoutes.PERSONAL_DETAIL_SCREEN);
+        }
+      }
+    } catch (error) {
+      log(".....error: ${error.toString()}");
+    }
+  }
 }
