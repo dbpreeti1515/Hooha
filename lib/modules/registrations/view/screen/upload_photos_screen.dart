@@ -39,25 +39,25 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
       Get.put(CurrentUserController());
 
   // this is for verrif
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
-      // 🔍 Check status
-      await controller.getVerificationStatus(context);
-      if (!controller.isUserVerified.value) {
-        showVerrifDialogue(
-          context,
-          confirmTap: () {
-            controller.startVerificationFlow(context);
-            print("Verification flow started");
-          },
-        );
-      } else {
-        print("✅ User already verified, skip dialog");
-      }
-    });
-  }
+  // @override
+  // void initState() {
+  //   super.initState();
+  //   WidgetsBinding.instance.addPostFrameCallback((_) async {
+  //     // 🔍 Check statusd
+  //     await controller.getVerificationStatus(context);
+  //     if (!controller.isUserVerified.value) {
+  //       showVerrifDialogue(
+  //         context,
+  //         confirmTap: () {
+  //           controller.startVerificationFlow(context);
+  //           print("Verification flow started");
+  //         },
+  //       );
+  //     } else {
+  //       print("✅ User already verified, skip dialog");
+  //     }
+  //   });
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -92,8 +92,7 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
                 Align(
                   alignment: Alignment.centerLeft,
                   child: MySFText(
-                    text:
-                        "Add a photo so people know it’s really you — it only takes a sec!",
+                    text: appStatus == true ? "Add a photo so people know it’s really you — it only takes a sec! (Required for app functionality)" :  "Add a photo so people know it’s really you — it only takes a sec!",
                     fontSize: AppSizer.fontSize14,
                     color: AppColors.white,
                   ),

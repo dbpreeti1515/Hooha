@@ -22,7 +22,7 @@ class InAppPurchaseController extends GetxController {
   final InAppPurchase _iap = InAppPurchase.instance;
   final StripeRepository stripeRepository = StripeRepository();
   final ChatDetailController chatDetailController =
-  Get.put(ChatDetailController());
+      Get.put(ChatDetailController());
 
   RxBool isLoading = false.obs;
   List<ProductDetails> products = [];
@@ -93,7 +93,7 @@ class InAppPurchaseController extends GetxController {
       if (!available) {
         Fluttertoast.showToast(
           msg:
-          '❌ Store unavailable — In-App Purchases not available on this device.',
+              '❌ Store unavailable — In-App Purchases not available on this device.',
         );
         log("Store unavailable");
         isLoading.value = false;
@@ -120,7 +120,7 @@ class InAppPurchaseController extends GetxController {
       log("✅ Fetched ${products.length} products from ${Platform.isIOS ? 'App Store' : 'Play Store'}");
     } catch (e) {
       log("Error initializing store: $e");
-      Fluttertoast.showToast(msg: 'Error initializing store: $e');
+      // Fluttertoast.showToast(msg: 'Error initializing store: $e');
     } finally {
       isLoading.value = false;
     }
@@ -143,7 +143,7 @@ class InAppPurchaseController extends GetxController {
     try {
       switch (purchase.status) {
         case PurchaseStatus.pending:
-          log("⏳ Purchase pending: ${purchase.productID}");
+          log("📡 Purchase update — ID: ${purchase.productID}, Status: ${purchase.status.name}");
           break;
         case PurchaseStatus.purchased:
         case PurchaseStatus.restored:
@@ -175,23 +175,32 @@ class InAppPurchaseController extends GetxController {
 
       // Extract saved context (this was set when user initiated purchase)
       final ctx = _currentPurchaseContext ?? {};
-      final paymentType = (ctx["paymentType"]?.toString().isNotEmpty ?? false)
-          ? ctx["paymentType"].toString()
-          : (purchase.productID == "boostProfile"
-          ? "boost"
-          : (purchase.productID.contains("Gift")
-          ? "gift"
-          : "subscription"));
+      String paymentType = ctx["paymentType"]?.toString() ?? "";
+      if (paymentType.isEmpty) {
+        if (purchase.productID.toLowerCase().contains("boost")) {
+          paymentType = "boost";
+        } else if (purchase.productID.toLowerCase().contains("gift")) {
+          paymentType = "gift";
+        } else {
+          paymentType = "subscription";
+        }
+      }
+
+      log("💳 Purchase type detected: $paymentType | ProductID: ${purchase.productID}");
 
       final planName = ctx["planName"]?.toString();
       final duration = ctx["duration"]?.toString();
       final amount = (ctx["amount"] is num)
           ? (ctx["amount"] as num).toDouble()
           : (ctx["amount"] == null
-          ? 0.0
-          : double.tryParse(ctx["amount"].toString()) ?? 0.0);
+              ? 0.0
+              : double.tryParse(ctx["amount"].toString()) ?? 0.0);
       final planId = ctx["planId"]?.toString();
       final origin = ctx["origin"]?.toString();
+
+      if (Platform.isIOS) {
+        await Future.delayed(const Duration(seconds: 1));
+      }
 
       // Purchase status string mapping
       String purchaseStatus = PurchasePlanStatus.completed.name;
@@ -200,13 +209,15 @@ class InAppPurchaseController extends GetxController {
         // Success - pick the correct backend API using paymentType
         log("Processing backend call for paymentType: $paymentType");
 
-        if (paymentType == "gift") {
+        if (paymentType == "gift" ||
+            purchase.productID.toLowerCase().contains("gift")) {
           // 🎁 Gift backend call (ChatRepository.buyGift expects body format previously used)
           chatDetailController.purchaseGift(
               context, planId, amount.toInt(), transactionId, purchaseStatus);
 
           Fluttertoast.showToast(msg: "🎁 Gift purchased successfully!");
-        } else if (paymentType == "boost") {
+        } else if (paymentType == "boost" ||
+            purchase.productID.toLowerCase().contains("boost")) {
           log("Boost backend call, paymentType: $paymentType");
           // 🚀 Boost backend call (use stripeRepository.boostProfile as you had earlier)
           final body = {
@@ -226,13 +237,14 @@ class InAppPurchaseController extends GetxController {
               title: "Congratulations",
               message: "Your profile has been boosted successfully!",
               cancelTap: () {
+                clearPurchaseContext();
                 context.pop();
               },
               buttonText: "Continue",
             );
           } else {
             context.pop();
-            Fluttertoast.showToast(msg: "Profile boosted failed!");
+            Fluttertoast.showToast(msg: response["message"] ?? "Profile boost failed!");
           }
         } else {
           // 💳 Subscription / Plan purchased
@@ -275,10 +287,10 @@ class InAppPurchaseController extends GetxController {
       }
     } catch (e) {
       log('Error completing purchase: $e');
-      Fluttertoast.showToast(msg: "Error completing purchase: $e");
+      // Fluttertoast.showToast(msg: "Error completing purchase: $e");
     } finally {
       // Clear purchase context so new purchases don't reuse old info
-      _currentPurchaseContext = null;
+      clearPurchaseContext();
     }
   }
 
@@ -291,17 +303,25 @@ class InAppPurchaseController extends GetxController {
     );
   }
 
+  /// ✅ Utility to clear context manually
+  void clearPurchaseContext() {
+    _currentPurchaseContext = null;
+    log("🧹 Cleared purchase context.");
+  }
+
   /// Start Purchase Flow for given product ID
   Future<void> _buyProduct(
-      String productId, {
-        String? planName,
-        String? duration,
-        double? amount,
-        String? planId,
-        String? origin,
-        String? paymentType,
-      }) async {
+    String productId, {
+    String? planName,
+    String? duration,
+    double? amount,
+    String? planId,
+    String? origin,
+    String? paymentType,
+  }) async {
     try {
+      // 🧹 Clear any previous context
+      clearPurchaseContext();
       // Store purchase context for later verification in the purchase update listener
       _currentPurchaseContext = {
         "productId": productId,
@@ -315,7 +335,7 @@ class InAppPurchaseController extends GetxController {
       log("🧾 Saved purchase context: $_currentPurchaseContext");
 
       final product = products.firstWhere(
-            (p) => p.id == productId,
+        (p) => p.id == productId,
         orElse: () => throw Exception("Product not found: $productId"),
       );
 
@@ -347,9 +367,9 @@ class InAppPurchaseController extends GetxController {
       }
     } catch (e) {
       log('Error buying product: $e');
-      Fluttertoast.showToast(msg: 'Error starting purchase: $e');
+      // Fluttertoast.showToast(msg: 'Error starting purchase: $e');
       // Clear context when start fails
-      _currentPurchaseContext = null;
+      clearPurchaseContext();
     }
   }
 
@@ -370,6 +390,11 @@ class InAppPurchaseController extends GetxController {
           : _getAndroidProductId(planName, duration);
 
       if (productId.isEmpty) throw Exception("Invalid plan or duration");
+
+      if (_purchaseSub == null) {
+        _listenToPurchaseUpdates();
+        log("🔁 Reattached purchase listener before buying.");
+      }
 
       log("🪙 Initiating payment for product ID: $productId");
       await _buyProduct(productId,
@@ -403,6 +428,11 @@ class InAppPurchaseController extends GetxController {
 
       if (!_consumableIds.contains(productId)) {
         throw Exception("Invalid consumable product: $productId");
+      }
+
+      if (_purchaseSub == null) {
+        _listenToPurchaseUpdates();
+        log("🔁 Reattached purchase listener before buying.");
       }
 
       await _buyProduct(productId,
@@ -475,14 +505,14 @@ class InAppPurchaseController extends GetxController {
 
   /// ✅ Call backend API after purchase
   Future<void> purchasePlan(
-      String transactionId,
-      String duration,
-      String couponCode,
-      String planId,
-      double amount,
-      String currency,
-      String paymentStatus,
-      ) async {
+    String transactionId,
+    String duration,
+    String couponCode,
+    String planId,
+    double amount,
+    String currency,
+    String paymentStatus,
+  ) async {
     log('Sending purchase to backend for plan: $planId');
     try {
       final body = {
@@ -500,7 +530,7 @@ class InAppPurchaseController extends GetxController {
       Fluttertoast.showToast(msg: "🎉 Plan activated successfully!");
     } catch (e) {
       log("Error in purchasePlan: $e");
-      Fluttertoast.showToast(msg: "Backend Error: $e");
+      // Fluttertoast.showToast(msg: "Backend Error: $e");
     }
   }
 
@@ -904,176 +934,176 @@ enum PurchasePlanStatus { completed, pending, failed }
 // }
 
 
-/// ✅ Verify and Complete Purchase
+ /// ✅ Verify and Complete Purchase
+  
+  // Future<void> _verifyAndCompletePurchase(PurchaseDetails purchase,
+  //     {String? planName,
+  //     String? duration,
+  //     double? amount,
+  //     String? planId,
+  //     String? origin,
+  //     String? paymentType}) async {
+  //   try {
+  //     await _iap.completePurchase(purchase);
+  //     log("Purchase complete: ${purchase.purchaseID}");
 
-// Future<void> _verifyAndCompletePurchase(PurchaseDetails purchase,
-//     {String? planName,
-//     String? duration,
-//     double? amount,
-//     String? planId,
-//     String? origin,
-//     String? paymentType}) async {
-//   try {
-//     await _iap.completePurchase(purchase);
-//     log("Purchase complete: ${purchase.purchaseID}");
+  //     String status = purchase.status.name;
+  //     String purchaseStatus = '';
 
-//     String status = purchase.status.name;
-//     String purchaseStatus = '';
+  //     final transactionId =
+  //         "${purchase.purchaseID}_${DateTime.now().millisecondsSinceEpoch}";
+  //     final currency = "SGD";
 
-//     final transactionId =
-//         "${purchase.purchaseID}_${DateTime.now().millisecondsSinceEpoch}";
-//     final currency = "SGD";
+  //     log("in app purchase status : ${purchase.status.name}");
+  //     if (paymentType == "gift") {
+  //       // 🎁 Handle gift purchase
+  //       final body = {
+  //         "transactionId": transactionId,
+  //         "giftId": planId ?? '',
+  //         "amount": amount ?? 0.0,
+  //         "currency": currency,
+  //         "paymentStatus": purchaseStatus,
+  //       };
 
-//     log("in app purchase status : ${purchase.status.name}");
-//     if (paymentType == "gift") {
-//       // 🎁 Handle gift purchase
-//       final body = {
-//         "transactionId": transactionId,
-//         "giftId": planId ?? '',
-//         "amount": amount ?? 0.0,
-//         "currency": currency,
-//         "paymentStatus": purchaseStatus,
-//       };
+  //       log("Gift Purchase body: $body");
 
-//       log("Gift Purchase body: $body");
+  //       await ChatRepository().buyGift(body);
+  //       Fluttertoast.showToast(msg: "🎁 Gift purchased successfully!");
+  //     } else if (paymentType == "boost") {
+  //       // 🚀 Handle boost purchase
+  //       final body = {
+  //         "transactionId": transactionId,
+  //         "amount": amount ?? 0.0,
+  //         "currency": currency,
+  //         "paymentStatus": purchaseStatus,
+  //       };
+  //       log("Boost body: $body");
 
-//       await ChatRepository().buyGift(body);
-//       Fluttertoast.showToast(msg: "🎁 Gift purchased successfully!");
-//     } else if (paymentType == "boost") {
-//       // 🚀 Handle boost purchase
-//       final body = {
-//         "transactionId": transactionId,
-//         "amount": amount ?? 0.0,
-//         "currency": currency,
-//         "paymentStatus": purchaseStatus,
-//       };
-//       log("Boost body: $body");
-
-//       final response = await stripeRepository.boostProfile(body);
-//       if (response["status"] == true) {
-//         Fluttertoast.showToast(msg: "🚀 Profile boosted successfully!");
-//       } else {
-//         Fluttertoast.showToast(msg: "❌ Profile boost failed!");
-//       }
-//     } else {
-//       if (status == "purchased" || status == "restored") {
-//         log("in app purchase status purchased or restored");
-//         purchaseStatus = PurchasePlanStatus.completed.name;
-//         await purchasePlan(
-//           "${purchase.purchaseID}_${DateTime.now().toString()}",
-//           duration ?? '',
-//           "",
-//           planId ?? '',
-//           amount ?? 0.0,
-//           "SGD",
-//           purchaseStatus,
-//         );
-//         if (context.mounted) {
-//           log("in app purchase status - context is mounted");
-//           context.go(AppRoutes.PAYMENT_SUCCESS_SCREEN, extra: {
-//             "payment": amount, // need to be fixed later as per coupon code
-//             "plan": planName,
-//             "origin": origin,
-//           });
-//         }
-//       } else if (status == "canceled") {
-//         purchaseStatus = PurchasePlanStatus.failed.name;
-//       } else if (status == "pending") {
-//         purchaseStatus = PurchasePlanStatus.pending.name;
-//       } else if (status == "error") {
-//         purchaseStatus = PurchasePlanStatus.failed.name;
-//       }
-//     }
-//   } catch (e) {
-//     log('Error completing purchase: $e');
-//   }
-// }
+  //       final response = await stripeRepository.boostProfile(body);
+  //       if (response["status"] == true) {
+  //         Fluttertoast.showToast(msg: "🚀 Profile boosted successfully!");
+  //       } else {
+  //         Fluttertoast.showToast(msg: "❌ Profile boost failed!");
+  //       }
+  //     } else {
+  //       if (status == "purchased" || status == "restored") {
+  //         log("in app purchase status purchased or restored");
+  //         purchaseStatus = PurchasePlanStatus.completed.name;
+  //         await purchasePlan(
+  //           "${purchase.purchaseID}_${DateTime.now().toString()}",
+  //           duration ?? '',
+  //           "",
+  //           planId ?? '',
+  //           amount ?? 0.0,
+  //           "SGD",
+  //           purchaseStatus,
+  //         );
+  //         if (context.mounted) {
+  //           log("in app purchase status - context is mounted");
+  //           context.go(AppRoutes.PAYMENT_SUCCESS_SCREEN, extra: {
+  //             "payment": amount, // need to be fixed later as per coupon code
+  //             "plan": planName,
+  //             "origin": origin,
+  //           });
+  //         }
+  //       } else if (status == "canceled") {
+  //         purchaseStatus = PurchasePlanStatus.failed.name;
+  //       } else if (status == "pending") {
+  //         purchaseStatus = PurchasePlanStatus.pending.name;
+  //       } else if (status == "error") {
+  //         purchaseStatus = PurchasePlanStatus.failed.name;
+  //       }
+  //     }
+  //   } catch (e) {
+  //     log('Error completing purchase: $e');
+  //   }
+  // }
 
 
 
-// /// ✅ Start Purchase Flow for given product ID
-// Future<void> _buyProduct(String productId,
-//     {String? planName,
-//     String? duration,
-//     double? amount,
-//     String? planId,
-//     String? origin,
-//     String? paymentType}) async {
-//   try {
-//     final product = products.firstWhere(
-//       (p) => p.id == productId,
-//       orElse: () => throw Exception("Product not found: $productId"),
-//     );
+  // /// ✅ Start Purchase Flow for given product ID
+  // Future<void> _buyProduct(String productId,
+  //     {String? planName,
+  //     String? duration,
+  //     double? amount,
+  //     String? planId,
+  //     String? origin,
+  //     String? paymentType}) async {
+  //   try {
+  //     final product = products.firstWhere(
+  //       (p) => p.id == productId,
+  //       orElse: () => throw Exception("Product not found: $productId"),
+  //     );
 
-//     if (_consumableIds.contains(productId)) {
-//       // 🎁 Handle consumable purchases (gift/boost)
-//       final purchaseParam = PurchaseParam(productDetails: product);
-//       await _iap.buyConsumable(purchaseParam: purchaseParam);
-//       log("🛍️ Consumable purchase initiated: $productId");
-//     } else {
-//       // 💳 Handle subscription flow
-//       PurchaseParam purchaseParam;
+  //     if (_consumableIds.contains(productId)) {
+  //       // 🎁 Handle consumable purchases (gift/boost)
+  //       final purchaseParam = PurchaseParam(productDetails: product);
+  //       await _iap.buyConsumable(purchaseParam: purchaseParam);
+  //       log("🛍️ Consumable purchase initiated: $productId");
+  //     } else {
+  //       // 💳 Handle subscription flow
+  //       PurchaseParam purchaseParam;
 
-//       if (Platform.isAndroid && duration != null) {
-//         // --- START ANDROID SUBSCRIPTION LOGIC ---
-//         print('product ${product} and duration ${duration}');
-//         final offerDetails = _getAndroidOfferDetails(product, duration);
+  //       if (Platform.isAndroid && duration != null) {
+  //         // --- START ANDROID SUBSCRIPTION LOGIC ---
+  //         print('product ${product} and duration ${duration}');
+  //         final offerDetails = _getAndroidOfferDetails(product, duration);
 
-//         if (offerDetails == null) {
-//           throw Exception(
-//               "Subscription offer not found for duration: $duration");
-//         }
+  //         if (offerDetails == null) {
+  //           throw Exception(
+  //               "Subscription offer not found for duration: $duration");
+  //         }
 
-//         // Create the Android-specific purchase parameter with the offerToken
-//         purchaseParam = GooglePlayPurchaseParam(
-//           productDetails: product,
-//           // This is the crucial part that specifies the duration/offer!
-//           offerToken: offerDetails.offerIdToken,
-//         );
-//         // --- END ANDROID SUBSCRIPTION LOGIC ---
-//       } else {
-//         // This path is for iOS or Non-Subscription products on Android (if you had any)
-//         purchaseParam = PurchaseParam(productDetails: product);
-//       }
+  //         // Create the Android-specific purchase parameter with the offerToken
+  //         purchaseParam = GooglePlayPurchaseParam(
+  //           productDetails: product,
+  //           // This is the crucial part that specifies the duration/offer!
+  //           offerToken: offerDetails.offerIdToken,
+  //         );
+  //         // --- END ANDROID SUBSCRIPTION LOGIC ---
+  //       } else {
+  //         // This path is for iOS or Non-Subscription products on Android (if you had any)
+  //         purchaseParam = PurchaseParam(productDetails: product);
+  //       }
 
-//       await _iap.buyNonConsumable(purchaseParam: purchaseParam);
-//       log("💳 Subscription purchase initiated: $productId");
+  //       await _iap.buyNonConsumable(purchaseParam: purchaseParam);
+  //       log("💳 Subscription purchase initiated: $productId");
 
-//       // // --- old code for ios : recheck it ---
-//       // print("Purchase successful for product: $productId");
-//       // _iap.purchaseStream.listen((purchases) async {
-//       //   for (var purchase in purchases) {
-//       //     // Handle pending purchase: Complete it first before proceeding with the new one
-//       //     if (purchase.productID == productId &&
-//       //         purchase.status == PurchaseStatus.pending) {
-//       //       print(
-//       //           "Pending purchase detected for product: $productId. Completing purchase.");
-//       //       await _iap.completePurchase(purchase);
-//       //     }
+  //       // // --- old code for ios : recheck it ---
+  //       // print("Purchase successful for product: $productId");
+  //       // _iap.purchaseStream.listen((purchases) async {
+  //       //   for (var purchase in purchases) {
+  //       //     // Handle pending purchase: Complete it first before proceeding with the new one
+  //       //     if (purchase.productID == productId &&
+  //       //         purchase.status == PurchaseStatus.pending) {
+  //       //       print(
+  //       //           "Pending purchase detected for product: $productId. Completing purchase.");
+  //       //       await _iap.completePurchase(purchase);
+  //       //     }
 
-//       //     // Handle successful purchase
-//       //     // if (
-//       //     // purchase.productID == productId &&
-//       //     //     purchase.status == PurchaseStatus.purchased) {
-//       //     print("Purchase successful for product: $productId");
+  //       //     // Handle successful purchase
+  //       //     // if (
+  //       //     // purchase.productID == productId &&
+  //       //     //     purchase.status == PurchaseStatus.purchased) {
+  //       //     print("Purchase successful for product: $productId");
 
-//       //     // Complete the successful purchase
-//       //     await _iap.completePurchase(purchase);
+  //       //     // Complete the successful purchase
+  //       //     await _iap.completePurchase(purchase);
 
-//       //     log("plan id 3333 : $planId");
-//       //     // update it to backend
-//       //     _verifyAndCompletePurchase(purchase,
-//       //         planName: planName,
-//       //         duration: duration,
-//       //         amount: amount,
-//       //         planId: planId,
-//       //         origin: origin,
-//       //         paymentType: paymentType);
-//       //   }
-//       // });
-//     }
-//   } catch (e) {
-//     log('Error buying product: $e');
-//     Fluttertoast.showToast(msg: 'Error starting purchase: $e');
-//   }
-// }
+  //       //     log("plan id 3333 : $planId");
+  //       //     // update it to backend
+  //       //     _verifyAndCompletePurchase(purchase,
+  //       //         planName: planName,
+  //       //         duration: duration,
+  //       //         amount: amount,
+  //       //         planId: planId,
+  //       //         origin: origin,
+  //       //         paymentType: paymentType);
+  //       //   }
+  //       // });
+  //     }
+  //   } catch (e) {
+  //     log('Error buying product: $e');
+  //     Fluttertoast.showToast(msg: 'Error starting purchase: $e');
+  //   }
+  // }

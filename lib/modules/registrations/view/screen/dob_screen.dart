@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hooha/modules/registrations/controller/dob_controller.dart';
+import 'package:hooha/forDeployment/app_controller/app_status_controller.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_list.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
@@ -16,10 +17,14 @@ class DateOfBirthScreen extends StatelessWidget {
 
   var dobController = Get.put(DobController());
 
+  final AppStatusController appStatusController = Get.find();
+
   @override
   Widget build(BuildContext context) {
     var height = AppSizer.height;
     var width = AppSizer.width;
+
+    var appStatus = appStatusController.appStatus.value?.data?.appStatus;
 
     return PopScope(
       onPopInvokedWithResult: (didPop, result) {
@@ -36,47 +41,51 @@ class DateOfBirthScreen extends StatelessWidget {
             height: height,
             child: Stack(
               children: [
-                Align(
-                    alignment: Alignment.center,
-                    // top: height * 0.25,
-                    child: Obx(() {
-                      return dobController.showZodiac.value
-                          ? Column(
-                              mainAxisSize: MainAxisSize.max,
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                //  SizedBox(height: AppSizer.vertical40),
-                                MyMarkoOneText(
-                                    text: "Your Zodiac",
-                                    color: Colors.white,
-                                    fontSize: AppSizer.fontSize20),
-                                SizedBox(height: AppSizer.vertical20),
-                                Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment: CrossAxisAlignment.center,
+                appStatus == true
+                    ? SizedBox.shrink()
+                    : Align(
+                        alignment: Alignment.center,
+                        // top: height * 0.25,
+                        child: Obx(() {
+                          return dobController.showZodiac.value
+                              ? Column(
                                   mainAxisSize: MainAxisSize.max,
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Image.network(
-                                      dobController.zodiacImage,
-                                      height: height * 0.2,
+                                    //  SizedBox(height: AppSizer.vertical40),
+                                    MyMarkoOneText(
+                                        text: "Your Zodiac",
+                                        color: Colors.white,
+                                        fontSize: AppSizer.fontSize20),
+                                    SizedBox(height: AppSizer.vertical20),
+                                    Column(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.center,
+                                      mainAxisSize: MainAxisSize.max,
+                                      children: [
+                                        Image.network(
+                                          dobController.zodiacImage,
+                                          height: height * 0.2,
+                                        ),
+                                        Padding(
+                                          padding: EdgeInsets.symmetric(
+                                            horizontal: width * 0.34,
+                                          ),
+                                          child: MyMarkoOneText(
+                                              text: dobController.zodiacSign,
+                                              color: AppColors.pink,
+                                              fontSize: AppSizer.fontSize26),
+                                        ),
+                                      ],
                                     ),
-                                    Padding(
-                                      padding: EdgeInsets.symmetric(
-                                        horizontal: width * 0.34,
-                                      ),
-                                      child: MyMarkoOneText(
-                                          text: dobController.zodiacSign,
-                                          color: AppColors.pink,
-                                          fontSize: AppSizer.fontSize26),
-                                    ),
+                                    SizedBox(height: AppSizer.vertical10),
                                   ],
-                                ),
-                                SizedBox(height: AppSizer.vertical10),
-                              ],
-                            )
-                          : SizedBox();
-                    })),
+                                )
+                              : SizedBox();
+                        })),
                 SingleChildScrollView(
                   child: Padding(
                     padding: EdgeInsets.only(
@@ -88,16 +97,27 @@ class DateOfBirthScreen extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
                         //   SizedBox(height: AppSizer.vertical20),
-      
+
                         // Title and Icon
-                        MyMarkoOneText(
-                          text: "Born to Shine ✨",
-                          fontSize: AppSizer.fontSize20,
-                          color: AppColors.white,
+                        Row(
+                          children: [
+                            MyMarkoOneText(
+                              text: "Born to Shine ✨",
+                              fontSize: AppSizer.fontSize20,
+                              color: AppColors.white,
+                            ),
+                            appStatus == true
+                                ? MySFText(
+                                    text: "(Optional)",
+                                    fontSize: AppSizer.fontSize14,
+                                    color: AppColors.white,
+                                  )
+                                : SizedBox.shrink(),
+                          ],
                         ),
-      
+
                         SizedBox(height: AppSizer.vertical10),
-      
+
                         // Description
                         MySFText(
                           text:
@@ -105,7 +125,7 @@ class DateOfBirthScreen extends StatelessWidget {
                           fontSize: AppSizer.fontSize14,
                           color: AppColors.white,
                         ),
-      
+
                         SizedBox(height: AppSizer.vertical10),
                         MySFText(
                           text: "Date of Birth:",
@@ -136,7 +156,7 @@ class DateOfBirthScreen extends StatelessWidget {
                                   onSelected: (value, icon) {
                                     // selectedMonth = value;
                                     dobController.month.value = value;
-      
+
                                     if (dobController.date.value.isNotEmpty &&
                                         dobController.year.value.isNotEmpty) {
                                       dobController.zodaicCheck(context);
@@ -144,7 +164,7 @@ class DateOfBirthScreen extends StatelessWidget {
                                   },
                                 ),
                               ),
-      
+
                               // Date Dropdown
                               SizedBox(
                                 width: (width / 3 -
@@ -159,7 +179,7 @@ class DateOfBirthScreen extends StatelessWidget {
                                   onSelected: (value, icon) {
                                     // selectedDate = value;
                                     dobController.date.value = value;
-      
+
                                     if (dobController.month.value.isNotEmpty &&
                                         dobController.year.value.isNotEmpty) {
                                       dobController.zodaicCheck(context);
@@ -167,7 +187,7 @@ class DateOfBirthScreen extends StatelessWidget {
                                   },
                                 ),
                               ),
-      
+
                               // Year Dropdown
                               SizedBox(
                                 width: (width / 3 -
@@ -182,7 +202,7 @@ class DateOfBirthScreen extends StatelessWidget {
                                   onSelected: (value, icon) {
                                     // selectedYear = value;
                                     dobController.year.value = value;
-      
+
                                     if (dobController.month.value.isNotEmpty &&
                                         dobController.date.value.isNotEmpty) {
                                       dobController.zodaicCheck(context);
@@ -204,10 +224,14 @@ class DateOfBirthScreen extends StatelessWidget {
         ),
         floatingActionButton: CustomFloatingActionButton(
           context: context,
-          onPressed: () {
-            print("*************************${dobController.zodiacSign}");
-            dobController.addDob(context);
-          },
+          onPressed: appStatus == true
+              ? () {
+                  dobController.addDobOptional(context);
+                }
+              : () {
+                  print("*************************${dobController.zodiacSign}");
+                  dobController.addDob(context);
+                },
         ),
       ),
     );

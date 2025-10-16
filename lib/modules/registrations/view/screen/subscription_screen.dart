@@ -5,7 +5,7 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
+import 'package:go_router/go_router.dart'; 
 import 'package:hooha/forDeployment/app_controller/app_status_controller.dart';
 import 'package:hooha/modules/inapp_purchase/controller/in_app_purchase_controller.dart';
 import 'package:hooha/modules/registrations/controller/subscription_screen_controller.dart';
@@ -14,7 +14,7 @@ import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 import 'package:hooha/utils/constants/app_images.dart';
 import 'package:hooha/utils/customTexts/my_text.dart';
-import 'package:hooha/utils/utils.dart';
+import 'package:hooha/utils/utils.dart'; 
 
 // ignore: must_be_immutable
 class SubscriptionScreen extends StatefulWidget {
@@ -27,11 +27,11 @@ class SubscriptionScreen extends StatefulWidget {
 
 class _SubscriptionScreenState extends State<SubscriptionScreen> {
   final SubscriptionScreenController controller =
-  Get.put(SubscriptionScreenController());
+      Get.put(SubscriptionScreenController());
 
   final AppStatusController appStatusController = Get.find();
 
-  late InAppPurchaseController inAppPurchaseController;
+  late InAppPurchaseController inAppPurchaseController; 
 
   final RxDouble selectedSliderValue = 15.0.obs;
 
@@ -72,50 +72,50 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
 
     return Scaffold(
         body: SingleChildScrollView(
-          child: Stack(children: [
-            Image.asset(
-              AppImages.bg_subscription_screen,
-              width: width,
-              height: height,
-              fit: BoxFit.cover,
-            ),
-            Padding(
-              padding: EdgeInsets.only(top: height * 0.05),
-              child: Center(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SizedBox(
-                      height: width * .05,
-                    ),
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: width * 0.06),
-                      child: Row(
-                        children: [
-                          GestureDetector(
-                            onTap: () => context.pop(),
-                            child: Icon(
-                              Icons.arrow_back_ios,
-                              color: AppColors.white,
-                              size: AppSizer.width * 0.06,
-                            ),
-                          ),
-                          SizedBox(width: AppSizer.horizontal10),
-                          MySFText(
-                            text: "Back",
-                            fontSize: AppSizer.fontSize17,
-                            color: AppColors.white,
-                          ),
-                        ],
-                      ),
-                    ),
-                    subscribeCard(width, height, context, controller, appStatus),
-                  ],
+      child: Stack(children: [
+        Image.asset(
+          AppImages.bg_subscription_screen,
+          width: width,
+          height: height,
+          fit: BoxFit.cover,
+        ),
+        Padding(
+          padding: EdgeInsets.only(top: height * 0.05),
+          child: Center(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(
+                  height: width * .05,
                 ),
-              ),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: width * 0.06),
+                  child: Row(
+                    children: [
+                      GestureDetector(
+                        onTap: () => context.pop(),
+                        child: Icon(
+                          Icons.arrow_back_ios,
+                          color: AppColors.white,
+                          size: AppSizer.width * 0.06,
+                        ),
+                      ),
+                      SizedBox(width: AppSizer.horizontal10),
+                      MySFText(
+                        text: "Back",
+                        fontSize: AppSizer.fontSize17,
+                        color: AppColors.white,
+                      ),
+                    ],
+                  ),
+                ),
+                subscribeCard(width, height, context, controller, appStatus),
+              ],
             ),
-          ]),
-        ));
+          ),
+        ),
+      ]),
+    ));
   }
 
   Widget subscribeCard(double width, double height, BuildContext context,
@@ -165,16 +165,16 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                     text: "Choose this plan",
                     planName: selectedPlan.planName ?? '',
                     price: double.parse(selectedPlan
-                        .planDurations![controller.selectedDurations[
-                    controller.selectedPlanIndex.value] ??
-                        0]
-                        .price ??
+                            .planDurations![controller.selectedDurations[
+                                    controller.selectedPlanIndex.value] ??
+                                0]
+                            .price ??
                         '0'),
                     duration: int.parse(selectedPlan
-                        .planDurations![controller.selectedDurations[
-                    controller.selectedPlanIndex.value] ??
-                        0]
-                        .duration ??
+                            .planDurations![controller.selectedDurations[
+                                    controller.selectedPlanIndex.value] ??
+                                0]
+                            .duration ??
                         '0'),
                     planId: selectedPlan.id ?? ''),
 
@@ -212,10 +212,10 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
 
   Widget gradientButton(BuildContext context,
       {required String text,
-        required String planName,
-        required double price,
-        required int duration,
-        required String planId}) {
+      required String planName,
+      required double price,
+      required int duration,
+      required String planId}) {
     final width = AppSizer.width;
 
     final isBasicPlan = planName.toLowerCase() == 'basic';
@@ -225,32 +225,32 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
         GestureDetector(
           onTap: isBasicPlan
               ? () {
-            Fluttertoast.showToast(
-                msg:
-                'Basic Plan is a default plan, upgrade to a paid plan',
-                timeInSecForIosWeb: 3);
-          }
+                  Fluttertoast.showToast(
+                      msg:
+                          'Basic Plan is a default plan, upgrade to a paid plan',
+                      timeInSecForIosWeb: 3);
+                }
               : () {
-            log("plan details, ${planName} ${price} ${duration} ${planId}");
+                  log("plan details, ${planName} ${price} ${duration} ${planId}");
 
-            String durationString;
-            if (duration == 1) {
-              durationString = "1 month";
-            } else {
-              durationString = "$duration months";
-            }
-
-
+                  String durationString;
+                  if (duration == 1) {
+                    durationString = "1 month";
+                  } else {
+                    durationString = "$duration months";
+                  }
 
 
-            inAppPurchaseController.handlePayment(
-                planName: planName,
-                planId: planId,
-                amount: price,
-                duration: durationString,
-                origin: widget.origin);
 
-          },
+
+                  inAppPurchaseController.handlePayment(
+                      planName: planName, 
+                      planId: planId,
+                      amount: price,
+                      duration: durationString,
+                      origin: widget.origin);
+
+                },
 
           // child: Column(
           //   children: [
@@ -359,69 +359,69 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                   plan.planName == 'Basic'
                       ? SizedBox.shrink()
                       : MyMarkoOneText(
-                    text:
-                    "Price : ${controller.getSelectedPrice(planIndex)}",
-                    color: AppColors.white,
-                    fontSize: AppSizer.fontSize18,
-                    fontWeight: FontWeight.w600,
-                  ),
+                          text:
+                              "Price : ${controller.getSelectedPrice(planIndex)}",
+                          color: AppColors.white,
+                          fontSize: AppSizer.fontSize18,
+                          fontWeight: FontWeight.w600,
+                        ),
 
                   SizedBox(height: height * 0.015),
 
                   // dynamic duration buttons
                   plan.planName == 'Basic'
                       ? Column(
-                    children: [
-                      SizedBox(height: height * 0.015),
-                      Center(
-                        child: MyMarkoOneText(
-                          text: "Free Plan - Try it Out!",
-                          textAlign: TextAlign.center,
-                          color: AppColors.white,
-                          fontSize: AppSizer.fontSize20,
-                          fontWeight: FontWeight.bold,
-                          maxLines: 2,
-                        ),
-                      ),
-                    ],
-                  )
-                      : Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(10),
-                      color: const Color(0xff292143),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: plan.planDurations!
-                          .asMap()
-                          .entries
-                          .map((dEntry) {
-                        final durationIndex = dEntry.key;
-                        final duration = dEntry.value;
-                        String durationString;
-                        if (duration.duration == 1) {
-                          durationString = "1 month";
-                        } else {
-                          durationString = "${duration.duration} months";
-                        }
-
-                        return Expanded(
-                          child: Padding(
-                            padding:
-                            const EdgeInsets.symmetric(horizontal: 2),
-                            child: _buildSubscriptionButton(
-                              width: width,
-                              height: height,
-                              title: durationString,
-                              planIndex: planIndex,
-                              durationIndex: durationIndex,
-                              controller: controller,
+                          children: [
+                            SizedBox(height: height * 0.015),
+                            Center(
+                              child: MyMarkoOneText(
+                                text: "Free Plan - Try it Out!",
+                                textAlign: TextAlign.center,
+                                color: AppColors.white,
+                                fontSize: AppSizer.fontSize20,
+                                fontWeight: FontWeight.bold,
+                                maxLines: 2,
+                              ),
                             ),
+                          ],
+                        )
+                      : Container(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(10),
+                            color: const Color(0xff292143),
                           ),
-                        );
-                      }).toList(),
-                    ),
-                  ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: plan.planDurations!
+                                .asMap()
+                                .entries
+                                .map((dEntry) {
+                              final durationIndex = dEntry.key;
+                              final duration = dEntry.value;
+                              String durationString;
+                              if (duration.duration == 1) {
+                                durationString = "1 month";
+                              } else {
+                                durationString = "${duration.duration} months";
+                              }
+
+                              return Expanded(
+                                child: Padding(
+                                  padding:
+                                      const EdgeInsets.symmetric(horizontal: 2),
+                                  child: _buildSubscriptionButton(
+                                    width: width,
+                                    height: height,
+                                    title: durationString,
+                                    planIndex: planIndex,
+                                    durationIndex: durationIndex,
+                                    controller: controller,
+                                  ),
+                                ),
+                              );
+                            }).toList(),
+                          ),
+                        ),
                 ],
               ),
             );
@@ -440,7 +440,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
     required SubscriptionScreenController controller,
   }) {
     return Obx(
-          () {
+      () {
         final isSelected =
             controller.selectedDurations[planIndex] == durationIndex;
 
@@ -816,3 +816,4 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
 //     }
 //   }
 // }
+

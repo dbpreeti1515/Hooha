@@ -27,10 +27,12 @@ class ChatDetailController extends GetxController {
 
   RxBool isBlocked = false.obs;
   RxBool isReported = false.obs;
+  RxString? surpriseGiftImage = RxString('');
 
   var totalSurpriseGiftPacksAvailable = 0.obs;
 
   var normalGifts = <NormalGifts>[].obs;
+  var normalGiftsForIOSTesting = <NormalGifts>[].obs;
   var surpriseGifts = <SurpriseGifts>[].obs;
   final ScrollController scrollController = ScrollController();
   RxList<String> selectedGifts = <String>[].obs;
@@ -83,22 +85,52 @@ class ChatDetailController extends GetxController {
       if (value.status == true) {
         normalGifts.value = value.data?.normalGifts ?? [];
         surpriseGifts.value = value.data?.surpriseGifts ?? [];
+        normalGiftsForIOSTesting.value =
+            value.data?.normalGiftsForIOSTesting ?? [];
       }
     } catch (e) {
       Fluttertoast.showToast(msg: e.toString());
     }
   }
 
-  Future<void> purchaseGift(
-      BuildContext context,
-       String? giftId,
-        int? ammount,
-        String transactionId,
-        String paymentStatus,
-        ) async {
-    if (giftId == null) return;
+  Future<void> surpriseGiftTapped(
+      BuildContext context, MessageModel chatData) async {
     try {
       context.loaderOverlay.show();
+
+      final response = await chatRepo.surpriseGiftTapped();
+
+      if (response['status'] == true) {
+        final data = response['data'];
+        final newGiftUrl = data['giftImage'];
+
+        log("🎁 Surprise Gift Updated: $newGiftUrl");
+
+        // Replace the message in the RxList
+        int index = messageResponse
+            .indexWhere((m) => m.messageId == chatData.messageId);
+        if (index != -1) {
+          messageResponse[index] = chatData.copyWith(message: newGiftUrl);
+          messageResponse.refresh(); // triggers UI rebuild
+        }
+      }
+    } catch (e) {
+      log("❌ Error fetching surprise gift: $e");
+    } finally {
+      context.loaderOverlay.hide();
+    }
+  }
+
+  Future<void> purchaseGift(
+    BuildContext context,
+    String? giftId,
+    int? ammount,
+    String transactionId,
+    String paymentStatus,
+  ) async {
+    if (giftId == null) return;
+    try {
+      // context.loaderOverlay.show();
       final body = {
         "transactionId": transactionId,
         "giftId": giftId,
@@ -109,7 +141,6 @@ class ChatDetailController extends GetxController {
       final response = await chatRepo.buyGift(body);
       final value = BuyGiftModel.fromJson(response);
       if (value.status == true) {
-
         // Trigger UI update
         surpriseGifts.refresh();
         totalSurpriseGiftPacksAvailable.refresh();
@@ -124,7 +155,7 @@ class ChatDetailController extends GetxController {
       Fluttertoast.showToast(msg: e.toString());
       return;
     } finally {
-      context.loaderOverlay.hide();
+      // context.loaderOverlay.hide();
     }
   }
 
@@ -248,7 +279,7 @@ class ChatDetailController extends GetxController {
         reportController.clear();
         await chatController.getMatchedProfiles();
         await homeController.fetchMatchedProfiles();
-        await likedByController.getLikedByUsers(); 
+        await likedByController.getLikedByUsers();
         Future.delayed(const Duration(milliseconds: 200), () {
           context.pop();
         });

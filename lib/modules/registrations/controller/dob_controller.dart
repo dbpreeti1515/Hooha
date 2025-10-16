@@ -61,7 +61,7 @@ class DobController extends GetxController {
 
   Future<void> zodaicCheck(BuildContext context) async {
     if (month.value.isEmpty || date.value.isEmpty || year.value.isEmpty) {
-      return; // wait until all 3 are selected
+      return;
     }
 
     showZodiac.value = false;
@@ -117,6 +117,27 @@ class DobController extends GetxController {
         return 12;
       default:
         return 01;
+    }
+  }
+
+  Future<void> addDobOptional(BuildContext context) async {
+    try {
+      final body = {
+        // "dob": "${getMonthNumber(month.value)}-${date.value}-${year.value}",
+        "dob": month.value.isEmpty || date.value.isEmpty || year.value.isEmpty
+            ? "03-20-1847"
+            : "${getMonthNumber(month.value)}-${date.value}-${year.value}"
+      };
+
+      final response = await regRepo.dobApi(body);
+      if (response['status'] == true) {
+        log("************************$body");
+        if (context.mounted) {
+          context.push(AppRoutes.PERSONAL_DETAIL_SCREEN);
+        }
+      }
+    } catch (error) {
+      log(".....error: ${error.toString()}");
     }
   }
 }

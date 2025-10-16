@@ -1,8 +1,8 @@
 class AppUrls {
-  // static const String _baseUrl =
-  //     "https://hooha-dating-app-x93ea.ondigitalocean.app";
+  static const String baseUrl =
+      "https://hooha-dating-app-x93ea.ondigitalocean.app";
 
-  static const String baseUrl = "https://api.hooha-social.com";
+  // static const String baseUrl = "https://api.hooha-social.com";
   static Uri setUrls(String uri) {
     return Uri.parse("$baseUrl$uri");
   }
@@ -60,6 +60,7 @@ class AppUrls {
   static Uri blockUser = setUrls("/api/profile/block-user");
   static Uri unblockUser = setUrls("/api/profile/unblock-user");
   static Uri reportUser = setUrls("/api/profile/report-user");
+  static Uri randomGift = setUrls("/api/gift/random-gift");
 
   // call logs
   static Uri startCall = setUrls("/api/call/call-start");
@@ -81,8 +82,7 @@ class AppUrls {
   static Uri deleteImages = setUrls("/api/profile/delete-image");
 
   // boost profile
-  static  Uri boostProfile = setUrls("/api/profile/purchase-boost");
-
+  static Uri boostProfile = setUrls("/api/profile/purchase-boost");
 
   static Uri logout = setUrls("/api/profile/logout");
   static Uri deleteAccount = setUrls("/api/auth/delete-account");

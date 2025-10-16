@@ -14,7 +14,6 @@ import 'package:hooha/modules/chat/widgets/chat_bubble.dart';
 import 'package:hooha/modules/chat/widgets/gift_card.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
 import 'package:hooha/routes/app_pages.dart';
-import 'package:hooha/stripe/controller/stripe_controller.dart';
 import 'package:hooha/utils/common/custom_elevated_button.dart';
 import 'package:hooha/utils/common/simple_app_bar.dart';
 import 'package:hooha/utils/components/dialogue/alert_dialogue.dart';
@@ -29,6 +28,7 @@ import 'package:zego_uikit_prebuilt_call/zego_uikit_prebuilt_call.dart';
 import '../../../data/services/chat_services.dart';
 import '../../../kits/service/zego_service.dart';
 import '../../../utils/customTexts/my_sf_text.dart';
+import '../../inapp_purchase/controller/in_app_purchase_controller.dart';
 import '../controller/chat_detail_controller.dart';
 import '../models/matched_user_model.dart';
 import '../models/message_response.dart';
@@ -54,7 +54,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
 
   final AppStatusController appStatusController = Get.find();
   final GlobalKey _moreMenuKey = GlobalKey();
-  
+
   // Add loading state for chat messages
   final RxBool isLoadingMessages = true.obs;
 
@@ -71,7 +71,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
     chatController.clearMessages();
 
     // ✅ initialize socket & join chat
-    chatService.initializeSocket(currentId , context);
+    chatService.initializeSocket(currentId, context);
     chatService.joinChat(widget.userInfo.id ?? '');
 
     // ✅ listen for keyboard open/close (system metrics)
@@ -254,7 +254,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
     var height = MediaQuery.of(context).size.height;
     var width = MediaQuery.of(context).size.width;
 
-    var appStatus = appStatusController.appStatus.value?.data?.appStatus;
+    // var appStatus = appStatusController.appStatus.value?.data?.appStatus;
 
     return Scaffold(
         backgroundColor: AppColors.chatBackground,
@@ -452,90 +452,91 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                     } else {
                       // Show messages
                       return ListView.builder(
-                          controller: chatController.scrollController,
-                          itemCount: chatController.messageResponse.length,
-                          padding: EdgeInsets.only(
-                            top: height * 0.01,
-                            bottom: height * 0.12,
-                          ),
-                          itemBuilder: (context, index) {
-                            var message = chatController.messageResponse[index];
-                            var currentId = currentUserController
-                                    .userModel.value?.data?.userId ??
-                                '';
-                            bool isSender = message.sender == currentId;
+                        controller: chatController.scrollController,
+                        itemCount: chatController.messageResponse.length,
+                        padding: EdgeInsets.only(
+                          top: height * 0.01,
+                          bottom: height * 0.12,
+                        ),
+                        itemBuilder: (context, index) {
+                          var message = chatController.messageResponse[index];
+                          var currentId = currentUserController
+                                  .userModel.value?.data?.userId ??
+                              '';
+                          bool isSender = message.sender == currentId;
 
-                            // Parse message date
-                            DateTime messageDate =  DateTime.tryParse(message.createdAt) ??  DateTime.now();
+                          // Parse message date
+                          DateTime messageDate =
+                              DateTime.tryParse(message.createdAt) ??
+                                  DateTime.now();
 
-                            // Check if need to show date divider
-                            bool showDateDivider = false;
-                            if (index == 0) {
+                          // Check if need to show date divider
+                          bool showDateDivider = false;
+                          if (index == 0) {
+                            showDateDivider = true;
+                          } else {
+                            var prevMessage =
+                                chatController.messageResponse[index - 1];
+                            DateTime prevDate =
+                                DateTime.tryParse(prevMessage.createdAt) ??
+                                    DateTime.now();
+                            if (messageDate.day != prevDate.day ||
+                                messageDate.month != prevDate.month ||
+                                messageDate.year != prevDate.year) {
                               showDateDivider = true;
-                            } else {
-                              var prevMessage =
-                                  chatController.messageResponse[index - 1];
-                              DateTime prevDate =
-                                  DateTime.tryParse(prevMessage.createdAt) ??
-                                      DateTime.now();
-                              if (messageDate.day != prevDate.day ||
-                                  messageDate.month != prevDate.month ||
-                                  messageDate.year != prevDate.year) {
-                                showDateDivider = true;
-                              }
                             }
+                          }
 
-                            return VisibilityDetector(
-                              key: Key("chat_item_$index"),
-                              onVisibilityChanged: (visibilityInfo) {
-                                if (visibilityInfo.visibleFraction > 0) {
-                                  if (!isSender) {
-                                    debugPrint(
-                                        "Sender message visible → index: $index");
-                                    if (message.status == "delivered" ||
-                                        message.status == "sent") {
-                                      chatService.messageRead(
-                                          message.messageId, message.receiver);
-                                    }
-                                  } else {
-                                    debugPrint(
-                                        "Receiver message visible → index: $index");
+                          return VisibilityDetector(
+                            key: Key("chat_item_$index"),
+                            onVisibilityChanged: (visibilityInfo) {
+                              if (visibilityInfo.visibleFraction > 0) {
+                                if (!isSender) {
+                                  debugPrint(
+                                      "Sender message visible → index: $index");
+                                  if (message.status == "delivered" ||
+                                      message.status == "sent") {
+                                    chatService.messageRead(
+                                        message.messageId, message.receiver);
                                   }
+                                } else {
+                                  debugPrint(
+                                      "Receiver message visible → index: $index");
                                 }
-                              },
-                              child: Column(
-                                children: [
-                                  if (showDateDivider)
-                                    Padding(
-                                      padding: EdgeInsets.symmetric(
-                                          vertical: height * 0.01),
-                                      child: Container(
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 12, vertical: 6),
-                                        decoration: BoxDecoration(
-                                          color: Colors.grey.shade300,
-                                          borderRadius:
-                                              BorderRadius.circular(20),
-                                        ),
-                                        child: Text(
-                                          _formatDateDivider(messageDate),
-                                          style: const TextStyle(
-                                              color: Colors.black87,
-                                              fontSize: 12),
-                                        ),
+                              }
+                            },
+                            child: Column(
+                              children: [
+                                if (showDateDivider)
+                                  Padding(
+                                    padding: EdgeInsets.symmetric(
+                                        vertical: height * 0.01),
+                                    child: Container(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 12, vertical: 6),
+                                      decoration: BoxDecoration(
+                                        color: Colors.grey.shade300,
+                                        borderRadius: BorderRadius.circular(20),
+                                      ),
+                                      child: Text(
+                                        _formatDateDivider(messageDate),
+                                        style: const TextStyle(
+                                            color: Colors.black87,
+                                            fontSize: 12),
                                       ),
                                     ),
-
-                                  // Your chat bubble
-                                  ChatBubble(
-                                    isSender: isSender,
-                                    chatData: message,
                                   ),
-                                ],
-                              ),
-                            );
-                          },
-                        );
+
+                                // Your chat bubble
+                                ChatBubble(
+                                  isSender: isSender,
+                                  chatData: message,
+                                ),
+                              ],
+                            ),
+                          );
+                        },
+                      );
                     }
                   }),
                   chatController.isBlocked.value ||
@@ -676,39 +677,38 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                                           ),
                                         ),
                                         SizedBox(width: width * 0.03),
-                                        appStatus == true
-                                            ? SizedBox.shrink()
-                                            : GestureDetector(
-                                                onTap: () {
-                                                  showModalBottomSheet(
-                                                    context: context,
-                                                    isScrollControlled: true,
-                                                    backgroundColor:
-                                                        AppColors.background,
-                                                    shape:
-                                                        RoundedRectangleBorder(
-                                                      borderRadius:
-                                                          BorderRadius.vertical(
-                                                        top: Radius.circular(
-                                                            width * .075),
-                                                      ),
-                                                    ),
-                                                    builder: (context) {
-                                                      return giftBottomSheet(
-                                                          context);
-                                                    },
-                                                  );
-                                                },
-                                                child: CircleAvatar(
-                                                  backgroundColor:
-                                                      AppColors.background,
-                                                  radius: width * 0.07,
-                                                  child: SvgPicture.asset(
-                                                    AppSvg.gift,
-                                                    fit: BoxFit.scaleDown,
-                                                  ),
+                                        // appStatus == true
+                                        //     ? SizedBox.shrink()
+                                        //     :
+                                        GestureDetector(
+                                          onTap: () {
+                                            showModalBottomSheet(
+                                              context: context,
+                                              isScrollControlled: true,
+                                              backgroundColor:
+                                                  AppColors.background,
+                                              shape: RoundedRectangleBorder(
+                                                borderRadius:
+                                                    BorderRadius.vertical(
+                                                  top: Radius.circular(
+                                                      width * .075),
                                                 ),
                                               ),
+                                              builder: (context) {
+                                                return giftBottomSheet(context);
+                                              },
+                                            );
+                                          },
+                                          child: CircleAvatar(
+                                            backgroundColor:
+                                                AppColors.background,
+                                            radius: width * 0.07,
+                                            child: SvgPicture.asset(
+                                              AppSvg.gift,
+                                              fit: BoxFit.scaleDown,
+                                            ),
+                                          ),
+                                        ),
                                       ],
                                     ),
                                   ],
@@ -893,9 +893,13 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
   }
 
   Widget giftBottomSheet(BuildContext context) {
+    var appStatus = appStatusController.appStatus.value?.data?.appStatus;
     final ChatDetailController controller = Get.put(ChatDetailController());
+    final InAppPurchaseController inAppPurchaseController =
+        Get.put(InAppPurchaseController(context));
     var normalGifts = controller.normalGifts;
     var surpriseGifts = controller.surpriseGifts;
+    var normalGiftsForIOSTesting = controller.normalGiftsForIOSTesting;
 
     final gradient = LinearGradient(
       begin: Alignment.centerLeft,
@@ -927,9 +931,13 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                     mainAxisSpacing: mq.width * 0.01,
                     crossAxisCount: 3,
                   ),
-                  itemCount: normalGifts.length,
+                  itemCount: appStatus == true
+                      ? normalGiftsForIOSTesting.length
+                      : normalGifts.length,
                   itemBuilder: (context, index) {
-                    var normalGift = normalGifts[index];
+                    var normalGift = appStatus == true
+                        ? normalGiftsForIOSTesting[index]
+                        : normalGifts[index];
                     return Obx(() {
                       bool isSelected = controller.selectedNormalGifts!
                           .contains(normalGift.id.toString());
@@ -988,11 +996,17 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                             ),
                             builder: (context) {
                               return Obx(() {
-                                final selectedItems = normalGifts
-                                    .where((gift) => controller
-                                        .selectedNormalGifts!
-                                        .contains(gift.id.toString()))
-                                    .toList();
+                                final selectedItems = appStatus == true
+                                    ? normalGiftsForIOSTesting
+                                        .where((gift) => controller
+                                            .selectedNormalGifts!
+                                            .contains(gift.id.toString()))
+                                        .toList()
+                                    : normalGifts
+                                        .where((gift) => controller
+                                            .selectedNormalGifts!
+                                            .contains(gift.id.toString()))
+                                        .toList();
 
                                 return SizedBox(
                                   height: mq.height * 0.4,
@@ -1050,19 +1064,31 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                                                     .selectedNormalGifts!.value
                                                 : null;
 
-                                            final selectedGift =
-                                                normalGifts.firstWhere(
-                                              (gift) =>
-                                                  gift.id.toString() ==
-                                                  selectedId,
-                                              orElse: () => NormalGifts(
-                                                id: '',
-                                                giftTitle: '',
-                                                giftImage: '',
-                                                price: 0,
-                                              ),
-                                            );
-
+                                            final selectedGift = appStatus ==
+                                                    true
+                                                ? normalGiftsForIOSTesting
+                                                    .firstWhere(
+                                                    (gift) =>
+                                                        gift.id.toString() ==
+                                                        selectedId,
+                                                    orElse: () => NormalGifts(
+                                                      id: '',
+                                                      giftTitle: '',
+                                                      giftImage: '',
+                                                      price: 0,
+                                                    ),
+                                                  )
+                                                : normalGifts.firstWhere(
+                                                    (gift) =>
+                                                        gift.id.toString() ==
+                                                        selectedId,
+                                                    orElse: () => NormalGifts(
+                                                      id: '',
+                                                      giftTitle: '',
+                                                      giftImage: '',
+                                                      price: 0,
+                                                    ),
+                                                  );
                                             return Container(
                                               decoration: BoxDecoration(
                                                 gradient: isSelected
@@ -1113,6 +1139,17 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                                                 // purchase gift
                                                 final selectedGift =
                                                     selectedItems.first;
+
+                                                    final giftName = selectedGift.giftTitle ;
+                                                    final giftProductId = inAppPurchaseController.getGiftProductId(giftName ?? '') ;
+
+                                                inAppPurchaseController.handleOneTimePurchase(
+                                                  productId: giftProductId, // or "cakeGift", etc.
+                                                  amount: selectedGift.price?.toDouble() ?? 0.0,
+                                                  planId: selectedGift.id ?? '',
+                                                  paymentType: "gift",
+                                                );
+
 
                                                 // stripeController.buyGift(
                                                 //   context,
@@ -1268,10 +1305,21 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                                       ? () {
                                           // send button pressed
                                           context.pop();
-                                          controller.giftPurchased.value =
-                                              false;
+                                          controller.giftPurchased.value =  false;
                                         }
                                       : () {
+                                           final selectedGift = selectGift;
+
+                                                    final giftName = selectedGift.giftTitle ;
+                                                    final giftProductId = inAppPurchaseController.getGiftProductId(giftName ?? '') ;
+
+                                                inAppPurchaseController.handleOneTimePurchase(
+                                                  productId: giftProductId, // or "cakeGift", etc.
+                                                  amount: selectedGift.price?.toDouble() ?? 0.0,
+                                                  planId: selectedGift.id ?? '',
+                                                  paymentType: "gift",
+                                                );
+
                                           // stripeController.buyGift(
                                           //   context,
                                           //   selectGift.price ?? 0,

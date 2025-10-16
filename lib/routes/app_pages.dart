@@ -27,7 +27,6 @@ import 'package:hooha/modules/registrations/view/screen/upload_photos_screen.dar
 import 'package:hooha/modules/static/splash/view/screen/splash_screen.dart';
 import 'package:hooha/modules/registrations/view/screen/verrif_web_view.dart';
 import 'package:hooha/modules/static/welcome_screen/view/welcome_screen.dart';
-import 'package:hooha/stripe/view/checkout_screen.dart';
 import 'package:hooha/stripe/widgets/payment_success_screen.dart';
 import '../modules/auth/view/screen/forget_password_screen.dart';
 import '../modules/chat/models/matched_user_model.dart';

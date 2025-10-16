@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:hooha/forDeployment/app_controller/app_status_controller.dart';
 import 'package:hooha/modules/registrations/controller/reg_controller.dart';
 import 'package:hooha/utils/common/custom_elevated_button.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
@@ -20,12 +21,12 @@ class BioEdJobScreen extends StatelessWidget {
 
   final RegController controller = Get.find();
   final formKey = GlobalKey<FormState>();
-
+  final AppStatusController appStatusController = Get.find();
   @override
   Widget build(BuildContext context) {
     // var height = MediaQuery.of(context).size.height;
     var width = MediaQuery.of(context).size.width;
-
+    var appStatus = appStatusController.appStatus.value?.data?.appStatus;
     return Scaffold(
         backgroundColor: Color(0xFF0B022C),
         appBar: CommonAppBar(title: " ", showBack: true),
@@ -65,12 +66,25 @@ class BioEdJobScreen extends StatelessWidget {
                   SizedBox(height: AppSizer.vertical20),
 
                   // Personal Details Heading
-                  MySFText(
-                    text: "Bio",
-                    fontSize: AppSizer.fontSize20,
-                    color: AppColors.pink,
-                    fontWeight: FontWeight.w600,
+                  Row(
+                    children: [
+                      MySFText(
+                        text: "Bio",
+                        fontSize: AppSizer.fontSize20,
+                        color: AppColors.pink,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      SizedBox(width: AppSizer.horizontal5),
+                      appStatus == true
+                          ? MySFText(
+                              text: "(Required for app functionality)",
+                              fontSize: AppSizer.fontSize14,
+                              color: AppColors.white,
+                            )
+                          : SizedBox.shrink(),
+                    ],
                   ),
+
                   // SizedBox(height: AppSizer.vertical2),
                   customUnboundedTextField(
                     controller: controller.bioController,
@@ -103,11 +117,24 @@ class BioEdJobScreen extends StatelessWidget {
                   }),
                   // Education Level Section
                   SizedBox(height: AppSizer.vertical10),
-                  MySFText(
-                    text: "Education level :",
-                    fontSize: AppSizer.fontSize20,
-                    color: AppColors.pink,
-                    fontWeight: FontWeight.w600,
+
+                  Row(
+                    children: [
+                      MySFText(
+                        text: "Education level :",
+                        fontSize: AppSizer.fontSize20,
+                        color: AppColors.pink,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      SizedBox(width: AppSizer.horizontal5),
+                      appStatus == true
+                          ? MySFText(
+                              text: "(Optional)",
+                              fontSize: AppSizer.fontSize14,
+                              color: AppColors.white,
+                            )
+                          : SizedBox.shrink(),
+                    ],
                   ),
                   SizedBox(height: 10),
                   CustomWrapClip(
@@ -117,18 +144,31 @@ class BioEdJobScreen extends StatelessWidget {
 
                   // Job Field
                   SizedBox(height: AppSizer.vertical10),
-                  MySFText(
-                    text: "Job",
-                    fontSize: AppSizer.fontSize20,
-                    color: AppColors.pink,
-                    fontWeight: FontWeight.w600,
+                  Row(
+                    children: [
+                      MySFText(
+                        text: "Job",
+                        fontSize: AppSizer.fontSize20,
+                        color: AppColors.pink,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      SizedBox(width: AppSizer.horizontal5),
+                      appStatus == true
+                          ? MySFText(
+                              text: "(Optional)",
+                              fontSize: AppSizer.fontSize14,
+                              color: AppColors.white,
+                            )
+                          : SizedBox.shrink(),
+                    ],
                   ),
+
                   SizedBox(height: AppSizer.vertical2),
                   customUnboundedTextField(
                     controller: controller.jobController,
                     hintText:
                         "Share a bit about what you do! This can help others get to know you better.",
-                    maxLines:1 ,
+                    maxLines: 1,
                     maxCharacters: 50,
                     maxLengthText: "Max : 50 characters",
                   ),
@@ -138,7 +178,12 @@ class BioEdJobScreen extends StatelessWidget {
           ),
         ),
         floatingActionButton: CustomFloatingActionButton(
-          onPressed: () {
+          onPressed: appStatus == true ? 
+          () {
+            controller.checkBioJobEdAndNavigateOptional(context);
+          } :
+          
+           () {
             log("first name : ${controller.firstNameController.text}");
             log("last name : ${controller.lastNameController.text}");
             log("gender : ${controller.isMale.value}, ${controller.isFemale.value}, ${controller.isOthers.value}");
