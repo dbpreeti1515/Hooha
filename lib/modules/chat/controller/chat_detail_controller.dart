@@ -130,7 +130,7 @@ class ChatDetailController extends GetxController {
   ) async {
     if (giftId == null) return;
     try {
-      context.loaderOverlay.show();
+      // context.loaderOverlay.show();
       final body = {
         "transactionId": transactionId,
         "giftId": giftId,
@@ -155,7 +155,7 @@ class ChatDetailController extends GetxController {
       Fluttertoast.showToast(msg: e.toString());
       return;
     } finally {
-      context.loaderOverlay.hide();
+      // context.loaderOverlay.hide();
     }
   }
 

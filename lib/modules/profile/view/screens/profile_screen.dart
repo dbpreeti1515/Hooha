@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
@@ -15,18 +16,32 @@ import 'package:hooha/utils/utils.dart';
 import '../../../../forDeployment/app_controller/app_status_controller.dart';
 import '../../../../utils/constants/app_images.dart';
 import '../../../../utils/customTexts/my_sf_text.dart';
+import '../../../inapp_purchase/controller/in_app_purchase_controller.dart';
 
-class ProfileScreen extends StatelessWidget {
+class ProfileScreen extends StatefulWidget {
   ProfileScreen({super.key});
 
+  @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
   // Prefer Get.find if controller is already put at app start.
   final CurrentUserController currentUserController =
       Get.put(CurrentUserController());
+
   final AppStatusController appStatusController = Get.find();
 
   // final StripeController stripeController = Get.put(StripeController());
+  late InAppPurchaseController inAppPurchaseController;
 
   ///  ------ Need to be change the gift icons -------
+
+  @override
+  void initState() {
+    super.initState();
+    inAppPurchaseController = InAppPurchaseController(context);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -67,22 +82,22 @@ class ProfileScreen extends StatelessWidget {
                       emptyWidget: Image.asset(AppImages.dummyProfile),
                     ),
                   ),
-                  appStatus == true
-                      ? SizedBox.shrink()
-                      : Positioned(
-                          bottom: 2,
-                          child: Container(
-                            padding: EdgeInsets.symmetric(
-                                horizontal: width * 0.015,
-                                vertical: width * 0.005),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(4),
-                              color: AppColors.white,
-                            ),
-                            child: MembershipUtils.getMembershipIcon(
-                                user.data?.planName?.toString() ?? ''),
-                          ),
-                        ),
+                  // appStatus == true
+                  //     ? SizedBox.shrink()
+                  //     :
+                  Positioned(
+                    bottom: 2,
+                    child: Container(
+                      padding: EdgeInsets.symmetric(
+                          horizontal: width * 0.015, vertical: width * 0.005),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(4),
+                        color: AppColors.white,
+                      ),
+                      child: MembershipUtils.getMembershipIcon(
+                          user.data?.planName?.toString() ?? ''),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -158,9 +173,11 @@ class ProfileScreen extends StatelessWidget {
 
             // Edit Profile Button
             Row(
-              mainAxisAlignment: appStatus == true
-                  ? MainAxisAlignment.center
-                  : MainAxisAlignment.spaceEvenly,
+              mainAxisAlignment:
+                  // appStatus == true
+                  //     ? MainAxisAlignment.center
+                  //     :
+                  MainAxisAlignment.spaceEvenly,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 ReusableButton(
@@ -175,35 +192,51 @@ class ProfileScreen extends StatelessWidget {
                     textColor: AppColors.white),
 
 // boost profile
-                appStatus == true
-                    ? SizedBox.shrink()
-                    : ReusableButton(
-                        onTap: () {
-                          AlertMessege.showAlert(
-                            context,
-                            imageIcon: AppImages.membershipIcon,
-                            title: "Boost Profile",
-                            cancelTap: () {
-                              context.pop();
-                            },
-                            confirmTap: () {
-                              // stripeController.boostProfile(context, 10);
-                            },
-                            message:
-                                "Boost your profile at SG \$10, this will show your profiles to other at the top.",
-                          );
-                        },
-                        text: 'Boost Profile',
-                        height: height * 0.05,
-                        width: width * 0.4,
-                        imageUrl: SvgPicture.asset(
-                          AppSvg.aiBot,
-                          width: width * 0.05,
-                        ),
-                        backgroundColor: AppColors
-                            .white, // backgroundColor: appStatusController.isFriendFinder.value ? AppColors.greyButton : AppColors.white,
-                        textColor: AppColors
-                            .black), //  textColor:appStatusController.isFriendFinder.value? AppColors.white : AppColors.black),
+                // appStatus == true
+                //     ? SizedBox.shrink()
+                //     :
+                ReusableButton(
+                    onTap: user.data?.planName == 'Basic' ||
+                            user.data?.planName == 'Plus'
+                        ? () {
+                            Fluttertoast.showToast( msg: "You can't boost your profile if you are on the Basic or Plus plan!");
+                          }
+                        : () {
+                            AlertMessege.showAlert(
+                              context,
+                              imageIcon: AppImages.membershipIcon,
+                              title: "Boost Profile",
+                              cancelTap: () {
+                                context.pop();
+                              },
+                              confirmTap: () {
+                                // stripeController.boostProfile(context, 10);
+
+                                final productId = inAppPurchaseController
+                                    .getGiftProductId("boostProfile");
+
+                                inAppPurchaseController.handleOneTimePurchase(
+                                  productId: productId,
+                                  amount: 10.0,
+                                  planId: "",
+                                  paymentType: "boost",
+                                );
+                              },
+                              message:
+                                  "Boost your profile at SG \$10, this will show your profiles to other at the top.",
+                            );
+                          },
+                    text: 'Boost Profile',
+                    height: height * 0.05,
+                    width: width * 0.4,
+                    imageUrl: SvgPicture.asset(
+                      AppSvg.aiBot,
+                      width: width * 0.05,
+                    ),
+                    backgroundColor: AppColors
+                        .white, // backgroundColor: appStatusController.isFriendFinder.value ? AppColors.greyButton : AppColors.white,
+                    textColor: AppColors
+                        .black), //  textColor:appStatusController.isFriendFinder.value? AppColors.white : AppColors.black),
               ],
             ),
 

@@ -28,6 +28,7 @@ import 'package:zego_uikit_prebuilt_call/zego_uikit_prebuilt_call.dart';
 import '../../../data/services/chat_services.dart';
 import '../../../kits/service/zego_service.dart';
 import '../../../utils/customTexts/my_sf_text.dart';
+import '../../inapp_purchase/controller/in_app_purchase_controller.dart';
 import '../controller/chat_detail_controller.dart';
 import '../models/matched_user_model.dart';
 import '../models/message_response.dart';
@@ -894,6 +895,8 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
   Widget giftBottomSheet(BuildContext context) {
     var appStatus = appStatusController.appStatus.value?.data?.appStatus;
     final ChatDetailController controller = Get.put(ChatDetailController());
+    final InAppPurchaseController inAppPurchaseController =
+        Get.put(InAppPurchaseController(context));
     var normalGifts = controller.normalGifts;
     var surpriseGifts = controller.surpriseGifts;
     var normalGiftsForIOSTesting = controller.normalGiftsForIOSTesting;
@@ -1137,14 +1140,16 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                                                 final selectedGift =
                                                     selectedItems.first;
 
-                                                controller.purchaseGift(
-                                                  context,
-                                                  selectedGift.id ?? '',
-                                                  selectedGift.price ?? 0,
-                                                  DateTime.now()
-                                                      .toIso8601String(),
-                                                  'completed',
+                                                    final giftName = selectedGift.giftTitle ;
+                                                    final giftProductId = inAppPurchaseController.getGiftProductId(giftName ?? '') ;
+
+                                                inAppPurchaseController.handleOneTimePurchase(
+                                                  productId: giftProductId, // or "cakeGift", etc.
+                                                  amount: selectedGift.price?.toDouble() ?? 0.0,
+                                                  planId: selectedGift.id ?? '',
+                                                  paymentType: "gift",
                                                 );
+
 
                                                 // stripeController.buyGift(
                                                 //   context,
@@ -1300,17 +1305,21 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                                       ? () {
                                           // send button pressed
                                           context.pop();
-                                          controller.giftPurchased.value =
-                                              false;
+                                          controller.giftPurchased.value =  false;
                                         }
                                       : () {
-                                          controller.purchaseGift(
-                                            context,
-                                            selectGift.id ?? '',
-                                            selectGift.price ?? 0,
-                                            DateTime.now().toIso8601String(),
-                                            'completed',
-                                          );
+                                           final selectedGift = selectGift;
+
+                                                    final giftName = selectedGift.giftTitle ;
+                                                    final giftProductId = inAppPurchaseController.getGiftProductId(giftName ?? '') ;
+
+                                                inAppPurchaseController.handleOneTimePurchase(
+                                                  productId: giftProductId, // or "cakeGift", etc.
+                                                  amount: selectedGift.price?.toDouble() ?? 0.0,
+                                                  planId: selectedGift.id ?? '',
+                                                  paymentType: "gift",
+                                                );
+
                                           // stripeController.buyGift(
                                           //   context,
                                           //   selectGift.price ?? 0,
