@@ -26,7 +26,7 @@ class ProfileScreen extends StatelessWidget {
 
   // final StripeController stripeController = Get.put(StripeController());
 
-  ///  ------ Need to be change the gift icons ------- 
+  ///  ------ Need to be change the gift icons -------
 
   @override
   Widget build(BuildContext context) {
@@ -69,8 +69,7 @@ class ProfileScreen extends StatelessWidget {
                   ),
                   appStatus == true
                       ? SizedBox.shrink()
-                      :
-                       Positioned(
+                      : Positioned(
                           bottom: 2,
                           child: Container(
                             padding: EdgeInsets.symmetric(
@@ -104,10 +103,14 @@ class ProfileScreen extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                SvgPicture.asset(AppImages.balloonIcon),
+                user.data?.dob != "03-20-1847"
+                    ? SvgPicture.asset(AppImages.balloonIcon)
+                    : SizedBox.shrink(),
                 SizedBox(width: width * 0.015),
                 MySFText(
-                  text: user.data?.dob ?? "No DOB",
+                  text: user.data?.dob != "03-20-1847"
+                      ? user.data?.dob ?? "No DOB"
+                      : "",
                   color: AppColors.white,
                   fontSize: AppSizer.fontSize14,
                 ),
@@ -155,11 +158,9 @@ class ProfileScreen extends StatelessWidget {
 
             // Edit Profile Button
             Row(
-              mainAxisAlignment: 
-              appStatus == true
+              mainAxisAlignment: appStatus == true
                   ? MainAxisAlignment.center
-                  :
-                   MainAxisAlignment.spaceEvenly,
+                  : MainAxisAlignment.spaceEvenly,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 ReusableButton(
@@ -176,8 +177,7 @@ class ProfileScreen extends StatelessWidget {
 // boost profile
                 appStatus == true
                     ? SizedBox.shrink()
-                    :
-                     ReusableButton(
+                    : ReusableButton(
                         onTap: () {
                           AlertMessege.showAlert(
                             context,

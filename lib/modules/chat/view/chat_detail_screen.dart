@@ -253,7 +253,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
     var height = MediaQuery.of(context).size.height;
     var width = MediaQuery.of(context).size.width;
 
-    var appStatus = appStatusController.appStatus.value?.data?.appStatus;
+    // var appStatus = appStatusController.appStatus.value?.data?.appStatus;
 
     return Scaffold(
         backgroundColor: AppColors.chatBackground,
@@ -892,9 +892,11 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
   }
 
   Widget giftBottomSheet(BuildContext context) {
+    var appStatus = appStatusController.appStatus.value?.data?.appStatus;
     final ChatDetailController controller = Get.put(ChatDetailController());
     var normalGifts = controller.normalGifts;
     var surpriseGifts = controller.surpriseGifts;
+    var normalGiftsForIOSTesting = controller.normalGiftsForIOSTesting;
 
     final gradient = LinearGradient(
       begin: Alignment.centerLeft,
@@ -926,9 +928,13 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                     mainAxisSpacing: mq.width * 0.01,
                     crossAxisCount: 3,
                   ),
-                  itemCount: normalGifts.length,
+                  itemCount: appStatus == true
+                      ? normalGiftsForIOSTesting.length
+                      : normalGifts.length,
                   itemBuilder: (context, index) {
-                    var normalGift = normalGifts[index];
+                    var normalGift = appStatus == true
+                        ? normalGiftsForIOSTesting[index]
+                        : normalGifts[index];
                     return Obx(() {
                       bool isSelected = controller.selectedNormalGifts!
                           .contains(normalGift.id.toString());
@@ -987,11 +993,17 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                             ),
                             builder: (context) {
                               return Obx(() {
-                                final selectedItems = normalGifts
-                                    .where((gift) => controller
-                                        .selectedNormalGifts!
-                                        .contains(gift.id.toString()))
-                                    .toList();
+                                final selectedItems = appStatus == true
+                                    ? normalGiftsForIOSTesting
+                                        .where((gift) => controller
+                                            .selectedNormalGifts!
+                                            .contains(gift.id.toString()))
+                                        .toList()
+                                    : normalGifts
+                                        .where((gift) => controller
+                                            .selectedNormalGifts!
+                                            .contains(gift.id.toString()))
+                                        .toList();
 
                                 return SizedBox(
                                   height: mq.height * 0.4,
@@ -1049,19 +1061,31 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                                                     .selectedNormalGifts!.value
                                                 : null;
 
-                                            final selectedGift =
-                                                normalGifts.firstWhere(
-                                              (gift) =>
-                                                  gift.id.toString() ==
-                                                  selectedId,
-                                              orElse: () => NormalGifts(
-                                                id: '',
-                                                giftTitle: '',
-                                                giftImage: '',
-                                                price: 0,
-                                              ),
-                                            );
-
+                                            final selectedGift = appStatus ==
+                                                    true
+                                                ? normalGiftsForIOSTesting
+                                                    .firstWhere(
+                                                    (gift) =>
+                                                        gift.id.toString() ==
+                                                        selectedId,
+                                                    orElse: () => NormalGifts(
+                                                      id: '',
+                                                      giftTitle: '',
+                                                      giftImage: '',
+                                                      price: 0,
+                                                    ),
+                                                  )
+                                                : normalGifts.firstWhere(
+                                                    (gift) =>
+                                                        gift.id.toString() ==
+                                                        selectedId,
+                                                    orElse: () => NormalGifts(
+                                                      id: '',
+                                                      giftTitle: '',
+                                                      giftImage: '',
+                                                      price: 0,
+                                                    ),
+                                                  );
                                             return Container(
                                               decoration: BoxDecoration(
                                                 gradient: isSelected
