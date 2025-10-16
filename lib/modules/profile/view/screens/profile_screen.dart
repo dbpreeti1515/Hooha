@@ -15,18 +15,33 @@ import 'package:hooha/utils/utils.dart';
 import '../../../../forDeployment/app_controller/app_status_controller.dart';
 import '../../../../utils/constants/app_images.dart';
 import '../../../../utils/customTexts/my_sf_text.dart';
+import '../../../inapp_purchase/controller/in_app_purchase_controller.dart';
 
-class ProfileScreen extends StatelessWidget {
+class ProfileScreen extends StatefulWidget {
   ProfileScreen({super.key});
 
+  @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
   // Prefer Get.find if controller is already put at app start.
   final CurrentUserController currentUserController =
       Get.put(CurrentUserController());
+
   final AppStatusController appStatusController = Get.find();
 
   // final StripeController stripeController = Get.put(StripeController());
+  late InAppPurchaseController inAppPurchaseController;
 
-  ///  ------ Need to be change the gift icons ------- 
+  ///  ------ Need to be change the gift icons -------
+  
+
+  @override
+  void initState() {
+    super.initState();
+    inAppPurchaseController = InAppPurchaseController(context);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -67,10 +82,10 @@ class ProfileScreen extends StatelessWidget {
                       emptyWidget: Image.asset(AppImages.dummyProfile),
                     ),
                   ),
-                  appStatus == true
-                      ? SizedBox.shrink()
-                      :
-                       Positioned(
+                  // appStatus == true
+                  //     ? SizedBox.shrink()
+                  //     : 
+                      Positioned(
                           bottom: 2,
                           child: Container(
                             padding: EdgeInsets.symmetric(
@@ -156,10 +171,10 @@ class ProfileScreen extends StatelessWidget {
             // Edit Profile Button
             Row(
               mainAxisAlignment: 
-              appStatus == true
-                  ? MainAxisAlignment.center
-                  :
-                   MainAxisAlignment.spaceEvenly,
+              // appStatus == true
+              //     ? MainAxisAlignment.center
+              //     : 
+                  MainAxisAlignment.spaceEvenly,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 ReusableButton(
@@ -174,10 +189,10 @@ class ProfileScreen extends StatelessWidget {
                     textColor: AppColors.white),
 
 // boost profile
-                appStatus == true
-                    ? SizedBox.shrink()
-                    :
-                     ReusableButton(
+                // appStatus == true
+                //     ? SizedBox.shrink()
+                //     : 
+                    ReusableButton(
                         onTap: () {
                           AlertMessege.showAlert(
                             context,
@@ -188,6 +203,15 @@ class ProfileScreen extends StatelessWidget {
                             },
                             confirmTap: () {
                               // stripeController.boostProfile(context, 10);
+
+                           final productId = inAppPurchaseController.getGiftProductId("boostProfile");
+
+                              inAppPurchaseController.handleOneTimePurchase(
+                                productId: productId,
+                                amount: 10.0,
+                                planId: "",
+                                paymentType: "boost",
+                              );
                             },
                             message:
                                 "Boost your profile at SG \$10, this will show your profiles to other at the top.",

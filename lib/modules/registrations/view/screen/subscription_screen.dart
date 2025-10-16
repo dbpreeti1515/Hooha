@@ -244,14 +244,10 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
 
 
                   inAppPurchaseController.handlePayment(
-                      planName: planName,
-                      //  transactionId: transactionId,
+                      planName: planName, 
                       planId: planId,
                       amount: price,
                       duration: durationString,
-
-                      //   couponCode: ,
-                      //  paymentStatus: "",
                       origin: widget.origin);
 
                 },
