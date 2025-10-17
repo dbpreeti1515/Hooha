@@ -46,7 +46,7 @@ class InAppPurchaseController extends GetxController {
     'plusPlan6month',
   };
 
-  final Set<String> _consumableIds = {
+  final Set<String> _iOSConsumableIds = {
     'boostProfile',
     'cakeGift',
     'burgerGift',
@@ -57,6 +57,18 @@ class InAppPurchaseController extends GetxController {
     'superGift3',
     'superGift6',
     'cameraGift',
+  };
+  final Set<String> _androidConsumableIds = {
+    'boost_profile01',
+    'burger_gift01',
+    'cake_gift01',
+    'camera_gift01',
+    'coffee_gift01',
+    'watermelon_gift01',
+    'unique_key01',
+    'super_gift02',
+    'super_gift03',
+    'super_gift06',
   };
 
   final Set<String> _subscriptionIds = {
@@ -93,16 +105,18 @@ class InAppPurchaseController extends GetxController {
       if (!available) {
         Fluttertoast.showToast(
           msg:
-              '❌ Store unavailable — In-App Purchases not available on this device.',
+          '❌ Store unavailable — In-App Purchases not available on this device.',
         );
         log("Store unavailable");
         isLoading.value = false;
         return;
       }
 
+      // 🎯 Applying Platform Condition here to query the correct IDs
       final ids = Platform.isIOS
-          ? {..._iOSProductIds, ..._consumableIds}
-          : {..._subscriptionIds, ..._consumableIds};
+          ? {..._iOSProductIds, ..._iOSConsumableIds} // iOS uses its own set
+          : {..._subscriptionIds, ..._androidConsumableIds}; // Android uses its own set
+
       final response = await _iap.queryProductDetails(ids);
 
       log("📦 Products fetched: ${response.productDetails.map((e) => e.id).toList()}");
@@ -120,7 +134,6 @@ class InAppPurchaseController extends GetxController {
       log("✅ Fetched ${products.length} products from ${Platform.isIOS ? 'App Store' : 'Play Store'}");
     } catch (e) {
       log("Error initializing store: $e");
-      // Fluttertoast.showToast(msg: 'Error initializing store: $e');
     } finally {
       isLoading.value = false;
     }
@@ -311,64 +324,52 @@ class InAppPurchaseController extends GetxController {
 
   /// Start Purchase Flow for given product ID
   Future<void> _buyProduct(
-    String productId, {
-    String? planName,
-    String? duration,
-    double? amount,
-    String? planId,
-    String? origin,
-    String? paymentType,
-  }) async {
+      String productId, {
+        String? planName,
+        String? duration,
+        double? amount,
+        String? planId,
+        String? origin,
+        String? paymentType,
+      }) async {
     try {
-      // 🧹 Clear any previous context
-      clearPurchaseContext();
-      // Store purchase context for later verification in the purchase update listener
       _currentPurchaseContext = {
-        "productId": productId,
-        "planName": planName,
-        "duration": duration,
-        "amount": amount,
-        "planId": planId,
-        "origin": origin,
-        "paymentType": paymentType ?? 'gift',
+        'productId': productId,
+        'planName': planName,
+        'duration': duration,
+        'amount': amount,
+        'planId': planId,
+        'origin': origin,
+        'paymentType': paymentType,
       };
-      log("🧾 Saved purchase context: $_currentPurchaseContext");
 
       final product = products.firstWhere(
-        (p) => p.id == productId,
+            (p) => p.id == productId,
         orElse: () => throw Exception("Product not found: $productId"),
       );
 
-      if (_consumableIds.contains(productId)) {
+      // Check if the product is a Consumable based on platform-specific IDs
+      final bool isConsumable = Platform.isIOS
+          ? _iOSConsumableIds.contains(productId)
+          : _androidConsumableIds.contains(productId);
+
+      if (isConsumable) {
         // Consumable (gift / boost)
         final purchaseParam = PurchaseParam(productDetails: product);
         await _iap.buyConsumable(purchaseParam: purchaseParam);
         log("🛍️ Consumable purchase initiated: $productId");
       } else {
         // Subscription flow
-        PurchaseParam purchaseParam;
-        if (Platform.isAndroid && duration != null) {
-          final offerDetails = _getAndroidOfferDetails(product, duration);
-          if (offerDetails == null) {
-            throw Exception(
-                "Subscription offer not found for duration: $duration");
-          }
-
-          purchaseParam = GooglePlayPurchaseParam(
-            productDetails: product,
-            offerToken: offerDetails.offerIdToken,
-          );
-        } else {
-          purchaseParam = PurchaseParam(productDetails: product);
-        }
-
+        final purchaseParam = PurchaseParam(
+          productDetails: product,
+          applicationUserName: null, // Add a user ID if needed
+        );
         await _iap.buyNonConsumable(purchaseParam: purchaseParam);
-        log("💳 Subscription purchase initiated: $productId");
+        log("🌟 Subscription purchase initiated: $productId");
       }
     } catch (e) {
       log('Error buying product: $e');
-      // Fluttertoast.showToast(msg: 'Error starting purchase: $e');
-      // Clear context when start fails
+      Fluttertoast.showToast(msg: 'Error initiating purchase: $e');
       clearPurchaseContext();
     }
   }
@@ -424,10 +425,16 @@ class InAppPurchaseController extends GetxController {
   }) async {
     try {
       // context.loaderOverlay.show();
+
       if (!available) await _initializeStore();
 
-      if (!_consumableIds.contains(productId)) {
-        throw Exception("Invalid consumable product: $productId");
+      // 🎯 FIX: Check against the correct platform-specific ID set
+      final bool isValidConsumable = Platform.isIOS
+          ? _iOSConsumableIds.contains(productId)
+          : _androidConsumableIds.contains(productId); // Check the Android-specific set
+
+      if (!isValidConsumable) {
+        throw Exception("Invalid consumable product: $productId. Not found in platform-specific list.");
       }
 
       if (_purchaseSub == null) {
@@ -484,21 +491,53 @@ class InAppPurchaseController extends GetxController {
   String getGiftProductId(String giftName) {
     giftName = giftName.toLowerCase().trim();
 
-    if (giftName.contains("cake")) return "cakeGift";
-    if (giftName.contains('key') || giftName.contains('love key'))
-      return "uniqueKey";
-    if (giftName.contains("burger") || giftName.contains('bell'))
-      return "burgerGift";
-    if (giftName.contains("coffee") || giftName.contains('heart'))
-      return "coffeeGift";
-    if (giftName.contains("watermelon") || giftName.contains('love pills'))
-      return "watermelonGift";
-    if (giftName.contains("camera") || giftName.contains('kiss'))
-      return "cameraGift";
-    if (giftName.contains("box 1")) return "superGift2";
-    if (giftName.contains("box 2")) return "superGift3";
-    if (giftName.contains("box 3")) return "superGift6";
-    if (giftName.contains("boost")) return "boostProfile";
+    // Mapping for iOS (Original IDs)
+    final Map<String, String> iOsMap = {
+      "cake": "cakeGift",
+      'key': "uniqueKey",
+      'love key': "uniqueKey",
+      "burger": "burgerGift",
+      'bell': "burgerGift",
+      "coffee": "coffeeGift",
+      'heart': "coffeeGift",
+      "watermelon": "watermelonGift",
+      'love pills': "watermelonGift",
+      "camera": "cameraGift",
+      'kiss': "cameraGift",
+      "box 1": "superGift2",
+      "box 2": "superGift3",
+      "box 3": "superGift6",
+      "boost": "boostProfile",
+    };
+
+    // ✅ Mapping for Android (New Play Console IDs)
+    final Map<String, String> androidMap = {
+      "cake": "cake_gift01",
+      'key': "unique_key01",
+      'love key': "unique_key01",
+      "burger": "burger_gift01",
+      'bell': "burger_gift01",
+      "coffee": "coffee_gift01",
+      'heart': "coffee_gift01",
+      "watermelon": "watermelon_gift01",
+      'love pills': "watermelon_gift01",
+      "camera": "camera_gift01",
+      'kiss': "camera_gift01",
+      "box 1": "super_gift02",
+      "box 2": "super_gift03",
+      "box 3": "super_gift06",
+      "boost": "boost_profile01",
+    };
+
+    // Select the map based on the platform
+    final Map<String, String> map = Platform.isAndroid ? androidMap : iOsMap;
+
+    // Search the gift name in the map keys
+    for (var key in map.keys) {
+      if (giftName.contains(key)) {
+        return map[key]!;
+      }
+    }
 
     return "";
   }

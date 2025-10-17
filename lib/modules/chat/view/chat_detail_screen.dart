@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'dart:io';
 import 'dart:math' as math;
 import 'dart:ui';
 import 'package:flutter/material.dart';
@@ -1141,7 +1142,13 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                                                     selectedItems.first;
 
                                                     final giftName = selectedGift.giftTitle ;
-                                                    final giftProductId = inAppPurchaseController.getGiftProductId(giftName ?? '') ;
+                                                final giftProductId;
+
+                                                  giftProductId = inAppPurchaseController.getGiftProductId(giftName ?? '') ;
+
+
+
+                                                    print(' my gift id is ${giftProductId} and gift name ${giftName}');
 
                                                 inAppPurchaseController.handleOneTimePurchase(
                                                   productId: giftProductId, // or "cakeGift", etc.
