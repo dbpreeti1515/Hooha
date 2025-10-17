@@ -199,7 +199,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     onTap: user.data?.planName == 'Basic' ||
                             user.data?.planName == 'Plus'
                         ? () {
-                            Fluttertoast.showToast( msg: "You can't boost your profile if you are on the Basic or Plus plan!");
+                            Fluttertoast.showToast(
+                                msg:
+                                    "You can't boost your profile if you are on the Basic or Plus plan!");
                           }
                         : () {
                             AlertMessege.showAlert(

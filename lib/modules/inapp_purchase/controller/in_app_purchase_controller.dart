@@ -105,7 +105,7 @@ class InAppPurchaseController extends GetxController {
       if (!available) {
         Fluttertoast.showToast(
           msg:
-          '❌ Store unavailable — In-App Purchases not available on this device.',
+              '❌ Store unavailable — In-App Purchases not available on this device.',
         );
         log("Store unavailable");
         isLoading.value = false;
@@ -115,7 +115,10 @@ class InAppPurchaseController extends GetxController {
       // 🎯 Applying Platform Condition here to query the correct IDs
       final ids = Platform.isIOS
           ? {..._iOSProductIds, ..._iOSConsumableIds} // iOS uses its own set
-          : {..._subscriptionIds, ..._androidConsumableIds}; // Android uses its own set
+          : {
+              ..._subscriptionIds,
+              ..._androidConsumableIds
+            }; // Android uses its own set
 
       final response = await _iap.queryProductDetails(ids);
 
@@ -235,12 +238,13 @@ class InAppPurchaseController extends GetxController {
           // 🚀 Boost backend call (use stripeRepository.boostProfile as you had earlier)
           final body = {
             "transactionId": transactionId,
-            "amount": amount,
+            "amount": 10,
             "currency": currency,
             "paymentStatus": purchaseStatus,
           };
-
           log("Boost body: $body");
+          log("Boost amount: $amount");
+
           final response = await stripeRepository.boostProfile(body);
           if (response["status"] == true) {
             context.pop();
@@ -257,7 +261,8 @@ class InAppPurchaseController extends GetxController {
             );
           } else {
             context.pop();
-            Fluttertoast.showToast(msg: response["message"] ?? "Profile boost failed!");
+            Fluttertoast.showToast(
+                msg: response["message"] ?? "Profile boost failed!");
           }
         } else {
           // 💳 Subscription / Plan purchased
@@ -265,7 +270,7 @@ class InAppPurchaseController extends GetxController {
           await purchasePlan(
             transactionId,
             duration ?? '',
-            "", // couponCode not known in IAP flow
+            "",
             planId ?? '',
             amount,
             currency,
@@ -324,14 +329,14 @@ class InAppPurchaseController extends GetxController {
 
   /// Start Purchase Flow for given product ID
   Future<void> _buyProduct(
-      String productId, {
-        String? planName,
-        String? duration,
-        double? amount,
-        String? planId,
-        String? origin,
-        String? paymentType,
-      }) async {
+    String productId, {
+    String? planName,
+    String? duration,
+    double? amount,
+    String? planId,
+    String? origin,
+    String? paymentType,
+  }) async {
     try {
       _currentPurchaseContext = {
         'productId': productId,
@@ -344,7 +349,7 @@ class InAppPurchaseController extends GetxController {
       };
 
       final product = products.firstWhere(
-            (p) => p.id == productId,
+        (p) => p.id == productId,
         orElse: () => throw Exception("Product not found: $productId"),
       );
 
@@ -432,10 +437,12 @@ class InAppPurchaseController extends GetxController {
       // 🎯 FIX: Check against the correct platform-specific ID set
       final bool isValidConsumable = Platform.isIOS
           ? _iOSConsumableIds.contains(productId)
-          : _androidConsumableIds.contains(productId); // Check the Android-specific set
+          : _androidConsumableIds
+              .contains(productId); // Check the Android-specific set
 
       if (!isValidConsumable) {
-        throw Exception("Invalid consumable product: $productId. Not found in platform-specific list.");
+        throw Exception(
+            "Invalid consumable product: $productId. Not found in platform-specific list.");
       }
 
       if (_purchaseSub == null) {
