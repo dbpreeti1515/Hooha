@@ -1115,65 +1115,74 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                                           }),
                                         ),
                                       ),
-                                      ReusableButton(
-                                        onTap: controller.giftPurchased.value
-                                            ? () {
-                                                // Send Gift
-                                                if (selectedItems
-                                                            .first.giftImage !=
-                                                        null ||
-                                                    selectedItems
-                                                            .first.giftImage !=
-                                                        '') {
-                                                  chatService.sendMessage(
+                                      SafeArea(
+                                        child: ReusableButton(
+                                          onTap: controller.giftPurchased.value
+                                              ? () {
+                                                  // Send Gift
+                                                  if (selectedItems.first
+                                                              .giftImage !=
+                                                          null ||
                                                       selectedItems.first
-                                                              .giftImage ??
-                                                          "",
-                                                      "image",
-                                                      "");
+                                                              .giftImage !=
+                                                          '') {
+                                                    chatService.sendMessage(
+                                                        selectedItems.first
+                                                                .giftImage ??
+                                                            "",
+                                                        "image",
+                                                        "");
+                                                  }
+                                                  context.pop();
+                                                  controller.giftPurchased
+                                                      .value = false;
                                                 }
-                                                context.pop();
-                                                controller.giftPurchased.value =
-                                                    false;
-                                              }
-                                            : () {
-                                                // purchase gift
-                                                final selectedGift =
-                                                    selectedItems.first;
+                                              : () {
+                                                  // purchase gift
+                                                  final selectedGift =
+                                                      selectedItems.first;
 
-                                                    final giftName = selectedGift.giftTitle ;
-                                                final giftProductId;
+                                                  final giftName =
+                                                      selectedGift.giftTitle;
+                                                  final giftProductId;
 
-                                                  giftProductId = inAppPurchaseController.getGiftProductId(giftName ?? '') ;
+                                                  giftProductId =
+                                                      inAppPurchaseController
+                                                          .getGiftProductId(
+                                                              giftName ?? '');
 
+                                                  print(
+                                                      ' my gift id is ${giftProductId} and gift name ${giftName}');
 
+                                                  inAppPurchaseController
+                                                      .handleOneTimePurchase(
+                                                    productId:
+                                                        giftProductId, // or "cakeGift", etc.
+                                                    amount: selectedGift.price
+                                                            ?.toDouble() ??
+                                                        0.0,
+                                                    planId:
+                                                        selectedGift.id ?? '',
+                                                    paymentType: "gift",
+                                                  );
 
-                                                    print(' my gift id is ${giftProductId} and gift name ${giftName}');
+                                                  // stripeController.buyGift(
+                                                  //   context,
+                                                  //   selectedGift.price ?? 0,
+                                                  //   selectedGift.id ?? '',
+                                                  // );
 
-                                                inAppPurchaseController.handleOneTimePurchase(
-                                                  productId: giftProductId, // or "cakeGift", etc.
-                                                  amount: selectedGift.price?.toDouble() ?? 0.0,
-                                                  planId: selectedGift.id ?? '',
-                                                  paymentType: "gift",
-                                                );
-
-
-                                                // stripeController.buyGift(
-                                                //   context,
-                                                //   selectedGift.price ?? 0,
-                                                //   selectedGift.id ?? '',
-                                                // );
-
-                                                print(
-                                                    "Purchasing gifts: ${selectedGift.id} and ${selectedGift.price}");
-                                              },
-                                        text: controller.giftPurchased.value
-                                            ? "Send"
-                                            : "Proceed to Purchase",
-                                        backgroundColor: AppColors.primary,
-                                        textColor: AppColors.white,
-                                        width: mq.width * .75,
-                                        height: mq.width * .15,
+                                                  print(
+                                                      "Purchasing gifts: ${selectedGift.id} and ${selectedGift.price}");
+                                                },
+                                          text: controller.giftPurchased.value
+                                              ? "Send"
+                                              : "Proceed to Purchase",
+                                          backgroundColor: AppColors.primary,
+                                          textColor: AppColors.white,
+                                          width: mq.width * .75,
+                                          height: mq.width * .15,
+                                        ),
                                       ),
                                       SizedBox(height: mq.height * .02)
                                     ],
@@ -1301,46 +1310,57 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                               ),
                             );
 
-                            return ReusableButton(
-                              text: isSelected && selectGift.id!.isNotEmpty
-                                  ? controller.giftPurchased.value
-                                      ? 'Send'
-                                      : "Buy ${selectGift.giftPackOf} Boxes"
-                                  : "Select a surprise Box",
-                              onTap: isSelected
-                                  ? controller.giftPurchased.value
-                                      ? () {
-                                          // send button pressed
-                                          context.pop();
-                                          controller.giftPurchased.value =  false;
-                                        }
-                                      : () {
-                                           final selectedGift = selectGift;
+                            return SafeArea(
+                              child: ReusableButton(
+                                text: isSelected && selectGift.id!.isNotEmpty
+                                    ? controller.giftPurchased.value
+                                        ? 'Send'
+                                        : "Buy ${selectGift.giftPackOf} Boxes"
+                                    : "Select a surprise Box",
+                                onTap: isSelected
+                                    ? controller.giftPurchased.value
+                                        ? () {
+                                            // send button pressed
+                                            context.pop();
+                                            controller.giftPurchased.value =
+                                                false;
+                                          }
+                                        : () {
+                                            final selectedGift = selectGift;
 
-                                                    final giftName = selectedGift.giftTitle ;
-                                                    final giftProductId = inAppPurchaseController.getGiftProductId(giftName ?? '') ;
+                                            final giftName =
+                                                selectedGift.giftTitle;
+                                            final giftProductId =
+                                                inAppPurchaseController
+                                                    .getGiftProductId(
+                                                        giftName ?? '');
 
-                                                inAppPurchaseController.handleOneTimePurchase(
-                                                  productId: giftProductId, // or "cakeGift", etc.
-                                                  amount: selectedGift.price?.toDouble() ?? 0.0,
-                                                  planId: selectedGift.id ?? '',
-                                                  paymentType: "gift",
-                                                );
+                                            inAppPurchaseController
+                                                .handleOneTimePurchase(
+                                              productId:
+                                                  giftProductId, // or "cakeGift", etc.
+                                              amount: selectedGift.price
+                                                      ?.toDouble() ??
+                                                  0.0,
+                                              planId: selectedGift.id ?? '',
+                                              paymentType: "gift",
+                                            );
 
-                                          // stripeController.buyGift(
-                                          //   context,
-                                          //   selectGift.price ?? 0,
-                                          //   selectGift.id ?? '',
-                                          // );
-                                        }
-                                  : () {},
-                              backgroundColor: isSelected
-                                  ? AppColors.primary
-                                  : AppColors.lightgrey,
-                              borderRadius: mq.width * .04,
-                              textColor: AppColors.white,
-                              width: mq.width * .9,
-                              height: mq.width * .15,
+                                            // stripeController.buyGift(
+                                            //   context,
+                                            //   selectGift.price ?? 0,
+                                            //   selectGift.id ?? '',
+                                            // );
+                                          }
+                                    : () {},
+                                backgroundColor: isSelected
+                                    ? AppColors.primary
+                                    : AppColors.lightgrey,
+                                borderRadius: mq.width * .04,
+                                textColor: AppColors.white,
+                                width: mq.width * .9,
+                                height: mq.width * .15,
+                              ),
                             );
                           })
                         ],
