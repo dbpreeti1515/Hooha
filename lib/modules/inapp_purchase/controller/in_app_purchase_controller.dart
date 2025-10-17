@@ -199,7 +199,7 @@ class InAppPurchaseController extends GetxController {
         }
       }
 
-      log("💳 Purchase type detected: $paymentType | ProductID: ${purchase.productID}");
+      log("💳 Purchase type detected: $paymentType | ProductID: ${purchase.productID}  $currency");
 
       final planName = ctx["planName"]?.toString();
       final duration = ctx["duration"]?.toString();
@@ -210,7 +210,7 @@ class InAppPurchaseController extends GetxController {
               : double.tryParse(ctx["amount"].toString()) ?? 0.0);
       final planId = ctx["planId"]?.toString();
       final origin = ctx["origin"]?.toString();
-
+      log("💳 Purchase type detected: $paymentType | ProductID: ${purchase.productID}  $currency $amount $duration $planId $planName $origin");
       if (Platform.isIOS) {
         await Future.delayed(const Duration(seconds: 1));
       }
@@ -422,6 +422,7 @@ class InAppPurchaseController extends GetxController {
     required double amount,
     required String planId,
     String paymentType = "gift",
+    String? currency,
   }) async {
     try {
       // context.loaderOverlay.show();

@@ -220,6 +220,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                   amount: 10.0,
                                   planId: "",
                                   paymentType: "boost",
+                                  currency: "USD",
                                 );
                               },
                               message:
