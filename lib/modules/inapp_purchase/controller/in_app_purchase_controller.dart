@@ -315,10 +315,10 @@ class InAppPurchaseController extends GetxController {
   /// Handle Purchase Errors
   void _handlePurchaseError(PurchaseDetails purchase) {
     log("❌ Error: ${purchase.error}");
-    Fluttertoast.showToast(
-      msg: 'Payment Failed — ${purchase.error?.message ?? "Unknown error"}',
-      backgroundColor: Colors.red,
-    );
+    // Fluttertoast.showToast(
+    //   msg: 'Payment Failed — ${purchase.error?.message ?? "Unknown error"}',
+    //   backgroundColor: Colors.red,
+    // );
   }
 
   /// ✅ Utility to clear context manually

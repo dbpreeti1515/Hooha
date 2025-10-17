@@ -1,0 +1,341 @@
+{
+  "appPolicies" : {
+    "eula" : "",
+    "policies" : [
+      {
+        "locale" : "en_US",
+        "policyText" : "",
+        "policyURL" : ""
+      }
+    ]
+  },
+  "identifier" : "7DDA0A2D",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+
+  ],
+  "settings" : {
+    "_applicationInternalID" : "6752929719",
+    "_developerTeamID" : "9Q7L7952F5",
+    "_failTransactionsEnabled" : false,
+    "_lastSynchronizedDate" : 782134984.203282,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
+    "_storeKitErrors" : [
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Load Products"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Purchase"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Verification"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "App Store Sync"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Subscription Status"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "App Transaction"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Manage Subscriptions Sheet"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Refund Request Sheet"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Offer Code Redeem Sheet"
+      }
+    ]
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "21804884",
+      "localizations" : [
+
+      ],
+      "name" : "Hooha_Premium",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "19.99",
+          "familyShareable" : false,
+          "groupNumber" : 4,
+          "internalID" : "6753943428",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "Unlock smooth experience of features for 1 Month",
+              "displayName" : "Gold - 1 Month",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "goldPlan1month",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Gold - 1 Month",
+          "subscriptionGroupID" : "21804884",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [
+
+          ]
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "49.99",
+          "familyShareable" : false,
+          "groupNumber" : 5,
+          "internalID" : "6753943594",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "Unlock smooth experience of features for 3 Month",
+              "displayName" : "Gold - 3 Month",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "goldPlan3month",
+          "recurringSubscriptionPeriod" : "P3M",
+          "referenceName" : "Gold - 3 Month",
+          "subscriptionGroupID" : "21804884",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [
+
+          ]
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "99.99",
+          "familyShareable" : false,
+          "groupNumber" : 6,
+          "internalID" : "6753943597",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "Unlock smooth experience of features for 6 Month",
+              "displayName" : "Gold - 6 Month",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "goldPlan6month",
+          "recurringSubscriptionPeriod" : "P6M",
+          "referenceName" : "Gold - 6 Month",
+          "subscriptionGroupID" : "21804884",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [
+
+          ]
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "24.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "6753934859",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "Unlock features with unlimited access for 1 Months.",
+              "displayName" : "Platinum - 1 Month",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "platinumPlan",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Platinum - 1 Month",
+          "subscriptionGroupID" : "21804884",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [
+
+          ]
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "79.99",
+          "familyShareable" : false,
+          "groupNumber" : 2,
+          "internalID" : "6753942909",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "Unlock features with unlimited access for 3 Months.",
+              "displayName" : "Platinum - 3 Month",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "platinumPlan3Month",
+          "recurringSubscriptionPeriod" : "P3M",
+          "referenceName" : "Platinum - 3 Month",
+          "subscriptionGroupID" : "21804884",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [
+
+          ]
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "149.99",
+          "familyShareable" : false,
+          "groupNumber" : 3,
+          "internalID" : "6753943147",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "Unlock features with unlimited access for 6 Months.",
+              "displayName" : "Platinum - 6 Month",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "platinumPlan6Month",
+          "recurringSubscriptionPeriod" : "P6M",
+          "referenceName" : "Platinum - 6 Month",
+          "subscriptionGroupID" : "21804884",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [
+
+          ]
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "12.99",
+          "familyShareable" : false,
+          "groupNumber" : 7,
+          "internalID" : "6753943043",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "Unlock more capabilities of features for 1 month",
+              "displayName" : "Plus - 1 Month",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "plusPlan1month",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Plus - 1 Month",
+          "subscriptionGroupID" : "21804884",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [
+
+          ]
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "34.99",
+          "familyShareable" : false,
+          "groupNumber" : 8,
+          "internalID" : "6753943253",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "Unlock more capabilities of features for 3 month",
+              "displayName" : "Plus - 3 Month",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "plusPlan3month",
+          "recurringSubscriptionPeriod" : "P3M",
+          "referenceName" : "Plus - 3 Month",
+          "subscriptionGroupID" : "21804884",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [
+
+          ]
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "59.99",
+          "familyShareable" : false,
+          "groupNumber" : 9,
+          "internalID" : "6753943049",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "Unlock more capabilities of features for 6 month",
+              "displayName" : "Plus - 6 Month",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "plusPlan6month",
+          "recurringSubscriptionPeriod" : "P6M",
+          "referenceName" : "Plus - 6 Month",
+          "subscriptionGroupID" : "21804884",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [
+
+          ]
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}
