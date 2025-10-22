@@ -178,9 +178,147 @@ class InAppPurchaseController extends GetxController {
   }
 
   /// Verify and Complete Purchase (uses _currentPurchaseContext to pick correct backend call)
+  // Future<void> _verifyAndCompletePurchase(PurchaseDetails purchase) async {
+  //   try {
+  //     // Complete first (so store/OS considers it done)
+  //     await _iap.completePurchase(purchase);
+  //     log("Purchase complete: ${purchase.purchaseID}");
+  //
+  //     // Build transaction id and metadata
+  //     final transactionId =
+  //         "${purchase.purchaseID ?? 'txn'}_${DateTime.now().millisecondsSinceEpoch}";
+  //     const currency = "SGD";
+  //
+  //     // Extract saved context (this was set when user initiated purchase)
+  //     final ctx = _currentPurchaseContext ?? {};
+  //     String paymentType = ctx["paymentType"]?.toString() ?? "";
+  //     if (paymentType.isEmpty) {
+  //       if (purchase.productID.toLowerCase().contains("boost")) {
+  //         paymentType = "boost";
+  //       } else if (purchase.productID.toLowerCase().contains("gift")) {
+  //         paymentType = "gift";
+  //       } else {
+  //         paymentType = "subscription";
+  //       }
+  //     }
+  //
+  //     log("💳 Purchase type detected: $paymentType | ProductID: ${purchase.productID}  $currency");
+  //
+  //     final planName = ctx["planName"]?.toString();
+  //     final duration = ctx["duration"]?.toString();
+  //     final amount = (ctx["amount"] is num)
+  //         ? (ctx["amount"] as num).toDouble()
+  //         : (ctx["amount"] == null
+  //             ? 0.0
+  //             : double.tryParse(ctx["amount"].toString()) ?? 0.0);
+  //     final planId = ctx["planId"]?.toString();
+  //     final origin = ctx["origin"]?.toString();
+  //     log("💳 Purchase type detected: $paymentType | ProductID: ${purchase.productID}  $currency $amount $duration $planId $planName $origin");
+  //     if (Platform.isIOS) {
+  //       await Future.delayed(const Duration(seconds: 1));
+  //     }
+  //
+  //     // Purchase status string mapping
+  //     String purchaseStatus = PurchasePlanStatus.completed.name;
+  //     if (purchase.status == PurchaseStatus.purchased ||
+  //         purchase.status == PurchaseStatus.restored) {
+  //       // Success - pick the correct backend API using paymentType
+  //       log("Processing backend call for paymentType: $paymentType");
+  //
+  //       if (paymentType == "gift" ||
+  //           purchase.productID.toLowerCase().contains("gift")) {
+  //         // 🎁 Gift backend call (ChatRepository.buyGift expects body format previously used)
+  //         chatDetailController.purchaseGift(
+  //             context, planId, amount.toInt(), transactionId, purchaseStatus);
+  //
+  //         Fluttertoast.showToast(msg: "🎁 Gift purchased successfully!");
+  //       } else if (paymentType == "boost" ||
+  //           purchase.productID.toLowerCase().contains("boost")) {
+  //         log("Boost backend call, paymentType: $paymentType");
+  //         // 🚀 Boost backend call (use stripeRepository.boostProfile as you had earlier)
+  //         final body = {
+  //           "transactionId": transactionId,
+  //           "amount": 10,
+  //           "currency": currency,
+  //           "paymentStatus": purchaseStatus,
+  //         };
+  //         log("Boost body: $body");
+  //         log("Boost amount: $amount");
+  //
+  //         final response = await stripeRepository.boostProfile(body);
+  //         if (response["status"] == true) {
+  //           context.pop();
+  //           AlertMessege.congratulationsDialogue(
+  //             context,
+  //             imageIcon: AppImages.membershipIcon,
+  //             title: "Congratulations",
+  //             message: "Your profile has been boosted successfully!",
+  //             cancelTap: () {
+  //               clearPurchaseContext();
+  //               context.pop();
+  //             },
+  //             buttonText: "Continue",
+  //           );
+  //         } else {
+  //           context.pop();
+  //           Fluttertoast.showToast(
+  //               msg: response["message"] ?? "Profile boost failed!");
+  //         }
+  //       } else {
+  //         // 💳 Subscription / Plan purchased
+  //         // Reuse your existing purchasePlan method to call backend
+  //         await purchasePlan(
+  //           transactionId,
+  //           duration ?? '',
+  //           "",
+  //           planId ?? '',
+  //           amount,
+  //           currency,
+  //           purchaseStatus,
+  //         );
+  //
+  //         // Navigate to success screen if context is still mounted
+  //         if (context.mounted) {
+  //           try {
+  //             // this means your context must be valid (you passed it in constructor)
+  //             // route to the payment success screen
+  //             context.go(AppRoutes.PAYMENT_SUCCESS_SCREEN, extra: {
+  //               "payment": amount,
+  //               "plan": planName,
+  //               "origin": origin,
+  //             });
+  //           } catch (e) {
+  //             // If go() is not available in this context (rare), just log
+  //             log("Navigation to success screen failed: $e");
+  //           }
+  //         }
+  //       }
+  //     } else {
+  //       // Non-success mapping (shouldn't usually hit because purchased/restored handled above)
+  //       if (purchase.status == PurchaseStatus.pending) {
+  //         purchaseStatus = PurchasePlanStatus.pending.name;
+  //       } else {
+  //         purchaseStatus = PurchasePlanStatus.failed.name;
+  //       }
+  //       Fluttertoast.showToast(
+  //           msg: "Payment not completed: ${purchase.status}");
+  //     }
+  //   } catch (e) {
+  //     log('Error completing purchase: $e');
+  //     // Fluttertoast.showToast(msg: "Error completing purchase: $e");
+  //   } finally {
+  //     // Clear purchase context so new purchases don't reuse old info
+  //     clearPurchaseContext();
+  //   }
+  // }
+
+
+  /// Verify and Complete Purchase (uses _currentPurchaseContext to pick correct backend call)
   Future<void> _verifyAndCompletePurchase(PurchaseDetails purchase) async {
     try {
-      // Complete first (so store/OS considers it done)
+      // context.loaderOverlay.show(); // Assuming you hide this later
+
+      // Complete first (so store/OS considers it done). This is crucial for Google Play.
       await _iap.completePurchase(purchase);
       log("Purchase complete: ${purchase.purchaseID}");
 
@@ -189,31 +327,39 @@ class InAppPurchaseController extends GetxController {
           "${purchase.purchaseID ?? 'txn'}_${DateTime.now().millisecondsSinceEpoch}";
       const currency = "SGD";
 
+      // 🎯 Extract the purchase token and product ID
+      final purchaseToken = purchase.verificationData.serverVerificationData;
+      final productId = purchase.productID;
+
       // Extract saved context (this was set when user initiated purchase)
       final ctx = _currentPurchaseContext ?? {};
       String paymentType = ctx["paymentType"]?.toString() ?? "";
       if (paymentType.isEmpty) {
-        if (purchase.productID.toLowerCase().contains("boost")) {
+        if (productId.toLowerCase().contains("boost")) {
           paymentType = "boost";
-        } else if (purchase.productID.toLowerCase().contains("gift")) {
+        } else if (productId.toLowerCase().contains("gift")) {
           paymentType = "gift";
         } else {
           paymentType = "subscription";
         }
       }
 
-      log("💳 Purchase type detected: $paymentType | ProductID: ${purchase.productID}  $currency");
+      log("💳 Purchase type detected: $paymentType | ProductID: $productId");
 
       final planName = ctx["planName"]?.toString();
       final duration = ctx["duration"]?.toString();
       final amount = (ctx["amount"] is num)
           ? (ctx["amount"] as num).toDouble()
           : (ctx["amount"] == null
-              ? 0.0
-              : double.tryParse(ctx["amount"].toString()) ?? 0.0);
+          ? 0.0
+          : double.tryParse(ctx["amount"].toString()) ?? 0.0);
       final planId = ctx["planId"]?.toString();
       final origin = ctx["origin"]?.toString();
-      log("💳 Purchase type detected: $paymentType | ProductID: ${purchase.productID}  $currency $amount $duration $planId $planName $origin");
+
+      log(
+          "💳 Purchase details: $paymentType | ProductID: $productId | Amount: $currency $amount | Duration: $duration | PlanID: $planId | Plan Name: $planName | Origin: $origin");
+
+      // iOS/Android specific delay (kept from your original code)
       if (Platform.isIOS) {
         await Future.delayed(const Duration(seconds: 1));
       }
@@ -222,30 +368,45 @@ class InAppPurchaseController extends GetxController {
       String purchaseStatus = PurchasePlanStatus.completed.name;
       if (purchase.status == PurchaseStatus.purchased ||
           purchase.status == PurchaseStatus.restored) {
-        // Success - pick the correct backend API using paymentType
+
+        // Build common body with verification data
+        // 🔑 This is the data you MUST send to your backend for verification
+        final commonBody = {
+          "transactionId": transactionId,
+          "amount": amount,
+          "currency": currency,
+          "paymentStatus": purchaseStatus,
+          "productId": productId,
+          "purchaseToken": purchaseToken, // <--- THE CRITICAL TOKEN
+          "planId": planId, // Included for context in gift/boost
+          "platform": Platform.isIOS ? "ios" : "android",
+        };
+
         log("Processing backend call for paymentType: $paymentType");
 
-        if (paymentType == "gift" ||
-            purchase.productID.toLowerCase().contains("gift")) {
-          // 🎁 Gift backend call (ChatRepository.buyGift expects body format previously used)
+        if (paymentType == "gift" || productId.toLowerCase().contains("gift")) {
+
+          // 🎁 Gift backend call: Token must be verified on the server
+          // You MUST update your ChatDetailController logic to accept and send the token to the server
+
+          // **Note:** Your existing call uses limited parameters. A robust solution
+          // is to update 'purchaseGift' to accept the verification token.
           chatDetailController.purchaseGift(
               context, planId, amount.toInt(), transactionId, purchaseStatus);
 
-          Fluttertoast.showToast(msg: "🎁 Gift purchased successfully!");
-        } else if (paymentType == "boost" ||
-            purchase.productID.toLowerCase().contains("boost")) {
-          log("Boost backend call, paymentType: $paymentType");
-          // 🚀 Boost backend call (use stripeRepository.boostProfile as you had earlier)
-          final body = {
-            "transactionId": transactionId,
-            "amount": 10,
-            "currency": currency,
-            "paymentStatus": purchaseStatus,
-          };
-          log("Boost body: $body");
-          log("Boost amount: $amount");
+          // If you were to send the token, it would look like this (requires API change):
+          // await stripeRepository.verifyConsumablePurchase(commonBody);
 
-          final response = await stripeRepository.boostProfile(body);
+          Fluttertoast.showToast(msg: "🎁 Gift purchased successfully!");
+
+        } else if (paymentType == "boost" || productId.toLowerCase().contains("boost")) {
+
+          // 🚀 Boost backend call: Token must be verified on the server
+          log("Boost backend call, paymentType: $paymentType");
+
+          // Send the complete verification body
+          final response = await stripeRepository.boostProfile(commonBody);
+
           if (response["status"] == true) {
             context.pop();
             AlertMessege.congratulationsDialogue(
@@ -265,30 +426,29 @@ class InAppPurchaseController extends GetxController {
                 msg: response["message"] ?? "Profile boost failed!");
           }
         } else {
-          // 💳 Subscription / Plan purchased
-          // Reuse your existing purchasePlan method to call backend
+
+          // 💳 Subscription / Plan purchased: Token must be verified on the server
+          // Call backend with full token details
           await purchasePlan(
             transactionId,
             duration ?? '',
-            "",
+            "", // couponCode
             planId ?? '',
             amount,
             currency,
             purchaseStatus,
+            purchaseToken, // <--- Pass the token to the subscription handler
           );
 
           // Navigate to success screen if context is still mounted
           if (context.mounted) {
             try {
-              // this means your context must be valid (you passed it in constructor)
-              // route to the payment success screen
               context.go(AppRoutes.PAYMENT_SUCCESS_SCREEN, extra: {
                 "payment": amount,
                 "plan": planName,
                 "origin": origin,
               });
             } catch (e) {
-              // If go() is not available in this context (rare), just log
               log("Navigation to success screen failed: $e");
             }
           }
@@ -300,17 +460,20 @@ class InAppPurchaseController extends GetxController {
         } else {
           purchaseStatus = PurchasePlanStatus.failed.name;
         }
-        Fluttertoast.showToast(
-            msg: "Payment not completed: ${purchase.status}");
+        Fluttertoast.showToast(msg: "Payment not completed: ${purchase.status}");
       }
     } catch (e) {
       log('Error completing purchase: $e');
-      // Fluttertoast.showToast(msg: "Error completing purchase: $e");
+      Fluttertoast.showToast(msg: "Error completing purchase: $e");
     } finally {
+      context.loaderOverlay.hide();
       // Clear purchase context so new purchases don't reuse old info
       clearPurchaseContext();
     }
   }
+
+// NOTE: You MUST update the signature of your purchasePlan method
+// to accept the purchaseToken string, as shown in the previous response.
 
   /// Handle Purchase Errors
   void _handlePurchaseError(PurchaseDetails purchase) {
@@ -559,6 +722,7 @@ class InAppPurchaseController extends GetxController {
     double amount,
     String currency,
     String paymentStatus,
+      String purchaseToken,
   ) async {
     log('Sending purchase to backend for plan: $planId');
     try {
@@ -570,6 +734,9 @@ class InAppPurchaseController extends GetxController {
         "currency": currency,
         "paymentStatus": paymentStatus,
         "couponCode": couponCode,
+       // "productId": productId,
+        "purchaseToken": purchaseToken, // <--- Used for both. Rename on backend for clarity!
+        "platform": Platform.isIOS ? "ios" : "android",
       };
 
       log("Backend body: $body");
