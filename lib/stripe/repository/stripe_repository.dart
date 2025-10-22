@@ -38,7 +38,7 @@ class StripeRepository {
   }
 
   // Purchase Plan Api
-      Future<MapSD> purchasePlan(MapSD body) async {
+  Future<MapSD> purchasePlan(MapSD body) async {
     try {
       final response = await networkApiServices.sendHttpRequest11(
         url: AppUrls.purchasePlan,

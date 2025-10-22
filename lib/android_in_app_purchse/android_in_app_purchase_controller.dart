@@ -1,12 +1,11 @@
 import 'dart:convert';
-
 import 'package:get/get_rx/src/rx_types/rx_types.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'dart:async';
 import 'package:get/get.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:http/http.dart' as http;
-import 'dart:convert';
+
 class AndroidInAppPurchaseController extends GetxController {
   final RxBool isAvailable = false.obs;
   final RxList<ProductDetails> products = <ProductDetails>[].obs;
