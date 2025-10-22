@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
 import 'package:hooha/modules/profile/view/widgets/preference_card.dart';
 import 'package:hooha/routes/app_pages.dart';
+import 'package:hooha/stripe/repository/stripe_repository.dart';
 import 'package:hooha/utils/common/custom_elevated_button.dart';
 import 'package:hooha/utils/components/dialogue/alert_dialogue.dart';
 import 'package:hooha/utils/components/images/cache_image.dart';
@@ -215,14 +216,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 // stripeController.boostProfile(context, 10);
 
                                 final productId = inAppPurchaseController
-                                    .getGiftProductId("boostProfile");
+                                    .getiOSGiftProductId("boostProfile");
 
                                 inAppPurchaseController.handleOneTimePurchase(
                                   productId: productId,
                                   amount: 10.0,
                                   planId: "",
                                   paymentType: "boost",
-                                  currency: "USD",
+                                  currency: "SGD",
                                 );
                               },
                               message:

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooha/forDeployment/app_controller/app_status_controller.dart';
 import 'package:hooha/modules/chat/controller/chat_controller.dart';
 import 'package:hooha/modules/chat/models/buy_gift_model.dart';
 import 'package:hooha/modules/chat/models/gift_model.dart';
@@ -21,7 +22,8 @@ class ChatDetailController extends GetxController {
   final ChatController chatController = Get.put(ChatController());
   final HomeController homeController = Get.put(HomeController());
   final LikedByController likedByController = Get.put(LikedByController());
-
+  final AppStatusController appStatusController = Get.find();
+  
   // ----------------Variables-----------------
   var isLoading = false.obs;
 
@@ -127,6 +129,9 @@ class ChatDetailController extends GetxController {
     int? ammount,
     String transactionId,
     String paymentStatus,
+    String platform,
+    String purchaseToken,
+    String productId,
   ) async {
     if (giftId == null) return;
     try {
@@ -136,7 +141,10 @@ class ChatDetailController extends GetxController {
         "giftId": giftId,
         "amount": ammount,
         "currency": "SGD",
-        "paymentStatus": paymentStatus
+        "paymentStatus": paymentStatus,
+        "platform": platform,
+        "purchaseToken": purchaseToken,
+        "productId": productId,
       };
       final response = await chatRepo.buyGift(body);
       final value = BuyGiftModel.fromJson(response);
@@ -262,17 +270,18 @@ class ChatDetailController extends GetxController {
 
   // ----- Report User -----
   Future<void> reportUser(BuildContext context, String userId) async {
+    var appStatus = appStatusController.appStatus.value?.data?.appStatus;
     try {
-      context.loaderOverlay.show();
+      // context.loaderOverlay.show();
       final body = {
         "reportedUserId": userId,
-        "reason": reportController.text.trim()
+        "reason": appStatus == true ?  "Apple Review" : reportController.text.trim() 
       };
 
       final response = await chatRepo.reportUser(body);
       if (response['status'] == true) {
         Fluttertoast.showToast(
-          msg: response['message'] ?? 'Reported successfully',
+          msg: appStatus == true ? "Blocked successfully" : response['message'] ?? 'Reported successfully',
           toastLength: Toast.LENGTH_LONG,
         );
         context.pop();
@@ -289,8 +298,9 @@ class ChatDetailController extends GetxController {
       }
     } catch (e) {
       log(".....error: ${e.toString()}");
-    } finally {
-      context.loaderOverlay.hide();
     }
+    // finally {
+    //   context.loaderOverlay.hide();
+    // }
   }
 }

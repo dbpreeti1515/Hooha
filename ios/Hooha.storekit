@@ -15,6 +15,138 @@
   ],
   "products" : [
 
+  {
+    "type": "Consumable",
+    "productID": "boostProfile",
+    "referenceName": "Boost",
+    "displayPrice": "0.99",
+    "localizations": [
+      {
+        "displayName": "Boost Profile",
+        "description": "Boost your profile visibility temporarily.",
+        "locale": "en_US"
+      }
+    ]
+  },
+  {
+    "type": "Consumable",
+    "productID": "cakeGift",
+    "referenceName": "Cake Gift",
+    "displayPrice": "0.99",
+    "localizations": [
+      {
+        "displayName": "Cake Gift",
+        "description": "Send a virtual cake to celebrate!",
+        "locale": "en_US"
+      }
+    ]
+  },
+  {
+    "type": "Consumable",
+    "productID": "burgerGift",
+    "referenceName": "Casual Present",
+    "displayPrice": "0.99",
+    "localizations": [
+      {
+        "displayName": "Burger Gift",
+        "description": "Send a fun burger gift.",
+        "locale": "en_US"
+      }
+    ]
+  },
+  {
+    "type": "Consumable",
+    "productID": "coffeeGift",
+    "referenceName": "Everyday Present",
+    "displayPrice": "0.99",
+    "localizations": [
+      {
+        "displayName": "Coffee Gift",
+        "description": "Gift someone a virtual cup of coffee!",
+        "locale": "en_US"
+      }
+    ]
+  },
+  {
+    "type": "Consumable",
+    "productID": "watermelonGift",
+    "referenceName": "Routine Gift",
+    "displayPrice": "0.99",
+    "localizations": [
+      {
+        "displayName": "Watermelon Gift",
+        "description": "Send a refreshing watermelon gift.",
+        "locale": "en_US"
+      }
+    ]
+  },
+  {
+    "type": "Consumable",
+    "productID": "uniqueKey",
+    "referenceName": "Standard Gift",
+    "displayPrice": "0.99",
+    "localizations": [
+      {
+        "displayName": "Unique Key Gift",
+        "description": "Unlock a surprise for your friend.",
+        "locale": "en_US"
+      }
+    ]
+  },
+  {
+    "type": "Consumable",
+    "productID": "superGift2",
+    "referenceName": "Surprise Gift - 2 Pack",
+    "displayPrice": "0.99",
+    "localizations": [
+      {
+        "displayName": "Surprise Gift - 2 Pack",
+        "description": "Send a 2-pack of surprise gifts.",
+        "locale": "en_US"
+      }
+    ]
+  },
+  {
+    "type": "Consumable",
+    "productID": "superGift3",
+    "referenceName": "Surprise Gift - 3 Pack",
+    "displayPrice": "0.99",
+    "localizations": [
+      {
+        "displayName": "Surprise Gift - 3 Pack",
+        "description": "Send a 3-pack of surprise gifts.",
+        "locale": "en_US"
+      }
+    ]
+  },
+  {
+    "type": "Consumable",
+    "productID": "superGift6",
+    "referenceName": "Surprise Gift - 6 Pack",
+    "displayPrice": "0.99",
+    "localizations": [
+      {
+        "displayName": "Surprise Gift - 6 Pack",
+        "description": "Send a 6-pack of surprise gifts.",
+        "locale": "en_US"
+      }
+    ]
+  },
+  {
+    "type": "Consumable",
+    "productID": "cameraGift",
+    "referenceName": "Unique Gift",
+    "displayPrice": "0.99",
+    "localizations": [
+      {
+        "displayName": "Camera Gift",
+        "description": "Share a special memory with this camera gift.",
+        "locale": "en_US"
+      }
+    ]
+  }
+
+
   ],
   "settings" : {
     "_applicationInternalID" : "6752929719",

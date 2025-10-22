@@ -10,6 +10,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+
   firebase_core: ^4.0.0
   firebase_auth: ^6.0.0
 
@@ -74,17 +75,14 @@ dependencies:
 
   # sign in with apple
   sign_in_with_apple: ^7.0.1
-  flutter_callkit_incoming: ^2.5.8
-  flutter_local_notifications: ^19.4.2
 
-dependency_overrides:
-  zego_plugin_adapter: 2.13.10
-  zego_callkit: 1.0.0+5
-  zego_zpns: 2.8.0
 
-  # apple in app purchase
-  in_app_purchase: ^3.2.3
-  in_app_purchase_storekit: ^0.4.6
+# dependency_overrides:
+#   zego_plugin_adapter: 2.13.10
+#   zego_callkit: 1.0.0+5
+#   zego_zpns: 2.8.0
+
+
 
 dev_dependencies:
   flutter_test:
