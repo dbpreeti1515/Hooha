@@ -14,6 +14,7 @@ import 'package:loader_overlay/loader_overlay.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 import 'package:in_app_purchase_android/billing_client_wrappers.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../utils/components/dialogue/alert_dialogue.dart';
 import '../../../utils/constants/app_images.dart';
@@ -330,6 +331,7 @@ class InAppPurchaseController extends GetxController {
       // 🎯 Extract the purchase token and product ID
       final purchaseToken = purchase.verificationData.serverVerificationData;
       final productId = purchase.productID;
+      print('here is-- ${purchase.productID} and ${purchase.verificationData.serverVerificationData} and ${purchase.verificationData.localVerificationData} and ${productId}');
 
       // Extract saved context (this was set when user initiated purchase)
       final ctx = _currentPurchaseContext ?? {};
@@ -790,6 +792,9 @@ class InAppPurchaseController extends GetxController {
     log("❌ Could not find an Android offer for period: $desiredPeriod");
     return null;
   }
+
+  /// Open the official store page for subscription management
+
 }
 
 enum PurchasePlanStatus { completed, pending, failed }
