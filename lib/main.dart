@@ -14,19 +14,19 @@ import 'package:loader_overlay/loader_overlay.dart';
 import 'package:flutter/services.dart';
 import 'firebase_options.dart';
 
-final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+// final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
-@pragma('vm:entry-point')
-Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  await Firebase.initializeApp();
-  final notificationService = NotificationService();
-  notificationService.showNotification(message.data);
-  print("Background Message: ${message.data}");
-  final context = AppGoRouter.navigatorKey.currentContext;
-  if (context != null) {
-    // context.push(AppRoutes.NOTIFICATION_SCREEN);
-  }
-}
+// @pragma('vm:entry-point')
+// Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+//   await Firebase.initializeApp();
+//   final notificationService = NotificationService();
+//   notificationService.showNotification(message.data);
+//   print("Background Message: ${message.data}");
+//   final context = AppGoRouter.navigatorKey.currentContext;
+//   if (context != null) {
+//     // context.push(AppRoutes.NOTIFICATION_SCREEN);
+//   }
+// }
 
 Future<void> main() async {
   await AppLocalStorage.init("user_pref");
