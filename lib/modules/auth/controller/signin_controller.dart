@@ -42,14 +42,11 @@ class SignInController extends GetxController {
   }
 
   Future<void> login(BuildContext context) async {
-    // Show loader
-    context.loaderOverlay.show();
-
     // final token = await firebaseMessaging.getToken();
 
     String? token;
 
-// iOS needs APNs first
+    // iOS needs APNs first
     if (Platform.isIOS) {
       String? apnsToken = await FirebaseMessaging.instance.getAPNSToken();
       if (apnsToken == null) {
@@ -60,11 +57,12 @@ class SignInController extends GetxController {
       print("📱 APNs Token: $apnsToken");
     }
 
-// Now safely get FCM token
+    // Now safely get FCM token
     token = await FirebaseMessaging.instance.getToken();
     print("🔥 FCM Token: $token");
 
     try {
+      print("********  TRY  **** Sign in button clicked");
       context.loaderOverlay.show();
       final body = {
         "email": emailController.text,
@@ -99,6 +97,7 @@ class SignInController extends GetxController {
         log("token---- ${prefs.getToken()}");
 
         if (context.mounted) {
+             print("********  Context mounted  **** ");
           if (hasHobbies) {
             await prefs.setIsLoggedIn(true);
             Get.delete<SignInController>();
@@ -123,13 +122,12 @@ class SignInController extends GetxController {
         }
       }
     } catch (error, stackTrace) {
-      if (context.mounted) {
-        log(".....error: ${error.toString()}");
-        Fluttertoast.showToast(msg: error.toString());
-      }
+      log(".....error: ${error.toString()}");
+      Fluttertoast.showToast(msg: error.toString());
       ErrorHandler().onErrorHandler(error, stackTrace);
     } finally {
-      if (context.mounted) context.loaderOverlay.hide();
+             print("********  Finally  **** ");
+      context.loaderOverlay.hide();
     }
   }
 
