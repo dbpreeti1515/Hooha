@@ -33,6 +33,7 @@ class AppUrls {
   static Uri applyCoupon = setUrls("/api/stripe/apply-coupon");
   static Uri paymentStatus = setUrls("/api/stripe/payment-status");
   static Uri purchasePlan = setUrls("/api/profile/purchase-plan");
+  static Uri verifyPurchasePlanGoogle = setUrls("/api/google/verifyPurchase");
 
   // ---
   static Uri getUser = setUrls("/api/profile/get-profile");

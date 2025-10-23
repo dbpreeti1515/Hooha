@@ -216,7 +216,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 // stripeController.boostProfile(context, 10);
 
                                 final productId = inAppPurchaseController
-                                    .getiOSGiftProductId("boostProfile");
+                                    .getGiftProductId("boostProfile");
 
                                 inAppPurchaseController.handleOneTimePurchase(
                                   productId: productId,

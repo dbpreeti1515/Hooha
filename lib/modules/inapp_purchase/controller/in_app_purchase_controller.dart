@@ -4,12 +4,11 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
-import 'package:hooha/modules/chat/controller/chat_controller.dart';
+import 'package:go_router/go_router.dart'; 
 import 'package:hooha/modules/chat/controller/chat_detail_controller.dart';
-import 'package:hooha/modules/chat/repo/chat_repository.dart';
-import 'package:hooha/routes/app_pages.dart';
-import 'package:hooha/stripe/repository/stripe_repository.dart';
+import 'package:hooha/modules/home/controller/current_user_controller.dart';
+import 'package:hooha/modules/inapp_purchase/repository/in_app_purchase_repository.dart'; 
+import 'package:hooha/routes/app_pages.dart'; 
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:in_app_purchase_android/in_app_purchase_android.dart';
@@ -19,10 +18,12 @@ import '../../../utils/components/dialogue/alert_dialogue.dart';
 import '../../../utils/constants/app_images.dart';
 
 class InAppPurchaseController extends GetxController {
-  final InAppPurchase _iap = InAppPurchase.instance;
-  final StripeRepository stripeRepository = StripeRepository();
+  final InAppPurchase _iap = InAppPurchase.instance; 
   final ChatDetailController chatDetailController =
       Get.put(ChatDetailController());
+
+  final InAppPurchaseRepository inAppPurchaseRepository = InAppPurchaseRepository();
+  final CurrentUserController currentUserController = Get.find();
 
   RxBool isLoading = false.obs;
   List<ProductDetails> products = [];
@@ -420,7 +421,7 @@ class InAppPurchaseController extends GetxController {
           };
 
           // Send the complete verification body
-          final response = await stripeRepository.boostProfile(body);
+          final response = await inAppPurchaseRepository.boostProfile(body);
 
           if (response["status"] == true) {
             context.pop();
@@ -441,18 +442,22 @@ class InAppPurchaseController extends GetxController {
                 msg: response["message"] ?? "Profile boost failed!");
           }
         } else {
+
           // 💳 Subscription / Plan purchased: Token must be verified on the server
           // Call backend with full token details
-          await purchasePlan(
-            transactionId,
-            duration ?? '',
-            "", // couponCode
-            planId ?? '',
+          if(Platform.isAndroid){
+            await verifyPurchasePlanGoogle(
+            productId,
+            purchase.purchaseID ?? '',
+            purchase.purchaseID ?? '',
+            purchase.verificationData.source,
+            currentUserController.userModel.value?.data?.userId ?? '',
+            "com.hooha.app",
             amount,
-            currency,
-            purchaseStatus,
-            purchaseToken, // <--- Pass the token to the subscription handler
+            0, // <--- Pass the token to the subscription handler
           );
+          } else{}
+          
 
           // Navigate to success screen if context is still mounted
           if (context.mounted) {
@@ -680,27 +685,27 @@ class InAppPurchaseController extends GetxController {
     return '';
   }
 
-  String getiOSGiftProductId(String giftName) {
-    giftName = giftName.toLowerCase().trim();
+  // String getiOSGiftProductId(String giftName) {
+  //   giftName = giftName.toLowerCase().trim();
 
-    if (giftName.contains("cake")) return "cakeGift";
-    if (giftName.contains('key') || giftName.contains('love key'))
-      return "uniqueKey";
-    if (giftName.contains("burger") || giftName.contains('bell'))
-      return "burgerGift";
-    if (giftName.contains("coffee") || giftName.contains('heart'))
-      return "coffeeGift";
-    if (giftName.contains("watermelon") || giftName.contains('love pills'))
-      return "watermelonGift";
-    if (giftName.contains("camera") || giftName.contains('kiss'))
-      return "cameraGift";
-    if (giftName.contains("box 1")) return "superGift2";
-    if (giftName.contains("box 2")) return "superGift3";
-    if (giftName.contains("box 3")) return "superGift6";
-    if (giftName.contains("boost")) return "boostProfile";
+  //   if (giftName.contains("cake")) return "cakeGift";
+  //   if (giftName.contains('key') || giftName.contains('love key'))
+  //     return "uniqueKey";
+  //   if (giftName.contains("burger") || giftName.contains('bell'))
+  //     return "burgerGift";
+  //   if (giftName.contains("coffee") || giftName.contains('heart'))
+  //     return "coffeeGift";
+  //   if (giftName.contains("watermelon") || giftName.contains('love pills'))
+  //     return "watermelonGift";
+  //   if (giftName.contains("camera") || giftName.contains('kiss'))
+  //     return "cameraGift";
+  //   if (giftName.contains("box 1")) return "superGift2";
+  //   if (giftName.contains("box 2")) return "superGift3";
+  //   if (giftName.contains("box 3")) return "superGift6";
+  //   if (giftName.contains("boost")) return "boostProfile";
 
-    return "";
-  }
+  //   return "";
+  // }
 
   String getGiftProductId(String giftName) {
     giftName = giftName.toLowerCase().trim();
@@ -764,37 +769,34 @@ class InAppPurchaseController extends GetxController {
   }
 
   /// ✅ Call backend API after purchase
-  Future<void> purchasePlan(
-    String transactionId,
-    String duration,
-    String couponCode,
-    String planId,
-    double amount,
-    String currency,
-    String paymentStatus,
+  Future<void> verifyPurchasePlanGoogle(
+    String googleProductId,
+    String googleBasePlanId,
     String purchaseToken,
+    String orderId,
+    String userId,
+    String packageName,
+    double amount,
+    int discountAmount,
   ) async {
-    log('Sending purchase to backend for plan: $planId');
+    log('Sending purchase to backend for plan: $googleBasePlanId');
     try {
       final body = {
-        "transactionId": transactionId,
-        "planId": planId,
-        "amount": amount,
-        "duration": duration,
-        "currency": currency,
-        "paymentStatus": paymentStatus,
-        "couponCode": couponCode,
-        // "productId": productId,
-        "purchaseToken":
-            purchaseToken, // <--- Used for both. Rename on backend for clarity!
-        "platform": Platform.isIOS ? "ios" : "android",
+        "googleProductId": googleProductId,
+        "googleBasePlanId": googleBasePlanId,
+        "purchaseToken": purchaseToken,
+        "orderId": orderId,
+        "userId": userId,
+        "packageName": packageName,
+        "amount": amount, 
+        "discountAmount": discountAmount
       };
 
       log("Backend body: $body");
-      await stripeRepository.purchasePlan(body);
+      await inAppPurchaseRepository.verifyPurchasePlanGoogle(body);
       Fluttertoast.showToast(msg: "🎉 Plan activated successfully!");
     } catch (e) {
-      log("Error in purchasePlan: $e");
+      log("Error in verifyPurchasePlanGoogle: $e");
       // Fluttertoast.showToast(msg: "Backend Error: $e");
     }
   }
