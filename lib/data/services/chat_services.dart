@@ -27,7 +27,7 @@ class ChatService {
     _userId = userId;
 
     socket = IO.io(
-      "https://hooha-dating-app-x93ea.ondigitalocean.app",
+      "https://api.hooha-social.com", // "https://hooha-dating-app-x93ea.ondigitalocean.app",
       IO.OptionBuilder()
           .setTransports(['websocket'])
           .setAuth({'userId': userId})
