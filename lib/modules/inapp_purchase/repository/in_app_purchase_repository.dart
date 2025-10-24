@@ -35,4 +35,18 @@ class InAppPurchaseRepository {
       rethrow;
     }
   }
+
+    Future<MapSD> purchasePlan(MapSD body) async {
+    try {
+      final response = await networkApiServices.sendHttpRequest11(
+        url: AppUrls.purchasePlan,
+        method: HttpMethod.post,
+        body: body,
+        useToken: true,
+      );
+      return response;
+    } catch (e) {
+      rethrow;
+    }
+  }
 }
