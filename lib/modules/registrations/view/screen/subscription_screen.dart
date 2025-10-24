@@ -247,7 +247,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                       planName: planName, 
                       planId: planId,
                       amount: price,
-                      duration: durationString,
+                      duration: Platform.isIOS ? durationString : duration.toString(),
                       origin: widget.origin);
 
                 },

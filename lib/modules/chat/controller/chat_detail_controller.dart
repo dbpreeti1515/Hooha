@@ -146,8 +146,15 @@ class ChatDetailController extends GetxController {
         "purchaseToken": purchaseToken,
         "productId": productId,
       };
+
+      log("Body of purchase gift: $body");
+
       final response = await chatRepo.buyGift(body);
       final value = BuyGiftModel.fromJson(response);
+
+
+      log("Response of purchase gift: $response");
+
       if (value.status == true) {
         // Trigger UI update
         surpriseGifts.refresh();
@@ -160,6 +167,7 @@ class ChatDetailController extends GetxController {
         //     msg: value.message ?? 'Gift Purchased Successfully');
       }
     } catch (e) {
+      log("Error in purchase gift: $e");
       Fluttertoast.showToast(msg: e.toString());
       return;
     } finally {
