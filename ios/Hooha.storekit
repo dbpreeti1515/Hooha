@@ -333,8 +333,8 @@
               "displayPrice" : "5.0",
               "eligibility" : [
                 "existing",
-                "expired",
-                "new"
+                "new",
+                "expired"
               ],
               "internalID" : "C074A600",
               "isStackable" : true,
@@ -346,9 +346,9 @@
             {
               "displayPrice" : "5.0",
               "eligibility" : [
-                "new",
+                "existing",
                 "expired",
-                "existing"
+                "new"
               ],
               "internalID" : "8AF578BB",
               "isStackable" : true,
