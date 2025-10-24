@@ -156,8 +156,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                   fontWeight: FontWeight.bold,
                 ),
                 SizedBox(height: AppSizer.vertical5),
-
-                // ✅ carousel
+              
                 corosoulSlider(width, height, controller),
                 SizedBox(height: AppSizer.vertical10),
 
