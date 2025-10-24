@@ -123,16 +123,59 @@ class ChatDetailController extends GetxController {
     }
   }
 
+  // Future<void> purchaseGift(
+  //   BuildContext context,
+  //   String? giftId,
+  //   int? ammount,
+  //   String transactionId,
+  //   String paymentStatus,
+  //   String platform,
+  //   String purchaseToken,
+  //   String productId,
+  // ) async {
+  //   if (giftId == null) return;
+  //   try {
+  //     // context.loaderOverlay.show();
+  //     final body = {
+  //       "transactionId": transactionId,
+  //       "giftId": giftId,
+  //       "amount": ammount,
+  //       "currency": "SGD",
+  //       "paymentStatus": paymentStatus,
+  //       "platform": platform,
+  //       "purchaseToken": purchaseToken,
+  //       "productId": productId,
+  //     };
+  //     final response = await chatRepo.buyGift(body);
+  //     final value = BuyGiftModel.fromJson(response);
+  //     if (value.status == true) {
+  //       // Trigger UI update
+  //       surpriseGifts.refresh();
+  //       totalSurpriseGiftPacksAvailable.refresh();
+  //
+  //       giftPurchased.value = true;
+  //
+  //       await fetchAllGifts();
+  //       // Fluttertoast.showToast(
+  //       //     msg: value.message ?? 'Gift Purchased Successfully');
+  //     }
+  //   } catch (e) {
+  //     Fluttertoast.showToast(msg: e.toString());
+  //     return;
+  //   } finally {
+  //     // context.loaderOverlay.hide();
+  //   }
+  // }
   Future<void> purchaseGift(
-    BuildContext context,
-    String? giftId,
-    int? ammount,
-    String transactionId,
-    String paymentStatus,
-    String platform,
-    String purchaseToken,
-    String productId,
-  ) async {
+      BuildContext context,
+      String? giftId,
+      int? ammount,
+      String transactionId,
+      String paymentStatus,
+      String platform,
+      String purchaseToken,
+      String productId,
+      ) async {
     if (giftId == null) return;
     try {
       // context.loaderOverlay.show();
@@ -146,8 +189,15 @@ class ChatDetailController extends GetxController {
         "purchaseToken": purchaseToken,
         "productId": productId,
       };
+
+      log("Body of purchase gift: $body");
+
       final response = await chatRepo.buyGift(body);
       final value = BuyGiftModel.fromJson(response);
+
+
+      log("Response of purchase gift: $response");
+
       if (value.status == true) {
         // Trigger UI update
         surpriseGifts.refresh();
@@ -160,6 +210,7 @@ class ChatDetailController extends GetxController {
         //     msg: value.message ?? 'Gift Purchased Successfully');
       }
     } catch (e) {
+      log("Error in purchase gift: $e");
       Fluttertoast.showToast(msg: e.toString());
       return;
     } finally {
