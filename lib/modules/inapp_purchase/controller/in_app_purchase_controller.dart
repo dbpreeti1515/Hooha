@@ -445,16 +445,18 @@ class InAppPurchaseController extends GetxController {
 
           // 💳 Subscription / Plan purchased: Token must be verified on the server
           // Call backend with full token details
+          print("Local verification data: ${purchase.verificationData.localVerificationData} | Server verification data: ${purchase.verificationData.serverVerificationData}");
+          print(" Source: ${purchase.verificationData.source}");
           if(Platform.isAndroid){
             await verifyPurchasePlanGoogle(
             productId,
+            productId,
+            purchase.verificationData.serverVerificationData,
             purchase.purchaseID ?? '',
-            purchase.purchaseID ?? '',
-            purchase.verificationData.source,
             currentUserController.userModel.value?.data?.userId ?? '',
-            "com.hooha.app",
             amount,
             0, // <--- Pass the token to the subscription handler
+            int.parse(duration ?? '0'),
           );
           } else{}
           
@@ -775,11 +777,12 @@ class InAppPurchaseController extends GetxController {
     String purchaseToken,
     String orderId,
     String userId,
-    String packageName,
     double amount,
     int discountAmount,
+    int planDuration
   ) async {
     log('Sending purchase to backend for plan: $googleBasePlanId');
+    print('Sending purchase to backend for plan: $googleBasePlanId');
     try {
       final body = {
         "googleProductId": googleProductId,
@@ -787,16 +790,29 @@ class InAppPurchaseController extends GetxController {
         "purchaseToken": purchaseToken,
         "orderId": orderId,
         "userId": userId,
-        "packageName": packageName,
+        "packageName": "com.hooha.hooha",
         "amount": amount, 
-        "discountAmount": discountAmount
+        "discountAmount": discountAmount,
+        "planDuration": planDuration
       };
 
       log("Backend body: $body");
-      await inAppPurchaseRepository.verifyPurchasePlanGoogle(body);
+      print("Backend body: $body");
+     final response = await inAppPurchaseRepository.verifyPurchasePlanGoogle(body);
+
+     if(response["status"] == false){
+       Fluttertoast.showToast(msg: "❌ Plan activation failed!", timeInSecForIosWeb: 10);
+       Container(
+         color: Colors.white,
+         child: Text('respose ${response["message"]}', style: TextStyle(color: Colors.black),),
+       );
+       print("👟👟👟Error in verifyPurchasePlanGoogle: ${response["message"]}");
+
+     }
       Fluttertoast.showToast(msg: "🎉 Plan activated successfully!");
     } catch (e) {
       log("Error in verifyPurchasePlanGoogle: $e");
+      print("Error in verifyPurchasePlanGoogle: $e");
       // Fluttertoast.showToast(msg: "Backend Error: $e");
     }
   }
