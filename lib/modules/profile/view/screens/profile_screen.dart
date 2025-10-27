@@ -219,10 +219,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
                                 final productId = Platform.isIOS
                                     ? inAppPurchaseController
-                                    .getiOSGiftProductId("boost")
+                                        .getiOSGiftProductId("boost")
                                     : inAppPurchaseController
-                                    .getGiftProductId("boost");
-
+                                        .getGiftProductId("boost");
+                                context.pop();
                                 inAppPurchaseController.handleOneTimePurchase(
                                   productId: productId,
                                   amount: 10.0,
@@ -336,5 +336,3 @@ class _ProfileScreenState extends State<ProfileScreen> {
     });
   }
 }
-
-

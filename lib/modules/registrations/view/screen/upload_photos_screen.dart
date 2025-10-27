@@ -43,7 +43,6 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      // 🔍 Check statusd
       await controller.getVerificationStatus(context);
       if (!controller.isUserVerified.value) {
         showVerrifDialogue(
