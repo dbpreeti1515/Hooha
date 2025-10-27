@@ -28,174 +28,179 @@ class PersonalDetailsScreen extends StatelessWidget {
     final width = AppSizer.width;
     var appStatus = appStatusController.appStatus.value?.data?.appStatus;
 
-    return Scaffold(
-      backgroundColor: Color(0xFF0B022C),
-      appBar: CommonAppBar(title: " ", showBack: true),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: EdgeInsets.only(
-            left: width * 0.05,
-            right: width * 0.05,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              //    SizedBox(height: AppSizer.vertical20),
-
-              // Title and Description
-              Row(
-                children: [
-                  MyMarkoOneText(
-                    text: "Let's Get to Know You !",
-                    fontSize: AppSizer.fontSize20,
-                    color: AppColors.white,
-                  ),
-                  SizedBox(width: AppSizer.horizontal10),
-                  SvgPicture.asset(
-                    AppSvg.ic_profile_star,
-                    width: AppSizer.width * 0.03,
-                    height: AppSizer.height * 0.03,
-                  ),
-                ],
-              ),
-              SizedBox(height: AppSizer.vertical5),
-              MySFText(
-                text: "A little about you, to begin the journey.",
-                fontSize: AppSizer.fontSize14,
-                color: AppColors.white,
-              ),
-              SizedBox(height: AppSizer.vertical20),
-
-              // Personal Details Heading
-              MySFText(
-                text: "Personal Details",
-                fontSize: AppSizer.fontSize18,
-                color: AppColors.pink,
-                fontWeight: FontWeight.w600,
-              ),
-
-              // First Name TextField
-              // if (regController.firstNameController.text.isEmpty) ...[
-              regController.isSocialLogin.value
-                  ? SizedBox.shrink()
-                  : SizedBox(height: AppSizer.vertical10),
-              // First & Last Name (only if NOT social login)
-              Obx(() {
-                if (regController.isSocialLogin.value) {
-                  return SizedBox.shrink(); // hide
-                }
-                return Column(
+    return GestureDetector(
+      onTap: () {
+        FocusScope.of(context).unfocus();
+      },
+      child: Scaffold(
+        backgroundColor: Color(0xFF0B022C),
+        appBar: CommonAppBar(title: " ", showBack: true),
+        body: SingleChildScrollView(
+          child: Padding(
+            padding: EdgeInsets.only(
+              left: width * 0.05,
+              right: width * 0.05,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                //    SizedBox(height: AppSizer.vertical20),
+      
+                // Title and Description
+                Row(
                   children: [
-                    SizedBox(height: AppSizer.vertical10),
-                    MyTextFiled(
-                      controller: regController.firstNameController,
-                      hintText: "Your first name",
-                      title: "First name",
-                      onChanged: (value) {
-                        regController.firstNameController.text = value;
-                      },
+                    MyMarkoOneText(
+                      text: "Let's Get to Know You !",
+                      fontSize: AppSizer.fontSize20,
+                      color: AppColors.white,
                     ),
-                    SizedBox(height: AppSizer.vertical10),
-                    MyTextFiled(
-                      controller: regController.lastNameController,
-                      hintText: "Your last name",
-                      title: appStatus == true ? "Last name (Optional)" : "Last name",
-                      onChanged: (value) {
-                        regController.lastNameController.text = value;
-                      },
+                    SizedBox(width: AppSizer.horizontal10),
+                    SvgPicture.asset(
+                      AppSvg.ic_profile_star,
+                      width: AppSizer.width * 0.03,
+                      height: AppSizer.height * 0.03,
                     ),
                   ],
-                );
-              }),
-
-              // Gender Selection using GetX Checkbox
-              SizedBox(height: AppSizer.vertical10),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: width * 0.01),
-                child: MySFText(
-                  text: appStatus == true ? "Gender (Required for app feature)" : "Gender",
+                ),
+                SizedBox(height: AppSizer.vertical5),
+                MySFText(
+                  text: "A little about you, to begin the journey.",
                   fontSize: AppSizer.fontSize14,
                   color: AppColors.white,
                 ),
-              ),
-              SizedBox(height: AppSizer.vertical5),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Flexible(
-                    child: CustomDropdownRadioButton(
-                      value: regController.isMale,
-                      label: "Male",
-                      onTap: () => regController.updateGender('Male'),
-                    ),
-                  ),
-                  Flexible(
-                    child: CustomDropdownRadioButton(
-                      value: regController.isFemale,
-                      label: "Female",
-                      onTap: () => regController.updateGender('Female'),
-                    ),
-                  ),
-                  Flexible(
-                    child: CustomDropdownRadioButton(
-                      value: regController.isOthers,
-                      label: "Others",
-                      onTap: () => regController.updateGender('Others'),
-                    ),
-                  ),
-                ],
-              ),
-
-              // Nationality Dropdown
-              SizedBox(height: AppSizer.vertical10),
-              Row(
-                children: [
-                  MySFText(
-                    text: "Select Your Nationality",
+                SizedBox(height: AppSizer.vertical20),
+      
+                // Personal Details Heading
+                MySFText(
+                  text: "Personal Details",
+                  fontSize: AppSizer.fontSize18,
+                  color: AppColors.pink,
+                  fontWeight: FontWeight.w600,
+                ),
+      
+                // First Name TextField
+                // if (regController.firstNameController.text.isEmpty) ...[
+                regController.isSocialLogin.value
+                    ? SizedBox.shrink()
+                    : SizedBox(height: AppSizer.vertical10),
+                // First & Last Name (only if NOT social login)
+                Obx(() {
+                  if (regController.isSocialLogin.value) {
+                    return SizedBox.shrink(); // hide
+                  }
+                  return Column(
+                    children: [
+                      SizedBox(height: AppSizer.vertical10),
+                      MyTextFiled(
+                        controller: regController.firstNameController,
+                        hintText: "Your first name",
+                        title: "First name",
+                        onChanged: (value) {
+                          regController.firstNameController.text = value;
+                        },
+                      ),
+                      SizedBox(height: AppSizer.vertical10),
+                      MyTextFiled(
+                        controller: regController.lastNameController,
+                        hintText: "Your last name",
+                        title: appStatus == true ? "Last name (Optional)" : "Last name",
+                        onChanged: (value) {
+                          regController.lastNameController.text = value;
+                        },
+                      ),
+                    ],
+                  );
+                }),
+      
+                // Gender Selection using GetX Checkbox
+                SizedBox(height: AppSizer.vertical10),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: width * 0.01),
+                  child: MySFText(
+                    text: appStatus == true ? "Gender (Required for app feature)" : "Gender",
                     fontSize: AppSizer.fontSize14,
                     color: AppColors.white,
                   ),
-                  SizedBox(width: AppSizer.horizontal5),
-                  appStatus == true
-                      ? MySFText(
-                          text: "(Optional)",
-                          fontSize: AppSizer.fontSize14,
-                          color: AppColors.white,
-                        )
-                      : SizedBox.shrink(),
-                ],
-              ),
-
-              SizedBox(height: AppSizer.vertical5),
-              Obx(() {
-                regController.selectedNationality.value;
-                return CustomeDropDownWidget(
-                  list: AppList.nationality
-                      .map((nationality) =>
-                          CustomDropdownModel(text: nationality))
-                      .toList(),
-                  hint: "Select Nationality",
-                  onSelected: (value, icon) {
-                    regController.selectedNationality.value = value;
-                  },
-                );
-              }),
-
-              // Next Button
-              // SizedBox(height: AppSizer.vertical20),
-            ],
+                ),
+                SizedBox(height: AppSizer.vertical5),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Flexible(
+                      child: CustomDropdownRadioButton(
+                        value: regController.isMale,
+                        label: "Male",
+                        onTap: () => regController.updateGender('Male'),
+                      ),
+                    ),
+                    Flexible(
+                      child: CustomDropdownRadioButton(
+                        value: regController.isFemale,
+                        label: "Female",
+                        onTap: () => regController.updateGender('Female'),
+                      ),
+                    ),
+                    Flexible(
+                      child: CustomDropdownRadioButton(
+                        value: regController.isOthers,
+                        label: "Others",
+                        onTap: () => regController.updateGender('Others'),
+                      ),
+                    ),
+                  ],
+                ),
+      
+                // Nationality Dropdown
+                SizedBox(height: AppSizer.vertical10),
+                Row(
+                  children: [
+                    MySFText(
+                      text: "Select Your Nationality",
+                      fontSize: AppSizer.fontSize14,
+                      color: AppColors.white,
+                    ),
+                    SizedBox(width: AppSizer.horizontal5),
+                    appStatus == true
+                        ? MySFText(
+                            text: "(Optional)",
+                            fontSize: AppSizer.fontSize14,
+                            color: AppColors.white,
+                          )
+                        : SizedBox.shrink(),
+                  ],
+                ),
+      
+                SizedBox(height: AppSizer.vertical5),
+                Obx(() {
+                  regController.selectedNationality.value;
+                  return CustomeDropDownWidget(
+                    list: AppList.nationality
+                        .map((nationality) =>
+                            CustomDropdownModel(text: nationality))
+                        .toList(),
+                    hint: "Select Nationality",
+                    onSelected: (value, icon) {
+                      regController.selectedNationality.value = value;
+                    },
+                  );
+                }),
+      
+                // Next Button
+                // SizedBox(height: AppSizer.vertical20),
+              ],
+            ),
           ),
         ),
-      ),
-      floatingActionButton: CustomFloatingActionButton(
-        onPressed: appStatus == true
-            ? () {
-                regController.checkProfileAndNavigateOptional(context);
-              }
-            : () {
-                regController.checkProfileAndNavigate(context);
-              },
-        context: context, // Optional icon size
+        floatingActionButton: CustomFloatingActionButton(
+          onPressed: appStatus == true
+              ? () {
+                  regController.checkProfileAndNavigateOptional(context);
+                }
+              : () {
+                  regController.checkProfileAndNavigate(context);
+                },
+          context: context, // Optional icon size
+        ),
       ),
     );
   }

@@ -233,12 +233,12 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
               : () {
                   log("plan details, ${planName} ${price} ${duration} ${planId}");
 
-                  String durationString;
-                  if (duration == 1) {
-                    durationString = "1 month";
-                  } else {
-                    durationString = "$duration months";
-                  }
+                  // String durationString;
+                  // if (duration == 1) {
+                  //   durationString = "1 month";
+                  // } else {
+                  //   durationString = "$duration months";
+                  // }
 
 
 
@@ -247,7 +247,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                       planName: planName, 
                       planId: planId,
                       amount: price,
-                      duration: Platform.isIOS ? durationString : duration.toString(),
+                      duration: duration.toString(),
                       origin: widget.origin);
 
                 },

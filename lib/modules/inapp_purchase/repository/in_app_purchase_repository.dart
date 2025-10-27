@@ -20,6 +20,21 @@ class InAppPurchaseRepository {
     }
   }
 
+  // Verify Purchase Plan Api
+  Future<MapSD> verifyPurchasePlanIOS(MapSD body) async {
+    try {
+      final response = await networkApiServices.sendHttpRequest11(
+        url: AppUrls.verifyPurchasePlanIOS,
+        method: HttpMethod.post,
+        body: body,
+        useToken: true,
+      );
+      return response;
+    } catch (e) {
+      rethrow;
+    }
+  }
+
 
   // Boost profile api
   Future<MapSD> boostProfile(MapSD body) async {

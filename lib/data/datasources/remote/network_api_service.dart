@@ -223,8 +223,7 @@ class NetworkApiServices {
 
   // Private helper to send the request and handle streaming
   Future<http.Response> _sendAndHandleRequest(http.BaseRequest request) async {
-    final streamedResponse =
-        await request.send().timeout(const Duration(seconds: 30));
+    final streamedResponse = await request.send().timeout(const Duration(seconds: 30));
     return await http.Response.fromStream(streamedResponse);
   }
 

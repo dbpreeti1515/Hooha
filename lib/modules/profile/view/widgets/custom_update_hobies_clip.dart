@@ -53,6 +53,12 @@ Widget customWrapClipHobbies(
                           "origin": "update_hobbies",
                         });
                       },
+                       gotItOnTap: () {
+                        context.pop();
+                        context.push(AppRoutes.SUBSCRIPTION_SCREEN, extra: {
+                          "origin": "update_hobbies",
+                        });
+                      },
                     );
                   }
                 : () => controller.toggleHobby(item),
