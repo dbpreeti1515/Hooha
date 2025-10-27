@@ -118,7 +118,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                           SizedBox(height: height * 0.01),
                           if (chats.isEmpty)
                             SizedBox(
-                              height: height * 0.6,
+                              height: height * 0.5,
                               child: Center(
                                 child: MySFText( text: "No chats found!" , color: AppColors.white, fontSize: AppSizer.fontSize18,),
                               ),
@@ -166,7 +166,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                           SizedBox(height: height * 0.01),
                           if (chats.isEmpty)
                             SizedBox(
-                              height: height * 0.4,
+                              height: height * 0.35,
                               child: Center(
                                 child: Column(
                                   mainAxisAlignment: MainAxisAlignment.center,
