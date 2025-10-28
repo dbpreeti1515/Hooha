@@ -13,6 +13,7 @@ import 'package:hooha/utils/customTexts/my_sf_text.dart';
 import 'package:hooha/utils/constants/app_images.dart';
 import 'package:hooha/utils/customTexts/my_text.dart';
 import 'package:hooha/utils/utils.dart';
+import 'package:lottie/lottie.dart';
 
 // ignore: must_be_immutable
 class SubscriptionScreen extends StatefulWidget {
@@ -69,7 +70,13 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
     var appStatus = appStatusController.appStatus.value?.data?.appStatus;
 
     return Scaffold(
-        body: SingleChildScrollView(
+        body: Obx(() {
+          if (inAppPurchaseController.isPurchasing.value) {
+            return Center(
+              child: Lottie.asset("assets/lottie/wave_loader.json", height: height * 0.1,),
+            );
+          }
+          return SingleChildScrollView(
       child: Stack(children: [
         Image.asset(
           AppImages.bg_subscription_screen,
@@ -111,9 +118,11 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
               ],
             ),
           ),
-        ),
-      ]),
-    ));
+          ),
+        ]),
+      );
+    }),
+  );
   }
 
   Widget subscribeCard(double width, double height, BuildContext context,

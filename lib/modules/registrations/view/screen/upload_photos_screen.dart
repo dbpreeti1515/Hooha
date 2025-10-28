@@ -35,28 +35,27 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
   final AppStatusController appStatusController = Get.find();
 
   final RegController regController = Get.find();
-  final CurrentUserController currentUserController =
-      Get.put(CurrentUserController());
+  final CurrentUserController currentUserController = Get.put(CurrentUserController());
 
   // this is for verrif
-  // @override
-  // void initState() {
-  //   super.initState();
-  //   WidgetsBinding.instance.addPostFrameCallback((_) async {
-  //     await controller.getVerificationStatus(context);
-  //     if (!controller.isUserVerified.value) {
-  //       showVerrifDialogue(
-  //         context,
-  //         confirmTap: () {
-  //           controller.startVerificationFlow(context);
-  //           print("Verification flow started");
-  //         },
-  //       );
-  //     } else {
-  //       print("✅ User already verified, skip dialog");
-  //     }
-  //   });
-  // }
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await controller.getVerificationStatus(context);
+      if (!controller.isUserVerified.value) {
+        showVerrifDialogue(
+          context,
+          confirmTap: () {
+            controller.startVerificationFlow(context);
+            print("Verification flow started");
+          },
+        );
+      } else {
+        print("✅ User already verified, skip dialog");
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -203,12 +202,9 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
                         controller.selectedImagesList.length.toString(),
                     onTap: () {
                       context.pop();
-                      context.push(
-                        AppRoutes.SUBSCRIPTION_SCREEN,
-                        extra: {
-                          "origin": "upload_photos",
-                        },
-                      );
+                      context.push(AppRoutes.SUBSCRIPTION_SCREEN, extra: {
+                        "origin": "upload_photos",
+                      },); 
                       log("token in photos screen ${UserPreferences().getToken()}");
                     },
                     gotItOnTap: () {

@@ -17,6 +17,7 @@ import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/constants/app_svg.dart';
 import 'package:hooha/utils/utils.dart';
+import 'package:lottie/lottie.dart';
 import '../../../../forDeployment/app_controller/app_status_controller.dart';
 import '../../../../utils/constants/app_images.dart';
 import '../../../../utils/customTexts/my_sf_text.dart';
@@ -56,8 +57,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
       final user = currentUserController.userModel.value;
 
       if (currentUserController.isLoading.value) {
-        return const Center(
-            child: CircularProgressIndicator(color: AppColors.white));
+        return Center(
+            child: Lottie.asset("assets/lottie/wave_loader.json", height: height * 0.1,));
       }
 
       if (user == null || user.data == null) {

@@ -95,7 +95,7 @@ class LikedByScreen extends StatelessWidget {
                               child: Column(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  Lottie.asset('assets/lottie/no_user_found.json'),
+                                  Lottie.asset('assets/lottie/no_user_found.json', height: height * 0.3),
                                   MyHeadingText(text: "No users found! Check back later for new likes.", fontSize: 14,)
                                 ],
                               ),
