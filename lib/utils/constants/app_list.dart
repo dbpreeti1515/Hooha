@@ -67,6 +67,7 @@ class AppList {
 
   // nationality
   static List<String> nationality = [
+    "Singapore",
     "Afghanistan",
     "Albania",
     "Algeria",
@@ -222,7 +223,6 @@ class AppList {
     "Serbia",
     "Seychelles",
     "Sierra Leone",
-    "Singapore",
     "Slovakia",
     "Slovenia",
     "Solomon Islands",

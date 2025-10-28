@@ -88,13 +88,18 @@ Widget customWrapClipHobbies(
                     // Show message if user tries to select more than allowed
                     maxPhotoBottomSheet(
                       context,
-                      selectedCount:
-                          controller.selectedHobbies.length.toString(),
+                      selectedCount: controller.selectedHobbies.length.toString(),
                       count: maxAllowed,
                       type: 'Hobbies',
                       reason: "But you're more than just $maxAllowed vibes.",
                       message: "to unlock more & find your true tribe.",
                       onTap: () {
+                        context.pop();
+                        context.push(AppRoutes.SUBSCRIPTION_SCREEN, extra: {
+                          "origin": "hobbies",
+                        });
+                      },
+                      gotItOnTap: () {
                         context.pop();
                         context.push(AppRoutes.SUBSCRIPTION_SCREEN, extra: {
                           "origin": "hobbies",

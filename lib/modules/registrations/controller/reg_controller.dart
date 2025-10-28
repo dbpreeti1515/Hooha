@@ -313,7 +313,7 @@ class RegController extends GetxController {
         }
         await prefs.setIsLoggedIn(true);
         if (context.mounted) {
-          context.push(AppRoutes.DASHBOARD_VIEW);
+          context.go(AppRoutes.DASHBOARD_VIEW);
           isProfileCreated.value = true;
         }
       }

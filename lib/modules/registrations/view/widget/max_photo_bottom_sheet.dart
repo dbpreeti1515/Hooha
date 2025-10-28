@@ -13,7 +13,9 @@ void maxPhotoBottomSheet(BuildContext context,
     String? message,
     required int count,
     String? selectedCount,
-    required VoidCallback? onTap}) {
+    required VoidCallback? onTap,
+    required VoidCallback? gotItOnTap,
+    }) {
   final height = MediaQuery.of(context).size.height;
   final width = MediaQuery.of(context).size.width;
 
@@ -148,7 +150,7 @@ void maxPhotoBottomSheet(BuildContext context,
                       ),
                       padding: const EdgeInsets.symmetric(vertical: 14),
                     ),
-                    onPressed: () => Navigator.of(context).pop(),
+                    onPressed: gotItOnTap,
                     child: const Text(
                       'Got it',
                       style: TextStyle(
