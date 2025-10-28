@@ -13,7 +13,7 @@ class AppStatusController extends GetxController {
     super.onInit();
      appStatus.value = AppStatusModel(data: Data(appStatus: false));
     // ------- GAP ------------
-    //getAppStatus();
+    // getAppStatus();
   }
 
   Future<void> getAppStatus() async {

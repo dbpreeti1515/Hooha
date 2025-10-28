@@ -6,6 +6,7 @@ import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 import 'package:hooha/utils/customTexts/my_text.dart';
+import 'package:lottie/lottie.dart';
 import '../../../forDeployment/app_controller/app_status_controller.dart';
 import '../controller/chat_controller.dart';
 import '../widgets/chat_list.dart';
@@ -82,10 +83,12 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
             if (chatController.isLoading.value) {
               return Expanded(
                 child: Center(
-                  child: CircularProgressIndicator(
-                    color: AppColors.primary,
-                    strokeWidth: 3.0,
-                  ),
+                  child: Lottie.asset("assets/lottie/wave_loader.json", height: height * 0.1,),
+                  
+                  //  CircularProgressIndicator(
+                  //   color: AppColors.primary,
+                  //   strokeWidth: 3.0,
+                  // ),
                 ),
               );
             }
