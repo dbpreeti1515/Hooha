@@ -436,7 +436,7 @@ class UpdateProfileController extends GetxController {
                     - Zodiac sign: ${currentUser?.data!.zodiacSign}
                     - Gender: ${currentUser?.data!.gender}
                     Keep it friendly, authentic, and positive. 
-                    Length: max 250 characters. 
+                    Length: max 200 characters. 
                     Avoid using 'He', 'She', 'His', 'Her' — write as if I'm speaking about myself.""";
 
       final result = await _geminiService.askGemini(prompt);

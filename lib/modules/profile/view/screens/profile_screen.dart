@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -215,9 +217,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               confirmTap: () {
                                 // stripeController.boostProfile(context, 10);
 
-                                final productId = inAppPurchaseController
-                                    .getiOSGiftProductId("boost");
-
+                                final productId = Platform.isIOS
+                                    ? inAppPurchaseController
+                                        .getiOSGiftProductId("boost")
+                                    : inAppPurchaseController
+                                        .getGiftProductId("boost");
+                                context.pop();
                                 inAppPurchaseController.handleOneTimePurchase(
                                   productId: productId,
                                   amount: 10.0,
@@ -331,5 +336,3 @@ class _ProfileScreenState extends State<ProfileScreen> {
     });
   }
 }
-
-
