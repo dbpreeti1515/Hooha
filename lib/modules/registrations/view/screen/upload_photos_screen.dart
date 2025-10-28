@@ -203,9 +203,12 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
                         controller.selectedImagesList.length.toString(),
                     onTap: () {
                       context.pop();
-                      context.push(AppRoutes.SUBSCRIPTION_SCREEN, extra: {
-                        "origin": "upload_photos",
-                      },); 
+                      context.push(
+                        AppRoutes.SUBSCRIPTION_SCREEN,
+                        extra: {
+                          "origin": "upload_photos",
+                        },
+                      );
                       log("token in photos screen ${UserPreferences().getToken()}");
                     },
                     gotItOnTap: () {

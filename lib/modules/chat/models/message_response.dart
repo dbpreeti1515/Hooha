@@ -138,6 +138,15 @@ String safeFormatChatTime(String? dateString) {
   return formatChatTime(dateTime);
 }
 
+String formatBoostDate(String dateString) {
+  try {
+    final dateTime = DateTime.parse(dateString);
+    return DateFormat('dd/MM/yyyy').format(dateTime);
+  } catch (e) {
+    return 'Unknown Date';
+  }
+}
+
 enum MessageStatus {
   sent,
   delivered,
