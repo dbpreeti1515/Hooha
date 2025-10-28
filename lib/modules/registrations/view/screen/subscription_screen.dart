@@ -1,11 +1,9 @@
 import 'dart:developer';
-import 'dart:io';
-
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart'; 
+import 'package:go_router/go_router.dart';
 import 'package:hooha/forDeployment/app_controller/app_status_controller.dart';
 import 'package:hooha/modules/inapp_purchase/controller/in_app_purchase_controller.dart';
 import 'package:hooha/modules/registrations/controller/subscription_screen_controller.dart';
@@ -14,12 +12,12 @@ import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 import 'package:hooha/utils/constants/app_images.dart';
 import 'package:hooha/utils/customTexts/my_text.dart';
-import 'package:hooha/utils/utils.dart'; 
+import 'package:hooha/utils/utils.dart';
 
 // ignore: must_be_immutable
 class SubscriptionScreen extends StatefulWidget {
   final String origin;
-  SubscriptionScreen({super.key, required this.origin});
+  const SubscriptionScreen({super.key, required this.origin});
 
   @override
   State<SubscriptionScreen> createState() => _SubscriptionScreenState();
@@ -31,7 +29,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
 
   final AppStatusController appStatusController = Get.find();
 
-  late InAppPurchaseController inAppPurchaseController; 
+  late InAppPurchaseController inAppPurchaseController;
 
   final RxDouble selectedSliderValue = 15.0.obs;
 
@@ -156,7 +154,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                   fontWeight: FontWeight.bold,
                 ),
                 SizedBox(height: AppSizer.vertical5),
-              
+
                 corosoulSlider(width, height, controller),
                 SizedBox(height: AppSizer.vertical10),
 
@@ -239,16 +237,12 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                   //   durationString = "$duration months";
                   // }
 
-
-
-
                   inAppPurchaseController.handlePayment(
-                      planName: planName, 
+                      planName: planName,
                       planId: planId,
                       amount: price,
                       duration: duration.toString(),
                       origin: widget.origin);
-
                 },
 
           // child: Column(
@@ -815,4 +809,3 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
 //     }
 //   }
 // }
-

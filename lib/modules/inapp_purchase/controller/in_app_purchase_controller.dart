@@ -286,9 +286,10 @@ class InAppPurchaseController extends GetxController {
                 imageIcon: AppImages.membershipIcon,
                 title: "Congratulations",
                 message: "Your profile has been boosted successfully!",
-                cancelTap: () {
+                cancelTap: () async {
                   clearPurchaseContext();
-                  context.pop();
+                  await currentUserController.getCurrentUser();
+                  if (context.mounted) context.pop();
                 },
                 buttonText: "Continue",
               );
@@ -298,13 +299,11 @@ class InAppPurchaseController extends GetxController {
           } finally {
             if (context.mounted) context.loaderOverlay.hide();
           }
-          } else {
-            // 💳 Subscription / Plan purchased: Token must be verified on the server
-
+        } else {
+          try {
+            context.loaderOverlay.show();
             log("Local verification data: ${purchase.verificationData.localVerificationData} | Server verification data: ${purchase.verificationData.serverVerificationData}");
-
-            print(" Source: ${purchase.verificationData.source}");
-
+            print("Source: ${purchase.verificationData.source}");
             log("Product ID: $productId \n Purchase ID: ${purchase.purchaseID}");
 
             if (Platform.isAndroid) {
@@ -318,10 +317,8 @@ class InAppPurchaseController extends GetxController {
                 0,
                 int.parse(duration ?? '0'),
               );
-            } else { 
-              // Use server verification data for iOS (with refreshed receipt)
+            } else {
               log("Using server verification data for iOS verification");
-                  
               await verifyPurchasePlanIOS(
                 purchase.verificationData.serverVerificationData,
                 productId,
@@ -331,19 +328,28 @@ class InAppPurchaseController extends GetxController {
               );
             }
 
-          if (context.mounted &&
-              (purchase.status == PurchaseStatus.purchased ||
-                  purchase.status == PurchaseStatus.restored)) {
-            context.go(AppRoutes.PAYMENT_SUCCESS_SCREEN, extra: {
-              "payment": amount,
-              "plan": planName,
-              "origin": origin,
-            });
-            Fluttertoast.showToast(msg: "🎁 Gift purchased successfully!");
-          } else {
-            print("Purchase status is not purchased or restored");
-            Fluttertoast.showToast( msg: "Payment not completed: ${purchase.status}");
-            print("status of purchase in condi${purchase.status}");
+            if (context.mounted &&
+                (purchase.status == PurchaseStatus.purchased ||
+                    purchase.status == PurchaseStatus.restored)) {
+              context.loaderOverlay.hide();
+
+              context.go(AppRoutes.PAYMENT_SUCCESS_SCREEN, extra: {
+                "payment": amount,
+                "plan": planName,
+                "origin": origin,
+              });
+            } else {
+              context.loaderOverlay.hide();
+
+              print("Purchase status is not purchased or restored");
+              // Fluttertoast.showToast(msg: "Payment not completed: ${purchase.status}");
+              print("Status of purchase in condition: ${purchase.status}");
+            }
+          } catch (e, st) {
+            context.loaderOverlay.hide();
+            log("❌ Error verifying purchase: $e\n$st");
+            Fluttertoast.showToast(
+                msg: "Something went wrong while verifying purchase");
           }
         }
       } else {
@@ -358,7 +364,8 @@ class InAppPurchaseController extends GetxController {
       }
     } catch (e) {
       log("💥 Error completing purchase: $e");
-      Fluttertoast.showToast(msg: "Error completing purchase: $e");
+      Fluttertoast.showToast(
+          msg: "Something went wrong while verifying purchase");
     } finally {
       if (context.mounted) context.loaderOverlay.hide();
       clearPurchaseContext();
@@ -388,7 +395,7 @@ class InAppPurchaseController extends GetxController {
   }) async {
     try {
       log("🛍️ Buying product _buyProduct : $productId");
-      
+
       // Refresh receipt for iOS before starting purchase
       if (Platform.isIOS) {
         final InAppPurchaseStoreKitPlatformAddition iosPlatformAddition =
@@ -396,7 +403,7 @@ class InAppPurchaseController extends GetxController {
         await iosPlatformAddition.refreshPurchaseVerificationData();
         log("🔄 iOS receipt refresh initiated before purchase");
       }
-      
+
       _currentPurchaseContext = {
         'productId': productId,
         'planName': planName,
@@ -689,7 +696,7 @@ class InAppPurchaseController extends GetxController {
         );
         print(
             "👟👟👟Error in verifyPurchasePlanGoogle STATUS IS FALSE: ${response["message"]}");
-      } 
+      }
     } catch (e, s) {
       log("Error in verifyPurchasePlanGoogle: $e");
       print("Error in verifyPurchasePlanGoogle: $e");
@@ -700,13 +707,13 @@ class InAppPurchaseController extends GetxController {
   }
 
   Future<void> verifyPurchasePlanIOS(
-      String receiptData,
-      String productId, 
-      int planDuration,
-      double amount, 
-      double discountAmount,
-      ) async {
-    log('Sending purchase to backend for plan: $productId'); 
+    String receiptData,
+    String productId,
+    int planDuration,
+    double amount,
+    double discountAmount,
+  ) async {
+    log('Sending purchase to backend for plan: $productId');
     try {
       final body = {
         "receiptData": receiptData,
@@ -716,8 +723,9 @@ class InAppPurchaseController extends GetxController {
         "discountAmount": discountAmount,
       };
 
-      log("Backend body: $body"); 
-      final response =  await inAppPurchaseRepository.verifyPurchasePlanIOS(body);
+      log("Backend body: $body");
+      final response =
+          await inAppPurchaseRepository.verifyPurchasePlanIOS(body);
 
       print("Response: $response");
       print("Response status: ${response["status"]}");
@@ -735,15 +743,13 @@ class InAppPurchaseController extends GetxController {
         );
         print(
             "👟👟👟Error in verifyPurchasePlanIOS STATUS IS FALSE: ${response["message"]}");
-      } 
-    } catch (e, s) { 
+      }
+    } catch (e, s) {
       print("Error in verifyPurchasePlanIOS: $e");
 
-      print("STACK Error in verifyPurchasePlanIOS: $s"); 
+      print("STACK Error in verifyPurchasePlanIOS: $s");
     }
   }
-
-
 }
 
 enum PurchasePlanStatus { completed, pending, failed }
