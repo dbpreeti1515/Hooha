@@ -42,21 +42,21 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
-      // 🔍 Check statusd
-      await controller.getVerificationStatus(context);
-      if (!controller.isUserVerified.value) {
-        showVerrifDialogue(
-          context,
-          confirmTap: () {
-            controller.startVerificationFlow(context);
-            print("Verification flow started");
-          },
-        );
-      } else {
-        print("✅ User already verified, skip dialog");
-      }
-    });
+    // WidgetsBinding.instance.addPostFrameCallback((_) async {
+    //   // 🔍 Check statusd
+    //   await controller.getVerificationStatus(context);
+    //   if (!controller.isUserVerified.value) {
+    //     showVerrifDialogue(
+    //       context,
+    //       confirmTap: () {
+    //         controller.startVerificationFlow(context);
+    //         print("Verification flow started");
+    //       },
+    //     );
+    //   } else {
+    //     print("✅ User already verified, skip dialog");
+    //   }
+    // });
   }
 
   @override
