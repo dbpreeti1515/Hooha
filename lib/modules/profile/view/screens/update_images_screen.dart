@@ -208,13 +208,17 @@ class UpdateImagesScreen extends StatelessWidget {
                   maxPhotoBottomSheet(context,
                       type: 'pics',
                       count: maxAllowed,
-                      selectedCount: totalSelectedImages.toString(),
-                      onTap: () {
-                        context.pop();
-                        context.push(AppRoutes.SUBSCRIPTION_SCREEN, extra: {
-                          "origin": "update_images",
-                        });
-                      });
+                      selectedCount: totalSelectedImages.toString(), onTap: () {
+                    context.pop();
+                    context.push(AppRoutes.SUBSCRIPTION_SCREEN, extra: {
+                      "origin": "update_images",
+                    });
+                  }, gotItOnTap: () {
+                    context.pop();
+                    context.push(AppRoutes.SUBSCRIPTION_SCREEN, extra: {
+                      "origin": "update_images",
+                    });
+                  });
                 } else if (totalSelectedImages > 0) {
                   controller.updateUserImages(context);
                 } else {

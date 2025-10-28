@@ -313,7 +313,7 @@ class RegController extends GetxController {
         }
         await prefs.setIsLoggedIn(true);
         if (context.mounted) {
-          context.push(AppRoutes.DASHBOARD_VIEW);
+          context.go(AppRoutes.DASHBOARD_VIEW);
           isProfileCreated.value = true;
         }
       }
@@ -343,7 +343,7 @@ Use these details:
 - Zodiac sign: ${dobController.zodiacSign}
 - Gender: $gender
 Keep it friendly, authentic, and positive. 
-Length: max 250 characters. 
+Length: max 200 characters. 
 Avoid using 'He', 'She', 'His', 'Her' — write as if I'm speaking about myself.
 """;
 
