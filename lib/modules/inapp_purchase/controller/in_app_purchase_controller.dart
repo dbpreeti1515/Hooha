@@ -25,6 +25,7 @@ class InAppPurchaseController extends GetxController {
   final CurrentUserController currentUserController = Get.find();
 
   RxBool isLoading = false.obs;
+  RxBool isPurchasing = false.obs;
   List<ProductDetails> products = [];
   bool available = false;
 
@@ -107,7 +108,8 @@ class InAppPurchaseController extends GetxController {
 
       if (!available) {
         Fluttertoast.showToast(
-          msg:'❌ Store unavailable — In-App Purchases not available on this device.',
+          msg:
+              '❌ Store unavailable — In-App Purchases not available on this device.',
         );
         log("Store unavailable");
         isLoading.value = false;
@@ -185,7 +187,6 @@ class InAppPurchaseController extends GetxController {
   //   }
   // }
 
-
   Future<void> _handlePurchaseUpdate(PurchaseDetails purchase) async {
     if (_processedPurchases.contains(purchase.purchaseID)) {
       log("⚠️ Duplicate purchase event ignored: ${purchase.purchaseID}");
@@ -219,9 +220,12 @@ class InAppPurchaseController extends GetxController {
     String paymentType = ctx["paymentType"] ?? "";
 
     if (paymentType.isEmpty) {
-      if (productId.contains("boost")) paymentType = "boost";
-      else if (productId.contains("gift")) paymentType = "gift";
-      else paymentType = "subscription";
+      if (productId.contains("boost"))
+        paymentType = "boost";
+      else if (productId.contains("gift"))
+        paymentType = "gift";
+      else
+        paymentType = "subscription";
     }
 
     log("🧾 Processing $paymentType purchase for $productId");
@@ -300,47 +304,60 @@ class InAppPurchaseController extends GetxController {
     }
   }
 
-  Future<void> _handleSubscriptionPurchase(
-      PurchaseDetails p, Map ctx) async {
+  Future<void> _handleSubscriptionPurchase(PurchaseDetails p, Map ctx) async {
     final productId = p.productID;
     final amount = (ctx["amount"] ?? 0.0) as double;
     final duration = int.tryParse(ctx["duration"]?.toString() ?? '0') ?? 0;
 
     if (Platform.isAndroid) {
-      await verifyPurchasePlanGoogle(
-        productId,
-        productId,
-        p.verificationData.serverVerificationData,
-        p.purchaseID ?? '',
-        currentUserController.userModel.value?.data?.userId ?? '',
-        amount,
-        0,
-        duration,
-      );
+      try {
+        isPurchasing.value = true;
+        await verifyPurchasePlanGoogle(
+          productId,
+          productId,
+          p.verificationData.serverVerificationData,
+          p.purchaseID ?? '',
+          currentUserController.userModel.value?.data?.userId ?? '',
+          amount,
+          0,
+          duration,
+        );
+        if (context.mounted) {
+          context.go(AppRoutes.PAYMENT_SUCCESS_SCREEN, extra: {
+            "payment": amount,
+            "plan": ctx["planName"],
+            "origin": ctx["origin"],
+          });
+        }
+      } catch (e) {
+        log("Error in verifyPurchasePlanGoogle: $e");
+      } finally {
+        isPurchasing.value = false;
+      }
     } else {
-      await verifyPurchasePlanIOS(
-        p.verificationData.serverVerificationData,
-        productId,
-        duration,
-        amount,
-        0,
-        ctx["planId"]
-      );
-    }
+      try {
+        isPurchasing.value = true;
+        await verifyPurchasePlanIOS(p.verificationData.serverVerificationData,
+            productId, duration, amount, 0, ctx["planId"]);
 
-    if (context.mounted) {
-      context.go(AppRoutes.PAYMENT_SUCCESS_SCREEN, extra: {
-        "payment": amount,
-        "plan": ctx["planName"],
-        "origin": ctx["origin"],
-      });
+        if (context.mounted) {
+          context.go(AppRoutes.PAYMENT_SUCCESS_SCREEN, extra: {
+            "payment": amount,
+            "plan": ctx["planName"],
+            "origin": ctx["origin"],
+          });
+        }
+      } catch (e) {
+        log("Error in verifyPurchasePlanIOS: $e");
+      } finally {
+        isPurchasing.value = false;
+      }
     }
   }
 
-
   /// Verify and Complete Purchase (uses _currentPurchaseContext to pick correct backend call)
   // Future<void> _verifyAndCompletePurchase(PurchaseDetails purchase) async {
-  //   try { 
+  //   try {
   //     // Complete first (so store/OS considers it done). This is crucial for Google Play.
   //     await _iap.completePurchase(purchase);
   //     log("Purchase complete: ${purchase.purchaseID}");
@@ -811,6 +828,7 @@ class InAppPurchaseController extends GetxController {
     log('Sending purchase to backend for plan: $googleBasePlanId');
     print('Sending purchase to backend for plan: $googleBasePlanId');
     try {
+      // isPurchasing.value = true;
       final body = {
         "googleProductId": googleProductId,
         "googleBasePlanId": googleBasePlanId,
@@ -851,6 +869,8 @@ class InAppPurchaseController extends GetxController {
 
       print("STACK Error in verifyPurchasePlanGoogle: $s");
       // Fluttertoast.showToast(msg: "Backend Error: $e");
+    } finally {
+      // isPurchasing.value = false;
     }
   }
 

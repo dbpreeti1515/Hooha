@@ -69,6 +69,7 @@ class _CustomeDropDownWidgetState extends State<CustomeDropDownWidget> {
           splashColor: Colors.transparent,
           hoverColor: Colors.transparent,
           onTap: () {
+            FocusScope.of(context).unfocus();
             print('+++');
             setState(() {
               isDropDownOpen = !isDropDownOpen;
