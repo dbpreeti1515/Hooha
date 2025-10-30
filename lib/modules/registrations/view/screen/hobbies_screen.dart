@@ -12,6 +12,7 @@ import 'package:hooha/utils/constants/app_images.dart';
 import 'package:hooha/utils/constants/app_list.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
+import 'package:hooha/utils/subscription_manage_utils.dart';
 import '../../../../utils/components/AppBar/common_app_bar.dart';
 import '../../../../utils/constants/app_svg.dart';
 import '../../../../utils/customTexts/my_text.dart';
@@ -58,7 +59,7 @@ class HobbiesScreen extends StatelessWidget {
                   text: appStatus ==
                           true
                       ? "Pick your top hobbies \n (Required for app functionality) "
-                      : "Pick your top hobbies – we’ll match the vibe!",
+                      : "Pick your top hobbies – we’ll match the vibe! \n (You can add up to ${SubscriptionManageUtils.getMaxHobbies(currentUserController.userModel.value?.data?.planName)} hobbies in ${currentUserController.userModel.value?.data?.planName} Plan)",
                   fontSize: AppSizer.fontSize14,
                   color: AppColors.white,
                 ),

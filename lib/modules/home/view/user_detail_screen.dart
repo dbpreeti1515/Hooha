@@ -1,15 +1,14 @@
 import 'dart:ui';
-import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter/material.dart'; 
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/chat/controller/chat_detail_controller.dart';
 import 'package:hooha/modules/chat/widgets/bottomsheet.dart';
 import 'package:hooha/modules/home/controller/home_controller.dart';
+import 'package:hooha/modules/home/widgets/common_selection_widget.dart';
 import 'package:hooha/modules/registrations/controller/subscription_screen_controller.dart';
-import 'package:hooha/utils/constants/app_svg.dart';
-import 'package:hooha/utils/utils.dart';
+import 'package:hooha/utils/constants/app_svg.dart'; 
 import 'package:lottie/lottie.dart';
 import '../../../forDeployment/app_controller/app_status_controller.dart';
 import '../../../utils/common/custom_elevated_button.dart';
@@ -35,8 +34,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
   final HomeController controller = Get.put(HomeController());
   final AppStatusController appStatusController = Get.find();
   final SubscriptionScreenController subscriptionScreenController = Get.find();
-  final UserDetailController userDetailController =
-      Get.put(UserDetailController());
+  final UserDetailController userDetailController = Get.put(UserDetailController());
   final ChatDetailController chatController = Get.put(ChatDetailController());
   final LikedByController likedByController = Get.put(LikedByController());
   final ScrollController _scrollController = ScrollController();
@@ -75,11 +73,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
             );
           }
           final user = userDetailController.userModel.value?.data;
-          // final hasSuperLikePlan = subscriptionScreenController
-          //         .subscriptionplan.value?.data
-          //         ?.any((plan) =>
-          //             plan.isActive == true && plan.superLike == true) ??
-          //     false;
+          
           if (user == null) {
             return const Center(
               child: Text('User not found'),
@@ -583,104 +577,5 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
         );
       }
     });
-  }
-}
-
-class TileWidget extends StatelessWidget {
-  final String? iconImg;
-  final String? text;
-  final bool isZodiac;
-
-  const TileWidget({
-    super.key,
-    this.iconImg,
-    this.text,
-    this.isZodiac = false,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final width = MediaQuery.sizeOf(context).width;
-    final height = MediaQuery.sizeOf(context).height;
-
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: width * 0.03,
-        vertical: height * 0.0045,
-      ),
-      decoration: BoxDecoration(
-        border: Border.all(color: Colors.white),
-        borderRadius: BorderRadius.circular(50),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          isZodiac
-              ? Utils.getZodiacIcon(iconImg ?? '')
-              : SvgPicture.asset(
-                  iconImg ?? '',
-                  height: width * 0.045,
-                ),
-          SizedBox(width: width * 0.02),
-          MySFText(
-            text: text ?? '',
-            color: Colors.white,
-            fontWeight: FontWeight.w500,
-            fontSize: width * 0.035,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class CommonSelectWidget extends StatelessWidget {
-  final String text;
-  final bool isStatic;
-  // final String? iconImg;
-
-  const CommonSelectWidget({
-    super.key,
-    required this.text,
-    // this.iconImg,
-    this.isStatic = false,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final width = MediaQuery.sizeOf(context).width;
-
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: width * 0.035,
-        vertical: width * 0.018,
-      ),
-      decoration: BoxDecoration(
-        color: const Color(0xFF2C2442),
-        borderRadius: BorderRadius.circular(28),
-        border: Border.all(color: Colors.white24),
-      ),
-      child: MySFText(
-        text: text,
-        fontSize: width * 0.033,
-        fontWeight: FontWeight.w400,
-        color: Colors.white,
-      ),
-
-      // child: Row(
-      //   mainAxisSize: MainAxisSize.min,
-      //   children: [
-      //     SvgPicture.asset(AppImages.ic_social_culture,
-      //         height: width * 0.045), // optional per type
-      //     SizedBox(width: width * 0.02),
-      //     MySFText(
-      //       text: text,
-      //       fontSize: width * 0.033,
-      //       fontWeight: FontWeight.w400,
-      //       color: Colors.white,
-      //     ),
-      //   ],
-      // ),
-    );
   }
 }

@@ -94,7 +94,7 @@ class BioEdJobScreen extends StatelessWidget {
                       controller: controller.bioController,
                       hintText: "Write a few sentences about you ...",
                       maxLines: 3,
-                      maxCharacters: 250,
+                      maxCharacters: 225,
                       maxLengthText: "Max : 250 characters",
                     ),
       
@@ -104,8 +104,7 @@ class BioEdJobScreen extends StatelessWidget {
                           : ReusableButton(
                               onTap: () {
                                 controller.generateBio();
-                                print(
-                                    "****************************${controller.bioController.text}");
+                                print(  "****************************${controller.bioController.text}");
                               },
                               backgroundColor: AppColors.chatBlueGrey,
                               text: 'Generate Bio',
@@ -192,6 +191,7 @@ class BioEdJobScreen extends StatelessWidget {
               log("last name : ${controller.lastNameController.text}");
               log("gender : ${controller.isMale.value}, ${controller.isFemale.value}, ${controller.isOthers.value}");
               log("nationality : ${controller.selectedNationality.value}");
+              log(" length of bio : ${controller.bioController.text.length}");
               controller.checkBioJobEdAndNavigate(context);
             },
             context: context,

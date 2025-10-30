@@ -92,14 +92,14 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
                   child: MySFText(
                     text: appStatus == true
                         ? "Add a photo so people know it’s really you — it only takes a sec! (Required for app functionality)"
-                        : "Add a photo so people know it’s really you — it only takes a sec!",
+                        : "Add a photo so people know it’s really you — it only takes a sec! (You can add up to ${SubscriptionManageUtils.getMaxImages(currentUserController.userModel.value?.data?.planName)} photos in ${currentUserController.userModel.value?.data?.planName} Plan)",
                     fontSize: AppSizer.fontSize14,
                     color: AppColors.white,
                   ),
                 ),
                 SizedBox(height: AppSizer.vertical10),
-                Expanded(
-                  child: SingleChildScrollView(
+                SingleChildScrollView(
+                  child: Expanded(
                     child: Obx(
                       () => controller.imageList.isEmpty
                           ? InkWell(
@@ -113,15 +113,15 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
                                   // width: double.infinity,
                                   child: GridView.builder(
                                     padding: EdgeInsets.zero,
-                                    physics: NeverScrollableScrollPhysics(),
+                                    // physics: NeverScrollableScrollPhysics(),
                                     gridDelegate:
                                         SliverGridDelegateWithFixedCrossAxisCount(
-                                      childAspectRatio: width * 0.0017,
+                                      childAspectRatio: width * 0.0019,
                                       crossAxisSpacing: width * 0.05,
                                       mainAxisSpacing: width * 0.05,
                                       crossAxisCount: 3,
                                     ),
-                                    itemCount: 9,
+                                    itemCount: 10,
                                     itemBuilder: (context, index) {
                                       return Obx(() {
                                         if (index <
@@ -156,8 +156,8 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
                                 ),
                                 // SizedBox(height: height * 0.02),
                               ],
+                              ),
                             ),
-                    ),
                   ),
                 ),
               ],
@@ -166,8 +166,7 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
         ),
         bottomNavigationBar: SafeArea(
           child: Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: width * 0.05,
+            padding: EdgeInsets.all(width * 0.05,
             ),
             child: CustomElevatedButton(
               text: 'Upload Photos',

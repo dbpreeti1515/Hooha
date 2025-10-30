@@ -12,7 +12,7 @@ import 'package:loader_overlay/loader_overlay.dart';
 
 class UpdateImagesController extends GetxController {
   // --------------------- Constants -----------------------
-  static const int maxImages = 9;
+  static const int maxImages = 10;
 
   // --------------------- Deps ----------------------------
   final CurrentUserController currentUserController = Get.find<CurrentUserController>();

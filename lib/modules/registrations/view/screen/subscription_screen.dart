@@ -154,7 +154,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
             top: AppSizer.vertical30,
             left: AppSizer.width * 0.085,
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start, 
               children: [
                 MyMarkoOneText(
                   text: "Unlock More \nMagic ✨",
@@ -167,22 +167,28 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                 corosoulSlider(width, height, controller),
                 SizedBox(height: AppSizer.vertical10),
 
-                gradientButton(context,
-                    text: "Choose this plan",
-                    planName: selectedPlan.planName ?? '',
-                    price: double.parse(selectedPlan
-                            .planDurations![controller.selectedDurations[
-                                    controller.selectedPlanIndex.value] ??
-                                0]
-                            .price ??
-                        '0'),
-                    duration: int.parse(selectedPlan
-                            .planDurations![controller.selectedDurations[
-                                    controller.selectedPlanIndex.value] ??
-                                0]
-                            .duration ??
-                        '0'),
-                    planId: selectedPlan.id ?? ''),
+                Padding(
+                  padding:  EdgeInsets.only(left: width * 0.045),
+                  child: SizedBox( 
+                    width: width * 0.9,
+                    child: gradientButton(context,
+                        text: "Choose this plan",
+                        planName: selectedPlan.planName ?? '',
+                        price: double.parse(selectedPlan
+                                .planDurations![controller.selectedDurations[
+                                        controller.selectedPlanIndex.value] ??
+                                    0]
+                                .price ??
+                            '0'),
+                        duration: int.parse(selectedPlan
+                                .planDurations![controller.selectedDurations[
+                                        controller.selectedPlanIndex.value] ??
+                                    0]
+                                .duration ??
+                            '0'),
+                        planId: selectedPlan.id ?? ''),
+                  ),
+                ),
 
                 SizedBox(height: AppSizer.vertical15),
 

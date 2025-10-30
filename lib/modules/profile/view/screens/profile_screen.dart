@@ -58,7 +58,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
       if (currentUserController.isLoading.value) {
         return Center(
-            child: Lottie.asset("assets/lottie/wave_loader.json", height: height * 0.1,));
+            child: Lottie.asset(
+          "assets/lottie/wave_loader.json",
+          height: height * 0.1,
+        ));
       }
 
       if (user == null || user.data == null) {
@@ -312,6 +315,37 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
             SizedBox(height: width * .05),
 
+            // Images
+            if ((user.data?.images ?? []).isNotEmpty)
+              Align(
+                alignment: Alignment.topLeft,
+                child: Wrap(
+                  spacing: width * .025,
+                  runSpacing: width * .025,
+                  children: user.data!.images!
+                      .map(
+                        (img) => ClipRRect(
+                          borderRadius: BorderRadius.circular(width * 0.025),
+                          child: CacheImage(
+                            image: img,
+                            width: width * .21,
+                            height: width * .21, 
+                            isNetworkImage: img != "",
+                            emptyWidget: CacheImage(
+                              image: AppImages.dummyProfile,
+                              width: width * 0.21,
+                              height: width * 0.21,
+                              isNetworkImage: true,
+                            ),
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                      )
+                      .toList(),
+                ),
+              ),
+
+            SizedBox(height: width * .05),
             // Hobbies
             if ((user.data?.hobbies ?? []).isNotEmpty)
               Align(
@@ -324,45 +358,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       .toList(),
                 ),
               ),
-
-            SizedBox(height: width * .05),
-
-            // Images
-            if ((user.data?.images ?? []).isNotEmpty)
-              Align(
-                alignment: Alignment.topLeft,
-                child: Wrap(
-                  spacing: width * .025,
-                  runSpacing: width * .025,
-                  children: user.data!.images!
-                      .map(
-                        (img) => ClipRRect(
-                          borderRadius: BorderRadius.circular(12),
-                          child: Image.network(
-                            img,
-                            width: width * .21,
-                            height: width * .21,
-                            fit: BoxFit.cover,
-                            errorBuilder: (context, error, stackTrace) {
-                              return Container(
-                                width: width * .21,
-                                height: width * .21,
-                                color: Colors.grey[300],
-                                child: Icon(Icons.broken_image,
-                                    size: width * 0.08, color: Colors.grey),
-                              );
-                            },
-                          ),
-                        ),
-                      )
-                      .toList(),
-                ),
-              ),
           ],
         ),
       );
     });
   }
 }
-
-

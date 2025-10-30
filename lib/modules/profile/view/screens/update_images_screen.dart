@@ -9,6 +9,7 @@ import 'package:hooha/modules/registrations/view/widget/max_photo_bottom_sheet.d
 import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/utils/common/custom_app_bar.dart';
 import 'package:hooha/utils/common/custom_elevated_button.dart';
+import 'package:hooha/utils/components/images/cache_image.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/constants/app_urls.dart';
@@ -44,151 +45,150 @@ class UpdateImagesScreen extends StatelessWidget {
             context.pop();
           },
         ),
-        body: Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: width * 0.015,
-            vertical: height * 0.01,
-          ),
-          child: Container(
-            margin: EdgeInsets.only(bottom: height * 0.02),
+        body: SingleChildScrollView(
+          child: Padding(
             padding: EdgeInsets.symmetric(
-              horizontal: width * 0.03,
-              vertical: height * 0.02,
+              horizontal: width * 0.015,
+              vertical: height * 0.01,
             ),
-            decoration: BoxDecoration(
-              color: AppColors.background,
-              borderRadius: BorderRadius.circular(10),
-              boxShadow: [
-                BoxShadow(
-                  blurRadius: 1,
-                  spreadRadius: 1,
-                  color: AppColors.black.withAlpha((0.1 * 255).round()),
-                )
-              ],
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Header row
-
-                MyMarkoOneText(
-                  text: "Media",
-                  fontSize: AppSizer.fontSize22,
-                  color: AppColors.white,
-                  fontWeight: FontWeight.w600,
-                ),
-                SizedBox(height: height * 0.021),
-                Container(
-                  height: height * 0.035,
-                  width: width * 0.35,
-                  decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(width * 0.1),
-                      color: AppColors.primary),
-                  child: Center(
-                    child: MySFText(
-                      text: "Add Up to 9 Photos",
-                      fontSize: AppSizer.fontSize13,
-                      color: AppColors.white,
+            child: Container(
+              margin: EdgeInsets.only(bottom: height * 0.02),
+              padding: EdgeInsets.symmetric(
+                horizontal: width * 0.03,
+                vertical: height * 0.02,
+              ),
+              decoration: BoxDecoration(
+                color: AppColors.background,
+                borderRadius: BorderRadius.circular(10),
+                boxShadow: [
+                  BoxShadow(
+                    blurRadius: 1,
+                    spreadRadius: 1,
+                    color: AppColors.black.withAlpha((0.1 * 255).round()),
+                  )
+                ],
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Header row
+          
+                  MyMarkoOneText(
+                    text: "Media",
+                    fontSize: AppSizer.fontSize22,
+                    color: AppColors.white,
+                    fontWeight: FontWeight.w600,
+                  ),
+                  SizedBox(height: height * 0.021),
+                  Container(
+                    height: height * 0.035,
+                    width: width * 0.35,
+                    decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(width * 0.1),
+                        color: AppColors.primary),
+                    child: Center(
+                      child: MySFText(
+                        text: "Add Up to 10 Photos",
+                        fontSize: AppSizer.fontSize13,
+                        color: AppColors.white,
+                      ),
                     ),
                   ),
-                ),
-
-                SizedBox(height: AppSizer.vertical10),
-
-                SizedBox(height: height * 0.01),
-
-                // GridView for images
-                GetBuilder<UpdateImagesController>(
-                  builder: (controller) {
-                    final apiImages =
-                        currentUserController.userModel.value?.data?.images ??
-                            [];
-
-                    return GridView.builder(
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        childAspectRatio: width * 0.002,
-                        crossAxisSpacing: width * 0.05,
-                        mainAxisSpacing: width * 0.05,
-                        crossAxisCount: 3,
-                      ),
-                      itemCount: 9,
-                      itemBuilder: (context, index) {
-                        // Case 1: API Images
-                        if (index < apiImages.length) {
-                          String url = apiImages[index];
-                          final image = url
-                              .replaceAll(
-                                  // 'https://hooha-dating-app-x93ea.ondigitalocean.app/',
-                                  "${AppUrls.baseUrl}/",
-                                  '')
-                              .trim();
-                          return Stack(
-                            children: [
-                              customePhotoContainerWithImage(height, width, url,
-                                  isNetwork: true),
-                              Positioned(
-                                top: 2,
-                                right: 1,
-                                child: GestureDetector(
-                                  onTap: () {
-                                    controller.deleteUserImages(context, image);
-                                  },
-                                  child: closeBtn(width),
+          
+                  SizedBox(height: AppSizer.vertical10 + height * 0.01),
+          
+                  // GridView for images
+                  GetBuilder<UpdateImagesController>(
+                    builder: (controller) {
+                      final apiImages =
+                          currentUserController.userModel.value?.data?.images ??
+                              [];
+          
+                      return GridView.builder(
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          childAspectRatio: width * 0.002,
+                          crossAxisSpacing: width * 0.05,
+                          mainAxisSpacing: width * 0.05,
+                          crossAxisCount: 3,
+                        ),
+                        itemCount: 10,
+                        itemBuilder: (context, index) {
+                          // Case 1: API Images
+                          if (index < apiImages.length) {
+                            String url = apiImages[index];
+                            final image = url
+                                .replaceAll(
+                                    "${AppUrls.baseUrl}/",
+                                    '')
+                                .trim();
+                            return Stack(
+                              children: [
+                                customePhotoContainerWithImage(height, width, url,
+                                    isNetwork: true),
+                                Positioned(
+                                  top: 2,
+                                  right: 1,
+                                  child: GestureDetector(
+                                    onTap: () {
+                                      controller.deleteUserImages(context, image);
+                                    },
+                                    child: closeBtn(width),
+                                  ),
+                                ),
+                              ],
+                            );
+                          }
+                      
+                          // Case 2: Local Images
+                          else if (index <
+                              apiImages.length + controller.images.length) {
+                            int localIndex = index - apiImages.length;
+                            File file = controller.images[localIndex];
+                            return Stack(
+                              children: [
+                                customePhotoContainerWithImage(
+                                    height, width, file.path,
+                                    isNetwork: false),
+                                Positioned(
+                                  top: 2,
+                                  right: 1,
+                                  child: GestureDetector(
+                                    onTap: () =>
+                                        controller.removeLocalImage(localIndex),
+                                    child: closeBtn(width),
+                                  ),
+                                ),
+                              ],
+                            );
+                          }
+                      
+                          // Case 3: Add Button
+                          else {
+                            return GestureDetector(
+                              onTap: () => controller.pickMultipleImage(
+                                  overrideApiCount: apiImages.length),
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  color: Colors.grey.shade300,
+                                  borderRadius:
+                                      BorderRadius.circular(width * 0.04),
+                                ),
+                                child: Center(
+                                  child: Icon(Icons.add,
+                                      size: width * 0.07,
+                                      color: Colors.grey.shade700),
                                 ),
                               ),
-                            ],
-                          );
-                        }
-
-                        // Case 2: Local Images
-                        else if (index <
-                            apiImages.length + controller.images.length) {
-                          int localIndex = index - apiImages.length;
-                          File file = controller.images[localIndex];
-                          return Stack(
-                            children: [
-                              customePhotoContainerWithImage(
-                                  height, width, file.path,
-                                  isNetwork: false),
-                              Positioned(
-                                top: 2,
-                                right: 1,
-                                child: GestureDetector(
-                                  onTap: () =>
-                                      controller.removeLocalImage(localIndex),
-                                  child: closeBtn(width),
-                                ),
-                              ),
-                            ],
-                          );
-                        }
-
-                        // Case 3: Add Button
-                        else {
-                          return GestureDetector(
-                            onTap: () => controller.pickMultipleImage(
-                                overrideApiCount: apiImages.length),
-                            child: Container(
-                              decoration: BoxDecoration(
-                                color: Colors.grey.shade300,
-                                borderRadius:
-                                    BorderRadius.circular(width * 0.04),
-                              ),
-                              child: Center(
-                                child: Icon(Icons.add,
-                                    size: width * 0.07,
-                                    color: Colors.grey.shade700),
-                              ),
-                            ),
-                          );
-                        }
-                      },
-                    );
-                  },
-                )
-              ],
+                            );
+                          }
+                        },
+                      );
+                    },
+                  )
+                ],
+              ),
             ),
           ),
         ),
@@ -247,13 +247,12 @@ class UpdateImagesScreen extends StatelessWidget {
       child: ClipRRect(
         borderRadius: BorderRadius.circular(width * 0.04),
         child: isNetwork
-            ? Image.network(
-                imagePath,
+            ? CacheImage(
+                image: imagePath,
                 fit: BoxFit.cover,
                 height: height * 0.2,
                 width: width * 0.3,
-                errorBuilder: (context, error, stackTrace) =>
-                    Icon(Icons.broken_image, size: width * 0.1),
+                  errorWidget: Icon(Icons.broken_image, size: width * 0.1),
               )
             : Image.file(
                 File(imagePath),

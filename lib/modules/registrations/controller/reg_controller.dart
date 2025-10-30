@@ -349,6 +349,8 @@ Future<void> _logPayloadSize(
           context.go(AppRoutes.DASHBOARD_VIEW);
           isProfileCreated.value = true;
         }
+      } else {
+        Fluttertoast.showToast(msg: response['message']);
       }
     } catch (e, st) {
       log("Error creating profile: $e");

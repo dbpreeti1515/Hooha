@@ -10,7 +10,7 @@ import 'package:hooha/modules/auth/view/screen/signin_screen.dart';
 import 'package:hooha/modules/auth/view/screen/signup_screen.dart';
 import 'package:hooha/modules/chat/view/chat_detail_screen.dart';
 import 'package:hooha/modules/dashboard/views/dashboard_view.dart';
-import 'package:hooha/modules/home/view/user_detail_screen.dart';
+import 'package:hooha/modules/home/view/testing.dart'; 
 import 'package:hooha/modules/horoscope/view/chat_bot_screen.dart';
 import 'package:hooha/modules/profile/view/screens/privacy_policy_screen.dart';
 import 'package:hooha/modules/profile/view/screens/setting_screen.dart';

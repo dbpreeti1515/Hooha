@@ -104,13 +104,14 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
 
               if (matches.isEmpty && chats.isEmpty) {
                 return Expanded(
-                  child: SizedBox(  
+                  child: SizedBox(
                     width: width,
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        Lottie.asset("assets/lottie/no_chats.json", height: height * 0.3),
+                        Lottie.asset("assets/lottie/no_chats.json",
+                            height: height * 0.3),
                         MyHeadingText(
                           text: "No chats found!",
                           fontSize: 14,
@@ -253,19 +254,14 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                         SizedBox(height: height * 0.015),
                         if (calls.isEmpty)
                           Expanded(
-                            child: Center(
+                            child: SizedBox(
+                              width: width,
                               child: Column(
                                 mainAxisAlignment: MainAxisAlignment.center,
+                                crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
-                                  Text("🕵️‍♂️",
-                                      style: TextStyle(fontSize: width * 0.18)),
-                                  SizedBox(height: height * 0.02),
-                                  MyHeadingText(
-                                    text: 'No Call Logs found',
-                                    color: Colors.white,
-                                    fontSize: AppSizer.fontSize18,
-                                    textAlign: TextAlign.center,
-                                  ),
+                                  Lottie.asset("assets/lottie/no_calls_found.json",
+                                      height: height * 0.3),
                                 ],
                               ),
                             ),

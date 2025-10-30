@@ -25,6 +25,18 @@ class _VeriffWebViewScreenState extends State<VeriffWebViewScreen> {
     await Permission.microphone.request();
   }
 
+  // initialOptions: InAppWebViewGroupOptions(
+  //         crossPlatform: InAppWebViewOptions(
+  //           mediaPlaybackRequiresUserGesture: false,
+  //         ),
+  //         ios: IOSInAppWebViewOptions(
+  //           allowsInlineMediaPlayback: true,
+  //         ),
+  //         android: AndroidInAppWebViewOptions(
+  //           domStorageEnabled: true,
+  //         )
+  //       ),
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -33,12 +45,14 @@ class _VeriffWebViewScreenState extends State<VeriffWebViewScreen> {
         isBackIcon: true, context: context,
       ),
       body: InAppWebView(
-        initialUrlRequest:
-            URLRequest(url: WebUri.uri(Uri.parse(widget.sessionUrl))),
+        initialUrlRequest:  URLRequest(url: WebUri.uri(Uri.parse(widget.sessionUrl))), 
+
         initialSettings: InAppWebViewSettings(
           javaScriptEnabled: true,
           mediaPlaybackRequiresUserGesture: false,
+          allowsInlineMediaPlayback: true,
         ),
+
         onLoadStart: (controller, url) {
           final currentUrl = url.toString(); // convert WebUri -> String
 
@@ -89,3 +103,5 @@ class _VeriffWebViewScreenState extends State<VeriffWebViewScreen> {
     );
   }
 }
+
+
