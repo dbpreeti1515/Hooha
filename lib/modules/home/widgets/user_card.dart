@@ -1,9 +1,12 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:hooha/utils/components/images/cache_image.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_images.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 import 'package:hooha/utils/utils.dart';
+import 'package:shimmer/shimmer.dart';
 
 class UserCard extends StatelessWidget {
   final double height;
@@ -73,17 +76,37 @@ class UserCard extends StatelessWidget {
               ),
               child: Stack(
                 children: [
-                  Image.network(
-                    image ??  "",
+                  // CachedNetworkImage(
+                  //   imageUrl: image ?? "",
+                  //   fit: BoxFit.cover,
+                  //   height: double.infinity,
+                  //   width: double.infinity,
+                  //   errorWidget: (context, error, stackTrace) => Image.asset(
+                  //     AppImages.dummyProfile,
+                  //     fit: BoxFit.fitWidth,
+                  //     height: double.infinity,
+                  //     width: double.infinity,
+                  //   ), 
+                  //   progressIndicatorBuilder: (context, url, progress) => Shimmer.fromColors(
+                  //         baseColor: Colors.grey[300]!,
+                  //         highlightColor: Colors.grey[400]!,
+                  //         child: SizedBox(
+                  //           width: double.infinity,
+                  //           height: double.infinity,
+                  //         ),
+                  //       ),
+                  // ), 
+                  CacheImage(
+                    image: image ?? "",
                     fit: BoxFit.cover,
                     height: double.infinity,
                     width: double.infinity,
-                    errorBuilder: (context, error, stackTrace) => Image.asset(
+                    errorWidget: Image.asset(
                       AppImages.dummyProfile,
                       fit: BoxFit.fitWidth,
                       height: double.infinity,
                       width: double.infinity,
-                    ),
+                    ), 
                   ),
                   isLike == true
                       ? const SizedBox()

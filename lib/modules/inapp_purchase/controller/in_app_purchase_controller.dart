@@ -548,6 +548,29 @@ class InAppPurchaseController extends GetxController {
     log("🧹 Cleared purchase context.");
   }
 
+  /// iOS Offer Code Redemption
+  Future<void> showRedeemCodeSheet() async {
+    if (!Platform.isIOS) {
+      Fluttertoast.showToast(
+        msg: "Redeem Code is only available on iOS devices.",
+      );
+      return;
+    }
+
+    try {
+      final InAppPurchaseStoreKitPlatformAddition iosAddition =
+          _iap.getPlatformAddition<InAppPurchaseStoreKitPlatformAddition>();
+
+      // ⚠️ Apple requires a user-triggered action (e.g., button press)
+      await iosAddition.presentCodeRedemptionSheet();
+
+      log("🎟️ Offer Code Redemption Sheet displayed successfully.");
+    } catch (e) {
+      log("❌ Failed to present Redeem Code sheet: $e");
+      Fluttertoast.showToast(msg: "Unable to show redeem code sheet.");
+    }
+  }
+
   /// Start Purchase Flow for given product ID
   Future<void> _buyProduct(
     String productId, {

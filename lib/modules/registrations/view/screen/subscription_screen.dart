@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'dart:io';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -70,59 +71,63 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
     var appStatus = appStatusController.appStatus.value?.data?.appStatus;
 
     return Scaffold(
-        body: Obx(() {
-          if (inAppPurchaseController.isPurchasing.value) {
-            return Center(
-              child: Lottie.asset("assets/lottie/wave_loader.json", height: height * 0.1,),
-            );
-          }
-          return SingleChildScrollView(
-      child: Stack(children: [
-        Image.asset(
-          AppImages.bg_subscription_screen,
-          width: width,
-          height: height,
-          fit: BoxFit.cover,
-        ),
-        Padding(
-          padding: EdgeInsets.only(top: height * 0.05),
-          child: Center(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(
-                  height: width * .05,
-                ),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: width * 0.06),
-                  child: Row(
-                    children: [
-                      GestureDetector(
-                        onTap: () => context.pop(),
-                        child: Icon(
-                          Icons.arrow_back_ios,
-                          color: AppColors.white,
-                          size: AppSizer.width * 0.06,
-                        ),
-                      ),
-                      SizedBox(width: AppSizer.horizontal10),
-                      MySFText(
-                        text: "Back",
-                        fontSize: AppSizer.fontSize17,
-                        color: AppColors.white,
-                      ),
-                    ],
-                  ),
-                ),
-                subscribeCard(width, height, context, controller, appStatus),
-              ],
+      body: Obx(() {
+        if (inAppPurchaseController.isPurchasing.value) {
+          return Center(
+            child: Lottie.asset(
+              "assets/lottie/wave_loader.json",
+              height: height * 0.1,
             ),
-          ),
-          ),
-        ]),
-      );
-    }),
-  );
+          );
+        }
+        return SingleChildScrollView(
+          child: Stack(children: [
+            Image.asset(
+              AppImages.bg_subscription_screen,
+              width: width,
+              height: height,
+              fit: BoxFit.cover,
+            ),
+            Padding(
+              padding: EdgeInsets.only(top: height * 0.05),
+              child: Center(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(
+                      height: width * .05,
+                    ),
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: width * 0.06),
+                      child: Row(
+                        children: [
+                          GestureDetector(
+                            onTap: () => context.pop(),
+                            child: Icon(
+                              Icons.arrow_back_ios,
+                              color: AppColors.white,
+                              size: AppSizer.width * 0.06,
+                            ),
+                          ),
+                          SizedBox(width: AppSizer.horizontal10),
+                          MySFText(
+                            text: "Back",
+                            fontSize: AppSizer.fontSize17,
+                            color: AppColors.white,
+                          ),
+                        ],
+                      ),
+                    ),
+                    subscribeCard(
+                        width, height, context, controller, appStatus),
+                  ],
+                ),
+              ),
+            ),
+          ]),
+        );
+      }),
+    );
   }
 
   Widget subscribeCard(double width, double height, BuildContext context,
@@ -154,7 +159,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
             top: AppSizer.vertical30,
             left: AppSizer.width * 0.085,
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start, 
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 MyMarkoOneText(
                   text: "Unlock More \nMagic ✨",
@@ -168,8 +173,8 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                 SizedBox(height: AppSizer.vertical10),
 
                 Padding(
-                  padding:  EdgeInsets.only(left: width * 0.045),
-                  child: SizedBox( 
+                  padding: EdgeInsets.only(left: width * 0.045),
+                  child: SizedBox(
                     width: width * 0.9,
                     child: gradientButton(context,
                         text: "Choose this plan",
@@ -189,6 +194,17 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                         planId: selectedPlan.id ?? ''),
                   ),
                 ),
+
+                // if (Platform.isIOS)
+                  TextButton(
+                    onPressed: () async {
+                      final inAppController =
+                          Get.put(InAppPurchaseController(context));
+                      await inAppController.showRedeemCodeSheet();
+                    },
+                    child: Text("Redeem Offer Code",
+                        style: TextStyle(color: Colors.blueAccent)),
+                  ),
 
                 SizedBox(height: AppSizer.vertical15),
 

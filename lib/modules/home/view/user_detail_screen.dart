@@ -1,5 +1,5 @@
 import 'dart:ui';
-import 'package:flutter/material.dart'; 
+import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -8,7 +8,7 @@ import 'package:hooha/modules/chat/widgets/bottomsheet.dart';
 import 'package:hooha/modules/home/controller/home_controller.dart';
 import 'package:hooha/modules/home/widgets/common_selection_widget.dart';
 import 'package:hooha/modules/registrations/controller/subscription_screen_controller.dart';
-import 'package:hooha/utils/constants/app_svg.dart'; 
+import 'package:hooha/utils/constants/app_svg.dart';
 import 'package:lottie/lottie.dart';
 import '../../../forDeployment/app_controller/app_status_controller.dart';
 import '../../../utils/common/custom_elevated_button.dart';
@@ -34,7 +34,8 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
   final HomeController controller = Get.put(HomeController());
   final AppStatusController appStatusController = Get.find();
   final SubscriptionScreenController subscriptionScreenController = Get.find();
-  final UserDetailController userDetailController = Get.put(UserDetailController());
+  final UserDetailController userDetailController =
+      Get.put(UserDetailController());
   final ChatDetailController chatController = Get.put(ChatDetailController());
   final LikedByController likedByController = Get.put(LikedByController());
   final ScrollController _scrollController = ScrollController();
@@ -69,11 +70,14 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
         body: Obx(() {
           if (userDetailController.isLoading.value) {
             return Center(
-              child: Lottie.asset("assets/lottie/wave_loader.json", height: height * 0.1,),
+              child: Lottie.asset(
+                "assets/lottie/wave_loader.json",
+                height: height * 0.1,
+              ),
             );
           }
           final user = userDetailController.userModel.value?.data;
-          
+
           if (user == null) {
             return const Center(
               child: Text('User not found'),
@@ -382,177 +386,228 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                           ),
                         ),
                       ),
+                      // widget.origin == "chat" ? SizedBox.shrink() : SizedBox(width: width * 0.02),
 
-                      appStatus == true
-                          ? SizedBox.shrink()
-                          : userDetailController
-                                      .userModel.value?.data?.images?.length ==
-                                  1
-                              ? SizedBox(
-                                  height: 0,
-                                  width: 0,
-                                )
-                              : Obx(
-                                  () => AnimatedOpacity(
-                                    opacity: showMenu ? 1.0 : 0.0,
-                                    duration: const Duration(milliseconds: 300),
-                                    child: Row(
-                                      children: List.generate(
-                                        3,
-                                        // userDetailController.userModel.value
-                                        //         ?.data?.images?.length ??
-                                        //     0,
-                                        (index) => AnimatedContainer(
-                                          duration:
-                                              const Duration(milliseconds: 300),
-                                          margin: const EdgeInsets.symmetric(
-                                              horizontal: 4),
-                                          height: 6,
-                                          width:
-                                              controller.currentIndex.value ==
-                                                      index
-                                                  ? 40
-                                                  : 20,
-                                          decoration: BoxDecoration(
-                                            color:
-                                                controller.currentIndex.value ==
-                                                        index
-                                                    ? Colors.white
-                                                    : Colors.white24,
-                                            borderRadius:
-                                                BorderRadius.circular(12),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
+                      userDetailController
+                                  .userModel.value?.data?.images?.length ==
+                              2
+                          ? TextButton(
+                              style: TextButton.styleFrom(
+                                padding: EdgeInsets.all(8),
+                                backgroundColor:
+                                    Colors.lightBlue.withOpacity(0.4),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12),
                                 ),
+                              ),
+                              onPressed: () {
+                                controller.previousPage();
+                              },
+                              child: MySFText(
+                                text: 'Previous',
+                                color: AppColors.white,
+                                fontSize: width * 0.04,
+                                fontWeight: FontWeight.w500,
+                              ))
+                          : SizedBox.shrink(),
+                      userDetailController
+                                  .userModel.value?.data?.images?.length ==
+                              2
+                          ? TextButton(
+                              style: TextButton.styleFrom(
+                                padding: EdgeInsets.all(8),
+                                backgroundColor:
+                                    Colors.lightBlue.withOpacity(0.4),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                              ),
+                              onPressed: () {
+                                controller.nextPage();
+                              },
+                              child: MySFText(
+                                text: 'Next',
+                                color: AppColors.white,
+                                fontSize: width * 0.04,
+                                fontWeight: FontWeight.w500,
+                              ))
+                          : SizedBox.shrink(),
+
+                      // widget.origin == "chat"
+                      //     ? SizedBox(width: width * 0.02) : SizedBox.shrink(),
+                        
+
+                      // appStatus == true
+                      //     ? SizedBox.shrink()
+                      //     : userDetailController
+                      //                 .userModel.value?.data?.images?.length ==
+                      //             1
+                      //         ? SizedBox(
+                      //             height: 0,
+                      //             width: 0,
+                      //           )
+                      //         : Obx(
+                      //             () => AnimatedOpacity(
+                      //               opacity: showMenu ? 1.0 : 0.0,
+                      //               duration: const Duration(milliseconds: 300),
+                      //               child: Row(
+                      //                 children: List.generate(
+                      //                   3,
+                      //                   // userDetailController.userModel.value
+                      //                   //         ?.data?.images?.length ??
+                      //                   //     0,
+                      //                   (index) => AnimatedContainer(
+                      //                     duration:
+                      //                         const Duration(milliseconds: 300),
+                      //                     margin: const EdgeInsets.symmetric(
+                      //                         horizontal: 4),
+                      //                     height: 6,
+                      //                     width:
+                      //                         controller.currentIndex.value ==
+                      //                                 index
+                      //                             ? 40
+                      //                             : 20,
+                      //                     decoration: BoxDecoration(
+                      //                       color:
+                      //                           controller.currentIndex.value ==
+                      //                                   index
+                      //                               ? Colors.white
+                      //                               : Colors.white24,
+                      //                       borderRadius:
+                      //                           BorderRadius.circular(12),
+                      //                     ),
+                      //                   ),
+                      //                 ),
+                      //               ),
+                      //             ),
+                      //           ),
 
                       widget.origin == "chat"
                           ? SizedBox.shrink()
-                          : appStatus == true ? PopupMenuButton<String>(
-                              key: _moreMenuKey,
-                              icon: Container(
-                                padding: EdgeInsets.all(8),
-                                decoration: BoxDecoration(
-                                  color: AppColors.black.withOpacity(0.4),
-                                  shape: BoxShape.circle,
-                                ),
-                                child: Icon(
-                                  Icons.more_vert,
-                                  color: Colors.white,
-                                ),
-                              ),
-                              color: AppColors.background,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
-                                side: BorderSide(
-                                    color: AppColors.pink.withOpacity(0.3)),
-                              ),
-                              offset: Offset(0, 50),
-                              itemBuilder: (BuildContext context) {
-                                return [
-                                  // block
-                              PopupMenuItem<String>(
-                                    value: 'block',
-                                    child: Row(
-                                      children: [
-                                        Icon(
-                                          Icons.block,
-                                          color: AppColors.white,
-                                          size: 20,
-                                        ),
-                                        SizedBox(width: 12),
-                                        MySFText(
-                                          text: 'Block',
-                                          color: AppColors.white,
-                                          fontSize: width * 0.04,
-                                        ),
-                                      ],
+                          : appStatus == true
+                              ? PopupMenuButton<String>(
+                                  key: _moreMenuKey,
+                                  icon: Container(
+                                    padding: EdgeInsets.all(8),
+                                    decoration: BoxDecoration(
+                                      color: AppColors.black.withOpacity(0.4),
+                                      shape: BoxShape.circle,
+                                    ),
+                                    child: Icon(
+                                      Icons.more_vert,
+                                      color: Colors.white,
                                     ),
                                   ),
+                                  color: AppColors.background,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(12),
+                                    side: BorderSide(
+                                        color: AppColors.pink.withOpacity(0.3)),
+                                  ),
+                                  offset: Offset(0, 50),
+                                  itemBuilder: (BuildContext context) {
+                                    return [
+                                      // block
+                                      PopupMenuItem<String>(
+                                        value: 'block',
+                                        child: Row(
+                                          children: [
+                                            Icon(
+                                              Icons.block,
+                                              color: AppColors.white,
+                                              size: 20,
+                                            ),
+                                            SizedBox(width: 12),
+                                            MySFText(
+                                              text: 'Block',
+                                              color: AppColors.white,
+                                              fontSize: width * 0.04,
+                                            ),
+                                          ],
+                                        ),
+                                      ),
 
-                                  // report
-                                  PopupMenuItem<String>(
-                                    value: 'report',
-                                    child: Row(
-                                      children: [
-                                        Icon(
-                                          Icons.report_outlined,
-                                          color: AppColors.white,
-                                          size: 20,
+                                      // report
+                                      PopupMenuItem<String>(
+                                        value: 'report',
+                                        child: Row(
+                                          children: [
+                                            Icon(
+                                              Icons.report_outlined,
+                                              color: AppColors.white,
+                                              size: 20,
+                                            ),
+                                            SizedBox(width: 12),
+                                            MySFText(
+                                              text: 'Report User',
+                                              color: AppColors.white,
+                                              fontSize: width * 0.04,
+                                            ),
+                                          ],
                                         ),
-                                        SizedBox(width: 12),
-                                        MySFText(
-                                          text: 'Report User',
-                                          color: AppColors.white,
-                                          fontSize: width * 0.04,
-                                        ),
-                                      ],
+                                      ),
+                                    ];
+                                  },
+                                  onSelected: (String value) {
+                                    if (value == 'report') {
+                                      _showReportConfirmation(
+                                          context, widget.userId);
+                                    } else {
+                                      chatController.reportUser(
+                                          context, widget.userId);
+                                    }
+                                  },
+                                )
+                              : PopupMenuButton<String>(
+                                  key: _moreMenuKey,
+                                  icon: Container(
+                                    padding: EdgeInsets.all(8),
+                                    decoration: BoxDecoration(
+                                      color: AppColors.black.withOpacity(0.4),
+                                      shape: BoxShape.circle,
+                                    ),
+                                    child: Icon(
+                                      Icons.more_vert,
+                                      color: Colors.white,
                                     ),
                                   ),
-
-                                  
-                                ];
-                              },
-                              onSelected: (String value) {
-                                if (value == 'report') {
-                                  _showReportConfirmation(
-                                      context, widget.userId);
-                                } else {
-                                  chatController.reportUser(context, widget.userId);
-                                }
-                              },
-                            ): PopupMenuButton<String>(
-                              key: _moreMenuKey,
-                              icon: Container(
-                                padding: EdgeInsets.all(8),
-                                decoration: BoxDecoration(
-                                  color: AppColors.black.withOpacity(0.4),
-                                  shape: BoxShape.circle,
-                                ),
-                                child: Icon(
-                                  Icons.more_vert,
-                                  color: Colors.white,
-                                ),
-                              ),
-                              color: AppColors.background,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
-                                side: BorderSide(
-                                    color: AppColors.pink.withOpacity(0.3)),
-                              ),
-                              offset: Offset(0, 50),
-                              itemBuilder: (BuildContext context) {
-                                return [                          
-                                  // report
-                                  PopupMenuItem<String>(
-                                    value: 'report',
-                                    child: Row(
-                                      children: [
-                                        Icon(
-                                          Icons.report_outlined,
-                                          color: AppColors.white,
-                                          size: 20,
-                                        ),
-                                        SizedBox(width: 12),
-                                        MySFText(
-                                          text: 'Report User',
-                                          color: AppColors.white,
-                                          fontSize: width * 0.04,
-                                        ),
-                                      ],
-                                    ),
+                                  color: AppColors.background,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(12),
+                                    side: BorderSide(
+                                        color: AppColors.pink.withOpacity(0.3)),
                                   ),
-                                ];
-                              },
-                              onSelected: (String value) {
-                                if (value == 'report') {
-                                  _showReportConfirmation(
-                                      context, widget.userId);
-                                }
-                              },
-                            )
+                                  offset: Offset(0, 50),
+                                  itemBuilder: (BuildContext context) {
+                                    return [
+                                      // report
+                                      PopupMenuItem<String>(
+                                        value: 'report',
+                                        child: Row(
+                                          children: [
+                                            Icon(
+                                              Icons.report_outlined,
+                                              color: AppColors.white,
+                                              size: 20,
+                                            ),
+                                            SizedBox(width: 12),
+                                            MySFText(
+                                              text: 'Report User',
+                                              color: AppColors.white,
+                                              fontSize: width * 0.04,
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ];
+                                  },
+                                  onSelected: (String value) {
+                                    if (value == 'report') {
+                                      _showReportConfirmation(
+                                          context, widget.userId);
+                                    }
+                                  },
+                                )
                     ],
                   ),
                 ),

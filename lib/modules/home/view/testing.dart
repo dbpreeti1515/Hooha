@@ -39,6 +39,8 @@ class UserDetailScreen extends StatelessWidget {
     var height = MediaQuery.sizeOf(context).height;
     var width = MediaQuery.sizeOf(context).width;
 
+    var appStatus = appStatusController.appStatus.value?.data?.appStatus;
+
     return SafeArea(
       child: Scaffold(
         body: Obx(() {
@@ -111,11 +113,9 @@ class UserDetailScreen extends StatelessWidget {
                                 ),
                               ),
                             ),
+
                             userDetailController.userModel.value?.data?.images
                                             ?.length ==
-                                        5 ||
-                                    userDetailController.userModel.value?.data
-                                            ?.images?.length ==
                                         6 ||
                                     userDetailController.userModel.value?.data
                                             ?.images?.length ==
@@ -127,7 +127,7 @@ class UserDetailScreen extends StatelessWidget {
                                             ?.images?.length ==
                                         9
                                 ? SizedBox.shrink()
-                                : SizedBox(width: width * 0.28),
+                                : SizedBox(width: width * 0.2),
                             Obx(
                               () => Row(
                                 children: List.generate(
@@ -163,32 +163,111 @@ class UserDetailScreen extends StatelessWidget {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            InkWell(
+                            GestureDetector(
                               onTap: () {
-                                // context.pop();
                                 controller.previousPage();
                               },
-                              child: Icon(Icons.arrow_back_ios_new,
-                                  color: AppColors.white),
-                              // SvgPicture.asset(
-                              //   'assets/arrow_back.svg',
-                              // ),
+                              child: Container(
+                                padding: EdgeInsets.all(8),
+                                decoration: BoxDecoration(
+                                  color: AppColors.black.withOpacity(0.4),
+                                  shape: BoxShape.circle,
+                                ),
+                                child: Icon(
+                                  Icons.arrow_back_ios_new,
+                                  color: Colors.white,
+                                ),
+                              ),
                             ),
-                            InkWell(
+                            GestureDetector(
                               onTap: () {
-                                // context.pop();
                                 controller.nextPage();
                               },
-                              child: Icon(Icons.arrow_forward_ios,
-                                  color: AppColors.white),
-                              // SvgPicture.asset(
-                              //   'assets/arrow_forward.svg',
-                              // ),
+                              child: Container(
+                                padding: EdgeInsets.all(8),
+                                decoration: BoxDecoration(
+                                  color: AppColors.black.withOpacity(0.4),
+                                  shape: BoxShape.circle,
+                                ),
+                                child: Icon(
+                                  Icons.arrow_forward_ios,
+                                  color: Colors.white,
+                                ),
+                              ),
                             ),
                           ],
                         ),
                       ),
                       SizedBox(height: height * 0.18),
+                      if (appStatus == true) ...[
+                        if (origin.trim() == 'home') ...[
+                          CustomElevatedButton(
+                              text: "Send Request",
+                              buttonHeight: width * 0.12,
+                              buttonWidth: width - 40,
+                              buttonColor: AppColors.primary,
+                              textColor: AppColors.white,
+                              borderColor: AppColors.primary,
+                              onPressed: () {
+                                likedByController.likeUser(context, userId);
+                              })
+                        ] else ...[
+                          CustomElevatedButton(
+                              text: "Accepted",
+                              buttonHeight: width * 0.12,
+                              buttonWidth: width - 40,
+                              buttonColor: AppColors.primary,
+                              textColor: AppColors.white,
+                              borderColor: AppColors.primary,
+                              onPressed: () {
+                                likedByController.likeUser(context, userId);
+                              })
+                        ]
+                      ] else ...[
+                        if (origin.trim() == 'likedBy') ...[
+                          Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                SizedBox(width: width * 0.03),
+                                MyIconButton(
+                                  color: AppColors.white,
+                                  width: width,
+                                  iconImg: AppImages.dislikeIcon,
+                                  onTap: () async {
+                                    await likedByController.dislikeApi(
+                                        context, userId);
+                                  },
+                                ),
+                                SizedBox(width: width * 0.03),
+                                MyIconButton(
+                                  color: AppColors.white,
+                                  width: width,
+                                  iconImg: AppImages.likeIcon,
+                                  onTap: () async {
+                                    await likedByController.likeUser(
+                                        context, userId);
+                                  },
+                                ),
+                                SizedBox(width: width * 0.03),
+                                // hasSuperLikePlan
+                                //     ?
+                                MyIconButton(
+                                  width: width,
+                                  iconImg: AppSvg.icSuperLike,
+                                  onTap: () async {
+                                    controller.isSuperLike.value = true;
+                                    await likedByController.likeUser(
+                                        context, userId);
+                                  },
+                                )
+                                // : SizedBox.shrink()
+                              ],
+                            ),
+                          ),
+                        ],
+                      ],
                       Container(
                         width: width,
                         padding: EdgeInsets.symmetric(
