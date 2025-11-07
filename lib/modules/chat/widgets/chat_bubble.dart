@@ -19,8 +19,7 @@ class ChatBubble extends StatelessWidget {
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
-    final controller = Get.find<ChatDetailController>();
-//formatChatTime( DateTime.parse(message.deliveredAt))
+    final controller = Get.find<ChatDetailController>(); 
     if (isSender) {
       return Padding(
         padding: EdgeInsets.symmetric(
@@ -63,7 +62,7 @@ class ChatBubble extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.end,
                         mainAxisSize:
-                            MainAxisSize.min, // 👈 prevents stretching
+                            MainAxisSize.min,  
                         children: [
                           MySFText(
                             text: chatData?.message ?? "",

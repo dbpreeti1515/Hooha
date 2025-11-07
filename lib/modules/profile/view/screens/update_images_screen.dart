@@ -132,6 +132,14 @@ class UpdateImagesScreen extends StatelessWidget {
                                   right: 1,
                                   child: GestureDetector(
                                     onTap: () {
+                                      // Ensure user cannot delete last remaining image
+                                      final apiImagesCount = apiImages.length;
+                                      final localImagesCount = controller.images.length;
+                                      final totalImages = apiImagesCount + localImagesCount;
+                                      if (totalImages <= 1) {
+                                        Fluttertoast.showToast(msg: "At least one photo is required.");
+                                        return;
+                                      }
                                       controller.deleteUserImages(context, image);
                                     },
                                     child: closeBtn(width),

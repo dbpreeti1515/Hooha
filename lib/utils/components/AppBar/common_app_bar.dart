@@ -4,11 +4,13 @@ import 'package:hooha/utils/constants/app_colors.dart';
 class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
   final bool showBack;
+  final VoidCallback? onBackPress;
 
   const CommonAppBar({
     super.key,
     required this.title,
     this.showBack = true,
+    this.onBackPress,
   });
 
   @override
@@ -17,7 +19,7 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
       leading: showBack
           ? IconButton(
               icon: const Icon(Icons.arrow_back_ios_new),
-              onPressed: () => Navigator.pop(context),
+              onPressed: onBackPress ?? () => Navigator.pop(context) ,
             )
           : null,
       title: Text(

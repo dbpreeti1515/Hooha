@@ -126,6 +126,10 @@ class LikedByScreen extends StatelessWidget {
                         itemCount: () {
                           if (planName == "Basic" && users.length > 3) {
                             return 4;
+                          } else if (planName == "Plus" && users.length > 5) {
+                            return 4;
+                          } else if (planName == "Gold" && users.length > 10) {
+                            return 4;
                           } else {
                             return users.length;
                           }
@@ -133,6 +137,66 @@ class LikedByScreen extends StatelessWidget {
                         itemBuilder: (context, index) {
                           if (planName == "Basic" && users.length > 3) {
                             if (index < 3) {
+                              var user = users[index];
+                              return GestureDetector(
+                                onTap: () {
+                                  context.push(AppRoutes.USER_DETAIL_SCREEN,
+                                      extra: {
+                                        "userId": user.id,
+                                        "origin": "likedBy"
+                                      });
+                                },
+                                child: UserCard(
+                                  height: height,
+                                  width: width,
+                                  isLike: true,
+                                  name: user.name,
+                                  age: user.age,
+                                  image: user.profilePicture,
+                                ),
+                              );
+                            } else {
+                              return Align(
+                                alignment: Alignment.topRight,
+                                child: SizedBox(
+                                  height: height * .275,
+                                  child:
+                                      MysteryCard(height: height, width: width),
+                                ),
+                              );
+                            }
+                          } else if (planName == "Plus" && users.length > 5) {
+                            if (index < 5) {
+                              var user = users[index];
+                              return GestureDetector(
+                                onTap: () {
+                                  context.push(AppRoutes.USER_DETAIL_SCREEN,
+                                      extra: {
+                                        "userId": user.id,
+                                        "origin": "likedBy"
+                                      });
+                                },
+                                child: UserCard(
+                                  height: height,
+                                  width: width,
+                                  isLike: true,
+                                  name: user.name,
+                                  age: user.age,
+                                  image: user.profilePicture,
+                                ),
+                              );
+                            } else {
+                              return Align(
+                                alignment: Alignment.topRight,
+                                child: SizedBox(
+                                  height: height * .275,
+                                  child:
+                                      MysteryCard(height: height, width: width),
+                                ),
+                              );
+                            }
+                          } else if (planName == "Gold" && users.length > 10) {
+                            if (index < 10) {
                               var user = users[index];
                               return GestureDetector(
                                 onTap: () {

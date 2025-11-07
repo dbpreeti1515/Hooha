@@ -195,18 +195,39 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                   ),
                 ),
 
-                // if (Platform.isIOS)
-                  TextButton(
-                    onPressed: () async {
-                      final inAppController =
-                          Get.put(InAppPurchaseController(context));
-                      await inAppController.showRedeemCodeSheet();
-                    },
-                    child: Text("Redeem Offer Code",
-                        style: TextStyle(color: Colors.blueAccent)),
-                  ),
+// H64YHA4NAY67H3AAFE
+// A36HLT7KRLF3AYLR7P
+// YLA67AX6MRHEP3XKN6
+// Y4EJFE8X77J4XNHLNL
+// 7P4A8TKA8K4FYEF8MN
+// 77RFKM763KJELLRPWW
+// 8NWXJR8NELWELNTJ6P
+// X7746X7HAWHRHT6PWR
+// HLMK388A4EH3MFHMPM
+// KJEXAJMTXFRLR4L4TR
 
-                SizedBox(height: AppSizer.vertical15),
+                if (Platform.isIOS) ...[
+                  SizedBox(
+                    // color: Colors.amber,
+                    width: width * 0.85,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        TextButton(
+                          onPressed: () async {
+                            final inAppController =
+                                Get.put(InAppPurchaseController(context));
+                            await inAppController.showRedeemCodeSheet();
+                          },
+                          child: Text("Redeem Offer Code",
+                              style: TextStyle(color: Colors.blueAccent)),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+
+                // SizedBox(height: AppSizer.vertical15),
 
                 // ✅ dynamic feature cards
                 ...selectedPlan.features!.asMap().entries.map((entry) {

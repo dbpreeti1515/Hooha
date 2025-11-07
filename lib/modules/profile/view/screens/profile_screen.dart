@@ -9,8 +9,7 @@ import 'package:hooha/modules/chat/models/message_response.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
 import 'package:hooha/modules/profile/view/widgets/preference_card.dart';
 import 'package:hooha/routes/app_pages.dart';
-import 'package:hooha/stripe/repository/stripe_repository.dart';
-import 'package:hooha/utils/common/custom_elevated_button.dart';
+ import 'package:hooha/utils/common/custom_elevated_button.dart';
 import 'package:hooha/utils/components/dialogue/alert_dialogue.dart';
 import 'package:hooha/utils/components/images/cache_image.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
@@ -329,13 +328,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           child: CacheImage(
                             image: img,
                             width: width * .21,
-                            height: width * .21, 
+                            height: width * .21,
                             isNetworkImage: img != "",
-                            emptyWidget: CacheImage(
-                              image: AppImages.dummyProfile,
+                            emptyWidget: Container(
+                              color: AppColors.offWhite,
                               width: width * 0.21,
                               height: width * 0.21,
-                              isNetworkImage: true,
+                              child: Image.asset(AppImages.dummyProfile),
                             ),
                             fit: BoxFit.cover,
                           ),

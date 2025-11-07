@@ -57,9 +57,10 @@ class HomeController extends GetxController {
 
     isLoading.value = false;
 
-    Future.microtask(() {
-      ZegoService().initializeSession();
-    });
+    // Future.microtask(() {
+    //   ZegoService().initializeSession();
+    // });
+    
   }
 
   // -- FOR Image swiping logic

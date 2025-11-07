@@ -49,10 +49,10 @@ class UploadPhotosController extends GetxController {
       _isImagePickerActive = true;
 
       int selectedImagesCount = imageList.length;
-      int remainingSlots = 9 - selectedImagesCount;
+      int remainingSlots = 10 - selectedImagesCount;
 
       if (remainingSlots <= 0) {
-        log("You can only select a maximum of 9 images.");
+        log("You can only select a maximum of 10 images.");
         return;
       }
 

@@ -552,6 +552,7 @@ class NetworkApiServices {
     List<Map<String, dynamic>>? files, // List of file maps
     String? id,
     bool useToken = false,
+    bool isShowPrint = false,
   }) async {
     var connectivityResult = await (Connectivity().checkConnectivity());
     if (connectivityResult == ConnectivityResult.none) {
@@ -615,7 +616,7 @@ class NetworkApiServices {
           await request.send().timeout(const Duration(seconds: 30));
       http.Response response = await http.Response.fromStream(streamedResponse);
       print(response.statusCode);
-      print("responseJson body ---------------------------- ${response.body}");
+    isShowPrint ?  print("responseJson body ---------------------------- ${response.body}") : null;
 
       dynamic responseJson = errorHandling(response);
       print("responseJson ---------------------------- $responseJson");

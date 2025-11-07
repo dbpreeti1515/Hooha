@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/forDeployment/app_controller/app_status_controller.dart';
+import 'package:hooha/kits/service/zego_service.dart';
 import 'package:hooha/models/profile_model.dart';
 import 'package:hooha/modules/SecondHome/second_home.dart';
 import 'package:hooha/modules/registrations/controller/subscription_screen_controller.dart';
@@ -32,6 +33,12 @@ class _HomeScreenState extends State<HomeScreen> {
       Get.put(SubscriptionScreenController());
 
   @override
+  void initState() {
+    super.initState();
+    Get.put(ZegoService(context));
+  }
+
+  @override
   Widget build(BuildContext context) {
     var height = MediaQuery.sizeOf(context).height;
     var width = MediaQuery.sizeOf(context).width;
@@ -52,8 +59,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   //         .subscriptionplan.value?.data
                   //         ?.any((plan) =>
                   //             plan.isActive == true &&
-                  //             plan.superLike == true) ??
-                  false;
+                  //             plan.superLike == true) ??  false;
+                 
                   if (homeController.isLoading.value) {
                     return appStatus == true
                         ? Padding(
@@ -157,7 +164,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                                           currentUser.id, false,
                                                           context: context);
                                                 }
-                                                setState(() {});
+                                                // setState(() {});
                                               },
                                             ),
                                             SizedBox(width: width * 0.065),
@@ -177,7 +184,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                                           currentUser.id, true,
                                                           context: context);
                                                 }
-                                                setState(() {});
+                                                // setState(() {});
                                               },
                                             ),
                                             SizedBox(width: width * 0.065),
@@ -201,7 +208,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                                     true,
                                                     context: context,
                                                   ); 
-                                                  setState(() {});
+                                                  // setState(() {});
                                                 }
                                               },
                                             )
@@ -277,8 +284,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget shimmerCard(
       {required double cardWidth,
       required double imageHeight,
-      required BorderRadius borderRadius}) {
-    var mq = MediaQuery.of(context).size;
+      required BorderRadius borderRadius}) { 
     return Shimmer.fromColors(
       baseColor: AppColors.chatBlueGrey,
       highlightColor: AppColors.chatBlueGrey.withAlpha((.6 * 255).round()),

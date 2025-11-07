@@ -550,13 +550,6 @@ class InAppPurchaseController extends GetxController {
 
   /// iOS Offer Code Redemption
   Future<void> showRedeemCodeSheet() async {
-    if (!Platform.isIOS) {
-      Fluttertoast.showToast(
-        msg: "Redeem Code is only available on iOS devices.",
-      );
-      return;
-    }
-
     try {
       final InAppPurchaseStoreKitPlatformAddition iosAddition =
           _iap.getPlatformAddition<InAppPurchaseStoreKitPlatformAddition>();

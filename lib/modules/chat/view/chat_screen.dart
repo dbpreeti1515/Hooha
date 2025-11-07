@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hooha/modules/call/controller/call_controller.dart';
 import 'package:hooha/modules/chat/controller/chat_detail_controller.dart';
-import 'package:hooha/utils/constants/app_colors.dart';
-import 'package:hooha/utils/constants/app_sizer.dart';
+import 'package:hooha/utils/constants/app_colors.dart'; 
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 import 'package:hooha/utils/customTexts/my_text.dart';
 import 'package:lottie/lottie.dart';
@@ -42,8 +41,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    super.didChangeAppLifecycleState(state);
-    // Refresh chat list when app becomes active (returning from chat detail)
+    super.didChangeAppLifecycleState(state); 
     if (state == AppLifecycleState.resumed) {
       chatController.getMatchedProfiles();
     }
@@ -55,7 +53,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     final width = MediaQuery.sizeOf(context).width;
     final appStatus = appStatusController.appStatus.value?.data?.appStatus;
     return Scaffold(
-      backgroundColor: AppColors.background, //Color(0xFF0E0828),
+      backgroundColor: AppColors.background,  
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -78,8 +76,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
           Obx(() {
             final calls =
                 callController.callLogValue.value?.data ?? <dynamic>[];
-
-            // Show loading indicator when controller is loading
+ 
             if (chatController.isLoading.value) {
               return Expanded(
                 child: Center(
@@ -87,11 +84,6 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                     "assets/lottie/wave_loader.json",
                     height: height * 0.1,
                   ),
-
-                  //  CircularProgressIndicator(
-                  //   color: AppColors.primary,
-                  //   strokeWidth: 3.0,
-                  // ),
                 ),
               );
             }
@@ -134,24 +126,14 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        if (appStatus == true) ...[
-                          //SizedBox(height: height * 0.02),
+                        if (appStatus == true) ...[ 
                           MySFText(
                             text: "Chats",
                             color: AppColors.white,
                             fontSize: width * 0.05,
                             fontWeight: FontWeight.w500,
                           ),
-                          SizedBox(height: height * 0.01),
-                          // if (chats.isEmpty)
-                          //   SizedBox(
-                          //     height: height * 0.5,
-                          //     child: Center(
-                          //       child: MySFText( text: "No chats found!" , color: AppColors.white, fontSize: AppSizer.fontSize18,),
-                          //     ),
-                          //   )
-                          // else
-
+                          SizedBox(height: height * 0.01), 
                           Expanded(
                             child: ChatList(
                               controller: chatController,
@@ -166,19 +148,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                             fontSize: width * 0.05,
                             fontWeight: FontWeight.w500,
                           ),
-                          SizedBox(height: height * 0.015),
-                          // if (matches.isEmpty)
-                          //   SizedBox(
-                          //     height: height * 0.15,
-                          //     child: Center(
-                          //       child: MySFText(
-                          //         text: "No matches found!",
-                          //         color: AppColors.white,
-                          //         fontSize: AppSizer.fontSize12,
-                          //       ),
-                          //     ),
-                          //   )
-                          // else
+                          SizedBox(height: height * 0.015), 
 
                           YourMatchesList(
                             controller: chatController,
@@ -192,29 +162,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                             fontSize: width * 0.05,
                             fontWeight: FontWeight.w500,
                           ),
-                          SizedBox(height: height * 0.01),
-                          // if (chats.isEmpty)
-                          //   SizedBox(
-                          //     height: height * 0.35,
-                          //     child: Center(
-                          //       child: Column(
-                          //         mainAxisAlignment: MainAxisAlignment.center,
-                          //         children: [
-                          //           Text("🕵️‍♂️",
-                          //               style:
-                          //                   TextStyle(fontSize: width * 0.18)),
-                          //           SizedBox(height: height * 0.02),
-                          //           MySFText(
-                          //             text: 'No Chats found',
-                          //             color: Colors.white,
-                          //             fontSize: AppSizer.fontSize18,
-                          //             textAlign: TextAlign.center,
-                          //           ),
-                          //         ],
-                          //       ),
-                          //     ),
-                          //   )
-                          // else
+                          SizedBox(height: height * 0.01), 
 
                           Expanded(
                             child: ChatList(

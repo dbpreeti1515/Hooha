@@ -34,7 +34,7 @@ class DateOfBirthScreen extends StatelessWidget {
         backgroundColor: AppColors.background,
         appBar: CommonAppBar(
           title: "",
-          showBack: true,
+          showBack: false,
         ),
         body: SafeArea(
           child: SizedBox(
@@ -48,42 +48,34 @@ class DateOfBirthScreen extends StatelessWidget {
                         // top: height * 0.25,
                         child: Obx(() {
                           return dobController.showZodiac.value
-                              ? Column(
-                                  mainAxisSize: MainAxisSize.max,
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    //  SizedBox(height: AppSizer.vertical40),
-                                    MyMarkoOneText(
-                                        text: "Your Zodiac",
-                                        color: Colors.white,
-                                        fontSize: AppSizer.fontSize20),
-                                    SizedBox(height: AppSizer.vertical20),
-                                    Column(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.center,
-                                      mainAxisSize: MainAxisSize.max,
-                                      children: [
-                                        Image.network(
-                                          dobController.zodiacImage,
-                                          height: height * 0.2,
-                                        ),
-                                        Padding(
-                                          padding: EdgeInsets.symmetric(
-                                            horizontal: width * 0.34,
+                              ? Container( 
+                                width: width,
+                                padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+                                child: Column( 
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment: CrossAxisAlignment.center,
+                                    children: [ 
+                                      Align(
+                                        alignment: Alignment.topLeft,
+                                        child: MyMarkoOneText(
+                                            text: "Your Zodiac",
+                                            color: Colors.white,
+                                            fontSize: AppSizer.fontSize20),
+                                      ),
+                                      SizedBox(height: AppSizer.vertical20),
+                                      Image.network(
+                                        dobController.zodiacImage,
+                                        height: height * 0.2,
+                                      ),
+                                      MyMarkoOneText(
+                                          text: dobController.zodiacSign,
+                                          color: AppColors.pink,
+                                          fontSize: AppSizer.fontSize26
                                           ),
-                                          child: MyMarkoOneText(
-                                              text: dobController.zodiacSign,
-                                              color: AppColors.pink,
-                                              fontSize: AppSizer.fontSize26),
-                                        ),
-                                      ],
-                                    ),
-                                    SizedBox(height: AppSizer.vertical10),
-                                  ],
-                                )
+                                      SizedBox(height: AppSizer.vertical10),
+                                    ],
+                                  ),
+                              )
                               : SizedBox();
                         })),
                 SingleChildScrollView(

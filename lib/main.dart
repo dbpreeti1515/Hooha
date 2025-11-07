@@ -47,12 +47,30 @@ Future<void> main() async {
     DeviceOrientation.portraitDown,
   ]);
 
+  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
+    statusBarColor: Colors.transparent,
+    statusBarIconBrightness: Brightness.light,
+    statusBarBrightness: Brightness.dark,
+  ));
+
   await ZegoUIKitPrebuiltCallInvitationService().useSystemCallingUI(
     [ZegoUIKitSignalingPlugin()],
   );
 
   runApp(const MyApp());
 }
+
+// -----------------
+
+// NECTDUGYqS6xaqUoc4n7wT
+
+// figd_WNSHlg-rybEWMO4j9KtA0OYdzhA1ljliOZWrvg4L
+
+//  No BuildContext found, cannot hangUp!
+
+// Issue in auto cut is from 2 side pop
+
+// -----------------
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -75,16 +93,16 @@ class MyApp extends StatelessWidget {
         routeInformationParser: AppGoRouter.router.routeInformationParser,
         routerDelegate: AppGoRouter.router.routerDelegate,
         routeInformationProvider: AppGoRouter.router.routeInformationProvider,
-        builder: (context, child) {
-          return AnnotatedRegion<SystemUiOverlayStyle>(
-            value: const SystemUiOverlayStyle(
-              statusBarColor: Colors.transparent,
-              statusBarIconBrightness: Brightness.light, // Android → white
-              statusBarBrightness: Brightness.dark, // iOS → white
-            ),
-            child: child ?? const SizedBox(),
-          );
-        },
+        // builder: (context, child) {
+        //   return AnnotatedRegion<SystemUiOverlayStyle>(
+        //     value: const SystemUiOverlayStyle(
+        //       statusBarColor: Colors.transparent,
+        //       statusBarIconBrightness: Brightness.light, // Android → white
+        //       statusBarBrightness: Brightness.dark, // iOS → white
+        //     ),
+        //     child: child ?? const SizedBox(),
+        //   );
+        // },
         title: 'Hooha',
         theme: ThemeData(
           scaffoldBackgroundColor: AppColors.background,

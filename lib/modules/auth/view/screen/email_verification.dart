@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hooha/modules/auth/controller/auth_controller.dart';
@@ -21,6 +22,48 @@ class EmailVerificationScreen extends StatefulWidget {
 
 class _EmailVerificationScreenState extends State<EmailVerificationScreen> {
   final controller = Get.put(AuthController());
+
+// -- For resend otp timer
+  // Timer? _timer;
+  // int _remainingSeconds = 30;
+  // bool _canResend = false;
+
+  // @override
+  // void initState() {
+  //   super.initState();
+  //   _startTimer();
+  // }
+
+  // void _startTimer() {
+  //   _timer?.cancel(); // Cancel existing timer if any
+  //   _canResend = false;
+  //   _remainingSeconds = 30;
+  //   _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+  //     if (_remainingSeconds > 0) {
+  //       setState(() {
+  //         _remainingSeconds--;
+  //       });
+  //     } else {
+  //       setState(() {
+  //         _canResend = true;
+  //       });
+  //       _timer?.cancel();
+  //     }
+  //   });
+  // }
+
+  // void _resendOtp() {
+  //   if (_canResend) {
+  //     controller.resendOtp(context, widget.email);
+  //     _startTimer(); // Restart timer after resending
+  //   }
+  // }
+
+  // @override
+  // void dispose() {
+  //   _timer?.cancel();
+  //   super.dispose();
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -94,9 +137,32 @@ class _EmailVerificationScreenState extends State<EmailVerificationScreen> {
 
                           SizedBox(height: AppSizer.vertical10),
 
-                          // "I didn't receive a code? Resend" text
+                          // ------  Resend OTP and timer text
+                          // Row(
+                          //   mainAxisAlignment: MainAxisAlignment.center,
+                          //   children: [
+                          //     if (!_canResend)
+                          //       MySFText(
+                          //         text: "Resend otp in $_remainingSeconds seconds",
+                          //         fontSize: AppSizer.fontSize14,
+                          //         color: AppColors.white,
+                          //       ),
+                          //     if (_canResend)
+                          //       TextButton(
+                          //         onPressed: _resendOtp,
+                          //         style: TextButton.styleFrom(
+                          //           padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                          //           backgroundColor: AppColors.primary.withOpacity(0.1),
+                          //         ),
+                          //         child: Text(
+                          //           "Resend OTP",
+                          //           style: TextStyle(color: AppColors.white),
+                          //         ),
+                          //       ),
+                          //   ],
+                          // ),
 
-                          SizedBox(height: AppSizer.vertical30),
+                          // SizedBox(height: AppSizer.vertical30),
                         ],
                       ),
                     ),

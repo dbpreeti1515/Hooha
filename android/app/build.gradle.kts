@@ -41,8 +41,8 @@ android {
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = 26
         targetSdk = flutter.targetSdkVersion
-        versionCode = 25
-        versionName = "1.1.9"
+        versionCode = 27
+        versionName = "1.2.0"
         multiDexEnabled = true
     }
 

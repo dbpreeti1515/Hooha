@@ -1,5 +1,4 @@
-import 'dart:developer';
-
+import 'dart:developer'; 
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
@@ -11,6 +10,7 @@ import 'package:hooha/modules/chat/models/gift_model.dart';
 import 'package:hooha/modules/chat/models/message_response.dart';
 import 'package:hooha/modules/chat/repo/chat_repository.dart';
 import 'package:hooha/modules/liked_by/controller/liked_by_controller.dart';
+import 'package:hooha/utils/helper/debouncing.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 
 import '../../home/controller/home_controller.dart';
@@ -50,10 +50,14 @@ class ChatDetailController extends GetxController {
 
   var giftPurchased = false.obs;
 
+  // Debouncer for purchase actions to prevent multiple taps
+  late final AppDebouncer purchaseDebouncer;
+
   // ----------------Helper functions-----------------
   @override
   void onInit() {
     super.onInit();
+    purchaseDebouncer = AppDebouncer(milliseconds: 1000); // 1 second debounce
     fetchAllGifts();
   }
 
@@ -123,49 +127,6 @@ class ChatDetailController extends GetxController {
     }
   }
 
-  // Future<void> purchaseGift(
-  //   BuildContext context,
-  //   String? giftId,
-  //   int? ammount,
-  //   String transactionId,
-  //   String paymentStatus,
-  //   String platform,
-  //   String purchaseToken,
-  //   String productId,
-  // ) async {
-  //   if (giftId == null) return;
-  //   try {
-  //     // context.loaderOverlay.show();
-  //     final body = {
-  //       "transactionId": transactionId,
-  //       "giftId": giftId,
-  //       "amount": ammount,
-  //       "currency": "SGD",
-  //       "paymentStatus": paymentStatus,
-  //       "platform": platform,
-  //       "purchaseToken": purchaseToken,
-  //       "productId": productId,
-  //     };
-  //     final response = await chatRepo.buyGift(body);
-  //     final value = BuyGiftModel.fromJson(response);
-  //     if (value.status == true) {
-  //       // Trigger UI update
-  //       surpriseGifts.refresh();
-  //       totalSurpriseGiftPacksAvailable.refresh();
-  //
-  //       giftPurchased.value = true;
-  //
-  //       await fetchAllGifts();
-  //       // Fluttertoast.showToast(
-  //       //     msg: value.message ?? 'Gift Purchased Successfully');
-  //     }
-  //   } catch (e) {
-  //     Fluttertoast.showToast(msg: e.toString());
-  //     return;
-  //   } finally {
-  //     // context.loaderOverlay.hide();
-  //   }
-  // }
   Future<void> purchaseGift(
       BuildContext context,
       String? giftId,
@@ -302,7 +263,6 @@ class ChatDetailController extends GetxController {
   }
 
   // ----- Unblock User -----
-  // ----- Unblock User -----
   Future<void> unblockUser(String userId) async {
     try {
       final body = {
@@ -350,8 +310,20 @@ class ChatDetailController extends GetxController {
     } catch (e) {
       log(".....error: ${e.toString()}");
     }
-    // finally {
-    //   context.loaderOverlay.hide();
-    // }
+  } 
+
+    String formatDateDivider(DateTime date) {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final yesterday = today.subtract(const Duration(days: 1));
+    final msgDate = DateTime(date.year, date.month, date.day);
+
+    if (msgDate == today) {
+      return "Today";
+    } else if (msgDate == yesterday) {
+      return "Yesterday";
+    } else {
+      return "${date.day}-${date.month}-${date.year}"; // Or use intl for better format
+    }
   }
 }

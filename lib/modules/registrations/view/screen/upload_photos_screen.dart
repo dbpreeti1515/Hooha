@@ -23,7 +23,8 @@ import '../../controller/upload_photos_controller.dart';
 import '../widget/max_photo_bottom_sheet.dart';
 
 class UploadPhotosScreen extends StatefulWidget {
-  const UploadPhotosScreen({super.key});
+  final String originBack;
+  const UploadPhotosScreen({super.key, required this.originBack});
 
   @override
   State<UploadPhotosScreen> createState() => _UploadPhotosScreenState();
@@ -35,27 +36,28 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
   final AppStatusController appStatusController = Get.find();
 
   final RegController regController = Get.find();
-  final CurrentUserController currentUserController = Get.put(CurrentUserController());
+  final CurrentUserController currentUserController =
+      Get.put(CurrentUserController());
 
   // this is for verrif
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
-      await controller.getVerificationStatus(context);
-      if (!controller.isUserVerified.value) {
-        showVerrifDialogue(
-          context,
-          confirmTap: () {
-            controller.startVerificationFlow(context);
-            print("Verification flow started");
-          },
-        );
-      } else {
-        print("✅ User already verified, skip dialog");
-      }
-    });
-  }
+  // @override
+  // void initState() {
+  //   super.initState();
+  //   WidgetsBinding.instance.addPostFrameCallback((_) async {
+  //     await controller.getVerificationStatus(context);
+  //     if (!controller.isUserVerified.value) {
+  //       showVerrifDialogue(
+  //         context,
+  //         confirmTap: () {
+  //           controller.startVerificationFlow(context);
+  //           print("Verification flow started");
+  //         },
+  //       );
+  //     } else {
+  //       print("✅ User already verified, skip dialog");
+  //     }
+  //   });
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -63,43 +65,65 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
     var height = MediaQuery.sizeOf(context).height;
     final appStatus = appStatusController.appStatus.value?.data?.appStatus;
     return SafeArea(
-      child: Scaffold(
-        backgroundColor: AppColors.background,
-        appBar: CommonAppBar(title: " ", showBack: true),
-        body: Center(
-          child: SizedBox(
-            width: width * 0.9,
-            child: Column(
-              children: [
-                Row(
-                  children: [
-                    MyMarkoOneText(
-                      text: "Say Cheese!",
-                      fontSize: AppSizer.fontSize22,
-                      color: AppColors.white,
-                    ),
-                    SizedBox(width: AppSizer.horizontal10),
-                    SvgPicture.asset(
-                      AppSvg.ic_camera,
-                      width: AppSizer.width * 0.03,
-                      height: AppSizer.height * 0.03,
-                    ),
-                  ],
-                ),
-                // SizedBox(height: AppSizer.vertical5),
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: MySFText(
-                    text: appStatus == true
-                        ? "Add a photo so people know it’s really you — it only takes a sec! (Required for app functionality)"
-                        : "Add a photo so people know it’s really you — it only takes a sec! (You can add up to ${SubscriptionManageUtils.getMaxImages(currentUserController.userModel.value?.data?.planName)} photos in ${currentUserController.userModel.value?.data?.planName} Plan)",
-                    fontSize: AppSizer.fontSize14,
-                    color: AppColors.white,
+      child: PopScope(
+        onPopInvokedWithResult: (didPop, result) {
+          if (didPop) {
+            if (widget.originBack == "paymentSuccess") {
+              Fluttertoast.showToast(msg: "You can't go back from here after payment success");
+            } else {
+              context.pop();
+            }
+          }
+        },
+        child: Scaffold(
+          backgroundColor: AppColors.background,
+          appBar: CommonAppBar(
+              title: " ",
+              showBack: true,
+              onBackPress: widget.originBack == "paymentSuccess"
+                  ? () {
+                      Fluttertoast.showToast(
+                          msg:
+                              "You can't go back from here after payment success");
+                    }
+                  : () {
+                      context.pop();
+                    }),
+          body: Center(
+            child: SizedBox(
+              width: width * 0.9,
+              child: Column(
+                children: [
+                  Row(
+                    children: [
+                      MyMarkoOneText(
+                        text: "Say Cheese!",
+                        fontSize: AppSizer.fontSize22,
+                        color: AppColors.white,
+                      ),
+                      SizedBox(width: AppSizer.horizontal10),
+                      SvgPicture.asset(
+                        AppSvg.ic_camera,
+                        width: AppSizer.width * 0.03,
+                        height: AppSizer.height * 0.03,
+                      ),
+                    ],
                   ),
-                ),
-                SizedBox(height: AppSizer.vertical10),
-                SingleChildScrollView(
-                  child: Expanded(
+                  // SizedBox(height: AppSizer.vertical5),
+                  Obx(() {
+                    return Align(
+                      alignment: Alignment.centerLeft,
+                      child: MySFText(
+                        text: appStatus == true
+                            ? "Add a photo so people know it’s really you — it only takes a sec! (Required for app functionality)"
+                            : "Add a photo so people know it’s really you — it only takes a sec! (You can add up to ${SubscriptionManageUtils.getMaxImages(currentUserController.userModel.value?.data?.planName)} photos in ${currentUserController.userModel.value?.data?.planName} Plan)",
+                        fontSize: AppSizer.fontSize14,
+                        color: AppColors.white,
+                      ),
+                    );
+                  }),
+                  SizedBox(height: AppSizer.vertical10),
+                  SingleChildScrollView(
                     child: Obx(
                       () => controller.imageList.isEmpty
                           ? InkWell(
@@ -109,7 +133,7 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
                           : Column(
                               children: [
                                 SizedBox(
-                                  height: height * 0.65,
+                                  height: height * 0.6,
                                   // width: double.infinity,
                                   child: GridView.builder(
                                     padding: EdgeInsets.zero,
@@ -124,22 +148,19 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
                                     itemCount: 10,
                                     itemBuilder: (context, index) {
                                       return Obx(() {
-                                        if (index <
-                                            controller.imageList.length) {
+                                        if (index < controller.imageList.length) {
                                           return InkWell(
                                             onTap: () {
                                               context.push(
-                                                  AppRoutes
-                                                      .IMAGE_ENHANCE_SCREEN,
+                                                  AppRoutes.IMAGE_ENHANCE_SCREEN,
                                                   extra: {
                                                     "initialImage": controller
                                                         .imageList[index],
                                                     "imageIndex": index
                                                   });
                                             },
-                                            child:
-                                                CustomePhotoContainerWithImage(
-                                                    height, width, index),
+                                            child: CustomePhotoContainerWithImage(
+                                                height, width, index),
                                           );
                                         } else {
                                           return InkWell(
@@ -154,67 +175,71 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
                                     },
                                   ),
                                 ),
-                                // SizedBox(height: height * 0.02),
+                                SizedBox(height: height * 0.02),
                               ],
-                              ),
                             ),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
-        ),
-        bottomNavigationBar: SafeArea(
-          child: Padding(
-            padding: EdgeInsets.all(width * 0.05,
-            ),
-            child: CustomElevatedButton(
-              text: 'Upload Photos',
-              onPressed: () {
-                regController.imageList = controller.selectedImagesList;
-
-                final planName =
-                    currentUserController.userModel.value?.data?.planName;
-                final maxAllowed =
-                    SubscriptionManageUtils.getMaxImages(planName);
-
-                log("first name : ${regController.firstNameController.text}");
-                log("last name : ${regController.lastNameController.text}");
-                log("gender : ${regController.isMale.value}, ${regController.isFemale.value}, ${regController.isOthers.value}");
-                log("nationality : ${regController.selectedNationality.value}");
-
-                // Validate based on plan
-                if (controller.imageList.isEmpty) {
-                  Fluttertoast.showToast(msg: "Please select at least 1 image");
-                } else if (controller.selectedImagesList.length <= maxAllowed) {
-                  context.push(AppRoutes.HOBBIES_SCREEN);
-                }
-                //  else if (appStatus == true) {
-                //   context.push(AppRoutes.HOBBIES_SCREEN);
-                // }
-                else {
-                  maxPhotoBottomSheet(
-                    context,
-                    type: 'pics',
-                    count: maxAllowed,
-                    selectedCount:
-                        controller.selectedImagesList.length.toString(),
-                    onTap: () {
-                      context.pop();
-                      context.push(AppRoutes.SUBSCRIPTION_SCREEN, extra: {
-                        "origin": "upload_photos",
-                      },); 
-                      log("token in photos screen ${UserPreferences().getToken()}");
-                    },
-                    gotItOnTap: () {
-                      context.pop();
-                      context.push(AppRoutes.SUBSCRIPTION_SCREEN, extra: {
-                        "origin": "upload_photos",
-                      });
-                    },
-                  );
-                }
-              },
+          bottomNavigationBar: SafeArea(
+            child: Padding(
+              padding: EdgeInsets.all(
+                width * 0.05,
+              ),
+              child: CustomElevatedButton(
+                text: 'Upload Photos',
+                onPressed: () {
+                  regController.imageList = controller.selectedImagesList;
+        
+                  final planName =
+                      currentUserController.userModel.value?.data?.planName;
+                  final maxAllowed =
+                      SubscriptionManageUtils.getMaxImages(planName);
+        
+                  log("first name : ${regController.firstNameController.text}");
+                  log("last name : ${regController.lastNameController.text}");
+                  log("gender : ${regController.isMale.value}, ${regController.isFemale.value}, ${regController.isOthers.value}");
+                  log("nationality : ${regController.selectedNationality.value}");
+        
+                  // Validate based on plan
+                  if (controller.imageList.isEmpty) {
+                    Fluttertoast.showToast(msg: "Please select at least 1 image");
+                  } else if (controller.selectedImagesList.length <= maxAllowed) {
+                    context.push(AppRoutes.HOBBIES_SCREEN);
+                  }
+                  //  else if (appStatus == true) {
+                  //   context.push(AppRoutes.HOBBIES_SCREEN);
+                  // }
+                  else {
+                    maxPhotoBottomSheet(
+                      context,
+                      type: 'pics',
+                      count: maxAllowed,
+                      selectedCount:
+                          controller.selectedImagesList.length.toString(),
+                      onTap: () {
+                        context.pop();
+                        context.push(
+                          AppRoutes.SUBSCRIPTION_SCREEN,
+                          extra: {
+                            "origin": "upload_photos",
+                          },
+                        );
+                        log("token in photos screen ${UserPreferences().getToken()}");
+                      },
+                      gotItOnTap: () {
+                        context.pop();
+                        context.push(AppRoutes.SUBSCRIPTION_SCREEN, extra: {
+                          "origin": "upload_photos",
+                        });
+                      },
+                    );
+                  }
+                },
+              ),
             ),
           ),
         ),

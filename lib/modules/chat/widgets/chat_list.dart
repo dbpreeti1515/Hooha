@@ -1,3 +1,4 @@
+ 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/call/controller/call_controller.dart';
@@ -78,17 +79,16 @@ class ChatList extends StatelessWidget {
         final int sentOrDelivered =
             int.tryParse(userData?.sentOrDeliveredCount ?? "0") ?? 0;
 
-        var readStatus = userData?.status; 
+            debugPrint("userData: ${userData?.toJson()} --------- sentOrDelivered: $sentOrDelivered"); 
+ 
         return InkWell(
           focusColor: Colors.transparent,
           highlightColor: Colors.transparent,
           hoverColor: Colors.transparent,
           splashColor: Colors.transparent,
-          onTap: () async {
-            // Clear unread count when opening chat
+          onTap: () async { 
             controller.clearUnreadCount(userData?.id ?? '');
-            await context.push(AppRoutes.CHAT_DETAIL_SCREEN, extra: userData);
-            // Refresh chat list when returning from chat detail
+            await context.push(AppRoutes.CHAT_DETAIL_SCREEN, extra: userData); 
             controller.getMatchedProfiles();
           },
           child: SizedBox(
@@ -122,8 +122,7 @@ class ChatList extends StatelessWidget {
                     ),
                     Expanded(
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        // mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.start, 
                         children: [
                           Row(
                             mainAxisAlignment: MainAxisAlignment.end,
@@ -134,9 +133,8 @@ class ChatList extends StatelessWidget {
                                   fontSize: width * 0.035,
                                   fontWeight: FontWeight.w600,
                                   maxLines: 1),
-                              Spacer(),
-                              // ✅ Unread Count Badge - Show only for unread messages
-                              if (sentOrDelivered > 0 && readStatus != "sent")
+                              Spacer(), 
+                              if (sentOrDelivered > 0 && userData?.status != "read")
                                 Container(
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: 8, vertical: 3),
@@ -181,14 +179,12 @@ class ChatList extends StatelessWidget {
                                   color: Colors.white,
                                   fontSize: width * 0.035,
                                   fontWeight: FontWeight.w400,
-                                  maxLines: 1),
-                          //SizedBox(height: height * 0.005),
+                                  maxLines: 1), 
                           (userData?.lastMessage ?? "").isEmpty
                               ? const SizedBox()
                               : Row(
                                   mainAxisAlignment: MainAxisAlignment.end,
-                                  children: [
-                                    //  SizedBox.expand(),
+                                  children: [ 
                                     if (userData?.status == "sent") ...[
                                       MySFText(
                                         text:
@@ -219,8 +215,8 @@ class ChatList extends StatelessWidget {
                                         fontSize: width * 0.03,
                                         fontWeight: FontWeight.w400,
                                       ),
-                                      const Icon(Icons.done_all,
-                                          size: 14, color: AppColors.primary),
+                                      // const Icon(Icons.done_all,
+                                      //     size: 14, color: AppColors.primary),
                                     ],
                                   ],
                                 )
@@ -228,8 +224,7 @@ class ChatList extends StatelessWidget {
                       ),
                     ),
                   ],
-                ),
-                //  Divider(color: Colors.white, height: height * 0.03),
+                ), 
               ],
             ),
           ),
