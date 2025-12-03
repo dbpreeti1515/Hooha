@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:developer';
+import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -8,6 +9,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hooha/data/datasources/local/user_prefrence.dart';
 import 'package:hooha/modules/call/controller/call_controller.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:zego_uikit_prebuilt_call/zego_uikit_prebuilt_call.dart';
 import 'package:zego_uikit_signaling_plugin/zego_uikit_signaling_plugin.dart';
 import '../../modules/dashboard/controllers/bottomNavigationBarController.dart';
@@ -20,8 +22,7 @@ class ZegoService extends GetxController {
 
   Timer? _autoEndTimer;
 
-  BuildContext context;
-  ZegoService(this.context);
+  ZegoService(BuildContext _);
 
   @override
   void onInit() {
@@ -45,9 +46,17 @@ class ZegoService extends GetxController {
         throw Exception("❌ Missing user ID or name for Zego init");
       }
 
+//  I ran the app and this opens the home screen and navigate me to the App Info of the app within a second like it has not showed me the window of permission for a second only and did navigate me to the App Info and this log showed :
+// "System alert window permission denied, aborting init." Please check the debug console also. 
+
+      // if (!await _ensureOverlayPermission()) {
+      //   log("⚠️ [ZegoService] System alert window permission denied, aborting init.");
+      //   return;
+      // }
+
       ZegoUIKitPrebuiltCallInvitationService().init(
         appID: ZegoConfig.appId,
-        appSign: ZegoConfig.appSign,
+        appSign: ZegoConfig.appSign, 
         userID: userId,
         userName: name,
         plugins: [ZegoUIKitSignalingPlugin()],
@@ -63,16 +72,7 @@ class ZegoService extends GetxController {
             await Future.delayed(const Duration(milliseconds: 300));
             log("🧹 [ZegoService] Call teardown complete, preparing navigation...");
 
-            if (context.mounted) {
-              log("🔙 [ZegoService] Navigating to dashboard after call end...");
-              try {
-                context.pop();
-              } catch (_) {}
-              Get.delete<NavigationMenuController>();
-              context.go('${AppRoutes.DASHBOARD_VIEW}?preferredIndex=3');
-            } else {
-              log("❌ [ZegoService] Context not mounted at onCallEnd, skipping navigation!");
-            }
+            _handlePostCallNavigation("onCallEnd");
           },
         ),
 
@@ -238,15 +238,36 @@ class ZegoService extends GetxController {
         // Local notification config
         notificationConfig: ZegoCallInvitationNotificationConfig(
           androidNotificationConfig: ZegoCallAndroidNotificationConfig(
-            vibrate: true,
-            sound: "zego_incoming",
-            channelID: "zego_call",
-            channelName: "Hooha Notifications",
+            showFullScreen: true,
+            callChannel: ZegoCallAndroidNotificationChannelConfig(
+              channelID: "zego_call",
+              channelName: "Hooha Call",
+              sound: "zego_incoming",
+              vibrate: true,
+              icon: "ic_launcher",
+            ),
+            messageChannel: ZegoCallAndroidNotificationChannelConfig(
+              channelID: "zego_message",
+              channelName: "Hooha Message",
+              icon: "ic_launcher",
+            ),
+            missedCallChannel: ZegoCallAndroidNotificationChannelConfig(
+              channelID: "zego_missed_call",
+              channelName: "Hooha Missed Call",
+              icon: "ic_launcher",
+            ),
           ),
           iOSNotificationConfig: ZegoCallIOSNotificationConfig(
-              appName: "Hooha App", isSandboxEnvironment: true),
+            appName: "Hooha App",
+            isSandboxEnvironment: true,
+          ),
         ),
         config: ZegoCallInvitationConfig(
+          permissions: const [
+            ZegoCallInvitationPermission.camera,
+            ZegoCallInvitationPermission.microphone,
+            ZegoCallInvitationPermission.systemAlertWindow,
+          ],
           canInvitingInCalling: true,
           missedCall: ZegoCallInvitationMissedCallConfig(),
         ),
@@ -283,7 +304,7 @@ class ZegoService extends GetxController {
     }
 
     // DEBUG: For testing, reduce duration to 10 seconds
-    final debugDuration = const Duration(seconds: 20);
+    final debugDuration = const Duration(seconds: 10);
     final actualDuration = Duration(minutes: remainingMinutes);
 
     final duration = kDebugMode ? debugDuration : actualDuration;
@@ -292,31 +313,24 @@ class ZegoService extends GetxController {
     _autoEndTimer = Timer(duration, () async {
       log("🔚 [ZegoService] Timer expired! Auto-ending call after $remainingMinutes minutes (callID: $callID)");
 
-      if (context == null) {
-        log("⚠️ [ZegoService] No BuildContext found, cannot hangUp!");
+      final hangupContext = _obtainRootContext();
+      if (hangupContext == null) {
+        log("⚠️ [ZegoService] No root BuildContext found, cannot hangUp!");
         return;
       }
 
       try {
         await ZegoUIKitPrebuiltCallController().hangUp(
-          context,
-          // reason: ZegoCallEndReason.remoteHangUp,
-          // showConfirmation: false,
+          hangupContext,
         );
 
         log("✅ [ZegoService] Call ended automatically due to time limit. || remainingCallMinutes: $remainingMinutes");
         await controller.callEnd("failed");
         Fluttertoast.showToast(
-          msg: "Call ended — Plan time limit reached",
-          // gravity: ToastGravity.CENTER,
+          msg: "Call ended — Plan time limit reached", 
         );
 
-        if (context.mounted) {
-          log("🔙 [ZegoService] Popping call screen after auto cut...");
-          log("📍 Context Details → mounted:${context.mounted}, runtimeType:${context.widget.runtimeType}");
-          Get.delete<NavigationMenuController>();
-          context.go('${AppRoutes.DASHBOARD_VIEW}?preferredIndex=3');
-        }
+        _handlePostCallNavigation("autoEndTimer");
       } catch (e, s) {
         log("❌ [ZegoService] Failed to auto hang up: $e\n$s");
       }
@@ -333,6 +347,60 @@ class ZegoService extends GetxController {
     } else {
       log("ℹ️ [ZegoService] No active timer to cancel.");
     }
+  }
+  BuildContext? _obtainRootContext() {
+    final navigatorKey = AppGoRouter.router.routerDelegate.navigatorKey;
+    return navigatorKey.currentContext;
+  }
+
+  Future<bool> _ensureOverlayPermission() async {
+    if (!Platform.isAndroid) {
+      return true;
+    }
+
+    final status = await Permission.systemAlertWindow.status;
+    if (status.isGranted) {
+      return true;
+    }
+
+    final result = await Permission.systemAlertWindow.request();
+    if (result.isGranted) {
+      return true;
+    }
+
+    Fluttertoast.showToast(
+      msg: "Enable “Display over other apps” to receive call invitations when the app is closed.",
+    );
+    // openAppSettings();
+    return false;
+  }
+
+  void _handlePostCallNavigation(String origin) {
+    final rootContext = _obtainRootContext();
+    if (rootContext == null) {
+      log("⚠️ [ZegoService] [$origin] Unable to obtain root context for navigation");
+      return;
+    }
+
+    final router = GoRouter.of(rootContext);
+    log("🔙 [ZegoService] [$origin] Navigating to dashboard...");
+
+    if (router.canPop()) {
+      try {
+        router.pop();
+      } catch (e) {
+        log("⚠️ [ZegoService] [$origin] router.pop failed: $e");
+      }
+    }
+
+    if (Get.isRegistered<NavigationMenuController>()) {
+      Get.delete<NavigationMenuController>();
+    }
+
+    router.go('${AppRoutes.DASHBOARD_VIEW}?preferredIndex=3');
+    final routeInfo = router.routeInformationProvider.value;
+    final currentLocation = routeInfo.uri.toString();
+    log("📍 [$origin] Current route location: $currentLocation");
   }
 }
 

@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooha/meta_sdk/meta_sdk_service.dart';
 import 'package:hooha/modules/auth/controller/auth_controller.dart';
 import 'package:hooha/utils/components/snackbar/app_snackbar.dart';
 import 'package:hooha/utils/constants/enum.dart';
@@ -318,7 +319,11 @@ class SignInController extends GetxController {
               // Save Token
               //  Store User ID
               prefs.setIsLoggedIn(true);
+
+              // Log Meta event
+              MetaSdkService.logRegistration(method: "google"); 
               context.pushReplacement(AppRoutes.DASHBOARD_VIEW);
+              await MetaSdkService.flushEvents(); 
             } else {
               //  setUser(newUser: User.fromJson(response['data'])); //
               userDetail.firstNameController.text = firstName;
@@ -354,6 +359,7 @@ class SignInController extends GetxController {
       if (context.mounted) context.loaderOverlay.hide();
     }
   }
+
 }
 
 class ForgotPasswordController extends GetxController {

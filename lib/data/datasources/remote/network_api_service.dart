@@ -82,7 +82,7 @@ class NetworkApiServices {
     print("bodyyyyyyyyy------ $body");
     if (includeHeaders) {
       final headers = await UserPreferences().getHeader();
-      print("------------HEADER = -------$headers");
+      print("------------HEADER = -------$headers"); 
       request.headers.addAll(headers);
     } else {
       request.headers.addAll(

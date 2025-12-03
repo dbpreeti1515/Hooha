@@ -88,8 +88,8 @@ class ChatList extends StatelessWidget {
           splashColor: Colors.transparent,
           onTap: () async { 
             controller.clearUnreadCount(userData?.id ?? '');
-            await context.push(AppRoutes.CHAT_DETAIL_SCREEN, extra: userData); 
-            controller.getMatchedProfiles();
+            context.push(AppRoutes.CHAT_DETAIL_SCREEN, extra: userData); 
+            await controller.getMatchedProfiles();
           },
           child: SizedBox(
             width: width,

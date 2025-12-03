@@ -35,7 +35,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    Get.put(ZegoService(context));
+    Get.put<ZegoService>(ZegoService(context));
   }
 
   @override

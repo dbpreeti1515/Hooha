@@ -312,6 +312,11 @@ class InAppPurchaseController extends GetxController {
     if (Platform.isAndroid) {
       try {
         isPurchasing.value = true;
+        debugPrint('------->>>>>> productId  $productId');
+        debugPrint('------->>>>>> p.verificationData.serverVerificationData  ${p.verificationData.serverVerificationData}');
+        debugPrint('------->>>>>> duration  $duration');
+        debugPrint('------->>>>>> amount  $amount'); 
+        
         await verifyPurchasePlanGoogle(
           productId,
           productId,
