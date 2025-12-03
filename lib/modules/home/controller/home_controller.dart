@@ -5,7 +5,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/forDeployment/app_controller/app_status_controller.dart';
-import 'package:hooha/kits/service/zego_service.dart';
+
 import 'package:hooha/modules/call/controller/call_controller.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
 import 'package:hooha/modules/registrations/controller/subscription_screen_controller.dart';

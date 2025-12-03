@@ -8,7 +8,6 @@ import 'package:go_router/go_router.dart';
 import 'package:hooha/data/datasources/local/user_prefrence.dart';
 import 'package:hooha/forDeployment/app_controller/app_status_controller.dart';
 import 'package:hooha/modules/home/controller/current_user_controller.dart';
-import 'package:hooha/modules/registrations/view/widget/verrif_dialog.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 import 'package:hooha/utils/subscription_manage_utils.dart';
 import '../../../../routes/app_pages.dart';

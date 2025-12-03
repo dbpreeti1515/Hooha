@@ -16,6 +16,7 @@ class THttpHelper {
     final response = await http.get(
       Uri.parse('$_baseUrl/$endpoint'),
       headers: {
+        // ignore: unnecessary_null_comparison
         'Authorization': token != null ? 'Bearer $token' : '',
       },
     );

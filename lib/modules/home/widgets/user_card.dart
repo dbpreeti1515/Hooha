@@ -6,7 +6,6 @@ import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/constants/app_images.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 import 'package:hooha/utils/utils.dart';
-import 'package:shimmer/shimmer.dart';
 
 class UserCard extends StatelessWidget {
   final double height;

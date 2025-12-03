@@ -58,7 +58,7 @@ class UploadPhotosController extends GetxController {
 
       final List<XFile> pickedImages = await picker.pickMultiImage();
 
-      if (pickedImages != null && pickedImages.isNotEmpty) {
+      if (pickedImages.isNotEmpty) {
         List<File> filesToAdd = pickedImages
             .take(remainingSlots)
             .map((xfile) => File(xfile.path))
