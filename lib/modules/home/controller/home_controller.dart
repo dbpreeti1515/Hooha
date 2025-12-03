@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooha/forDeployment/app_controller/app_status_controller.dart';
 import 'package:hooha/kits/service/zego_service.dart';
 import 'package:hooha/modules/call/controller/call_controller.dart';
@@ -12,6 +13,8 @@ import 'package:hooha/utils/components/dialogue/alert_dialogue.dart';
 import 'package:hooha/utils/constants/app_images.dart';
 import 'package:swipe_cards/swipe_cards.dart';
 import '../../../models/profile_model.dart';
+import '../../../routes/app_pages.dart';
+import '../../../utils/constants/enum.dart';
 import '../repo/home_repo.dart';
 
 class HomeController extends GetxController {
@@ -277,9 +280,11 @@ class HomeController extends GetxController {
               Navigator.of(context).pop();
             },
             confirmTap: () {
-              Navigator.of(context).pop();
+             // Navigator.of(context).pop();
               // Add navigation to subscription screen if needed
-              // context.push(AppRoutes.SUBSCRIPTION_SCREEN);
+               context.push(AppRoutes.SUBSCRIPTION_SCREEN, extra: {
+                 "origin": "${PaymentSuccessOrigin.home}",
+               });
             },
           );
         }

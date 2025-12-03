@@ -91,7 +91,9 @@ class UpdateBioScreen extends StatelessWidget {
                                     },
                                     imageIcon: AppImages.membershipIcon,
                                     confirmTap: () {
-                                      context.push(AppRoutes.SUBSCRIPTION_SCREEN);
+                                      context.push(AppRoutes.SUBSCRIPTION_SCREEN,extra: {
+                                        "origin": "update_bio",
+                                      });
                                     },
                                   );
                                 }

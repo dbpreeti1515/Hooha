@@ -16,6 +16,8 @@ import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 import 'package:hooha/utils/subscription_manage_utils.dart';
 
+import '../../../../utils/constants/enum.dart';
+
 class HobbiesUpdateScreen extends StatelessWidget {
   final UpdateProfileController controller = Get.put(UpdateProfileController());
   final CurrentUserController currentUserController =
@@ -144,7 +146,9 @@ class HobbiesUpdateScreen extends StatelessWidget {
                             context.pop();
                           },
                           confirmTap: () {
-                            context.push(AppRoutes.SUBSCRIPTION_SCREEN);
+                            context.push(AppRoutes.SUBSCRIPTION_SCREEN,extra: {
+                              "origin": "${PaymentSuccessOrigin.hobbies}",
+                            });
                             context.pop();
                           },
                         );

@@ -13,6 +13,7 @@ import 'package:hooha/utils/customTexts/my_sf_text.dart';
 import 'package:lottie/lottie.dart';
 import '../../../../../utils/constants/app_images.dart';
 import '../../../../../utils/constants/app_colors.dart';
+import '../../../utils/constants/enum.dart';
 
 class PaymentSuccessScreen extends StatelessWidget {
   final double payment;
@@ -103,7 +104,7 @@ class PaymentSuccessScreen extends StatelessWidget {
                           likedByController.getFindsFriends(),
                         });
                         context.go(AppRoutes.updateImagesScreen);
-                      } else if (origin == "update_hobbies") {
+                      } else if (origin == PaymentSuccessOrigin.hobbies) {
                         await Future.wait({
                           currentUserController.getCurrentUser(),
                           homeController.fetchMatchedProfiles(),
@@ -112,6 +113,32 @@ class PaymentSuccessScreen extends StatelessWidget {
                         });
 
                         context.go(AppRoutes.UPDATE_HOBBIES_SCREEN);
+                      }else if (origin == "update_bio") {
+                        await Future.wait({
+                          currentUserController.getCurrentUser(),
+                          homeController.fetchMatchedProfiles(),
+                          likedByController.getLikedByUsers(),
+                          likedByController.getFindsFriends(),
+                        });
+
+                        context.go(AppRoutes.UPDATE_BIO_SCREEN);
+                      }else if (origin == PaymentSuccessOrigin.home) {
+                        // Delete the existing controller
+
+                        Get.delete<NavigationMenuController>();
+
+                        // Wait for API calls to complete
+                        await Future.wait({
+                          currentUserController.getCurrentUser(),
+                          homeController.fetchMatchedProfiles(),
+                          likedByController.getLikedByUsers(),
+                          likedByController.getFindsFriends(),
+                        });
+
+
+                        // Navigate to dashboard with home screen as preferred index
+                        context
+                            .go('${AppRoutes.DASHBOARD_VIEW}?preferredIndex=0');
                       }
                     })
               ],
