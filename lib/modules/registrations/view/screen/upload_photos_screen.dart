@@ -35,8 +35,7 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
   final AppStatusController appStatusController = Get.find();
 
   final RegController regController = Get.find();
-  final CurrentUserController currentUserController =
-      Get.put(CurrentUserController());
+  final CurrentUserController currentUserController = Get.put(CurrentUserController());
 
   // this is for verrif
   @override

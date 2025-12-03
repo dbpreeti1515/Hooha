@@ -103,7 +103,7 @@ class RegController extends GetxController {
       context.push(AppRoutes.BIO_ED_JOB_SCREEN);
     } else if (firstName.isNotEmpty &&
         lastName.isNotEmpty &&
-        (isMale.value || isFemale.value || isOthers.value) && 
+        (isMale.value || isFemale.value || isOthers.value) &&
         selectedNationality.value != "Select") {
       // All conditions met, navigate to the next screen
       context.push(AppRoutes.BIO_ED_JOB_SCREEN);
@@ -120,15 +120,14 @@ class RegController extends GetxController {
     if (isSocialLogin.value &&
         !(isMale.value || isFemale.value || isOthers.value)) {
       Fluttertoast.showToast(msg: "Please select your gender.");
-    } else if (isSocialLogin.value == false &&
-        firstName.isEmpty ) {
+    } else if (isSocialLogin.value == false && firstName.isEmpty) {
       Fluttertoast.showToast(msg: "Please add First Name");
-    }else if (isSocialLogin.value == false &&
+    } else if (isSocialLogin.value == false &&
         !(isMale.value || isFemale.value || isOthers.value)) {
       Fluttertoast.showToast(msg: "Please select your gender.");
-    }else {
+    } else {
       context.push(AppRoutes.BIO_ED_JOB_SCREEN);
-    } 
+    }
   }
 
   /// bio_education_job_screen methods
@@ -206,15 +205,44 @@ class RegController extends GetxController {
   }
 
   void checkPartenerPrefAndNavigateOptional(BuildContext context) {
-    if (!(maleSelected.value ||
-        femaleSelected.value ||
-        othersSelected.value)) {
-      Fluttertoast.showToast(
-          msg: "Please select at least one gender");
+    if (!(maleSelected.value || femaleSelected.value || othersSelected.value)) {
+      Fluttertoast.showToast(msg: "Please select at least one gender");
     } else {
       context.push(AppRoutes.UPLOAD_PHOTOS_SCREEN);
     }
   }
+
+  // calculating the payload size for testing
+ 
+Future<void> _logPayloadSize(
+  Map<String, String> body,
+  List<Map<String, String>> files,
+) async {
+  // 🔹 1. Calculate JSON/text body size
+  final bodyJson = jsonEncode(body);
+  final bodyBytes = utf8.encode(bodyJson).length;
+
+  // 🔹 2. Calculate total file size
+  int totalFileBytes = 0;
+  for (var fileMap in files) {
+    final filePath = fileMap.values.first;
+    final file = File(filePath);
+    if (await file.exists()) {
+      totalFileBytes += await file.length();
+    }
+  }
+
+  // 🔹 3. Calculate total payload size
+  final totalBytes = bodyBytes + totalFileBytes;
+  final totalKB = totalBytes / 1024;
+  final totalMB = totalKB / 1024;
+
+  // 🔹 4. Log the results
+  log("📦 Body size: ${(bodyBytes / 1024).toStringAsFixed(2)} KB");
+  log("🖼️ Files size: ${(totalFileBytes / 1024).toStringAsFixed(2)} KB");
+  log("🚀 Total payload size: ${totalMB.toStringAsFixed(2)} MB");
+}
+
 
   /// =============================
   /// Final API Call After 5th Screen
@@ -245,7 +273,8 @@ class RegController extends GetxController {
         'gender': gender,
         'nationality': appStatus == true ? "India" : selectedNationality.value,
         'bio': bioController.text,
-        'educationLevel':  appStatus == true ? "Bachelors" : selectedEducationLevel.value,
+        'educationLevel':
+            appStatus == true ? "Bachelors" : selectedEducationLevel.value,
         'job': appStatus == true ? "Corporate Employee" : jobController.text,
         'partnerAgeRange[min]': rangeValues.value.start.toInt().toString(),
         'partnerAgeRange[max]': rangeValues.value.end.toInt().toString(),
@@ -259,9 +288,11 @@ class RegController extends GetxController {
       //   body['partnerCountries[$i]'] = selectedPartnerNationality[i];
       // }
 
-      body['partnerCountries'] = appStatus == true ? "India" : jsonEncode(selectedPartnerNationality);
+      body['partnerCountries'] =
+          appStatus == true ? "India" : jsonEncode(selectedPartnerNationality);
 
-      print( "************************** partner nationality ${body['partnerCountries']}");
+      print(
+          "************************** partner nationality ${body['partnerCountries']}");
 
       for (int i = 0; i < selectedHobbies.length; i++) {
         body['hobbies[$i]'] = selectedHobbies[i];
@@ -296,6 +327,8 @@ class RegController extends GetxController {
               }).toList()}");
 
       log("body--------------->>>> ${body.toString()}");
+
+      _logPayloadSize(body, files);
 
       // Call API
       final response = await regRepo.createProfile(body: body, files: files);

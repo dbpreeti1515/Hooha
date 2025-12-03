@@ -43,6 +43,10 @@ class UserData {
   String? planName;
   int? credits;
   bool? isFreePlusPlan;
+  int? remainingCallMinutes;
+  bool? boostType;
+  String? boostStartDate;
+  String? boostEndDate;
 
   UserData({
     this.userId,
@@ -65,6 +69,10 @@ class UserData {
     this.planName,
     this.credits,
     this.isFreePlusPlan,
+    this.remainingCallMinutes,
+    this.boostType,
+    this.boostStartDate,
+    this.boostEndDate,
   });
 
   UserData.fromJson(Map<String, dynamic> json) {
@@ -90,7 +98,7 @@ class UserData {
     bio = json['bio'];
     hobbies = json['hobbies'] != null ? List<String>.from(json['hobbies']) : [];
 
-    // Handle likedProfilesCount safely (int or string or empty)
+    // Safely parse likedProfilesCount
     if (json['likedProfilesCount'] is int) {
       likedProfilesCount = json['likedProfilesCount'];
     } else if (json['likedProfilesCount'] is String &&
@@ -102,7 +110,7 @@ class UserData {
 
     planName = json['planName'];
 
-    // Handle credits safely (int or string or empty)
+    // Safely parse credits
     if (json['credits'] is int) {
       credits = json['credits'];
     } else if (json['credits'] is String &&
@@ -111,6 +119,20 @@ class UserData {
     } else {
       credits = 0;
     }
+
+    // Parse remaining call minutes
+    if (json['remainingCallMinutes'] is int) {
+      remainingCallMinutes = json['remainingCallMinutes'];
+    } else if (json['remainingCallMinutes'] is String &&
+        json['remainingCallMinutes'].toString().isNotEmpty) {
+      remainingCallMinutes = int.tryParse(json['remainingCallMinutes']);
+    } else {
+      remainingCallMinutes = 0;
+    }
+
+    boostType = json['boostType'] ?? false;
+    boostStartDate = json['boostStartDate'] ?? "";
+    boostEndDate = json['boostEndDate'] ?? "";
   }
 
   Map<String, dynamic> toJson() {
@@ -137,6 +159,10 @@ class UserData {
     map['likedProfilesCount'] = likedProfilesCount;
     map['planName'] = planName;
     map['credits'] = credits;
+    map['remainingCallMinutes'] = remainingCallMinutes;
+    map['boostType'] = boostType;
+    map['boostStartDate'] = boostStartDate;
+    map['boostEndDate'] = boostEndDate;
     return map;
   }
 }
@@ -149,7 +175,7 @@ class PartnerPreferences {
   PartnerPreferences({
     this.ageRange,
     this.gender,
-    this.countries
+    this.countries,
   });
 
   factory PartnerPreferences.fromJson(Map<String, dynamic> json) {
@@ -157,7 +183,8 @@ class PartnerPreferences {
       ageRange:
           json['ageRange'] != null ? AgeRange.fromJson(json['ageRange']) : null,
       gender: (json['gender'] as List?)?.map((e) => e.toString()).toList(),
-      countries: (json['countries'] as List?)?.map((e) => e.toString()).toList(),
+      countries:
+          (json['countries'] as List?)?.map((e) => e.toString()).toList(),
     );
   }
 
@@ -169,6 +196,7 @@ class PartnerPreferences {
     };
   }
 }
+
 class AgeRange {
   int? min;
   int? max;

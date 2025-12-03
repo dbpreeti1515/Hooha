@@ -180,6 +180,7 @@ class PersonalDetailsScreen extends StatelessWidget {
                         .toList(),
                     hint: "Select Nationality",
                     onSelected: (value, icon) {
+                      FocusScope.of(context).unfocus();
                       regController.selectedNationality.value = value;
                     },
                   );

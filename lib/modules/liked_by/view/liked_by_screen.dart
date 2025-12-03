@@ -5,6 +5,7 @@ import 'package:hooha/modules/liked_by/controller/liked_by_controller.dart';
 import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/utils/constants/app_colors.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
+import 'package:lottie/lottie.dart';
 import '../../../forDeployment/app_controller/app_status_controller.dart';
 import '../../../utils/constants/app_sizer.dart';
 import '../../../utils/customTexts/my_text.dart';
@@ -64,6 +65,28 @@ class LikedByScreen extends StatelessWidget {
                     child: Obx(() {
                       var users = controller.likedByUsers.value?.data ?? [];
                       if (users.isEmpty) {
+                        // return SingleChildScrollView(
+                        //   physics: AlwaysScrollableScrollPhysics(),
+                        //   child: SizedBox(
+                        //     height: height * .5,
+                        //     child: Center(
+                        //       child: Column(
+                        //         mainAxisAlignment: MainAxisAlignment.center,
+                        //         children: [
+                        //           Text("🕵️‍♂️",
+                        //               style: TextStyle(fontSize: width * 0.18)),
+                        //           SizedBox(height: height * 0.02),
+                        //           MyHeadingText(
+                        //             text: 'Check back later for new likes.',
+                        //             color: Colors.white,
+                        //             fontSize: AppSizer.fontSize18,
+                        //             textAlign: TextAlign.center,
+                        //           ),
+                        //         ],
+                        //       ),
+                        //     ),
+                        //   ),
+                        // );
                         return SingleChildScrollView(
                           physics: AlwaysScrollableScrollPhysics(),
                           child: SizedBox(
@@ -72,20 +95,13 @@ class LikedByScreen extends StatelessWidget {
                               child: Column(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  Text("🕵️‍♂️",
-                                      style: TextStyle(fontSize: width * 0.18)),
-                                  SizedBox(height: height * 0.02),
-                                  MyHeadingText(
-                                    text: 'Check back later for new likes.',
-                                    color: Colors.white,
-                                    fontSize: AppSizer.fontSize18,
-                                    textAlign: TextAlign.center,
-                                  ),
+                                  Lottie.asset('assets/lottie/no_user_found.json', height: height * 0.3),
+                                  MyHeadingText(text: "No users found! Check back later for new likes.", fontSize: 14,)
                                 ],
                               ),
                             ),
                           ),
-                        );
+                        ); 
                       }
                       return GridView.builder(
                         padding: EdgeInsets.symmetric(horizontal: width * 0.025),

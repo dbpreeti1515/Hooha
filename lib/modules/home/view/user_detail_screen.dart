@@ -10,6 +10,7 @@ import 'package:hooha/modules/home/controller/home_controller.dart';
 import 'package:hooha/modules/registrations/controller/subscription_screen_controller.dart';
 import 'package:hooha/utils/constants/app_svg.dart';
 import 'package:hooha/utils/utils.dart';
+import 'package:lottie/lottie.dart';
 import '../../../forDeployment/app_controller/app_status_controller.dart';
 import '../../../utils/common/custom_elevated_button.dart';
 import '../../../utils/constants/app_colors.dart';
@@ -69,8 +70,8 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
       child: Scaffold(
         body: Obx(() {
           if (userDetailController.isLoading.value) {
-            return const Center(
-              child: CircularProgressIndicator(),
+            return Center(
+              child: Lottie.asset("assets/lottie/wave_loader.json", height: height * 0.1,),
             );
           }
           final user = userDetailController.userModel.value?.data;
