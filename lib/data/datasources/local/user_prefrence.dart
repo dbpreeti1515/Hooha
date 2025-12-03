@@ -25,14 +25,14 @@ class UserPreferences {
     await _storage.writeData('isFirstTime', false);
   }
 
-  // -- Set welcomeIsFirstTime
+  // --------------------- Set welcomeIsFirstTime
   Future<void> setWelcomeIsFirstTime(bool welcomeIsFirstTime) async {
     await _storage.writeData('welcomeIsFirstTime', welcomeIsFirstTime);
   }
 
   // -- Get welcomeIsFirstTime
   Future<bool> getWelcomeIsFirstTime() async {
-    return _storage.readData<bool>('welcomeIsFirstTime') ?? true;
+    return _storage.readData<bool>('welcomeIsFirstTime') ?? false;
   }
   
   // -- set welcomeIsFirstTime to false after welcome screen

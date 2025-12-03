@@ -3,7 +3,9 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/notification/controller/notification_controller.dart';
+import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/formatter/formatter.dart';
+import 'package:lottie/lottie.dart';
 import '../../../utils/constants/app_colors.dart';
 import '../../../utils/constants/app_images.dart';
 import '../../../utils/customTexts/my_sf_text.dart';
@@ -48,7 +50,7 @@ class NotificationScreen extends StatelessWidget {
             final list = controller.notificationList;
             if (list.isEmpty) {
               return Center(
-                  child: MySFText(text: "No notifications available."));
+                  child: Lottie.asset("assets/lottie/no_calls_found.json", height: AppSizer.height * 0.3,));
             }
             return ListView.builder(
               itemCount: list.length,

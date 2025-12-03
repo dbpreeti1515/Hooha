@@ -1,6 +1,4 @@
-import 'dart:convert';
-
-import 'package:get_storage/get_storage.dart';
+import 'dart:convert'; 
 import 'package:http/http.dart' as http;
 
 class THttpHelper {
@@ -10,7 +8,7 @@ class THttpHelper {
   // Helper method to make a GET request
   // Helper method to make a GET request with Bearer token
   static Future<Map<String, dynamic>> get(String endpoint) async {
-    final storage = GetStorage();
+    // final storage = GetStorage();
     // final token =  storage.read('driverToken');
 
     final token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwiaWF0IjoxNzUxNDM0NjU2LCJleHAiOjE3NTQwMjY2NTZ9.CuPUEbeHrGUhxEG3seVieqnRSDSQ8DynnYIenKI-zHw";

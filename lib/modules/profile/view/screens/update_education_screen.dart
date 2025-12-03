@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/profile/controller/update_profile_controller.dart';
@@ -75,8 +76,12 @@ class UpdateEducationScreen extends StatelessWidget {
               CustomElevatedButton(
                   text: "Save",
                   onPressed: () {
-                    controller.updateEducationDetail(context);
-                    // Navigator.pop(context);
+                    if (controller.selectedEducationLevel.value.isEmpty) {
+                      Fluttertoast.showToast(msg: "Please select an education level");
+                      return;
+                    }else{
+                      controller.updateEducationDetail(context);
+                    }
                   }),
               SizedBox(height: height * 0.09)
             ],

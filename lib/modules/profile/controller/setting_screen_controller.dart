@@ -32,13 +32,21 @@ class SettingScreenController extends GetxController {
         );
         Get.deleteAll();
         context.go(AppRoutes.SIGNIN_SCREEN);
+      } else {
+        await prefs.clearAll();
+        prefs.removeIsLoggedIn();
+        prefs.removeToken();
+        prefs.removeUserData();
+        Get.deleteAll();
+        context.go(AppRoutes.SIGNIN_SCREEN);
       }
     } catch (e) {
-      Fluttertoast.showToast(
-        msg: "Something went wrong: $e",
-        backgroundColor: AppColors.error,
-        textColor: AppColors.white,
-      );
+      // Fluttertoast.showToast(
+      //   msg: "Something went wrong: $e",
+      //   backgroundColor: AppColors.error,
+      //   textColor: AppColors.white,
+      // );
+      print("************************${e.toString()}");
     } finally {
       context.loaderOverlay.hide();
     }

@@ -20,7 +20,9 @@ class MysteryCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        context.push(AppRoutes.SUBSCRIPTION_SCREEN);
+        context.push(AppRoutes.SUBSCRIPTION_SCREEN, extra: {
+          "origin": "profile",
+        });
       },
       child: Container(
         height: height * 0.15,

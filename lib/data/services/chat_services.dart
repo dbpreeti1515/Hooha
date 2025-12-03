@@ -81,7 +81,10 @@ class ChatService {
             message: data['message'], cancelTap: () {
           context.pop();
         }, confirmTap: () {
-          context.push(AppRoutes.SUBSCRIPTION_SCREEN);
+          context.pop();
+          context.push(AppRoutes.SUBSCRIPTION_SCREEN, extra: {
+            "origin": "chat_detail",
+          });
         });
       } else {
         Fluttertoast.showToast(

@@ -20,7 +20,7 @@ class ChatBubble extends StatelessWidget {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
     final controller = Get.find<ChatDetailController>();
-//formatChatTime( DateTime.parse(message.deliveredAt))
+
     if (isSender) {
       return Padding(
         padding: EdgeInsets.symmetric(
@@ -43,79 +43,110 @@ class ChatBubble extends StatelessWidget {
                       chatData!.message,
                     ),
                   )
-                : ConstrainedBox(
-                    constraints: BoxConstraints(maxWidth: width * 0.75),
-                    child: Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: width * 0.04,
-                        vertical: height * 0.01,
-                      ),
-                      margin: EdgeInsets.only(top: height * 0.005),
-                      decoration: BoxDecoration(
-                        color: AppColors.chatPink,
-                        borderRadius: BorderRadius.only(
-                          topLeft: Radius.circular(width * 0.03),
-                          bottomLeft: Radius.circular(width * 0.03),
-                          bottomRight: Radius.circular(width * 0.005),
-                          topRight: Radius.circular(width * 0.03),
-                        ),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        mainAxisSize:
-                            MainAxisSize.min, // 👈 prevents stretching
-                        children: [
-                          MySFText(
-                            text: chatData?.message ?? "",
-                            fontSize: width * 0.037,
-                            fontWeight: FontWeight.w500,
-                            color: AppColors.white,
-                            maxLines: 100,
+                : containsEmoji(chatData?.message ?? "")
+                    ? ConstrainedBox(
+                        constraints: BoxConstraints(maxWidth: width * 0.75),
+                        child: Container(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: width * 0.04,
+                            vertical: height * 0.01,
                           ),
-                          SizedBox(height: width * .02),
-                          Row(
-                            mainAxisSize:
-                                MainAxisSize.min, // 👈 keeps row compact
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            crossAxisAlignment: CrossAxisAlignment.center,
+                          margin: EdgeInsets.only(top: height * 0.005),
+                          decoration: BoxDecoration(
+                            color: AppColors.chatPink,
+                            borderRadius: BorderRadius.only(
+                              topLeft: Radius.circular(width * 0.03),
+                              bottomLeft: Radius.circular(width * 0.03),
+                              bottomRight: Radius.circular(width * 0.005),
+                              topRight: Radius.circular(width * 0.03),
+                            ),
+                          ),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            mainAxisSize: MainAxisSize.min,
                             children: [
-                              if (chatData?.status == "sent") ...[
-                                MySFText(
-                                  text: safeFormatChatTime(chatData?.createdAt),
-                                  color: Colors.white,
-                                  fontSize: width * 0.03,
-                                  fontWeight: FontWeight.w400,
+                              Flexible(
+                                child: MySFText(
+                                  text: chatData?.message ?? "",
+                                  fontSize: width * 0.04,
+                                  fontWeight: FontWeight.w500,
+                                  color: AppColors.white,
+                                  maxLines: 100,
                                 ),
+                              ),
+                              SizedBox(width: width * 0.01),
+                              if (chatData?.status == "sent") ...[
+                                SizedBox(width: width * 0.005),
                                 const Icon(Icons.check,
-                                    size: 14, color: Colors.grey),
+                                    size: 14, color: Colors.white),
                               ],
                               if (chatData?.status == "delivered") ...[
-                                MySFText(
-                                  text:
-                                      safeFormatChatTime(chatData?.deliveredAt),
-                                  color: Colors.white,
-                                  fontSize: width * 0.03,
-                                  fontWeight: FontWeight.w400,
-                                ),
+                                SizedBox(width: width * 0.005),
                                 const Icon(Icons.done_all,
-                                    size: 14, color: Colors.grey),
+                                    size: 14, color: Colors.white),
                               ],
                               if (chatData?.status == "read") ...[
-                                MySFText(
-                                  text: safeFormatChatTime(chatData?.readAt),
-                                  color: Colors.white,
-                                  fontSize: width * 0.03,
-                                  fontWeight: FontWeight.w400,
-                                ),
                                 const Icon(Icons.done_all,
                                     size: 14, color: AppColors.primary),
                               ],
+
+                              // time
+                              // SizedBox(height: width * .02),
+                              // Row(
+                              //   mainAxisSize:
+                              //       MainAxisSize.min, // 👈 keeps row compact
+                              //   mainAxisAlignment: MainAxisAlignment.end,
+                              //   crossAxisAlignment: CrossAxisAlignment.center,
+                              //   children: [
+                              //     if (chatData?.status == "sent") ...[
+                              //       MySFText(
+                              //         text: safeFormatChatTime(chatData?.createdAt),
+                              //         color: Colors.white,
+                              //         fontSize: width * 0.03,
+                              //         fontWeight: FontWeight.w400,
+                              //       ),
+                              //       SizedBox(width: width * 0.005),
+                              //       const Icon(Icons.check,
+                              //           size: 14, color: Colors.grey),
+                              //     ],
+                              //     if (chatData?.status == "delivered") ...[
+                              //       MySFText(
+                              //         text:
+                              //             safeFormatChatTime(chatData?.deliveredAt),
+                              //         color: Colors.white,
+                              //         fontSize: width * 0.03,
+                              //         fontWeight: FontWeight.w400,
+                              //       ),
+                              //       SizedBox(width: width * 0.005),
+                              //       const Icon(Icons.done_all,
+                              //           size: 14, color: Colors.grey),
+                              //     ],
+                              //     if (chatData?.status == "read") ...[
+                              //       MySFText(
+                              //         text: safeFormatChatTime(chatData?.readAt),
+                              //         color: Colors.white,
+                              //         fontSize: width * 0.03,
+                              //         fontWeight: FontWeight.w400,
+                              //       ),
+                              //       SizedBox(width: width * 0.005),
+                              //       const Icon(Icons.done_all,
+                              //           size: 14, color: AppColors.primary),
+                              //     ],
+                              //   ],
+                              // )
                             ],
-                          )
-                        ],
+                          ),
+                        ),
+                      )
+                    : Flexible(
+                        child: MySFText(
+                          text: chatData?.message ?? "",
+                          fontSize: width * 0.08,
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.white,
+                          maxLines: 100,
+                        ),
                       ),
-                    ),
-                  ),
           ],
         ),
       );
@@ -142,52 +173,76 @@ class ChatBubble extends StatelessWidget {
                       chatData!.message,
                     ),
                   )
-                : Flexible(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Container(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: width * 0.04,
-                            vertical: height * 0.01,
-                          ),
-                          margin: EdgeInsets.only(top: height * 0.005),
-                          constraints: BoxConstraints(maxWidth: width * 0.75),
-                          decoration: BoxDecoration(
-                            color: AppColors.chatBlueGrey,
-                            borderRadius: BorderRadius.only(
-                              bottomLeft: Radius.circular(width * 0.03),
-                              bottomRight: Radius.circular(width * 0.03),
-                              topRight: Radius.circular(width * 0.03),
-                              topLeft: Radius.circular(width * 0.005),
+                : containsEmoji(chatData?.message ?? "")
+                    ? Flexible(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Container(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: width * 0.04,
+                                vertical: height * 0.01,
+                              ),
+                              margin: EdgeInsets.only(top: height * 0.005),
+                              constraints:
+                                  BoxConstraints(maxWidth: width * 0.75),
+                              decoration: BoxDecoration(
+                                color: AppColors.chatBlueGrey,
+                                borderRadius: BorderRadius.only(
+                                  bottomLeft: Radius.circular(width * 0.03),
+                                  bottomRight: Radius.circular(width * 0.03),
+                                  topRight: Radius.circular(width * 0.03),
+                                  topLeft: Radius.circular(width * 0.005),
+                                ),
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  MySFText(
+                                    text: chatData?.message ?? '',
+                                    fontSize: width * 0.037,
+                                    fontWeight: FontWeight.w500,
+                                    color: AppColors.white,
+                                    maxLines: 100,
+                                  ),
+
+                                  // time
+                                  // SizedBox(height: width * .02),
+                                  // MySFText(
+                                  //   text:
+                                  //       safeFormatChatTime(chatData?.createdAt),
+                                  //   fontSize: width * 0.03,
+                                  //   fontWeight: FontWeight.w500,
+                                  //   color: AppColors.white,
+                                  // ),
+                                ],
+                              ),
                             ),
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              MySFText(
-                                text: chatData?.message ?? '',
-                                fontSize: width * 0.037,
-                                fontWeight: FontWeight.w500,
-                                color: AppColors.white,
-                                maxLines: 100,
-                              ),
-                              SizedBox(height: width * .02),
-                              MySFText(
-                                text: safeFormatChatTime(chatData?.createdAt),
-                                fontSize: width * 0.03,
-                                fontWeight: FontWeight.w500,
-                                color: AppColors.white,
-                              ),
-                            ],
-                          ),
+                          ],
                         ),
-                      ],
-                    ),
-                  ),
+                      )
+                    : Flexible(
+                        child: MySFText(
+                          text: chatData?.message ?? "",
+                          fontSize: width * 0.08,
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.white,
+                          maxLines: 100,
+                        ),
+                      )
           ],
         ),
       );
     }
   }
+
+  // Detect if text CONTAINS emoji (but not only)
+  bool containsEmoji(String text) {
+    final emojiRegex = RegExp(
+      r'[\u2190-\u21FF\u2300-\u27BF\u2B00-\u2BFF\u1F000-\u1FAFF\u2600-\u26FF\u2700-\u27BF\uFE0F\u200D\u1F3FB-\u1F3FF]',
+    );
+    return emojiRegex.hasMatch(text);
+  }
 }
+
+

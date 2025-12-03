@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -5,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooha/meta_sdk/meta_sdk_service.dart';
 import 'package:hooha/modules/auth/controller/auth_controller.dart';
 import 'package:hooha/utils/components/snackbar/app_snackbar.dart';
 import 'package:hooha/utils/constants/enum.dart';
@@ -101,10 +103,10 @@ class SignInController extends GetxController {
           if (hasHobbies) {
             await prefs.setIsLoggedIn(true);
             Get.delete<SignInController>();
-            context.pushReplacement(AppRoutes.DASHBOARD_VIEW);
+            context.go(AppRoutes.DASHBOARD_VIEW);
           } else {
             if (isOtpVerified) {
-              context.push(AppRoutes.DOB_SCREEN);
+              context.go(AppRoutes.DOB_SCREEN);
             } else {
               if (context.mounted) {
                 context.push(AppRoutes.emailVerificationScreen,
@@ -130,6 +132,21 @@ class SignInController extends GetxController {
       context.loaderOverlay.hide();
     }
   }
+
+  String? extractEmailFromIdentityToken(String? identityToken) {
+  if (identityToken == null) return null;
+  try {
+    final parts = identityToken.split('.');
+    if (parts.length != 3) return null;
+    final payload = utf8.decode(base64Url.decode(base64Url.normalize(parts[1])));
+    final data = jsonDecode(payload);
+    print("********** apple email: ${data['email']}");
+    return data['email'];
+  } catch (_) {
+    return null;
+  }
+}
+
 
   Future<void> appleSignInRequrest(BuildContext context) async {
     try {
@@ -167,17 +184,22 @@ class SignInController extends GetxController {
       log("********** apple identityToken: ${credential.identityToken}");
       log("********** apple state: ${credential.state}");
 
-      var firstName = credential.givenName ?? 'Apple User';
+      var email = extractEmailFromIdentityToken(credential.identityToken);
+      print("********** apple email from identity token: $email");
+
+      var firstName = credential.givenName ?? '';
       var lastName = credential.familyName ?? '';
       try {
         final body = <String, String>{
           "firstName": firstName,
           "lastName": lastName,
-          "email": credential.email ?? '',
+          "email": email.toString(),
           "socialId": credential.userIdentifier ?? '',
           "socialType": "apple",
           "deviceToken": token.toString(),
         };
+
+        print("***********     body $body");
 
         final response = await authRepo.socialLogin(body);
         // print("***********    $response");
@@ -297,7 +319,11 @@ class SignInController extends GetxController {
               // Save Token
               //  Store User ID
               prefs.setIsLoggedIn(true);
+
+              // Log Meta event
+              MetaSdkService.logRegistration(method: "google"); 
               context.pushReplacement(AppRoutes.DASHBOARD_VIEW);
+              await MetaSdkService.flushEvents(); 
             } else {
               //  setUser(newUser: User.fromJson(response['data'])); //
               userDetail.firstNameController.text = firstName;
@@ -333,6 +359,7 @@ class SignInController extends GetxController {
       if (context.mounted) context.loaderOverlay.hide();
     }
   }
+
 }
 
 class ForgotPasswordController extends GetxController {

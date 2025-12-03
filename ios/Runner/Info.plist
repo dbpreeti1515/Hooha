@@ -69,5 +69,29 @@
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
 
+	<key>CFBundleURLTypes</key>
+	<array>
+  	  <dict>
+	   	<key>CFBundleTypeRole</key>
+    	<string>Editor</string>
+    	<key>CFBundleURLSchemes</key>
+    	<array>
+		  <!-- Google Sign-In -->
+          <string>com.googleusercontent.apps.415615775759-9sr1qiqtjm25qi3i55ehovcu6n8b7dkq</string>
+		  <!-- Facebook -->
+		  <string>fb1067078378737470</string>
+    	</array>
+  	  </dict>
+	</array>
+	<key>FacebookAppID</key>
+	<string>1067078378737470</string>
+	<key>FacebookClientToken</key>
+	<string>f010839061f8c1097c16cc24c7abf286</string>
+	<key>FacebookDisplayName</key>
+	<string>Hooha</string>
+
+	<key>NSUserTrackingUsageDescription</key>
+	<string>We use tracking to provide personalized ads and measure ad performance.</string>
+
 </dict>
 </plist>

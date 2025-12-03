@@ -124,11 +124,9 @@ String formatChatTime(DateTime dateTime) {
       dateTime.day == now.subtract(const Duration(days: 1)).day) {
     return "Yesterday ${DateFormat.jm().format(dateTime)}";
   } else if (diff.inDays < 7) {
-    return "${DateFormat.E().format(dateTime)} ${DateFormat.jm().format(dateTime)}";
-    // "Fri 5:50 PM"
+    return "${DateFormat.E().format(dateTime)} ${DateFormat.jm().format(dateTime)}"; // "Fri 5:50 PM"
   } else {
-    return DateFormat('dd MMM, h:mm a').format(dateTime);
-    // "26 Aug, 5:50 PM"
+    return DateFormat.jm().format(dateTime); // "5:50 PM"
   }
 }
 
@@ -136,6 +134,15 @@ String formatChatTime(DateTime dateTime) {
 String safeFormatChatTime(String? dateString) {
   final dateTime = safeParseDateTimeWithFallback(dateString);
   return formatChatTime(dateTime);
+}
+
+String formatBoostDate(String dateString) {
+  try {
+    final dateTime = DateTime.parse(dateString);
+    return DateFormat('dd/MM/yyyy').format(dateTime);
+  } catch (e) {
+    return 'Unknown Date';
+  }
 }
 
 enum MessageStatus {

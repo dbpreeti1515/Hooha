@@ -19,7 +19,7 @@ import '../widget/custom_floating_action_button.dart'; // Custom text field
 class PersonalDetailsScreen extends StatelessWidget {
   PersonalDetailsScreen({super.key});
 
-  final RegController regController = Get.find();
+  final RegController regController = Get.put(RegController());
   final AppStatusController appStatusController = Get.find();
 
   @override
@@ -180,6 +180,7 @@ class PersonalDetailsScreen extends StatelessWidget {
                         .toList(),
                     hint: "Select Nationality",
                     onSelected: (value, icon) {
+                      FocusScope.of(context).unfocus();
                       regController.selectedNationality.value = value;
                     },
                   );

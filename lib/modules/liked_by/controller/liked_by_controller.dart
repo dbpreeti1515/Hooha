@@ -8,10 +8,12 @@ import 'package:hooha/forDeployment/app_controller/app_status_controller.dart';
 import 'package:hooha/modules/liked_by/model/find_friends_model.dart';
 import 'package:hooha/modules/liked_by/model/liked_by_model.dart';
 import 'package:hooha/modules/liked_by/repository/liked_by_repository.dart';
+import 'package:hooha/routes/app_pages.dart';
 import 'package:hooha/utils/components/snackbar/app_snackbar.dart';
 import 'package:hooha/utils/constants/enum.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:hooha/modules/home/repo/home_repo.dart';
+import '../../dashboard/controllers/bottomNavigationBarController.dart';
 import '../../home/controller/home_controller.dart';
 
 class LikedByController extends GetxController {
@@ -93,10 +95,11 @@ class LikedByController extends GetxController {
                     : "You have liked this user.",
                 type: SnackbarType.success);
             // 👇 Delay before popping
-            Future.delayed(const Duration(seconds: 2), () async {
+            Future.delayed(const Duration(seconds: 1), () async {
               if (context.mounted) {
                 await getLikedByUsers();
-                context.pop();
+                Get.delete<NavigationMenuController>();
+                context.go('${AppRoutes.DASHBOARD_VIEW}?preferredIndex=3'); 
               }
             });
           }

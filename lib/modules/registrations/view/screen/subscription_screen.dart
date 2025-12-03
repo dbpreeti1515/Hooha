@@ -1,11 +1,10 @@
 import 'dart:developer';
 import 'dart:io';
-
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart'; 
+import 'package:go_router/go_router.dart';
 import 'package:hooha/forDeployment/app_controller/app_status_controller.dart';
 import 'package:hooha/modules/inapp_purchase/controller/in_app_purchase_controller.dart';
 import 'package:hooha/modules/registrations/controller/subscription_screen_controller.dart';
@@ -14,12 +13,13 @@ import 'package:hooha/utils/constants/app_sizer.dart';
 import 'package:hooha/utils/customTexts/my_sf_text.dart';
 import 'package:hooha/utils/constants/app_images.dart';
 import 'package:hooha/utils/customTexts/my_text.dart';
-import 'package:hooha/utils/utils.dart'; 
+import 'package:hooha/utils/utils.dart';
+import 'package:lottie/lottie.dart';
 
 // ignore: must_be_immutable
 class SubscriptionScreen extends StatefulWidget {
   final String origin;
-  SubscriptionScreen({super.key, required this.origin});
+  const SubscriptionScreen({super.key, required this.origin});
 
   @override
   State<SubscriptionScreen> createState() => _SubscriptionScreenState();
@@ -31,7 +31,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
 
   final AppStatusController appStatusController = Get.find();
 
-  late InAppPurchaseController inAppPurchaseController; 
+  late InAppPurchaseController inAppPurchaseController;
 
   final RxDouble selectedSliderValue = 15.0.obs;
 
@@ -71,51 +71,63 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
     var appStatus = appStatusController.appStatus.value?.data?.appStatus;
 
     return Scaffold(
-        body: SingleChildScrollView(
-      child: Stack(children: [
-        Image.asset(
-          AppImages.bg_subscription_screen,
-          width: width,
-          height: height,
-          fit: BoxFit.cover,
-        ),
-        Padding(
-          padding: EdgeInsets.only(top: height * 0.05),
-          child: Center(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(
-                  height: width * .05,
-                ),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: width * 0.06),
-                  child: Row(
-                    children: [
-                      GestureDetector(
-                        onTap: () => context.pop(),
-                        child: Icon(
-                          Icons.arrow_back_ios,
-                          color: AppColors.white,
-                          size: AppSizer.width * 0.06,
-                        ),
-                      ),
-                      SizedBox(width: AppSizer.horizontal10),
-                      MySFText(
-                        text: "Back",
-                        fontSize: AppSizer.fontSize17,
-                        color: AppColors.white,
-                      ),
-                    ],
-                  ),
-                ),
-                subscribeCard(width, height, context, controller, appStatus),
-              ],
+      body: Obx(() {
+        if (inAppPurchaseController.isPurchasing.value) {
+          return Center(
+            child: Lottie.asset(
+              "assets/lottie/wave_loader.json",
+              height: height * 0.1,
             ),
-          ),
-        ),
-      ]),
-    ));
+          );
+        }
+        return SingleChildScrollView(
+          child: Stack(children: [
+            Image.asset(
+              AppImages.bg_subscription_screen,
+              width: width,
+              height: height,
+              fit: BoxFit.cover,
+            ),
+            Padding(
+              padding: EdgeInsets.only(top: height * 0.05),
+              child: Center(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(
+                      height: width * .05,
+                    ),
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: width * 0.06),
+                      child: Row(
+                        children: [
+                          GestureDetector(
+                            onTap: () => context.pop(),
+                            child: Icon(
+                              Icons.arrow_back_ios,
+                              color: AppColors.white,
+                              size: AppSizer.width * 0.06,
+                            ),
+                          ),
+                          SizedBox(width: AppSizer.horizontal10),
+                          MySFText(
+                            text: "Back",
+                            fontSize: AppSizer.fontSize17,
+                            color: AppColors.white,
+                          ),
+                        ],
+                      ),
+                    ),
+                    subscribeCard(
+                        width, height, context, controller, appStatus),
+                  ],
+                ),
+              ),
+            ),
+          ]),
+        );
+      }),
+    );
   }
 
   Widget subscribeCard(double width, double height, BuildContext context,
@@ -156,28 +168,66 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                   fontWeight: FontWeight.bold,
                 ),
                 SizedBox(height: AppSizer.vertical5),
-              
+
                 corosoulSlider(width, height, controller),
                 SizedBox(height: AppSizer.vertical10),
 
-                gradientButton(context,
-                    text: "Choose this plan",
-                    planName: selectedPlan.planName ?? '',
-                    price: double.parse(selectedPlan
-                            .planDurations![controller.selectedDurations[
-                                    controller.selectedPlanIndex.value] ??
-                                0]
-                            .price ??
-                        '0'),
-                    duration: int.parse(selectedPlan
-                            .planDurations![controller.selectedDurations[
-                                    controller.selectedPlanIndex.value] ??
-                                0]
-                            .duration ??
-                        '0'),
-                    planId: selectedPlan.id ?? ''),
+                Padding(
+                  padding: EdgeInsets.only(left: width * 0.045),
+                  child: SizedBox(
+                    width: width * 0.9,
+                    child: gradientButton(context,
+                        text: "Choose this plan",
+                        planName: selectedPlan.planName ?? '',
+                        price: double.parse(selectedPlan
+                                .planDurations![controller.selectedDurations[
+                                        controller.selectedPlanIndex.value] ??
+                                    0]
+                                .price ??
+                            '0'),
+                        duration: int.parse(selectedPlan
+                                .planDurations![controller.selectedDurations[
+                                        controller.selectedPlanIndex.value] ??
+                                    0]
+                                .duration ??
+                            '0'),
+                        planId: selectedPlan.id ?? ''),
+                  ),
+                ),
 
-                SizedBox(height: AppSizer.vertical15),
+// H64YHA4NAY67H3AAFE
+// A36HLT7KRLF3AYLR7P
+// YLA67AX6MRHEP3XKN6
+// Y4EJFE8X77J4XNHLNL
+// 7P4A8TKA8K4FYEF8MN
+// 77RFKM763KJELLRPWW
+// 8NWXJR8NELWELNTJ6P
+// X7746X7HAWHRHT6PWR
+// HLMK388A4EH3MFHMPM
+// KJEXAJMTXFRLR4L4TR
+
+                if (Platform.isIOS) ...[
+                  SizedBox(
+                    // color: Colors.amber,
+                    width: width * 0.85,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        TextButton(
+                          onPressed: () async {
+                            final inAppController =
+                                Get.put(InAppPurchaseController(context));
+                            await inAppController.showRedeemCodeSheet();
+                          },
+                          child: Text("Redeem Offer Code",
+                              style: TextStyle(color: Colors.blueAccent)),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+
+                // SizedBox(height: AppSizer.vertical15),
 
                 // ✅ dynamic feature cards
                 ...selectedPlan.features!.asMap().entries.map((entry) {
@@ -239,16 +289,12 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                   //   durationString = "$duration months";
                   // }
 
-
-
-
                   inAppPurchaseController.handlePayment(
-                      planName: planName, 
+                      planName: planName,
                       planId: planId,
                       amount: price,
                       duration: duration.toString(),
                       origin: widget.origin);
-
                 },
 
           // child: Column(
@@ -815,4 +861,3 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
 //     }
 //   }
 // }
-

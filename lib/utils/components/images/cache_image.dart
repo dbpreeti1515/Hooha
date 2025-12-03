@@ -56,7 +56,7 @@ class CacheImage extends StatelessWidget {
                             height: height,
                             decoration: BoxDecoration(
                               color: Colors.white,
-                              borderRadius: BorderRadius.circular(100),
+                              // borderRadius: BorderRadius.circular(100),
                             ),
                           ),
                         ),

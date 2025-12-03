@@ -107,6 +107,7 @@ class AlertMessege {
     required String title,
     String? message,
     String? buttonText,
+    int? messageMaxLines,
     required VoidCallback cancelTap,
   }) {
     showDialog(
@@ -149,7 +150,7 @@ class AlertMessege {
               MySFText(
                 text: message ??
                     "Your current plan doesn't include this feature. Upgrade to a higher plan to explore all premium options and make the most out of your membership.",
-                maxLines: 4,
+                maxLines: messageMaxLines ?? 4,
                 color: AppColors.white,
                 fontSize: AppSizer.fontSize14,
                 fontWeight: FontWeight.w500,
