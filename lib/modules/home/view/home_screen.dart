@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/forDeployment/app_controller/app_status_controller.dart';
+import 'package:hooha/kits/service/zego_service.dart';
 import 'package:hooha/models/profile_model.dart';
 import 'package:hooha/modules/SecondHome/second_home.dart';
 import 'package:hooha/modules/registrations/controller/subscription_screen_controller.dart';
@@ -32,6 +33,12 @@ class _HomeScreenState extends State<HomeScreen> {
       Get.put(SubscriptionScreenController());
 
   @override
+  void initState() {
+    super.initState();
+    Get.put<ZegoService>(ZegoService(context));
+  }
+
+  @override
   Widget build(BuildContext context) {
     var height = MediaQuery.sizeOf(context).height;
     var width = MediaQuery.sizeOf(context).width;
@@ -52,25 +59,27 @@ class _HomeScreenState extends State<HomeScreen> {
                   //         .subscriptionplan.value?.data
                   //         ?.any((plan) =>
                   //             plan.isActive == true &&
-                  //             plan.superLike == true) ??
-                      false;
+                  //             plan.superLike == true) ??  false;
+                 
                   if (homeController.isLoading.value) {
                     return appStatus == true
                         ? Padding(
                             padding: const EdgeInsets.only(left: 10),
                             child: GridView.builder(
-                              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                              gridDelegate:
+                                  const SliverGridDelegateWithFixedCrossAxisCount(
                                 crossAxisCount: 2,
                                 mainAxisSpacing: 20,
                                 crossAxisSpacing: 12,
                                 childAspectRatio: 0.75,
-                              ), 
+                              ),
                               itemCount: 4,
                               itemBuilder: (context, index) {
                                 return shimmerCard(
                                   cardWidth: width * 0.42,
                                   imageHeight: height * 0.28,
-                                  borderRadius: BorderRadius.circular(width * 0.05),
+                                  borderRadius:
+                                      BorderRadius.circular(width * 0.05),
                                 );
                               },
                             ),
@@ -86,7 +95,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
                   return homeController.profileModel.isNotEmpty
                       ? appStatus == true
-                          ? SecondHome() 
+                          ? SecondHome()
                           : Stack(
                               alignment: Alignment.topCenter,
                               children: [
@@ -125,7 +134,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                     homeController.currentIndex.value = index;
 
                                     final user = item.content as ProfileModel;
-                                    print('🌀 Swiped to user: ${user.name} (${user.id})');
+                                    print(
+                                        '🌀 Swiped to user: ${user.name} (${user.id})');
                                   },
                                   upSwipeAllowed:
                                       true, // Enable up swipe for super like
@@ -151,11 +161,10 @@ class _HomeScreenState extends State<HomeScreen> {
                                                 if (currentUser != null) {
                                                   homeController
                                                       .handleManualSwipe(
-                                                          currentUser.id,
-                                                          false,
+                                                          currentUser.id, false,
                                                           context: context);
                                                 }
-                                                setState(() {});
+                                                // setState(() {});
                                               },
                                             ),
                                             SizedBox(width: width * 0.065),
@@ -175,37 +184,34 @@ class _HomeScreenState extends State<HomeScreen> {
                                                           currentUser.id, true,
                                                           context: context);
                                                 }
-                                                setState(() {});
+                                                // setState(() {});
                                               },
                                             ),
                                             SizedBox(width: width * 0.065),
-                                            // hasSuperLikePlan
-                                            //     ? 
-                                                MyIconButton(
-                                                    width: width,
-                                                    iconImg: AppSvg.icSuperLike,
-                                                    onTap: () {
-                                                      final currentUser =
-                                                          homeController
-                                                                  .matchEngine
-                                                                  .currentItem
-                                                                  ?.content
-                                                              as ProfileModel?;
-                                                      if (currentUser != null) {
-                                                        homeController
-                                                            .isSuperLike
-                                                            .value = true;
-
-                                                        homeController
-                                                            .handleManualSwipe(
-                                                                currentUser.id,
-                                                                true,
-                                                                context: context);
-                                                      }
-                                                      setState(() {});
-                                                    },
-                                                  )
-                                                // : SizedBox.shrink()
+                                            // Super like button
+                                            MyIconButton(
+                                              width: width,
+                                              iconImg: AppSvg.icSuperLike,
+                                              onTap: () async {
+                                                final currentUser =
+                                                    homeController
+                                                            .matchEngine
+                                                            .currentItem
+                                                            ?.content
+                                                        as ProfileModel?;
+                                                if (currentUser != null) {
+                                                  homeController
+                                                      .isSuperLike.value = true;
+                                                  await homeController
+                                                      .handleManualSwipe(
+                                                    currentUser.id,
+                                                    true,
+                                                    context: context,
+                                                  ); 
+                                                  // setState(() {});
+                                                }
+                                              },
+                                            )
                                           ],
                                         ),
                                       )
@@ -224,34 +230,34 @@ class _HomeScreenState extends State<HomeScreen> {
                                 // _buildSuperLikeIndicator(height, width, hasSuperLikePlan)
                               ],
                             )
-                      : appStatus == true ? Center(
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [ 
-                              MyHeadingText(
-                                text: 'No profiles found',
-                                color: Colors.white,
-                                fontSize: AppSizer.fontSize18,
-                                textAlign: TextAlign.center,
+                      : appStatus == true
+                          ? Center(
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  MyHeadingText(
+                                    text: 'No profiles found',
+                                    color: Colors.white,
+                                    fontSize: AppSizer.fontSize18,
+                                    textAlign: TextAlign.center,
+                                  ),
+                                ],
                               ),
-                            ],
-                          ),
-                        ) : Center(
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Text("🕵️‍♂️",
-                                  style: TextStyle(fontSize: width * 0.18)),
-                              SizedBox(height: height * 0.02),
-                              MyHeadingText(
-                                text: 'No matches found',
-                                color: Colors.white,
-                                fontSize: AppSizer.fontSize18,
-                                textAlign: TextAlign.center,
+                            )
+                          : Center(
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Lottie.asset('assets/lottie/no_user_found.json', height: height * 0.3),
+                                  MyHeadingText(
+                                    text: 'No matches found,\n Try updating your preferences',
+                                    color: Colors.white,
+                                    fontSize: AppSizer.fontSize18,
+                                    textAlign: TextAlign.center,
+                                  ),
+                                ],
                               ),
-                            ],
-                          ),
-                        );
+                            );
                 },
               ),
             ),
@@ -278,8 +284,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget shimmerCard(
       {required double cardWidth,
       required double imageHeight,
-      required BorderRadius borderRadius}) {
-    var mq = MediaQuery.of(context).size;
+      required BorderRadius borderRadius}) { 
     return Shimmer.fromColors(
       baseColor: AppColors.chatBlueGrey,
       highlightColor: AppColors.chatBlueGrey.withAlpha((.6 * 255).round()),
@@ -292,15 +297,6 @@ class _HomeScreenState extends State<HomeScreen> {
             decoration: BoxDecoration(
               color: AppColors.chatBlueGrey.withAlpha((.9 * 255).round()),
               borderRadius: borderRadius,
-            ),
-          ),
-       appStatusController.appStatus.value?.data?.appStatus == true ? SizedBox.shrink() : SizedBox(height: mq.width * .01),
-       appStatusController.appStatus.value?.data?.appStatus == true ? SizedBox.shrink() :   Container(
-            height: mq.width * 0.014,
-            width: cardWidth * 0.5,
-            decoration: BoxDecoration(
-              color: AppColors.chatBlueGrey.withAlpha((.9 * 255).round()),
-              borderRadius: BorderRadius.circular(4),
             ),
           ),
         ],

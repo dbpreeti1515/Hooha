@@ -57,9 +57,10 @@ class HomeController extends GetxController {
 
     isLoading.value = false;
 
-    Future.microtask(() {
-      ZegoService().initializeSession();
-    });
+    // Future.microtask(() {
+    //   ZegoService().initializeSession();
+    // });
+    
   }
 
   // -- FOR Image swiping logic
@@ -236,6 +237,9 @@ class HomeController extends GetxController {
     try {
       // Make API call first
       final body = {'likedUserId': userId, "superlike": isSuperLike.value};
+
+      log("************************* Like Body $body");
+      log("************************* isSuperLike ${isSuperLike.value}");
       final response = await homeRepo.likeApiCall(body);
 
       // Check if API call was successful
@@ -342,7 +346,7 @@ class HomeController extends GetxController {
   }
 
   // Handle manual swipe with animation
-  void handleManualSwipe(String userId, bool isLike,
+  Future<void> handleManualSwipe(String userId, bool isLike,
       {BuildContext? context}) async {
     try {
       bool apiSuccess = false;
@@ -390,9 +394,17 @@ class HomeController extends GetxController {
         } else {
           matchEngine.currentItem?.nope();
         }
+
+        Future.delayed(const Duration(milliseconds: 200), () {
+          if (matchEngine.currentItem != null) {
+            
+            matchEngine.cycleMatch();
+          }
+          update(); 
+        });
       }
     } catch (e) {
-      print("Error handling manual swipe: $e");
+      log("************************* Error handling manual swipe: $e");
       Fluttertoast.showToast(
         msg: "Something went wrong. Please try again.",
         toastLength: Toast.LENGTH_LONG,

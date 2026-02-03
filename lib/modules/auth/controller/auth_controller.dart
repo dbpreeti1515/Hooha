@@ -22,8 +22,7 @@ class AuthController extends GetxController {
   TextEditingController newConfirmPasswordController = TextEditingController();
   var isLoading = false.obs;
   final authRepo = AuthRepo();
-  Future<void> forgetPassword(
-      BuildContext context, String nextRoute, String email) async {
+  Future<void> forgetPassword( BuildContext context, String nextRoute, String email) async {
     context.loaderOverlay.show();
     try {
       final body = {
@@ -46,6 +45,7 @@ class AuthController extends GetxController {
       if (context.mounted) context.loaderOverlay.hide();
     }
   }
+
   Future<void> otpVerification(
       BuildContext context, String email, String nextRoute) async {
     // Show loader
@@ -116,6 +116,30 @@ class AuthController extends GetxController {
         if (context.mounted) {
           context.pushReplacement(AppRoutes.PASSWORD_CHANGED_SCREEN);
           // Fluttertoast.showToast(msg: response['message']);
+        }
+      }
+    } catch (error) {
+      if (context.mounted) {
+        Fluttertoast.showToast(msg: error.toString());
+      }
+    } finally {
+      if (context.mounted) context.loaderOverlay.hide();
+    }
+  }
+
+  // Resend OTP for email verification (doesn't navigate)
+  Future<void> resendOtp(BuildContext context, String email) async {
+    context.loaderOverlay.show();
+    try {
+      final body = {
+        "email": email,
+      };
+      print('Resending OTP to email: $email');
+      final response = await authRepo.forgetPassword(body);
+      print("-----------resend OTP response: $response");
+      if (response['status'] == true) {
+        if (context.mounted) {
+          Fluttertoast.showToast(msg: response['message'] ?? 'OTP sent successfully');
         }
       }
     } catch (error) {

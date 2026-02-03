@@ -27,7 +27,7 @@ import 'package:hooha/modules/registrations/view/screen/upload_photos_screen.dar
 import 'package:hooha/modules/static/splash/view/screen/splash_screen.dart';
 import 'package:hooha/modules/registrations/view/screen/verrif_web_view.dart';
 import 'package:hooha/modules/static/welcome_screen/view/welcome_screen.dart';
-import 'package:hooha/stripe/widgets/payment_success_screen.dart';
+import 'package:hooha/modules/inapp_purchase/widgets/payment_success_screen.dart';
 import '../modules/auth/view/screen/forget_password_screen.dart';
 import '../modules/chat/models/matched_user_model.dart';
 import '../modules/notification/view/notification_screen.dart';
@@ -135,7 +135,11 @@ class AppGoRouter {
       ),
       GoRoute(
         path: AppRoutes.UPLOAD_PHOTOS_SCREEN,
-        builder: (context, state) => UploadPhotosScreen(),
+        builder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>;
+          final originBack = extra['originBack'] as String;
+          return UploadPhotosScreen(originBack: originBack);
+        },
       ),
       GoRoute(
         path: AppRoutes.IMAGE_ENHANCE_SCREEN,

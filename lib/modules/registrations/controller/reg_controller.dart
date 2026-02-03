@@ -189,18 +189,20 @@ class RegController extends GetxController {
 
   // Check if all fields are valid and navigate
   void checkPartenerPrefAndNavigate(BuildContext context) {
-    log("************************** male ${(maleSelected.value)}");
-    log("************************** female ${(femaleSelected.value || othersSelected.value)}");
-    log("************************** other ${(othersSelected.value)}");
-    log("************************** partner nationality ${(selectedPartnerNationality)}");
-    if ((maleSelected.value ||
-        femaleSelected.value ||
-        othersSelected.value && selectedPartnerNationality.isNotEmpty)) {
-      context.push(AppRoutes
-          .UPLOAD_PHOTOS_SCREEN); // Replace '/nextScreen' with your desired route
-    } else {
+    log("male ${(maleSelected.value)} female ${(femaleSelected.value || othersSelected.value)} other ${(othersSelected.value)} partner nationality ${(selectedPartnerNationality)}");
+
+    if (!(maleSelected.value || femaleSelected.value || othersSelected.value)) {
       Fluttertoast.showToast(
-          msg: "Please select at least one gender or nationality");
+          msg: "Please select at least one Gender",);
+      return;
+    } else if (selectedPartnerNationality.isEmpty) {
+      Fluttertoast.showToast( msg: "Please select at least one nationality",);
+      return;
+    } else {
+      context.push(AppRoutes.UPLOAD_PHOTOS_SCREEN,
+      extra: {
+        "originBack": "lookingForPartner",
+      });
     }
   }
 
@@ -208,41 +210,43 @@ class RegController extends GetxController {
     if (!(maleSelected.value || femaleSelected.value || othersSelected.value)) {
       Fluttertoast.showToast(msg: "Please select at least one gender");
     } else {
-      context.push(AppRoutes.UPLOAD_PHOTOS_SCREEN);
+      context.push(AppRoutes.UPLOAD_PHOTOS_SCREEN,
+      extra: {
+        "originBack": "lookingForPartner",
+      });
     }
   }
 
   // calculating the payload size for testing
- 
-Future<void> _logPayloadSize(
-  Map<String, String> body,
-  List<Map<String, String>> files,
-) async {
-  // 🔹 1. Calculate JSON/text body size
-  final bodyJson = jsonEncode(body);
-  final bodyBytes = utf8.encode(bodyJson).length;
 
-  // 🔹 2. Calculate total file size
-  int totalFileBytes = 0;
-  for (var fileMap in files) {
-    final filePath = fileMap.values.first;
-    final file = File(filePath);
-    if (await file.exists()) {
-      totalFileBytes += await file.length();
+  Future<void> _logPayloadSize(
+    Map<String, String> body,
+    List<Map<String, String>> files,
+  ) async {
+    // 🔹 1. Calculate JSON/text body size
+    final bodyJson = jsonEncode(body);
+    final bodyBytes = utf8.encode(bodyJson).length;
+
+    // 🔹 2. Calculate total file size
+    int totalFileBytes = 0;
+    for (var fileMap in files) {
+      final filePath = fileMap.values.first;
+      final file = File(filePath);
+      if (await file.exists()) {
+        totalFileBytes += await file.length();
+      }
     }
+
+    // 🔹 3. Calculate total payload size
+    final totalBytes = bodyBytes + totalFileBytes;
+    final totalKB = totalBytes / 1024;
+    final totalMB = totalKB / 1024;
+
+    // 🔹 4. Log the results
+    log("📦 Body size: ${(bodyBytes / 1024).toStringAsFixed(2)} KB");
+    log("🖼️ Files size: ${(totalFileBytes / 1024).toStringAsFixed(2)} KB");
+    log("🚀 Total payload size: ${totalMB.toStringAsFixed(2)} MB");
   }
-
-  // 🔹 3. Calculate total payload size
-  final totalBytes = bodyBytes + totalFileBytes;
-  final totalKB = totalBytes / 1024;
-  final totalMB = totalKB / 1024;
-
-  // 🔹 4. Log the results
-  log("📦 Body size: ${(bodyBytes / 1024).toStringAsFixed(2)} KB");
-  log("🖼️ Files size: ${(totalFileBytes / 1024).toStringAsFixed(2)} KB");
-  log("🚀 Total payload size: ${totalMB.toStringAsFixed(2)} MB");
-}
-
 
   /// =============================
   /// Final API Call After 5th Screen
@@ -344,11 +348,14 @@ Future<void> _logPayloadSize(
         if (context.mounted) {
           Fluttertoast.showToast(msg: "Profile created successfully!");
         }
+
         await prefs.setIsLoggedIn(true);
         if (context.mounted) {
           context.go(AppRoutes.DASHBOARD_VIEW);
           isProfileCreated.value = true;
         }
+      } else {
+        Fluttertoast.showToast(msg: response['message']);
       }
     } catch (e, st) {
       log("Error creating profile: $e");

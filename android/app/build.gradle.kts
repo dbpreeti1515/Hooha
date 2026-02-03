@@ -41,10 +41,8 @@ android {
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = 26
         targetSdk = flutter.targetSdkVersion
-
-        versionCode = 23
-        versionName = "1.1.7"
-
+        versionCode = 29
+        versionName = "1.2.0"
         multiDexEnabled = true
     }
 
@@ -60,12 +58,12 @@ android {
     buildTypes {
         getByName("release") {
             signingConfig = signingConfigs["release"]
-            isMinifyEnabled = false
-            isShrinkResources = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            isMinifyEnabled = false
+            isShrinkResources = false
         }
     }
 }

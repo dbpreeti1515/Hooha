@@ -312,6 +312,11 @@ class InAppPurchaseController extends GetxController {
     if (Platform.isAndroid) {
       try {
         isPurchasing.value = true;
+        debugPrint('------->>>>>> productId  $productId');
+        debugPrint('------->>>>>> p.verificationData.serverVerificationData  ${p.verificationData.serverVerificationData}');
+        debugPrint('------->>>>>> duration  $duration');
+        debugPrint('------->>>>>> amount  $amount'); 
+        
         await verifyPurchasePlanGoogle(
           productId,
           productId,
@@ -546,6 +551,22 @@ class InAppPurchaseController extends GetxController {
   void clearPurchaseContext() {
     _currentPurchaseContext = null;
     log("🧹 Cleared purchase context.");
+  }
+
+  /// iOS Offer Code Redemption
+  Future<void> showRedeemCodeSheet() async {
+    try {
+      final InAppPurchaseStoreKitPlatformAddition iosAddition =
+          _iap.getPlatformAddition<InAppPurchaseStoreKitPlatformAddition>();
+
+      // ⚠️ Apple requires a user-triggered action (e.g., button press)
+      await iosAddition.presentCodeRedemptionSheet();
+
+      log("🎟️ Offer Code Redemption Sheet displayed successfully.");
+    } catch (e) {
+      log("❌ Failed to present Redeem Code sheet: $e");
+      Fluttertoast.showToast(msg: "Unable to show redeem code sheet.");
+    }
   }
 
   /// Start Purchase Flow for given product ID

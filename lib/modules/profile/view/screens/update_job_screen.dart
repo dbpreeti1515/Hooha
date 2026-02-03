@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooha/modules/profile/controller/update_profile_controller.dart';
@@ -24,7 +25,11 @@ class UpdateJobScreen extends StatelessWidget {
           Get.delete<UpdateProfileController>();
         }
       },
-      child: Scaffold(
+      child: GestureDetector(
+        onTap: () {
+          FocusScope.of(context).unfocus();
+        },
+        child: Scaffold(
         backgroundColor: AppColors.background,
         appBar: CustomAppBar(
           title: "",
@@ -68,12 +73,16 @@ class UpdateJobScreen extends StatelessWidget {
               CustomElevatedButton(
                   text: "Submit",
                   onPressed: () {
-                    controller.updateJobDetail(context);
-                    // Navigator.pop(context);
+                    if (controller.jobController.text.isNotEmpty) {
+                      controller.updateJobDetail(context);
+                    } else {
+                      Fluttertoast.showToast(msg: "Please add your job");
+                    } 
                   }),
               SizedBox(height: height * 0.09)
             ],
           ),
+        ),
         ),
       ),
     );

@@ -70,7 +70,82 @@ class SettingsScreen extends StatelessWidget {
               icon: AppImages.logout,
               title: "Logout",
               onTap: () {
-                controller.logOutAccount(context);
+              showDialog(
+                context: context,
+                builder: (BuildContext contextt) {
+                  var mq = MediaQuery.of(context).size;
+                  return AlertDialog(
+                    backgroundColor: AppColors.chatBlueGrey,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(mq.width * .035),
+                    ),
+                    content: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Container(
+                          width: mq.width * .15,
+                          alignment: Alignment.center,
+                          height: mq.width * .15,
+                          decoration: BoxDecoration(
+                              color: AppColors.error,
+                              borderRadius: BorderRadius.circular(mq.width * .1)),
+                          child: Icon(
+                            Icons.logout,
+                            color: AppColors.white,
+                            size: mq.width * .1,
+                          ),
+                        ),
+                        SizedBox(height: mq.height * .02),
+                        MySFText(
+                          text: "Logout",
+                          color: AppColors.white,
+                          fontSize: AppSizer.fontSize24,
+                          fontWeight: FontWeight.w600,
+                        ),
+                        SizedBox(height: mq.height * .01),
+                        MySFText(
+                          text: "Are you sure you want to logout?",
+                          maxLines: 2,
+                          color: AppColors.white,
+                          fontSize: AppSizer.fontSize14,
+                          fontWeight: FontWeight.w500,
+                          textAlign: TextAlign.center,
+                        ),
+                        SizedBox(height: mq.height * .02),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            TextButton(
+                              onPressed: () {
+                                Navigator.of(context).pop();
+                              },
+                              child: MySFText(
+                                text: "Cancel",
+                                color: AppColors.white,
+                                fontSize: AppSizer.fontSize16,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            SizedBox(width: 8),
+                            TextButton(
+                              onPressed: () {
+                                controller.logOutAccount(contextt);
+                              },
+                              child: MySFText(
+                                text: "Logout",
+                                color: AppColors.error,
+                                fontSize: AppSizer.fontSize16,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ],
+                        )
+                      ],
+                    ),
+                  );
+                },
+              );
               },
               backgroundColor: Color(0xff370B29),
               borderColor: Color(0xffE92D1F),

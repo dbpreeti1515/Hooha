@@ -172,8 +172,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                 if (formKey.currentState!.validate()) {
                                   signupController.signup(context);
                                 }
-                                print("Sign up pressed");
-                                // context.push(AppRoutes.DATE_OF_BIRTH_SCREEN);
+                                print("Sign up pressed"); 
                               }),
                         ),
           

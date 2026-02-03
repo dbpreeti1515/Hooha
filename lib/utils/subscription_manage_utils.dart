@@ -10,7 +10,7 @@ static int getMaxImages(String? planName) {
     case 'Gold':
       return 8;
     case 'Platinum':
-      return 9;
+      return 10;
     default:
       return 3; // fallback if plan is unknown
   }
